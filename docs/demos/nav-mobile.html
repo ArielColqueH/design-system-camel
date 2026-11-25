@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Nav mobile demo</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../dist/tokens.css"><link rel="stylesheet" href="../../dist/typography.css"><link rel="stylesheet" href="../../dist/components.css">
+<style>body{margin:0}main{padding:var(--space-6) var(--space-4);color:var(--text-base-neutral);font-size:.875rem}</style></head>
+<body>
+<nav class="ws-nav" aria-label="Main">
+  <a class="ws-nav__brand" href="#">Workbench</a>
+  <button class="ws-nav__toggle" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <ul class="ws-nav__links" id="links"><li><a href="#" aria-current="page">Work</a></li><li><a href="#">About</a></li><li><a href="#">Writing</a></li><li><a href="#">Contact</a></li></ul>
+</nav>
+<main>Page content sits below the bar. Tap Menu to open the links.</main>
+<script>
+const t=localStorage.getItem('wb-theme');if(t)document.documentElement.dataset.theme=t;
+const nav=document.querySelector('.ws-nav'),b=nav.querySelector('.ws-nav__toggle');
+const set=o=>{o?nav.setAttribute('data-open',''):nav.removeAttribute('data-open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'};
+b.onclick=()=>set(!nav.hasAttribute('data-open'));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.hasAttribute('data-open')){set(false);b.focus()}});
+</script></body></html>

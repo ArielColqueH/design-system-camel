@@ -1,0 +1,176 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Navigation · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
+<style>
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
+.pane{border-radius:var(--radius-lg);border:var(--border-width) solid var(--border-light);background:var(--surface-page);color:var(--text-base-default);overflow:hidden}
+.pane .body{padding:var(--space-6);display:grid;gap:var(--space-4)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(128,128,128,.45);vertical-align:-2px;margin-right:4px}
+.atag{display:inline-flex;font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.atag.aaa{color:var(--text-state-success)}.atag.aa{color:var(--text-secondary-default)}.atag.lg{color:var(--text-state-warning)}.atag.no{color:var(--text-state-error)}
+.frame{border:var(--border-width) solid var(--border-light);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface-page)}
+.frame .ws-nav{position:static}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-4)}
+.panel{padding:var(--space-4);border:var(--border-width) solid var(--border-light);border-radius:var(--radius-md);background:var(--surface-component);margin-top:var(--space-2)}
+.panel[hidden]{display:none}
+.demoph{display:flex;gap:var(--space-8);flex-wrap:wrap;align-items:flex-start}
+@media(max-width:800px){.pair{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<p class="crumb">Components</p>
+<h1>Navigation</h1>
+<p class="lead">How people move around: the site bar, tabs inside a page, whole-card links and icon buttons. Each answers a different question, so each looks different.</p>
+<div class="frame" id="hero"></div>
+
+<h2 id="which">Which one to use</h2>
+<table><tr><th>The user needs to…</th><th>Use</th><th>Why</th></tr>
+<tr><td>Move between the main sections of the site</td><td><b>Nav bar</b></td><td>Always in the same place, shows where you are.</td></tr>
+<tr><td>Switch between views of the same content on one page</td><td><b>Tabs</b></td><td>The page does not change, only what is shown.</td></tr>
+<tr><td>Open a larger destination with a title and a description</td><td><b>Nav card</b></td><td>The whole card is the link, which makes a big target.</td></tr>
+<tr><td>Do a small action or open a tool (close, search, theme)</td><td><b>Icon button</b></td><td>Compact, for universal icons only.</td></tr>
+<tr><td>Go somewhere from inside a sentence</td><td><b>Text link</b></td><td>Not a component: underlined olive text.</td></tr></table>
+<div class="why"><b>Why</b><p>People need to answer three questions at any moment: where am I, where can I go, and what does this control do. Navigation controls always show the current place (underline, selected state) and always look different from actions (buttons), so you never wonder whether something moves you or changes something.</p></div>
+
+<h2 id="navbar">Nav bar</h2>
+<div class="frame" id="navbarDemo"></div>
+<h3>Anatomy</h3>
+<div class="callouts" id="callouts"></div>
+<h3>States</h3>
+<div class="scroll"><table class="smat" id="navStates"></table></div>
+<h3>On a phone</h3>
+<p>Below 768px (the tablet breakpoint) the links collapse behind a <b>Menu</b> button, and the bar shrinks to 56px. This is the real component running in a 390px frame, so the media query applies for real. Tap Menu.</p>
+<div class="demoph"><iframe class="phone" title="Mobile navigation demo" src="demos/nav-mobile.html"></iframe>
+<div style="flex:1;min-width:240px"><table><tr><th>Web</th><td>Links in a row, brand on the left, tools on the right. Current page has a 2px brand underline.</td></tr>
+<tr><th>Mobile</th><td>Brand and a Menu button (44px). Links stack full width when open. Escape closes it and returns focus to the button.</td></tr>
+<tr><th>Both</th><td>Sticky at the top, with the header surface at 80% and a blur so content scrolls behind it.</td></tr></table></div></div>
+
+<h2 id="tabs-h">Tabs</h2>
+<div class="stage" id="tabsDemo" style="display:block"></div>
+<h3>States</h3>
+<div class="scroll"><table class="smat" id="tabStates"></table></div>
+<h3>Behavior</h3>
+<table><tr><th>Key</th><th>Does</th></tr>
+<tr><td><kbd>Tab</kbd></td><td>Moves focus into the tab list (to the selected tab), then to the panel.</td></tr>
+<tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Moves between tabs and selects them.</td></tr>
+<tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>First and last tab.</td></tr></table>
+<p>On a phone, tabs that don't fit scroll sideways inside the tab bar. Keep labels to one or two words, so three or four tabs usually fit.</p>
+
+<h2 id="navcard-h">Nav card</h2>
+<div class="ngrid" id="cardDemo"></div>
+<h3>States</h3>
+<div class="scroll"><table class="smat" id="cardStates"></table></div>
+<p>The whole card is one link, so the title is the link text and the meta line is extra information. On a phone, cards stack in one column and stay full width.</p>
+
+<h2 id="iconbtn-h">Icon button</h2>
+<div class="stage" id="iconDemo" style="align-items:center"></div>
+<table><tr><th>Rule</th><th>Reason</th></tr>
+<tr><td>Always set <code>aria-label</code> ("Close", "Search").</td><td>An icon alone has no name for screen readers.</td></tr>
+<tr><td>Use for universal icons only (close, search, menu, theme). Otherwise use a Button with a label.</td><td>Many icons are ambiguous.</td></tr>
+<tr><td>Size is 44 × 44px with a 20px icon (<code>icon-size-md</code>).</td><td>Large enough to tap.</td></tr></table>
+
+<h2 id="specs-h">Specs</h2>
+<div class="sl" id="specs"></div>
+
+<h2 id="tokens-h">Tokens</h2>
+<p>Swatches show light then dark.</p>
+<div class="scroll"><table id="tok"></table></div>
+
+<h2 id="contrast-h">Contrast</h2>
+<div class="scroll"><table id="ctr"></table></div>
+
+<h2 id="themes">Light and dark</h2>
+<div class="pair" id="pair"></div>
+
+<h2 id="a11y">Accessibility</h2>
+<ul class="checks">
+<li><span><b>Landmarks:</b> wrap the bar in <code>&lt;nav aria-label="Main"&gt;</code>. If a page has two navs, give each a different label.</span></li>
+<li><span><b>Current page:</b> mark it with <code>aria-current="page"</code>. The underline and the brand color follow that attribute, so the visual and the announcement always agree.</span></li>
+<li><span><b>Tabs follow the ARIA pattern:</b> <code>role="tablist"</code>, <code>role="tab"</code> with <code>aria-selected</code> and <code>aria-controls</code>, <code>role="tabpanel"</code>, and only the selected tab in the tab order.</span></li>
+<li><span><b>Menu button:</b> <code>aria-expanded</code> and <code>aria-controls</code>, Escape closes it and focus returns to the button.</span></li>
+<li><span><b>Skip link:</b> the first thing on a page with a long nav is "Skip to content".</span></li>
+<li><span><b>Target size:</b> every link, tab and button is at least 44px tall.</span></li>
+<li><span><b>Not color alone:</b> the current page has an underline as well as a color change.</span></li></ul>
+
+<h2 id="rules">Rules</h2>
+<table><tr><th>Rule</th><th>Reason</th></tr>
+<tr><td>Five or fewer links in the main bar. Move the rest into a page or a menu.</td><td>More than five and people stop reading them.</td></tr>
+<tr><td>Labels are one or two words, sentence case, and nouns ("Work", "About").</td><td>Scannable and predictable.</td></tr>
+<tr><td>Always show the current page.</td><td>Orientation.</td></tr>
+<tr><td>Don't use tabs to move between pages. Use the nav bar or links.</td><td>Tabs change the view in place, not the address.</td></tr>
+<tr><td>Don't use a button for navigation, or a link for an action.</td><td>Right element, right keyboard behavior and meaning.</td></tr>
+<tr><td>Don't hide the nav behind hover.</td><td>There is no hover on a phone.</td></tr></table>
+<div class="dd">
+<div class="do"><b>Do</b><div class="frame mt3" id="doNav"></div><p>Four short nouns, the current page marked.</p></div>
+<div class="dont"><b>Don't</b><div class="frame mt3" id="dontNav"></div><p>A long list of vague, long labels with no current page.</p></div></div>
+
+<h2 id="code">Code</h2>
+<pre class="card mono">&lt;nav class="ws-nav" aria-label="Main"&gt;
+  &lt;a class="ws-nav__brand" href="/"&gt;Workbench&lt;/a&gt;
+  &lt;button class="ws-nav__toggle" aria-expanded="false" aria-controls="links"&gt;Menu&lt;/button&gt;
+  &lt;ul class="ws-nav__links" id="links"&gt;
+    &lt;li&gt;&lt;a href="/work" aria-current="page"&gt;Work&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/about"&gt;About&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;!-- on a phone, toggle the data-open attribute on .ws-nav from the Menu button --&gt;
+
+&lt;div class="ws-tabs" role="tablist" aria-label="Project views"&gt;
+  &lt;button class="ws-tab" role="tab" aria-selected="true" aria-controls="p1" id="t1"&gt;Overview&lt;/button&gt;
+  &lt;button class="ws-tab" role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1"&gt;Process&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;a class="ws-navcard" href="/case-study"&gt;
+  &lt;span class="ws-navcard__icon"&gt;&lt;svg ...&gt;&lt;/svg&gt;&lt;/span&gt;
+  &lt;span class="ws-navcard__body"&gt;&lt;span class="ws-navcard__title"&gt;Case study&lt;/span&gt;&lt;span class="ws-navcard__meta"&gt;6 min read&lt;/span&gt;&lt;/span&gt;
+  &lt;svg class="ws-navcard__chevron" ...&gt;&lt;/svg&gt;
+&lt;/a&gt;</pre>
+</main>
+<script type="module">
+import {shell,flat} from './docs.js';shell('navigation.html');
+const f=await flat();const $=id=>document.getElementById(id);
+const L=f.themes.light,D=f.themes.dark;
+const sv=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I={x:'<path d="M18 6L6 18M6 6l12 12"/>',search:'<circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M3 12h1M12 3v1M20 12h1M12 20v1M5.6 5.6l.7.7M17.7 5.6l-.7.7M5.6 18.4l.7-.7M17.7 18.4l-.7-.7"/>',chev:'<path d="M9 6l6 6-6 6"/>',doc:'<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6M9 17h6"/>',img:'<rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="M20 15l-5-5L5 20"/>',code:'<path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 4l-4 16"/>'};
+const iconbtn=(k,label)=>`<button class="ws-iconbtn" type="button" aria-label="${label}"><span style="width:var(--icon-size-md);height:var(--icon-size-md);display:block">${sv(I[k])}</span></button>`;
+const navbar=({links=['Work','About','Writing','Contact'],cur=0,cls=''}={})=>`<nav class="ws-nav" aria-label="Main${cls}"><a class="ws-nav__brand" href="#">Workbench</a><button class="ws-nav__toggle" type="button" aria-expanded="false">Menu</button><ul class="ws-nav__links">${links.map((l,i)=>`<li><a class="ws-nav__link ${i===cur&&cls==='x'?'':''}" href="#"${i===cur?' aria-current="page"':''}>${l}</a></li>`).join('')}</ul><div class="ws-nav__tools">${iconbtn('search','Search')}${iconbtn('sun','Switch theme')}</div></nav>`;
+$('hero').innerHTML=navbar();
+$('navbarDemo').innerHTML=navbar();
+$('callouts').innerHTML=[['Brand','Zilla Slab, 20px, brand color. Links home.'],['Links','Label type, 14px semibold, 44px tall. The current page is underlined 2px in the brand color and marked aria-current.'],['Tools','Icon buttons on the right (search, theme). Hidden on a phone, where they move into the menu.'],['Surface','surface-header (80% opaque) with a blur, a hairline bottom border, 72px tall.']].map(([a,b],i)=>`<div><b>${i+1}</b><span><strong>${a}</strong> · ${b}</span></div>`).join('');
+// nav states
+const NL=(cls,cur)=>`<nav class="ws-nav" style="position:static;min-height:56px;padding:0 var(--space-4);border:0;background:transparent;backdrop-filter:none" aria-label="State"><ul class="ws-nav__links" style="margin:0"><li><a class="ws-nav__link ${cls}" href="#"${cur?' aria-current="page"':''}>Work</a></li></ul></nav>`;
+$('navStates').innerHTML=`<tr><th></th><th>Link</th></tr>`+[['Default',''],['Hover','sim-hover'],['Focus','sim-focus'],['Current','',1]].map(([s,c,cur])=>`<tr><td>${s}</td><td>${NL(c,cur)}</td></tr>`).join('');
+// tabs
+const tabs=(id,labels,sel=0)=>`<div class="ws-tabs" role="tablist" aria-label="Project views" id="${id}">${labels.map((l,i)=>`<button class="ws-tab" role="tab" id="${id}-t${i}" aria-controls="${id}-p${i}" aria-selected="${i===sel}"${i===sel?'':' tabindex="-1"'}>${l}</button>`).join('')}</div>`+labels.map((l,i)=>`<div class="panel" role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}" ${i===sel?'':'hidden'} tabindex="0"><b>${l}</b><p style="margin:4px 0 0">Content for the ${l.toLowerCase()} view. Use the arrow keys to change tabs.</p></div>`).join('');
+$('tabsDemo').innerHTML=tabs('tb',['Overview','Process','Results','Credits']);
+const wire=id=>{const list=document.getElementById(id);const ts=[...list.querySelectorAll('[role=tab]')];
+ const pick=i=>{ts.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=j!==i});ts[i].focus()};
+ ts.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const k={ArrowRight:(i+1)%ts.length,ArrowLeft:(i-1+ts.length)%ts.length,Home:0,End:ts.length-1}[e.key];if(k!==undefined){e.preventDefault();pick(k)}}})};
+wire('tb');
+const TS=(cls,sel,dis)=>`<div class="ws-tabs" role="tablist" aria-label="State" style="border:0"><button class="ws-tab ${cls}" role="tab" aria-selected="${!!sel}"${dis?' disabled':''}>Overview</button></div>`;
+$('tabStates').innerHTML=`<tr><th></th><th>Tab</th></tr>`+[['Default',''],['Hover','sim-hover'],['Focus','sim-focus'],['Selected','',1],['Disabled','',0,1]].map(([s,c,sel,d])=>`<tr><td>${s}</td><td>${TS(c,sel,d)}</td></tr>`).join('');
+// navcard
+const card=(cls,t='Case study',m='6 min read',ic='doc')=>`<a class="ws-navcard ${cls}" href="#"><span class="ws-navcard__icon">${sv(I[ic])}</span><span class="ws-navcard__body"><span class="ws-navcard__title">${t}</span><span class="ws-navcard__meta">${m}</span></span><span class="ws-navcard__chevron" style="display:block">${sv(I.chev)}</span></a>`;
+$('cardDemo').innerHTML=card('','Case study','6 min read','doc')+card('','Photography','24 images','img')+card('','Open source','12 repositories','code');
+$('cardStates').innerHTML=`<tr><th></th><th>Nav card</th></tr>`+[['Default',''],['Hover','sim-hover'],['Pressed','sim-active'],['Focus','sim-focus']].map(([s,c])=>`<tr><td>${s}</td><td style="max-width:340px">${card(c)}</td></tr>`).join('');
+$('iconDemo').innerHTML=iconbtn('x','Close')+iconbtn('search','Search')+iconbtn('sun','Switch theme')+`<span class="muted">Close · Search · Theme</span>`;
+// specs
+const spec=[['Nav bar height','72px · 56px','72px web · 56px mobile','Sticky. surface-header with blur.'],['Link height','control-min-height',f.size['control-min-height'],'Links, tabs, menu button and icon buttons.'],['Link padding','space-3',f.spacing['space-3'],'Left and right. Gap between links: space-1.'],['Current marker','stroke-2 · surface-primary-default','2px underline','Nav link and selected tab.'],['Tab padding','space-4',f.spacing['space-4'],'Left and right. Gap between tabs: space-2.'],['Nav card padding','space-4',f.spacing['space-4'],'Radius lg. Icon block: 44px, radius-md.'],['Nav card icon','icon-size-lg',f.icon['icon-size-lg'],'Chevron: icon-size-sm.'],['Icon button','control-min-height',f.size['control-min-height']+' square','radius-md, hairline border. Icon icon-size-md.'],['Mobile breakpoint','breakpoint-tablet',f.breakpoint['breakpoint-tablet'],'Below this the links collapse.'],['Focus ring','focus-ring-width',f.size['focus-ring-width']+' + '+f.size['focus-ring-offset']+' offset','On tabs the ring sits inside so it is not clipped.'],['Motion','duration-fast',f.motion['duration-fast'],'Colors and card shadow.']];
+$('specs').innerHTML=`<div class="sl-cols"><span>Property</span><span>Value</span><span>Token</span><span>Note</span></div>`+spec.map(([p,t,v,n])=>`<div class="sl-r"><div class="sl-n"><b>${p}</b></div><div class="sl-v">${v}</div><div class="sl-p"><code>${t}</code></div><div class="sl-u">${n}</div></div>`).join('');
+// tokens
+const T=[['Nav bar','Surface','surface-header'],['Nav bar','Bottom border','border-light'],['Nav link','Default text','text-base-default'],['Nav link','Hover text','text-secondary-default'],['Nav link / tab','Current text and underline','text-primary-default'],['Nav link / tab','Current underline','surface-primary-default'],['Tab','Default text','text-base-neutral'],['Tab','Hover text','text-primary-hover'],['Tab','Disabled text','text-base-on-disabled'],['Nav card','Fill','surface-component'],['Nav card','Border','border-light'],['Nav card','Hover border','border-primary-default'],['Nav card','Icon block fill','surface-tint'],['Nav card','Icon','icon-primary-default'],['Nav card','Meta text','text-base-neutral'],['All','Focus ring','focus-primary']];
+const sw=n=>L[n]?`<span class="sw" style="background:${L[n]}"></span><span class="sw" style="background:${D[n]}"></span><code>${n}</code>`:`<code>${n}</code>`;
+$('tok').innerHTML=`<tr><th>Part</th><th>Where</th><th>Token</th></tr>`+T.map(([a,b,c])=>`<tr><td>${a}</td><td>${b}</td><td>${sw(c)}</td></tr>`).join('');
+// contrast
+const lum=h=>{const n=parseInt(h.slice(1,7),16);return[n>>16,(n>>8)&255,n&255].map(c=>{c/=255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4}).reduce((a,c,i)=>a+c*[.2126,.7152,.0722][i],0)};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const tag=(v,ui)=>{const c=v>=7&&!ui?['aaa','AAA']:v>=4.5?['aa','AA']:v>=3&&ui?['lg','UI 3:1']:['no','Fails'];return`<span class="atag ${c[0]}">${c[1]}</span>`};
+const P=[['text-base-default','surface-page',0,'Nav link'],['text-primary-default','surface-page',0,'Current link / selected tab'],['text-secondary-default','surface-page',0,'Link hover'],['text-base-neutral','surface-page',0,'Tab, nav card meta'],['surface-primary-default','surface-page',1,'Current underline (not the only cue)'],['icon-primary-default','surface-tint',1,'Nav card icon'],['border-light','surface-page',1,'Hairlines (decorative)']];
+$('ctr').innerHTML=`<tr><th>Pair</th><th>Used for</th><th>Light</th><th>Dark</th></tr>`+P.map(([a,b,ui,u])=>{const c=th=>{const v=cr(th[a],th[b]);return v.toFixed(2)+':1 '+tag(v,!!ui)};return`<tr><td><code>${a}</code> on <code>${b}</code></td><td>${u}</td><td>${c(L)}</td><td>${c(D)}</td></tr>`}).join('');
+// themes
+const pane=t=>`<div class="pane" data-theme="${t}">${navbar().replace('class="ws-nav"','class="ws-nav" style="position:static"')}<div class="body">${tabs('th'+t,['Overview','Process','Results'])}${card('')}</div></div>`;
+$('pair').innerHTML=pane('light')+pane('dark');wire('thlight');wire('thdark');
+// do / don't
+$('doNav').innerHTML=navbar({links:['Work','About','Writing','Contact']}).replace('class="ws-nav__tools"','class="ws-nav__tools" style="display:none"');
+$('dontNav').innerHTML=navbar({links:['Click here to see my recent projects','Everything about me','All my writing and articles','Get in touch with me today'],cur:-1}).replace('class="ws-nav__tools"','class="ws-nav__tools" style="display:none"');
+document.querySelectorAll('.frame .ws-nav,.pane .ws-nav').forEach(n=>n.style.position='static');
+document.querySelectorAll('.ws-nav__toggle').forEach(b=>{b.onclick=()=>{const nav=b.closest('.ws-nav'),o=!nav.hasAttribute('data-open');o?nav.setAttribute('data-open',''):nav.removeAttribute('data-open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'}});
+</script></body></html>

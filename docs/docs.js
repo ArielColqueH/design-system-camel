@@ -5,7 +5,7 @@ const NAV=[
  ["Visual",[["Typography","typography.html"],["Color","color.html"],["Iconography","iconography.html"]]],
  ["Space and shape",[["Spacing","spacing.html"],["Sizing","sizing.html"],["Radius","radius.html"],["Breakpoints","breakpoints.html"]]],
  ["Depth and motion",[["Shadow","shadow.html"],["Motion","motion.html"]]],
- ["Components",[["Button","button.html"],["Form fields",null],["Navigation",null]]],
+ ["Components",[["Button","button.html"],["Form fields","form-fields.html"],["Navigation","navigation.html"]]],
 ];
 const PAGES=NAV.flatMap(([,l])=>l).filter(([,h])=>h);
 const el=(tag,attrs={},html='')=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);e.innerHTML=html;return e};

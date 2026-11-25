@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Form fields · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
+<style>
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-6);align-items:start}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
+.pane{padding:var(--space-6);border-radius:var(--radius-lg);border:var(--border-width) solid var(--border-light);background:var(--surface-page);color:var(--text-base-default);display:grid;gap:var(--space-4);align-content:start}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(128,128,128,.45);vertical-align:-2px;margin-right:4px}
+.atag{display:inline-flex;font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.atag.aaa{color:var(--text-state-success)}.atag.aa{color:var(--text-secondary-default)}.atag.lg{color:var(--text-state-warning)}.atag.no{color:var(--text-state-error)}
+.anat{padding:var(--space-12) var(--space-8);display:flex;justify-content:center;background:var(--surface-tint);border-radius:var(--radius-lg)}
+.anat .wrap{position:relative;width:100%;max-width:320px}
+.pin{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--surface-primary-default);color:var(--static-white);display:grid;place-items:center;font-size:.8rem;font-weight:600;box-shadow:0 0 0 3px var(--surface-tint)}
+.row2{display:flex;gap:var(--space-4);flex-wrap:wrap}
+@media(max-width:800px){.pair{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<p class="crumb">Components</p>
+<h1>Form fields</h1>
+<p class="lead">Controls for entering and choosing information: text field, select, checkbox, radio and chip. They share one height, one border and one focus ring, so a form looks like one thing.</p>
+<div class="stage" id="hero"></div>
+
+<h2 id="which">Which control to use</h2>
+<table><tr><th>The user needs to…</th><th>Use</th><th>Why</th></tr>
+<tr><td>Type free text, a number, an email</td><td><b>Text field</b></td><td>The only control for open answers.</td></tr>
+<tr><td>Pick one of many options (5 or more)</td><td><b>Select</b></td><td>Saves space and the list is searchable by typing.</td></tr>
+<tr><td>Pick one of a few options (2 to 4)</td><td><b>Radio group</b></td><td>All options visible, so comparing is one glance.</td></tr>
+<tr><td>Turn one thing on or off, or pick several</td><td><b>Checkbox</b></td><td>Independent choices that don't exclude each other.</td></tr>
+<tr><td>Filter or narrow a list or gallery</td><td><b>Chip</b></td><td>Instant, reversible filtering, not a form answer.</td></tr></table>
+<div class="why"><b>Why</b><p>Each control tells the user what kind of answer is expected before they touch it: a box invites typing, a round dot says "only one", a square says "any number". Using the right shape is the cheapest usability win a form has.</p></div>
+
+<h2 id="anatomy">Anatomy</h2>
+<div class="anat"><div class="wrap" id="anatDemo"></div></div>
+<div class="callouts" id="callouts"></div>
+
+<h2 id="states-h">States</h2>
+<p>Hover and focus are forced in these tables so you can see them. Try the real controls in the first section to feel the transitions.</p>
+<h3>Text field and select</h3>
+<div class="scroll"><table class="smat" id="st1"></table></div>
+<h3>Checkbox, radio and chip</h3>
+<div class="scroll"><table class="smat" id="st2"></table></div>
+
+<h2 id="specs-h">Specs</h2>
+<div class="sl" id="specs"></div>
+
+<h2 id="tokens-h">Tokens</h2>
+<p>Swatches show light then dark.</p>
+<div class="scroll"><table id="tok"></table></div>
+
+<h2 id="contrast-h">Contrast</h2>
+<p>Text must reach 4.5:1. The outline of a control, the only thing that shows where it is, must reach 3:1.</p>
+<div class="scroll"><table id="ctr"></table></div>
+
+<h2 id="validation">Validation and messages</h2>
+<div class="why"><b>Why</b><p>An error is only useful if the person can see it, understand it and fix it. So every error has an icon, the word that names the problem, and what to do, never red alone and never just "Invalid".</p></div>
+<div class="fgrid" id="valid"></div>
+<table><tr><th>Topic</th><th>Guidance</th></tr>
+<tr><td>When to validate</td><td>When the person leaves the field (blur) or submits, not on every keystroke. Clear the error as soon as the value is fixed.</td></tr>
+<tr><td>Hint vs error</td><td>A hint says what is expected before the mistake ("8 characters or more"). An error replaces the hint, in the same place, and says how to fix it.</td></tr>
+<tr><td>Required fields</td><td>Say "(optional)" on the few optional fields instead of marking required ones with an asterisk.</td></tr>
+<tr><td>Error summary</td><td>On submit, move focus to the first invalid field, and name the problem next to it.</td></tr></table>
+
+<h2 id="layout">Layout</h2>
+<table><tr><th>Topic</th><th>Web</th><th>Mobile</th></tr>
+<tr><td>Field width</td><td>Match the expected answer: a postcode field is short, an email field wider. Max about 480px for a single column form.</td><td>Full width, always one column.</td></tr>
+<tr><td>Space between fields</td><td><code>space-6</code> (24px)</td><td><code>space-6</code> (24px)</td></tr>
+<tr><td>Label position</td><td>Above the field, never inside it as the only label.</td><td>Above the field.</td></tr>
+<tr><td>Text size</td><td>16px in the input (<code>1rem</code>).</td><td>Keep 16px or larger: below it, iOS Safari zooms the page when the field is focused.</td></tr>
+<tr><td>Keyboard</td><td>Use the right <code>type</code> (email, tel, number).</td><td>Add <code>inputmode</code> and <code>autocomplete</code> so the phone shows the right keyboard and can autofill.</td></tr></table>
+
+<h2 id="themes">Light and dark</h2>
+<div class="pair" id="pair"></div>
+
+<h2 id="playground">Playground</h2>
+<div class="ctl">
+<label>Type<select id="pt" class="sel"><option>text</option><option>email</option><option>password</option><option>number</option><option>search</option></select></label>
+<label>Label<input type="text" id="pl" value="Email address"></label>
+<label>Hint<input type="text" id="ph" value="We only use it to confirm your booking"></label>
+<label>State<select id="ps" class="sel"><option>default</option><option>error</option><option>disabled</option></select></label></div>
+<div class="stage" id="pstage"></div>
+<pre class="card mono" id="pcode"></pre>
+
+<h2 id="a11y">Accessibility</h2>
+<ul class="checks">
+<li><span><b>Every control has a visible label</b> connected with <code>for</code> and <code>id</code> (or wrapping). A placeholder is a hint, never the label: it disappears while typing and has lower contrast.</span></li>
+<li><span><b>Errors are announced:</b> link the message to the field with <code>aria-describedby</code> and set <code>aria-invalid="true"</code>.</span></li>
+<li><span><b>Groups have a name:</b> wrap radios or related checkboxes in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>.</span></li>
+<li><span><b>Native controls:</b> the checkbox, radio and select are real inputs with custom drawing, so keyboard, autofill and screen readers just work.</span></li>
+<li><span><b>Target size:</b> every control row is at least 44px tall. The visible box can be smaller (24px) because the whole row is clickable.</span></li>
+<li><span><b>Focus:</b> the same 2px ring on every control, never removed.</span></li>
+<li><span><b>Disabled:</b> text is exempt from contrast, so don't put essential information only in a disabled field. Say why it is disabled nearby.</span></li></ul>
+
+<h2 id="rules">Rules</h2>
+<table><tr><th>Rule</th><th>Reason</th></tr>
+<tr><td>One label per control, always visible, above the field.</td><td>People scan labels to know what to type.</td></tr>
+<tr><td>Don't use a placeholder as the label.</td><td>It vanishes on input and is hard to read.</td></tr>
+<tr><td>Show errors with an icon, a word and a fix, next to the field.</td><td>Not color alone, not far away.</td></tr>
+<tr><td>Don't restyle a control by hand (height, border, radius).</td><td>The 44px height, 3:1 border and focus ring are accessibility guarantees.</td></tr>
+<tr><td>Use <code>min-height</code>, not a fixed height.</td><td>Controls grow with text zoom.</td></tr>
+<tr><td>Make labels sentence case and short, without a trailing colon.</td><td>Consistent with buttons and easy to scan.</td></tr></table>
+<div class="dd">
+<div class="do"><b>Do</b><div class="ws-field mt3"><label class="ws-field__label" for="d1">Email address</label><input id="d1" class="ws-field__input" type="email" placeholder="name@example.com"><p class="ws-field__hint">We only use it to confirm your booking</p></div><p>A visible label above, a hint below.</p></div>
+<div class="dont"><b>Don't</b><div class="ws-field mt3"><input class="ws-field__input" aria-label="Email address" placeholder="Email address"></div><p>The placeholder is the only label, so it disappears while typing.</p></div></div>
+
+<h2 id="code">Code</h2>
+<pre class="card mono">&lt;div class="ws-field"&gt;
+  &lt;label class="ws-field__label" for="email"&gt;Email address&lt;/label&gt;
+  &lt;input class="ws-field__input" id="email" type="email" autocomplete="email" aria-describedby="email-hint"&gt;
+  &lt;p class="ws-field__hint" id="email-hint"&gt;We only use it to confirm your booking&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;fieldset class="ws-fieldset"&gt;
+  &lt;legend class="ws-field__label"&gt;Walk length&lt;/legend&gt;
+  &lt;label class="ws-radio"&gt;&lt;input class="ws-radio__input" type="radio" name="len" checked&gt;
+    &lt;span class="ws-radio__box"&gt;&lt;span class="ws-radio__dot"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="ws-radio__label"&gt;30 minutes&lt;/span&gt;&lt;/label&gt;
+&lt;/fieldset&gt;</pre>
+</main>
+<script type="module">
+import {shell,flat} from './docs.js';shell('form-fields.html');
+const f=await flat();const $=id=>document.getElementById(id);
+const L=f.themes.light,D=f.themes.dark;
+const ERR='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>';
+const MARK='<svg class="ws-check__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+const CHEV='<svg class="ws-select__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+let n=0;const uid=()=>'f'+(++n);
+const field=({label='Email address',hint='We only use it to confirm your booking',value='',ph='name@example.com',cls='',type='text',err=false,dis=false}={})=>{const i=uid();return`<div class="ws-field${err?' ws-field--error':''}"><label class="ws-field__label" for="${i}">${label}</label><input class="ws-field__input ${cls}" id="${i}" type="${type}" placeholder="${ph}" value="${value}"${err?` aria-invalid="true" aria-describedby="${i}h"`:` aria-describedby="${i}h"`}${dis?' disabled':''}><p class="ws-field__hint${err?' hint-i':''}" id="${i}h">${err?ERR+'<span>'+hint+'</span>':hint}</p></div>`};
+const select=({cls='',err=false,dis=false,label='Walk length'}={})=>{const i=uid();return`<div class="ws-field"><label class="ws-field__label" for="${i}">${label}</label><div class="ws-select${err?' ws-select--error':''} ${cls}"><select class="ws-select__control" id="${i}"${dis?' disabled':''}><option>30 minutes</option><option>45 minutes</option><option>60 minutes</option></select>${CHEV}</div></div>`};
+const check=({checked=false,ind=false,dis=false,err=false,cls='',label='Send me a reminder'}={})=>`<label class="ws-check${err?' ws-check--error':''} ${cls}"><input class="ws-check__input" type="checkbox"${checked?' checked':''}${dis?' disabled':''}${ind?' data-ind':''}><span class="ws-check__box">${MARK}<span class="ws-check__dash"></span></span><span class="ws-check__label">${label}</span></label>`;
+const radio=({checked=false,dis=false,cls='',name='r',label='30 minutes'}={})=>`<label class="ws-radio ${cls}"><input class="ws-radio__input" type="radio" name="${name}"${checked?' checked':''}${dis?' disabled':''}><span class="ws-radio__box"><span class="ws-radio__dot"></span></span><span class="ws-radio__label">${label}</span></label>`;
+const chip=({on=false,dis=false,cls='',label='Branding'}={})=>`<button class="ws-chip ${cls}" type="button" aria-pressed="${on}"${dis?' disabled':''}>${label}</button>`;
+const setInd=root=>root.querySelectorAll('[data-ind]').forEach(e=>e.indeterminate=true);
+
+// hero
+$('hero').innerHTML=`<div style="width:260px">${field({label:'Name',hint:'As on your booking',ph:'Your name'})}</div><div style="width:220px">${select()}</div><fieldset class="ws-fieldset"><legend class="ws-field__label">Notify me</legend>${check({checked:true})}${check({label:'Weekly summary'})}</fieldset><fieldset class="ws-fieldset"><legend class="ws-field__label">Walk time</legend>${radio({checked:true,name:'h',label:'Morning'})}${radio({name:'h',label:'Afternoon'})}</fieldset><div class="row2" style="align-items:center">${chip({on:true})}${chip({label:'Web'})}${chip({label:'Mobile'})}</div>`;
+document.querySelectorAll('#hero .ws-chip').forEach(c=>c.onclick=()=>c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true'));
+
+// anatomy
+$('anatDemo').innerHTML=field({label:'Email address',hint:'We only use it to confirm your booking',ph:'name@example.com'})+`<span class="pin" style="left:-34px;top:-8px">1</span><span class="pin" style="left:-34px;top:36px">2</span><span class="pin" style="left:-34px;top:86px">3</span>`;
+$('callouts').innerHTML=[['Label','Always visible, above the field. Sentence case, type-label (14px, semibold).'],['Input','44px minimum height, border-strong outline (3:1), radius-md, 16px text. Placeholder is only an example.'],['Hint or error','Below the field, 14px. Replaced by the error message (icon plus text) when invalid. Gap between parts: space-2.']].map(([a,b],i)=>`<div><b>${i+1}</b><span><strong>${a}</strong> · ${b}</span></div>`).join('');
+
+// state matrices
+const S1=[['Default',{}],['Hover',{cls:'sim-hover'}],['Focus',{cls:'sim-focus'}],['Filled',{value:'Mia Torres'}],['Error',{err:true,hint:'Enter an email like name@example.com'}],['Disabled',{dis:true}]];
+$('st1').innerHTML=`<tr><th></th><th>Text field</th><th>Select</th></tr>`+S1.map(([s,o])=>`<tr><td>${s}</td><td style="min-width:240px">${field({label:'Name',hint:s==='Error'?'Enter your name':'As on your booking',ph:'Your name',...o})}</td><td style="min-width:200px">${select({cls:o.cls||'',err:o.err,dis:o.dis,label:'Walk length'})}</td></tr>`).join('');
+const S2=[['Default',{}],['Hover',{cls:'sim-hover'}],['Focus',{cls:'sim-focus'}],['Selected',{checked:true,on:true}],['Indeterminate',{ind:true,chk:true}],['Error',{err:true,chk:true}],['Disabled',{dis:true}],['Disabled selected',{dis:true,checked:true,on:true}]];
+$('st2').innerHTML=`<tr><th></th><th>Checkbox</th><th>Radio</th><th>Chip</th></tr>`+S2.map(([s,o],i)=>`<tr><td>${s}</td><td>${check({checked:o.checked,ind:o.ind,dis:o.dis,err:o.err,cls:o.cls||''})}</td><td>${s==='Indeterminate'||s==='Error'?'<span class="muted">n/a</span>':radio({checked:o.checked,dis:o.dis,cls:o.cls||'',name:'m'+i,label:'30 minutes'})}</td><td>${s==='Indeterminate'||s==='Error'?'<span class="muted">n/a</span>':chip({on:!!o.on,dis:o.dis,cls:o.cls||''})}</td></tr>`).join('');
+setInd(document);
+
+// specs
+const px=v=>parseFloat(v);
+const spec=[['Height','control-min-height',f.size['control-min-height'],'Text field, select, chip and every checkbox / radio row. min-height, never a fixed height.'],['Padding','space-4',f.spacing['space-4'],'Left and right inside the text field and select.'],['Border','border-width + border-strong',f.size['border-width'],'Outline of text field, select, chip. Error raises it to stroke-2 (2px).'],['Radius','radius-md · radius-pill · radius-sm',f.radius['radius-md']+' · pill · '+f.radius['radius-sm'],'Field and select · chip · checkbox box. The radio box is a circle.'],['Check / radio box','hit-target-floor',f.size['hit-target-floor'],'The drawn box. The clickable row around it is 44px.'],['Gap','space-2 / space-3',f.spacing['space-2']+' / '+f.spacing['space-3'],'Between label, input and hint / between a box and its label.'],['Text','1rem · 0.875rem','16px · 14px','Input text and option labels · labels, hints and chips.'],['Focus ring','focus-ring-width',f.size['focus-ring-width']+' + '+f.size['focus-ring-offset']+' offset','Color focus-primary. Same on every control.'],['Motion','duration-fast',f.motion['duration-fast'],'Border and fill changes.']];
+$('specs').innerHTML=`<div class="sl-cols"><span>Property</span><span>Value</span><span>Token</span><span>Note</span></div>`+spec.map(([p,t,v,n])=>`<div class="sl-r"><div class="sl-n"><b>${p}</b></div><div class="sl-v">${v}</div><div class="sl-p"><code>${t}</code></div><div class="sl-u">${n}</div></div>`).join('');
+
+// tokens
+const T=[['Text field / select','Outline','border-strong'],['Text field / select','Hover outline','border-primary-hover'],['Text field / select','Fill','surface-component'],['Text field / select','Text','text-base-default'],['Text field','Placeholder','text-components-placeholder'],['Text field','Hint','text-components-hint'],['Text field / select','Error outline','border-error-default'],['Text field','Error message','text-state-error'],['Checkbox / radio','Selected fill','surface-primary-default'],['Checkbox / radio','Mark (check, dot)','static-white'],['Chip','Selected fill','surface-tint'],['Chip','Selected outline','border-primary-default'],['Chip','Selected text','text-primary-default'],['All','Disabled fill','surface-disabled'],['All','Disabled text','text-base-on-disabled'],['All','Focus ring','focus-primary']];
+const sw=n=>L[n]?`<span class="sw" style="background:${L[n]}"></span><span class="sw" style="background:${D[n]}"></span><code>${n}</code>`:`<code>${n}</code>`;
+$('tok').innerHTML=`<tr><th>Control</th><th>Part</th><th>Token</th></tr>`+T.map(([a,b,c])=>`<tr><td>${a}</td><td>${b}</td><td>${sw(c)}</td></tr>`).join('');
+
+// contrast
+const lum=h=>{const n=parseInt(h.slice(1,7),16);return[n>>16,(n>>8)&255,n&255].map(c=>{c/=255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4}).reduce((a,c,i)=>a+c*[.2126,.7152,.0722][i],0)};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const tag=(v,ui)=>{const c=v>=7&&!ui?['aaa','AAA']:v>=4.5?['aa','AA']:v>=3&&ui?['lg','UI 3:1']:['no','Fails'];return`<span class="atag ${c[0]}">${c[1]}</span>`};
+const P=[['border-strong','surface-component',1,'Control outline'],['border-error-default','surface-component',1,'Error outline'],['text-base-default','surface-component',0,'Input text'],['text-components-placeholder','surface-component',0,'Placeholder'],['text-components-hint','surface-page',0,'Hint'],['text-state-error','surface-page',0,'Error message'],['static-white','surface-primary-default',1,'Check mark on selected'],['text-primary-default','surface-tint',0,'Selected chip text']];
+$('ctr').innerHTML=`<tr><th>Pair</th><th>Used for</th><th>Light</th><th>Dark</th></tr>`+P.map(([a,b,ui,u])=>{const c=th=>{const v=cr(th[a],th[b]);return v.toFixed(2)+':1 '+tag(v,!!ui)};return`<tr><td><code>${a}</code> on <code>${b}</code></td><td>${u}</td><td>${c(L)}</td><td>${c(D)}</td></tr>`}).join('');
+
+// validation demos
+$('valid').innerHTML=field({label:'Email address',hint:'Hint: we only use it to confirm your booking'})+field({label:'Email address',value:'mia@',hint:'Error: enter an email like name@example.com',err:true})+`<div class="ws-field ws-field--error"><label class="ws-field__label" for="vx">Walk length</label><div class="ws-select ws-select--error"><select class="ws-select__control" id="vx" aria-invalid="true" aria-describedby="vxh"><option>Choose a length</option></select>${CHEV}</div><p class="ws-field__hint hint-i" id="vxh">${ERR}<span>Choose how long the walk should be</span></p></div>`;
+
+// themes
+const pane=t=>`<div class="pane" data-theme="${t}"><b style="font-size:.75rem;text-transform:uppercase;letter-spacing:.08em">${t}</b>${field({label:'Name',hint:'As on your booking',ph:'Your name'})}${field({label:'Email',value:'mia@',hint:'Enter a valid email',err:true})}${select()}<div class="row2">${check({checked:true})}${radio({checked:true,name:'p'+t})}</div><div class="row2">${chip({on:true})}${chip({label:'Web'})}${chip({dis:true,label:'Disabled'})}</div>${field({label:'Disabled',dis:true,ph:'Not available',hint:'Available after booking'})}</div>`;
+$('pair').innerHTML=pane('light')+pane('dark');setInd(document);
+
+// playground
+const draw=()=>{const type=$('pt').value,label=$('pl').value||'Label',hint=$('ph').value,st=$('ps').value;
+ $('pstage').innerHTML=`<div style="width:320px;max-width:100%">`+field({label,hint:st==='error'?'Enter a valid '+type+' value':hint,type,ph:'',err:st==='error',dis:st==='disabled'})+`</div>`;
+ $('pcode').textContent=`<div class="ws-field${st==='error'?' ws-field--error':''}">\n  <label class="ws-field__label" for="x">${label}</label>\n  <input class="ws-field__input" id="x" type="${type}"${st==='error'?' aria-invalid="true"':''}${st==='disabled'?' disabled':''} aria-describedby="x-hint">\n  <p class="ws-field__hint" id="x-hint">${st==='error'?'Enter a valid '+type+' value':hint}</p>\n</div>`};
+['pt','pl','ph','ps'].forEach(i=>$(i).oninput=draw);draw();
+document.addEventListener('click',e=>{const c=e.target.closest('.ws-chip');if(c&&!c.disabled&&!c.closest('#st2')&&!c.closest('#hero'))c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true')});
+</script></body></html>
