@@ -1,0 +1,182 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Button · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
+<style>
+/* Display-only: force a state so it can be shown without hovering */
+.sim-hover.ws-btn--primary{background:var(--surface-primary-hover)}.sim-hover.ws-btn--secondary{background:var(--surface-secondary-hover)}
+.sim-hover.ws-btn--primary,.sim-hover.ws-btn--secondary{transform:translateY(-2px);box-shadow:var(--shadow-interaction)}
+.sim-hover.ws-btn--quiet{color:var(--text-secondary-hover)}.sim-hover.ws-btn--ghost{color:var(--text-base-default)}
+.sim-active.ws-btn--primary{background:var(--surface-primary-pressed)}.sim-active.ws-btn--secondary{background:var(--surface-secondary-pressed)}
+.sim-active.ws-btn--primary,.sim-active.ws-btn--secondary{transform:scale(.98);box-shadow:var(--shadow-pressed)}
+.sim-active.ws-btn--quiet{color:var(--text-secondary-pressed)}
+.sim-focus{outline:var(--focus-ring-width) solid var(--focus-primary);outline-offset:var(--focus-ring-offset)}
+.stage{padding:var(--space-8);border-radius:var(--radius-lg);background:var(--surface-page);border:1px solid var(--border-light);display:flex;gap:var(--space-6);flex-wrap:wrap;align-items:center}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--space-4)}
+.vgrid .card{margin:0;display:grid;gap:var(--space-3);align-content:start}
+.vgrid h3{margin:0}
+.smat{width:100%;border-collapse:separate;border-spacing:0 var(--space-2)}
+.smat td,.smat th{padding:var(--space-3) var(--space-4);vertical-align:middle;border:0}
+.smat th{font-size:.75rem}.smat td:first-child{font-weight:600;font-size:.9rem;width:110px}
+.anat{position:relative;padding:var(--space-12) var(--space-8) var(--space-12);display:flex;justify-content:center;background:var(--surface-tint);border-radius:var(--radius-lg)}
+.anat .wrap{position:relative}
+.callouts{display:grid;gap:var(--space-2);margin-top:var(--space-4)}
+.callouts div{display:grid;grid-template-columns:28px 1fr;gap:var(--space-3);align-items:start;font-size:.95rem;line-height:1.5}
+.callouts b{width:24px;height:24px;border-radius:50%;background:var(--surface-primary-default);color:var(--static-white);display:grid;place-items:center;font-size:.875rem}
+.pin{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--surface-primary-default);color:var(--static-white);display:grid;place-items:center;font-size:.875rem;font-weight:600;box-shadow:0 0 0 3px var(--surface-tint)}
+.ctl{display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:end;margin-bottom:var(--space-4)}
+.ctl label{display:grid;gap:4px;font-size:.875rem;color:var(--text-base-neutral)}.ctl select,.ctl input[type=text]{padding:8px;font:inherit;border-radius:var(--radius-sm);border:1px solid var(--border-strong);background:var(--surface-component);color:var(--text-base-default)}
+.ctl .chk{display:flex;gap:6px;align-items:center;padding-bottom:10px}
+.ic{display:inline-block;flex:none;line-height:0;width:var(--icon-size-sm);height:var(--icon-size-sm)}.ic svg{display:block;width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:2}
+.mq{max-width:360px;border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:var(--space-4);background:var(--surface-page);display:grid;gap:var(--space-3)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(128,128,128,.45);vertical-align:-2px;margin-right:4px}
+.atag{display:inline-flex;font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.atag.aaa{color:var(--text-state-success)}.atag.aa{color:var(--text-secondary-default)}.atag.lg{color:var(--text-state-warning)}.atag.no{color:var(--text-state-error)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
+.pane{padding:var(--space-6);border-radius:var(--radius-lg);border:1px solid var(--border-light);background:var(--surface-page);display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:center}
+@media(max-width:800px){.pair{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<p class="crumb">Components</p>
+<h1>Button</h1>
+<p class="lead">Starts an action or moves to the next step. Four variants, one size, and a clear order of importance.</p>
+
+<div class="stage" id="hero"></div>
+
+<h2 id="when">When to use it</h2>
+<div class="cards">
+<div class="card"><h3 class="mt0">Use a button to</h3><ul class="list"><li>Submit a form or confirm a choice</li><li>Start something ("Book a walk")</li><li>Move to a next step or open a dialog</li></ul></div>
+<div class="card"><h3 class="mt0">Don't use it to</h3><ul class="list"><li>Link inside a paragraph. Use a text link.</li><li>Pick one of many options. Use tabs, chips or radios.</li><li>Show status. Use a badge or tag.</li></ul></div></div>
+<div class="why"><b>Why</b><p>A screen should have one obvious next step. The four variants rank actions by importance so that step is clear at a glance, and so people don't have to read every label to know what to press.</p></div>
+
+<h2 id="variants-h">Variants</h2>
+<div class="vgrid" id="variants"></div>
+<div class="why"><b>Rule</b><p>One <b>primary</b> per view. If two actions compete, one of them is not primary. Use <b>secondary</b> for a supporting action next to a primary, <b>quiet</b> for a low-key action that still needs to be found, and <b>ghost</b> for the least important action, such as "Cancel".</p></div>
+
+<h2 id="states-h">States</h2>
+<p>Every variant reacts to the user. The hover and pressed rows are forced here so you can see them. Hover and press the real buttons on the first row to feel the motion.</p>
+<div class="scroll"><table class="smat" id="states"></table></div>
+
+<h2 id="anatomy">Anatomy</h2>
+<div class="anat"><div class="wrap" id="anat"></div></div>
+<div class="callouts" id="callouts"></div>
+
+<h2 id="specs-h">Specs</h2>
+<div class="sl" id="specs"></div>
+
+<h2 id="tokens">Tokens by variant</h2>
+<p>Swatches show light then dark.</p>
+<div class="scroll"><table id="tok"></table></div>
+
+<h2 id="contrast">Contrast</h2>
+<p>Button labels must reach 4.5:1 against the button fill.</p>
+<div class="scroll"><table id="ctr"></table></div>
+
+<h2 id="icons">With an icon</h2>
+<p>A button can carry an icon from the icon set at <code>icon-size-sm</code> (16px). The arrow slides forward on hover to say "go". An icon before the label describes the action ("Download"). Don't use an icon alone in a text button. For icon-only controls use the icon button.</p>
+<div class="stage" id="iconrow"></div>
+<pre class="card mono">&lt;a class="ws-btn ws-btn--primary" href="/book"&gt;
+  &lt;span class="ws-btn__label"&gt;Book a walk&lt;/span&gt;
+  &lt;svg class="ws-btn__arrow" ...&gt;...&lt;/svg&gt;
+&lt;/a&gt;</pre>
+
+<h2 id="groups">Groups and layout</h2>
+<table><tr><th>Situation</th><th>Pattern</th></tr>
+<tr><td>Two actions</td><td>Primary first, then secondary or ghost. <code>gap: var(--space-4)</code> between.</td></tr>
+<tr><td>Width</td><td>Hugs its content. Never stretch a button on desktop just to fill space. The label truncates with an ellipsis if it can't fit.</td></tr>
+<tr><td>Phone</td><td>Full width (<code>width: 100%</code>) when it is the main action of a form or dialog, stacked with <code>space-3</code> between. Keep the primary on top.</td></tr>
+<tr><td>Dialogs</td><td>Right-aligned on web, primary last. On phones stack them full width, primary on top.</td></tr></table>
+<div class="pair">
+<div><p class="crumb">Web</p><div class="pane" style="justify-content:flex-end"><button class="ws-btn ws-btn--ghost"><span class="ws-btn__label">Cancel</span></button><button class="ws-btn ws-btn--primary"><span class="ws-btn__label">Confirm</span></button></div></div>
+<div><p class="crumb">Mobile</p><div class="mq"><button class="ws-btn ws-btn--primary btn-block"><span class="ws-btn__label">Confirm</span></button><button class="ws-btn ws-btn--ghost btn-block"><span class="ws-btn__label">Cancel</span></button></div></div></div>
+
+<h2 id="themes">Light and dark</h2>
+<div class="pair" id="pair"></div>
+
+<h2 id="playground">Playground</h2>
+<div class="ctl">
+<label>Variant<select id="pv"><option>primary</option><option>secondary</option><option>quiet</option><option>ghost</option></select></label>
+<label>Label<input type="text" id="pl" value="Book a walk"></label>
+<label>Element<select id="pe"><option value="button">button</option><option value="a">link (a)</option></select></label>
+<label class="chk"><input type="checkbox" id="pa" checked> Arrow</label>
+<label class="chk"><input type="checkbox" id="pd"> Disabled</label></div>
+<div class="stage" id="pstage"></div>
+<pre class="card mono" id="pcode"></pre>
+
+<h2 id="content">Writing the label</h2>
+<table><tr><th>Do</th><th>Don't</th></tr>
+<tr><td>Start with a verb: "Book a walk", "Download CV", "Send message".</td><td>"Click here", "Submit", "OK" or a bare noun like "Booking".</td></tr>
+<tr><td>One to three words, sentence case.</td><td>Long sentences, ALL CAPS or Title Case.</td></tr>
+<tr><td>Say what happens: "Delete project" not "Yes".</td><td>Ending with a period or exclamation mark.</td></tr></table>
+
+<h2 id="a11y">Accessibility</h2>
+<ul class="checks">
+<li><span><b>Right element:</b> <code>&lt;button&gt;</code> for actions, <code>&lt;a href&gt;</code> for navigation. Both take the same classes.</span></li>
+<li><span><b>Keyboard:</b> reachable with <kbd>Tab</kbd>, activated with <kbd>Enter</kbd> and <kbd>Space</kbd>. The focus ring (2px, offset 2px) shows on every variant.</span></li>
+<li><span><b>Target size:</b> at least 44px tall, even for quiet and ghost buttons that have no visible box.</span></li>
+<li><span><b>Contrast:</b> white labels pass 4.5:1 on the primary and secondary fills in both themes (table above).</span></li>
+<li><span><b>Disabled:</b> prefer to keep the button enabled and explain why on submit. If you disable, use <code>disabled</code> on a button or <code>aria-disabled="true"</code> on a link. Disabled text is exempt from contrast, so never put essential information only in a disabled button.</span></li>
+<li><span><b>Reduced motion:</b> the lift, scale and shine are removed; only a color change remains.</span></li></ul>
+
+<h2 id="rules">Rules</h2>
+<table><tr><th>Rule</th><th>Reason</th></tr>
+<tr><td>One primary button per view.</td><td>One clear next step.</td></tr>
+<tr><td>Don't change size, radius or colors by hand. Use a variant.</td><td>All buttons stay recognizable and keep their contrast.</td></tr>
+<tr><td>Don't put two primary buttons side by side.</td><td>Equal weight makes people hesitate.</td></tr>
+<tr><td>Don't use color alone for meaning: a destructive action says "Delete" in its label.</td><td>Color-blind users and screen readers.</td></tr>
+<tr><td>Keep <code>min-height</code>, not a fixed <code>height</code>.</td><td>The button grows with text zoom.</td></tr></table>
+<div class="dd">
+<div class="do"><b>Do</b><p class="mt3 demo-row"><button class="ws-btn ws-btn--ghost"><span class="ws-btn__label">Cancel</span></button><button class="ws-btn ws-btn--primary"><span class="ws-btn__label">Save changes</span></button></p><p>One primary, a quieter secondary action.</p></div>
+<div class="dont"><b>Don't</b><p class="mt3 demo-row"><button class="ws-btn ws-btn--primary"><span class="ws-btn__label">Cancel</span></button><button class="ws-btn ws-btn--primary"><span class="ws-btn__label">SAVE</span></button></p><p>Two primaries, a loud Cancel and an all-caps label.</p></div></div>
+
+<h2 id="code">Code</h2>
+<pre class="card mono">&lt;button class="ws-btn ws-btn--primary"&gt;&lt;span class="ws-btn__label"&gt;Book a walk&lt;/span&gt;&lt;/button&gt;
+&lt;button class="ws-btn ws-btn--secondary"&gt;&lt;span class="ws-btn__label"&gt;See pricing&lt;/span&gt;&lt;/button&gt;
+&lt;button class="ws-btn ws-btn--quiet"&gt;&lt;span class="ws-btn__label"&gt;Learn more&lt;/span&gt;&lt;/button&gt;
+&lt;button class="ws-btn ws-btn--ghost"&gt;&lt;span class="ws-btn__label"&gt;Cancel&lt;/span&gt;&lt;/button&gt;
+&lt;button class="ws-btn ws-btn--primary" disabled&gt;...&lt;/button&gt;</pre>
+</main>
+<script type="module">
+import {shell,flat} from './docs.js';shell('button.html');
+const f=await flat();
+const $=id=>document.getElementById(id);
+const L=f.themes.light,D=f.themes.dark;
+const ARROW=`<svg class="ws-btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+const btn=(v,label,o={})=>`<button class="ws-btn ws-btn--${v}${o.cls?' '+o.cls:''}"${o.dis?' disabled':''}><span class="ws-btn__label">${label}</span>${o.arrow?ARROW:''}</button>`;
+const V=[['primary','Primary','The main action of a view.','Book a walk'],['secondary','Secondary','A supporting action beside a primary.','See pricing'],['quiet','Quiet','Low-key, still easy to find. Looks like a link with an arrow.','Learn more'],['ghost','Ghost','The least important action, like Cancel.','Cancel']];
+$('hero').innerHTML=V.map(([v,,,l])=>btn(v,l,{arrow:v!=='ghost'})).join('');
+$('variants').innerHTML=V.map(([v,n,d,l])=>`<div class="card"><h3>${n}</h3><p style="margin:0;font-size:.9rem">${d}</p><div>${btn(v,l,{arrow:v!=='ghost'})}</div><code>.ws-btn--${v}</code></div>`).join('');
+// states
+const S=[['Default',''],['Hover','sim-hover'],['Pressed','sim-active'],['Focus','sim-focus'],['Disabled','dis']];
+$('states').innerHTML=`<tr><th></th>${V.map(([,n])=>`<th>${n}</th>`).join('')}</tr>`+S.map(([s,c])=>`<tr><td>${s}</td>${V.map(([v,,,l])=>`<td>${btn(v,l.split(' ')[0],c==='dis'?{dis:1}:{cls:c})}</td>`).join('')}</tr>`).join('');
+// anatomy
+$('anat').innerHTML=btn('primary','Book a walk',{arrow:true})+`<span class="pin" style="left:-12px;top:-12px">1</span><span class="pin" style="left:34px;top:-30px">2</span><span class="pin" style="right:30px;top:-30px">3</span><span class="pin" style="right:-12px;bottom:-12px">4</span><span class="pin" style="left:50%;bottom:-30px">5</span>`;
+$('callouts').innerHTML=[['Container','Fill from the variant, radius-md, min-height 44px.'],['Label','Sentence case, type-label (14px, semibold), truncates with an ellipsis.'],['Gap','space-2 (8px) between label and icon.'],['Icon (optional)','icon-size-sm (16px) at the end, slides 3px on hover.'],['Padding','space-6 (24px) left and right. Quiet and ghost have none, so they read as text.']].map(([a,b],i)=>`<div><b>${i+1}</b><span><strong>${a}</strong> · ${b}</span></div>`).join('');
+// specs
+const px=v=>parseFloat(v);
+const spec=[['Height','control-min-height',f.size['control-min-height'],'min-height, never a fixed height'],['Padding','space-6',f.spacing['space-6'],'Left and right (primary, secondary)'],['Gap','space-2',f.spacing['space-2'],'Between label and icon'],['Radius','radius-md',f.radius['radius-md'],'Controls'],['Icon','icon-size-sm',f.icon['icon-size-sm'],'Optional trailing icon'],['Focus ring','focus-ring-width',f.size['focus-ring-width']+' + '+f.size['focus-ring-offset']+' offset','Color focus-primary'],['Hover shadow','shadow-interaction','—','Primary and secondary only'],['Motion','duration-fast',f.motion['duration-fast'],'Hover and press feedback. Shine sweep uses duration-slow']];
+$('specs').innerHTML=`<div class="sl-cols"><span>Property</span><span>Value</span><span>Token</span><span>Note</span></div>`+spec.map(([p,t,v,n])=>`<div class="sl-r"><div class="sl-n"><b>${p}</b></div><div class="sl-v">${v}</div><div class="sl-p"><code>${t}</code></div><div class="sl-u">${n}</div></div>`).join('');
+// tokens
+const T=[['Primary','Default','surface-primary-default','static-white'],['Primary','Hover','surface-primary-hover','static-white'],['Primary','Pressed','surface-primary-pressed','static-white'],['Secondary','Default','surface-secondary-default','static-white'],['Secondary','Hover','surface-secondary-hover','static-white'],['Secondary','Pressed','surface-secondary-pressed','static-white'],['Quiet','Default','(none)','text-secondary-default'],['Quiet','Hover','(none)','text-secondary-hover'],['Quiet','Pressed','(none)','text-secondary-pressed'],['Ghost','Default','(none)','text-base-neutral'],['Ghost','Hover','(none)','text-base-default'],['All','Disabled','surface-disabled','text-base-on-disabled'],['All','Focus ring','—','focus-primary']];
+const sw=n=>f.themes.light[n]?`<span class="sw" style="background:${L[n]}"></span><span class="sw" style="background:${D[n]}"></span><code>${n}</code>`:`<span class="muted">${n}</span>`;
+$('tok').innerHTML=`<tr><th>Variant</th><th>State</th><th>Fill</th><th>Label / line</th></tr>`+T.map(([a,b,c,d])=>`<tr><td>${a}</td><td>${b}</td><td>${sw(c)}</td><td>${sw(d)}</td></tr>`).join('');
+// contrast
+const lum=h=>{const n=parseInt(h.slice(1,7),16);return[n>>16,(n>>8)&255,n&255].map(c=>{c/=255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4}).reduce((a,c,i)=>a+c*[.2126,.7152,.0722][i],0)};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const tag=v=>v>=7?'<span class="atag aaa">AAA</span>':v>=4.5?'<span class="atag aa">AA</span>':'<span class="atag no">Fails</span>';
+const pairs=T.filter(([,,fill])=>fill.startsWith('surface-')&&!fill.includes('disabled'));
+$('ctr').innerHTML=`<tr><th>Variant · state</th><th>Light</th><th>Dark</th></tr>`+pairs.map(([a,b,fill,txt])=>{const c=th=>{const v=cr(th[txt],th[fill]);return`${v.toFixed(2)}:1 ${tag(v)}`};return`<tr><td>${a} · ${b}</td><td>${c(L)}</td><td>${c(D)}</td></tr>`}).join('')+`<tr><td colspan="3" class="cap">Quiet and ghost labels sit on the page and are checked in the Color page (text-secondary, text-base-neutral).</td></tr>`;
+// icons row
+const ic=(d)=>`<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></span>`;
+const dl='<path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/>';
+const send='<path d="M10 14l11 -11"/><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"/>';
+$('iconrow').innerHTML=`<button class="ws-btn ws-btn--primary"><span class="ws-btn__label">Book a walk</span>${ARROW}</button><button class="ws-btn ws-btn--secondary">${ic(dl)}<span class="ws-btn__label">Download CV</span></button><button class="ws-btn ws-btn--secondary">${ic(send)}<span class="ws-btn__label">Send message</span></button><button class="ws-btn ws-btn--quiet"><span class="ws-btn__label">Learn more</span>${ARROW}</button>`;
+// themes
+const pane=t=>`<div class="pane" data-theme="${t}" style="color:var(--text-base-default)"><b style="width:100%;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em">${t}</b>${V.map(([v,,,l])=>btn(v,l.split(' ')[0],{arrow:v!=='ghost'})).join('')}${btn('primary','Disabled',{dis:1})}</div>`;
+$('pair').innerHTML=pane('light')+pane('dark');
+// playground
+const draw=()=>{const v=$('pv').value,l=$('pl').value||'Label',e=$('pe').value,a=$('pa').checked,d=$('pd').checked;
+ const inner=`<span class="ws-btn__label">${l.replace(/</g,'&lt;')}</span>${a?ARROW:''}`;
+ const attrs=e==='a'?` href="#playground"${d?' aria-disabled="true"':''}`:(d?' disabled':'');
+ $('pstage').innerHTML=`<${e} class="ws-btn ws-btn--${v}"${attrs}>${inner}</${e}>`;
+ $('pcode').textContent=`<${e} class="ws-btn ws-btn--${v}"${attrs}>\n  <span class="ws-btn__label">${l}</span>${a?'\n  <svg class="ws-btn__arrow" ...>...</svg>':''}\n</${e}>`};
+['pv','pl','pe','pa','pd'].forEach(i=>$(i).oninput=draw);draw();
+</script></body></html>

@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Spacing · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
+<style>
+.bar{height:16px;background:var(--surface-primary-default);border-radius:3px;min-width:1px}
+.grp td{background:var(--surface-tint);font-weight:600;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-base-neutral)}
+.demo2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);align-items:start}
+.box{background:var(--surface-wash);outline:1px dashed var(--border-strong)}
+.pad{background:color-mix(in srgb,var(--surface-primary-default) 25%,transparent)}
+.stack{display:flex;flex-direction:column}
+.stack>div{background:var(--surface-component);border:1px solid var(--border-light);border-radius:var(--radius-sm);padding:var(--space-3);font-size:.875rem}
+.tags{display:flex;flex-wrap:wrap;gap:4px}.tags span{font-size:.75rem;padding:1px 6px;border-radius:99px;background:var(--surface-wash)}
+@media(max-width:800px){.demo2{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<p class="crumb">Foundations</p>
+<h1>Spacing</h1>
+<p class="lead">One scale of gaps for every padding, margin and gap in the product. If a space isn't on the scale, it isn't allowed.</p>
+
+<h2 id="why">Why a scale</h2>
+<div class="why"><b>Why</b><p>Designers and developers pick from the same 18 values instead of inventing 13px or 22px. Layouts line up, screens feel related, and changing the rhythm of the whole product is a one-line edit in <code>tokens.json</code>. The scale is built on a <b>4px base</b>: almost every step is a multiple of 4, with a few half-steps (2, 6, 10px) for tight details like icon nudges.</p></div>
+
+<h2 id="the-scale">The scale</h2>
+<p>CSS variables can't contain a dot, so <code>space-2.5</code> is <code>--space-2-5</code> in CSS. In Tailwind the dot stays (<code>p-2.5</code>).</p>
+<div class="sl" id="scale"></div>
+
+<h2 id="groups">Choosing a step</h2>
+<div class="cards" id="choose"></div>
+
+<h2 id="components">Where components use it</h2>
+<p>Read from <code>components.css</code>. This is the spacing the existing components already use, so new components should stay inside it.</p>
+<div class="scroll"><table id="comp"></table></div>
+
+<h2 id="try">Padding and gap</h2>
+<p>Pick values to see how they work together. <span class="mono pad">Padding</span> is space inside a box. <b>Gap</b> is space between its children.</p>
+<div class="demo2"><div>
+<label>Padding <select id="sp" class="sel"></select></label><br><br>
+<label>Gap <select id="sg" class="sel"></select></label>
+<pre class="card mono" id="code" style="margin-top:var(--space-4)"></pre></div>
+<div class="box" id="boxdemo"><div class="stack" id="stk"><div>Title</div><div>Description</div><div>Action</div></div></div></div>
+
+<h2 id="layout">Page layout</h2>
+<table>
+<tr><th>Use</th><th>Token</th><th>Value</th></tr>
+<tr><td>Side gutter, mobile (below 768px)</td><td><code>gutter-mobile</code> = <code>space-4</code></td><td id="gm"></td></tr>
+<tr><td>Side gutter, desktop (768px and up)</td><td><code>gutter-desktop</code> = <code>space-6</code></td><td id="gd"></td></tr>
+<tr><td>Minimum height of buttons and fields</td><td><code>control-min-height</code> = <code>space-11</code></td><td id="cm"></td></tr>
+<tr><td>Between related blocks</td><td><code>space-8</code></td><td>32px</td></tr>
+<tr><td>Between sections inside a page</td><td><code>space-12</code></td><td>48px</td></tr>
+<tr><td>Large and major section padding</td><td><code>space-16</code>, <code>space-24</code></td><td>64px, 96px</td></tr>
+</table>
+<h3>Mobile and web</h3>
+<p>Spacing tokens are fixed, but which one you pick changes with screen size. The usual pattern is to step down one or two sizes on phones:</p>
+<table><tr><th>Where</th><th>Mobile</th><th>Web</th></tr>
+<tr><td>Page side gutter</td><td><code>space-4</code> (16px)</td><td><code>space-6</code> (24px)</td></tr>
+<tr><td>Between page sections</td><td><code>space-12</code> (48px)</td><td><code>space-16</code> to <code>space-24</code></td></tr>
+<tr><td>Card padding</td><td><code>space-4</code></td><td><code>space-6</code></td></tr></table>
+<p class="note">The gutters are defined tokens. The section and card pairs are a recommended pattern, not yet enforced in code.</p>
+
+<h2 id="rules">Rules</h2>
+<table>
+<tr><th>Rule</th><th>Reason</th></tr>
+<tr><td>Only use tokens: <code>padding: var(--space-4)</code>, never <code>padding: 15px</code>.</td><td>Keeps every screen on the same rhythm.</td></tr>
+<tr><td>Prefer <code>gap</code> on the parent over margins on children.</td><td>Spacing belongs to the layout, so moving or removing an item never leaves stray margin.</td></tr>
+<tr><td>Closer means more related: small gaps inside a group, larger gaps between groups.</td><td>Spacing is how people see what belongs together.</td></tr>
+<tr><td>Interactive targets are at least 44px (<code>space-11</code>), never below the 24px floor.</td><td>Easy to tap and click. Add padding rather than enlarging the text.</td></tr>
+<tr><td>Don't skip the scale to "fine tune". If none fits, ask for a new token.</td><td>One-off values are how systems drift.</td></tr>
+</table>
+<div class="dd">
+<div class="do"><b>Do</b><div class="stack" style="gap:var(--space-2);margin-top:var(--space-3)"><div>Label</div><div>Input</div></div><p>Related items close (<code>space-2</code>), then a bigger gap before the next group.</p></div>
+<div class="dont"><b>Don't</b><div class="stack" style="gap:13px;margin-top:var(--space-3)"><div>Label</div><div>Input</div></div><p>Arbitrary values like <code>13px</code> that aren't on the scale.</p></div></div>
+</main>
+<script type="module">
+import {shell,flat,componentUse} from './docs.js';shell('spacing.html');
+const f=await flat();const use=await componentUse();
+const $=id=>document.getElementById(id);
+const sp=Object.entries(f.spacing);
+const px=v=>parseFloat(v);
+const grp=n=>{const x=px(f.spacing[n]);return x<=10?'Fine · icons, dots, tight inline':x<=24?'Component · padding and gaps inside components':x<=48?'Layout · between blocks':'Section · page-level rhythm'};
+let last='';
+$('scale').innerHTML=`<div class="sl-cols"><span>Token</span><span>Size</span><span>Preview</span><span>Used for</span></div>`+sp.map(([n,v])=>{const g=grp(n);const h=g!==last?`<div class="sl-h">${g}</div>`:'';last=g;const x=px(v)||0;
+ const u=(f.usage[n]||'').replace(/\s*\(?Camel[^.)]*\)?\.?/g,'').replace(/^\s*;\s*/,'').trim();
+ return h+`<div class="sl-r"><div class="sl-n"><b>${n}</b><code>--${n.replace('.','-')}</code></div><div class="sl-v">${v}<small>${x/16}rem</small></div><div class="sl-p"><div class="bar" style="width:${x}px"></div></div><div class="sl-u">${u||'<span class="muted">General purpose step.</span>'}</div></div>`}).join('');
+const ch=[['Fine','space-0.5 to space-2.5','2 to 10px','Icon nudges, dot offsets, gaps between an icon and its label, tight stacks.'],['Component','space-3 to space-6','12 to 24px','Padding inside buttons, tags, cards, fields and the gap between their parts.'],['Layout','space-7 to space-12','28 to 48px','Between blocks on a page: form groups, cards in a list, sections inside a page.'],['Section','space-16, space-24','64 and 96px','Large padding between major page sections on web.']];
+$('choose').innerHTML=ch.map(([a,b,c,d])=>`<div class="card"><h3 class="mt0">${a}</h3><code>${b}</code> <code>${c}</code><p class="sm mb0">${d}</p></div>`).join('');
+const rows=sp.map(([n])=>[n,[...(use.space[n]||[])]]);
+$('comp').innerHTML=`<tr><th>Token</th><th>px</th><th>Used by</th></tr>`+rows.map(([n,c])=>`<tr><td><code>${n}</code></td><td>${f.spacing[n]}</td><td>${c.length?`<div class="tags">${c.sort().map(x=>`<span>${x.replace('ws-','')}</span>`).join('')}</div>`:'<span class="muted">not used by a component yet</span>'}</td></tr>`).join('');
+const opts=sp.filter(([n])=>n!=='space-0').map(([n,v])=>`<option value="${n}">${n} · ${v}</option>`).join('');
+$('sp').innerHTML=opts;$('sg').innerHTML=opts;$('sp').value='space-6';$('sg').value='space-4';
+const draw=()=>{const p=$('sp').value,g=$('sg').value;$('boxdemo').style.padding=`var(--${p.replace('.','-')})`;$('boxdemo').style.background=`var(--surface-wash)`;$('stk').style.gap=`var(--${g.replace('.','-')})`;
+ $('code').textContent=`.card {\n  padding: var(--${p.replace('.','-')});  /* ${f.spacing[p]} */\n  display: flex; flex-direction: column;\n  gap: var(--${g.replace('.','-')});      /* ${f.spacing[g]} */\n}`};
+$('sp').onchange=$('sg').onchange=draw;draw();
+$('gm').textContent=f.size['gutter-mobile'];$('gd').textContent=f.size['gutter-desktop'];$('cm').textContent=f.size['control-min-height'];
+</script></body></html>

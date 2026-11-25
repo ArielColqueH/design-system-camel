@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Breakpoints · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
+<style>
+.tags{display:flex;flex-wrap:wrap;gap:4px}.tags span{font-size:.75rem;padding:1px 6px;border-radius:99px;background:var(--surface-wash)}
+.live{position:sticky;top:8px;z-index:3;display:flex;gap:var(--space-4);align-items:center;flex-wrap:wrap;padding:var(--space-3) var(--space-4);border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface-component)}
+.live b{font-size:1.4rem}
+.ranges{display:grid;grid-template-columns:768fr 256fr 256fr 320fr;border-radius:var(--radius-md);overflow:hidden;margin:var(--space-4) 0;font-size:.875rem;text-align:center}
+.ranges div{padding:var(--space-3) 4px;border-right:2px solid var(--surface-page)}
+.ranges .a{background:var(--surface-wash)}.ranges .b{background:var(--surface-secondary-tint)}.ranges .c{background:var(--surface-tint)}.ranges .d{background:var(--surface-wash)}
+.ranges .on{outline:3px solid var(--focus-primary);outline-offset:-3px;font-weight:600}
+.frame{border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface-component);margin:var(--space-3) 0;overflow:hidden}
+.cols{display:grid;padding:var(--space-4) 0}.cols i{display:block;height:56px;background:var(--surface-primary-default);opacity:.4;border-radius:2px}
+@media(max-width:800px){.ranges{grid-template-columns:1fr;font-size:.875rem}.ranges div{border-right:0;border-bottom:2px solid var(--surface-page);text-align:left;padding:var(--space-3) var(--space-4)}}
+</style></head>
+<body><main>
+<p class="crumb">Foundations</p>
+<h1>Breakpoints</h1>
+<p class="lead">The screen widths where the layout changes. Three breakpoints, designed mobile first.</p>
+
+<h2 id="why">Why three, and why mobile first</h2>
+<div class="why"><b>Why</b><p>Fewer breakpoints mean fewer layouts to design, build and test. Three cover phones, tablets and laptops, plus a wide limit. <b>Mobile first</b> means the base styles are the phone layout, and we only add rules as the screen grows (<code>min-width</code>). That keeps the smallest, most constrained screens simplest and avoids undoing desktop styles on mobile.</p></div>
+
+<div class="live" id="live"><span>Your window:</span><b id="w">0</b><span>px →</span><b id="r"></b></div>
+<h2 id="the-scale">The breakpoints</h2>
+<div class="ranges" id="ranges"></div>
+<div class="sl" id="scale"></div>
+
+<h2 id="grid">Grid and gutters</h2>
+<p>Columns and gutters change at the breakpoints. Drag to see how a layout reacts.</p>
+<label>Screen width <b id="sw">390</b>px <span id="sn" class="muted"></span><input id="sl" type="range" min="320" max="1440" value="390" style="width:100%"></label>
+<div class="frame" id="frame"><div class="cols" id="cols"></div></div>
+<p id="sinfo" class="note"></p>
+
+<h2 id="changes">What changes where</h2>
+<table><tr><th>Screen</th><th>Range</th><th>Columns</th><th>Side gutter</th><th>Content</th></tr>
+<tr><td>Mobile</td><td>below 768px</td><td><span class="cm"></span></td><td><span class="gm"></span></td><td>Full width</td></tr>
+<tr><td>Tablet</td><td>768px to 1023px</td><td><span class="ct"></span></td><td><span class="gd"></span></td><td>Full width</td></tr>
+<tr><td>Desktop</td><td>1024px to 1279px</td><td><span class="cd"></span></td><td><span class="gd"></span></td><td>Full width</td></tr>
+<tr><td>Wide</td><td>1280px and up</td><td><span class="cd"></span></td><td><span class="gd"></span></td><td>Centered, max <span class="cw"></span></td></tr></table>
+<p>Type scales smoothly between phone and desktop with no breakpoint (see <a href="typography.html#responsive">Typography</a>). Spacing tokens stay fixed, and you choose smaller steps on mobile (see <a href="spacing.html#layout">Spacing</a>).</p>
+
+<h2 id="code">Using them</h2>
+<p>CSS media queries can't read variables, so write the number and keep it equal to the token.</p>
+<pre class="card mono">.layout { display: grid; gap: var(--space-4); grid-template-columns: repeat(4, 1fr); }
+
+@media (min-width: 768px)  { .layout { grid-template-columns: repeat(8, 1fr);  gap: var(--space-6); } }
+@media (min-width: 1024px) { .layout { grid-template-columns: repeat(12, 1fr); } }</pre>
+<pre class="card mono">// Tailwind (the preset adds these screens)
+&lt;div class="grid grid-cols-4 tablet:grid-cols-8 desktop:grid-cols-12"&gt;
+
+// JavaScript
+const isTablet = matchMedia("(min-width: 768px)").matches;</pre>
+
+<h2 id="rules">Rules</h2>
+<table><tr><th>Rule</th><th>Reason</th></tr>
+<tr><td>Write mobile styles first, then add with <code>min-width</code>.</td><td>Simpler and lighter on phones.</td></tr>
+<tr><td>Use only these three breakpoints. Don't add a one-off like <code>@media (min-width: 900px)</code>.</td><td>Every extra width is another layout to test.</td></tr>
+<tr><td>Don't target devices ("iPhone", "iPad"). Change the layout when the content breaks.</td><td>Device sizes change every year.</td></tr>
+<tr><td>No horizontal scrolling at 320px.</td><td>The smallest supported width.</td></tr>
+<tr><td>Test at 320, 375, 768, 1024, 1280 and 1440px, and at 200% zoom.</td><td>Edge of each range plus the extremes.</td></tr></table>
+<div class="dd">
+<div class="do"><b>Do</b><p class="mt3">Base styles for phone, then <code>@media (min-width: 768px)</code>.</p></div>
+<div class="dont"><b>Don't</b><p class="mt3">Desktop styles first, then <code>max-width</code> overrides to undo them.</p></div></div>
+</main>
+<script type="module">
+import {shell,flat,componentUse} from './docs.js';shell('breakpoints.html');
+const f=await flat();const use=await componentUse();
+const $=id=>document.getElementById(id);
+const B=f.breakpoint;const bp={tablet:parseInt(B['breakpoint-tablet']),desktop:parseInt(B['breakpoint-desktop']),wide:parseInt(B['breakpoint-wide'])};
+const gm=parseInt(f.size['gutter-mobile']),gd=parseInt(f.size['gutter-desktop']);
+const cols=w=>w>=bp.desktop?+B['columns-desktop']:w>=bp.tablet?+B['columns-tablet']:+B['columns-mobile'];
+const name=w=>w>=bp.wide?'Wide':w>=bp.desktop?'Desktop':w>=bp.tablet?'Tablet':'Mobile';
+$('ranges').innerHTML=`<div class="a" data-r="Mobile">Mobile<br>&lt; ${bp.tablet}</div><div class="b" data-r="Tablet">Tablet<br>${bp.tablet}–${bp.desktop-1}</div><div class="c" data-r="Desktop">Desktop<br>${bp.desktop}–${bp.wide-1}</div><div class="d" data-r="Wide">Wide<br>${bp.wide}+</div>`;
+const track=()=>{const w=innerWidth;$('w').textContent=w;$('r').textContent=name(w);document.querySelectorAll('.ranges div').forEach(d=>d.classList.toggle('on',d.dataset.r===name(w)))};
+addEventListener('resize',track);track();
+const clean=u=>(u||'').trim();
+const rows=[['Breakpoints',['breakpoint-tablet','breakpoint-desktop','breakpoint-wide']],['Grid columns',['columns-mobile','columns-tablet','columns-desktop']]];
+const c=n=>[...(use.any[n]||[])];
+$('scale').innerHTML=`<div class="sl-cols"><span>Token</span><span>Value</span><span>Applies from</span><span>Used for</span></div>`+rows.map(([g,l])=>`<div class="sl-h">${g}</div>`+l.map(n=>`<div class="sl-r"><div class="sl-n"><b>${n}</b><code>--${n}</code></div><div class="sl-v">${B[n]}</div><div class="sl-p sm">${n.includes('tablet')?'Tablet and up':n.includes('desktop')?'Desktop and up':n.includes('wide')?'Wide screens':n.includes('mobile')?'Below 768px':''}</div><div class="sl-u">${clean(f.usage[n])}</div></div>`).join('')).join('');
+const fill=(cls,v)=>document.querySelectorAll('.'+cls).forEach(e=>e.textContent=v);
+fill('cm',B['columns-mobile']+' columns');fill('ct',B['columns-tablet']+' columns');fill('cd',B['columns-desktop']+' columns');fill('gm',gm+'px');fill('gd',gd+'px');fill('cw',f.size['content-wide']);
+const sim=()=>{const w=+$('sl').value;$('sw').textContent=w;$('sn').textContent='· '+name(w);const g=w>=bp.tablet?gd:gm;const n=cols(w);const max=Math.min(w,+parseInt(f.size['content-wide']));
+ $('frame').style.width=Math.min(w,880)+'px';$('frame').style.maxWidth='100%';
+ const inner=$('cols');inner.style.padding=`${16}px ${g*(Math.min(w,880)/w)}px`;inner.style.gridTemplateColumns=`repeat(${n},1fr)`;inner.style.columnGap=`${(w>=bp.tablet?24:16)*(Math.min(w,880)/w)}px`;inner.innerHTML='<i></i>'.repeat(n);
+ $('sinfo').textContent=`${name(w)} · ${n} columns · ${g}px side gutter · ${w>=bp.wide?'content capped at '+f.size['content-wide']:'content fills the screen'}. Drawn scaled to fit.`};
+$('sl').oninput=sim;sim();
+</script></body></html>

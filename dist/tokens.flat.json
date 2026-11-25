@@ -1,0 +1,944 @@
+{
+  "themes": {
+    "light": {
+      "surface-page": "#ffffff",
+      "surface-component": "#ffffff",
+      "surface-disabled": "#d8d8d8",
+      "surface-tint": "#fbf7f5",
+      "surface-wash": "#eddfd4",
+      "surface-secondary-tint": "#f0f4ec",
+      "surface-header": "rgba(255, 255, 255, 0.8)",
+      "surface-primary-default": "#a75e2a",
+      "surface-primary-hover": "#864b22",
+      "surface-primary-pressed": "#643819",
+      "surface-primary-focused": "#b97e55",
+      "surface-secondary-default": "#4d6534",
+      "surface-secondary-hover": "#364724",
+      "surface-secondary-pressed": "#364724",
+      "surface-secondary-focused": "#5c793e",
+      "surface-error-default": "#d32d3d",
+      "surface-error-hover": "#a92530",
+      "surface-error-pressed": "#7f1b23",
+      "surface-error-focused": "#dc595b",
+      "text-base-default": "#0b0b0b",
+      "text-base-neutral": "#636363",
+      "text-base-on-disabled": "#636363",
+      "text-primary-default": "#a75e2a",
+      "text-secondary-default": "#4d6534",
+      "text-state-error": "#d32d3d",
+      "text-state-success": "#007e55",
+      "static-white": "#ffffff",
+      "icon-primary-invert": "#fbf7f5",
+      "border-primary-default": "#a75e2a",
+      "border-primary-hover": "#864b22",
+      "border-primary-pressed": "#643819",
+      "border-light": "#d8d8d8",
+      "border-strong": "#808080",
+      "border-secondary": "#bdd9a1",
+      "focus-primary": "#0288d1",
+      "status-live": "#4d6534",
+      "surface-error-invert": "#fbeae9",
+      "surface-success-default": "#007e55",
+      "surface-success-hover": "#006543",
+      "surface-success-focused": "#2b976c",
+      "surface-success-invert": "#c7e8d6",
+      "surface-warning-default": "#c89e00",
+      "surface-warning-invert": "#f8f2e2",
+      "surface-information-default": "#34a0da",
+      "surface-information-invert": "#e3f2fa",
+      "surface-neutral-default": "#9e9e9e",
+      "surface-neutral-hover": "#808080",
+      "surface-neutral-invert": "#f5f5f5",
+      "text-state-warning": "#976d04",
+      "text-state-information": "#026da7",
+      "text-on-warning": "#0b0b0b",
+      "text-on-information": "#0b0b0b",
+      "text-on-neutral": "#0b0b0b",
+      "text-primary-hover": "#864b22",
+      "text-primary-pressed": "#643819",
+      "text-primary-focused": "#a75e2a",
+      "text-primary-disabled": "#ca9e7f",
+      "text-secondary-hover": "#364724",
+      "text-secondary-pressed": "#364724",
+      "text-secondary-focused": "#4d6534",
+      "text-components-placeholder": "#636363",
+      "text-components-hint": "#636363",
+      "static-black": "#0b0b0b",
+      "icon-primary-default": "#a75e2a",
+      "icon-primary-hover": "#864b22",
+      "icon-primary-pressed": "#643819",
+      "icon-primary-focused": "#b97e55",
+      "icon-primary-disabled": "#ca9e7f",
+      "icon-secondary-default": "#4d6534",
+      "icon-secondary-hover": "#364724",
+      "icon-secondary-pressed": "#364724",
+      "icon-secondary-focused": "#5c793e",
+      "icon-secondary-disabled": "#bdd9a1",
+      "icon-neutral": "#808080",
+      "icon-disabled": "#9e9e9e",
+      "icon-error": "#d32d3d",
+      "icon-success": "#007e55",
+      "icon-warning": "#bc8903",
+      "icon-information": "#0288d1",
+      "border-primary-focused": "#b97e55",
+      "border-primary-disabled": "#eddfd4",
+      "border-secondary-default": "#4d6534",
+      "border-secondary-hover": "#364724",
+      "border-secondary-pressed": "#364724",
+      "border-secondary-focused": "#5c793e",
+      "border-secondary-disabled": "#f0f4ec",
+      "border-error-default": "#d32d3d",
+      "border-error-hover": "#a92530",
+      "border-error-pressed": "#7f1b23",
+      "border-error-focused": "#dc595b",
+      "border-error-disabled": "#fbeae9",
+      "border-success": "#2b976c",
+      "border-warning": "#c89e00",
+      "border-information": "#0288d1"
+    },
+    "dark": {
+      "surface-page": "#0b0b0b",
+      "surface-component": "#161616",
+      "surface-disabled": "#454545",
+      "surface-tint": "#1e1610",
+      "surface-wash": "#2a1e15",
+      "surface-secondary-tint": "#1a2213",
+      "surface-header": "rgba(11, 11, 11, 0.8)",
+      "surface-primary-default": "#a75e2a",
+      "surface-primary-hover": "#864b22",
+      "surface-primary-pressed": "#643819",
+      "surface-primary-focused": "#b97e55",
+      "surface-secondary-default": "#5c793e",
+      "surface-secondary-hover": "#4d6534",
+      "surface-secondary-pressed": "#4d6534",
+      "surface-secondary-focused": "#5c793e",
+      "surface-error-default": "#d32d3d",
+      "surface-error-hover": "#a92530",
+      "surface-error-pressed": "#7f1b23",
+      "surface-error-focused": "#dc595b",
+      "text-base-default": "#ffffff",
+      "text-base-neutral": "#9e9e9e",
+      "text-base-on-disabled": "#b1b1b1",
+      "text-primary-default": "#b97e55",
+      "text-secondary-default": "#bdd9a1",
+      "text-state-error": "#e58280",
+      "text-state-success": "#61ae89",
+      "static-white": "#ffffff",
+      "icon-primary-invert": "#fbf7f5",
+      "border-primary-default": "#a75e2a",
+      "border-primary-hover": "#864b22",
+      "border-primary-pressed": "#643819",
+      "border-light": "#454545",
+      "border-strong": "#808080",
+      "border-secondary": "#364724",
+      "focus-primary": "#0288d1",
+      "status-live": "#bdd9a1",
+      "surface-error-invert": "#562323",
+      "surface-success-default": "#007e55",
+      "surface-success-hover": "#006543",
+      "surface-success-focused": "#2b976c",
+      "surface-success-invert": "#003320",
+      "surface-warning-default": "#c89e00",
+      "surface-warning-invert": "#523300",
+      "surface-information-default": "#34a0da",
+      "surface-information-invert": "#013654",
+      "surface-neutral-default": "#808080",
+      "surface-neutral-hover": "#9e9e9e",
+      "surface-neutral-invert": "#454545",
+      "text-state-warning": "#c89e00",
+      "text-state-information": "#66b7e3",
+      "text-on-warning": "#0b0b0b",
+      "text-on-information": "#0b0b0b",
+      "text-on-neutral": "#0b0b0b",
+      "text-primary-hover": "#ca9e7f",
+      "text-primary-pressed": "#e5cfbf",
+      "text-primary-focused": "#b97e55",
+      "text-primary-disabled": "#643819",
+      "text-secondary-hover": "#bdd9a1",
+      "text-secondary-pressed": "#bdd9a1",
+      "text-secondary-focused": "#bdd9a1",
+      "text-components-placeholder": "#9e9e9e",
+      "text-components-hint": "#b1b1b1",
+      "static-black": "#0b0b0b",
+      "icon-primary-default": "#b97e55",
+      "icon-primary-hover": "#ca9e7f",
+      "icon-primary-pressed": "#e5cfbf",
+      "icon-primary-focused": "#b97e55",
+      "icon-primary-disabled": "#643819",
+      "icon-secondary-default": "#bdd9a1",
+      "icon-secondary-hover": "#bdd9a1",
+      "icon-secondary-pressed": "#bdd9a1",
+      "icon-secondary-focused": "#bdd9a1",
+      "icon-secondary-disabled": "#364724",
+      "icon-neutral": "#b1b1b1",
+      "icon-disabled": "#636363",
+      "icon-error": "#e58280",
+      "icon-success": "#61ae89",
+      "icon-warning": "#c89e00",
+      "icon-information": "#66b7e3",
+      "border-primary-focused": "#b97e55",
+      "border-primary-disabled": "#432611",
+      "border-secondary-default": "#bdd9a1",
+      "border-secondary-hover": "#bdd9a1",
+      "border-secondary-pressed": "#bdd9a1",
+      "border-secondary-focused": "#bdd9a1",
+      "border-secondary-disabled": "#1a2213",
+      "border-error-default": "#e58280",
+      "border-error-hover": "#dc595b",
+      "border-error-pressed": "#d32d3d",
+      "border-error-focused": "#e58280",
+      "border-error-disabled": "#562323",
+      "border-success": "#61ae89",
+      "border-warning": "#c89e00",
+      "border-information": "#66b7e3"
+    }
+  },
+  "primitives": {
+    "brown-25": "#fbf7f5",
+    "brown-100": "#eddfd4",
+    "brown-150": "#e5cfbf",
+    "brown-200": "#dcbfaa",
+    "brown-300": "#ca9e7f",
+    "brown-400": "#b97e55",
+    "brown-500": "#a75e2a",
+    "brown-600": "#864b22",
+    "brown-700": "#643819",
+    "brown-800": "#432611",
+    "green-50": "#c7e8d6",
+    "green-100": "#b3dcc7",
+    "green-150": "#9fd1b7",
+    "green-200": "#8ac6a8",
+    "green-300": "#61ae89",
+    "green-400": "#2b976c",
+    "green-500": "#007e55",
+    "green-600": "#006543",
+    "green-700": "#024c32",
+    "green-800": "#003320",
+    "blue-50": "#e3f2fa",
+    "blue-100": "#cae6f6",
+    "blue-150": "#b1dbf1",
+    "blue-200": "#98cfed",
+    "blue-300": "#66b7e3",
+    "blue-400": "#34a0da",
+    "blue-500": "#0288d1",
+    "blue-600": "#026da7",
+    "blue-700": "#01527d",
+    "blue-800": "#013654",
+    "yellow-50": "#f8f2e2",
+    "yellow-100": "#f2e6c4",
+    "yellow-150": "#ecd9a5",
+    "yellow-200": "#e6cc86",
+    "yellow-300": "#dbb43c",
+    "yellow-400": "#c89e00",
+    "yellow-500": "#bc8903",
+    "yellow-600": "#976d04",
+    "yellow-700": "#7a4e00",
+    "yellow-800": "#523300",
+    "red-50": "#fbeae9",
+    "red-100": "#f6d5d3",
+    "red-150": "#f2c1bf",
+    "red-200": "#edaca9",
+    "red-300": "#e58280",
+    "red-400": "#dc595b",
+    "red-500": "#d32d3d",
+    "red-600": "#a92530",
+    "red-700": "#7f1b23",
+    "red-800": "#562323",
+    "grey-50": "#f5f5f5",
+    "grey-100": "#ececec",
+    "grey-150": "#e2e2e2",
+    "grey-200": "#d8d8d8",
+    "grey-300": "#c5c5c5",
+    "grey-400": "#b1b1b1",
+    "grey-500": "#9e9e9e",
+    "grey-600": "#808080",
+    "grey-700": "#636363",
+    "grey-800": "#454545",
+    "black-900": "#0b0b0b",
+    "white-100": "#ffffff",
+    "moss-50": "#f0f4ec",
+    "moss-200": "#bdd9a1",
+    "moss-400": "#5c793e",
+    "moss-500": "#4d6534",
+    "moss-600": "#364724",
+    "moss-950": "#1a2213",
+    "moss-100": "#e0ebd6",
+    "moss-150": "#cfe3bd",
+    "moss-300": "#8caa6f",
+    "moss-700": "#2d3a1f",
+    "moss-800": "#252f1a",
+    "moss-900": "#1f2716",
+    "brown-900": "#2a1e15",
+    "brown-950": "#1e1610",
+    "black-800": "#161616"
+  },
+  "spacing": {
+    "space-0": "0",
+    "space-0.5": "2px",
+    "space-1": "4px",
+    "space-1.5": "6px",
+    "space-2": "8px",
+    "space-2.5": "10px",
+    "space-3": "12px",
+    "space-4": "16px",
+    "space-5": "20px",
+    "space-6": "24px",
+    "space-7": "28px",
+    "space-8": "32px",
+    "space-9": "36px",
+    "space-10": "40px",
+    "space-11": "44px",
+    "space-12": "48px",
+    "space-16": "64px",
+    "space-24": "96px"
+  },
+  "radius": {
+    "radius-xs": "2px",
+    "radius-sm": "4px",
+    "radius-md": "8px",
+    "radius-lg": "12px",
+    "radius-xl": "16px",
+    "radius-pill": "9999px",
+    "radius-2xl": "32px",
+    "radius-3xl": "48px",
+    "radius-4xl": "96px"
+  },
+  "shadow": {
+    "shadow-interaction": "0 4px 16px 0 rgba(0, 0, 0, 0.12)",
+    "shadow-pressed": "0 1px 4px 0 rgba(0, 0, 0, 0.08)",
+    "shadow-large": "0 12px 32px 0 rgba(0, 0, 0, 0.16)"
+  },
+  "size": {
+    "control-min-height": "44px",
+    "hit-target-floor": "24px",
+    "border-width": "1px",
+    "focus-ring-width": "2px",
+    "focus-ring-offset": "2px",
+    "gutter-desktop": "24px",
+    "gutter-mobile": "16px",
+    "grid-cell": "42px",
+    "grid-cell-mobile": "30px",
+    "content-wide": "1280px",
+    "stroke-0.5": "0.5px",
+    "stroke-1": "1px",
+    "stroke-1.5": "1.5px",
+    "stroke-2": "2px"
+  },
+  "motion": {
+    "duration-fast": "150ms",
+    "duration-base": "300ms",
+    "duration-slow": "600ms",
+    "duration-loop": "1600ms",
+    "easing-standard": "ease",
+    "easing-loop": "ease-in-out",
+    "easing-linear": "linear"
+  },
+  "breakpoint": {
+    "breakpoint-tablet": "768px",
+    "breakpoint-desktop": "1024px",
+    "breakpoint-wide": "1280px",
+    "columns-mobile": "4",
+    "columns-tablet": "8",
+    "columns-desktop": "12"
+  },
+  "icon": {
+    "icon-size-sm": "16px",
+    "icon-size-md": "20px",
+    "icon-size-lg": "24px"
+  },
+  "refs": {
+    "surface-page": {
+      "light": "white-100",
+      "dark": "black-900"
+    },
+    "surface-component": {
+      "light": "white-100",
+      "dark": "black-800"
+    },
+    "surface-disabled": {
+      "light": "grey-200",
+      "dark": "grey-800"
+    },
+    "surface-tint": {
+      "light": "brown-25",
+      "dark": "brown-950"
+    },
+    "surface-wash": {
+      "light": "brown-100",
+      "dark": "brown-900"
+    },
+    "surface-secondary-tint": {
+      "light": "moss-50",
+      "dark": "moss-950"
+    },
+    "surface-header": {
+      "light": "rgba(255, 255, 255, 0.8)",
+      "dark": "rgba(11, 11, 11, 0.8)"
+    },
+    "surface-primary-default": {
+      "light": "brown-500",
+      "dark": "brown-500"
+    },
+    "surface-primary-hover": {
+      "light": "brown-600",
+      "dark": "brown-600"
+    },
+    "surface-primary-pressed": {
+      "light": "brown-700",
+      "dark": "brown-700"
+    },
+    "surface-primary-focused": {
+      "light": "brown-400",
+      "dark": "brown-400"
+    },
+    "surface-secondary-default": {
+      "light": "moss-500",
+      "dark": "moss-400"
+    },
+    "surface-secondary-hover": {
+      "light": "moss-600",
+      "dark": "moss-500"
+    },
+    "surface-secondary-pressed": {
+      "light": "moss-600",
+      "dark": "moss-500"
+    },
+    "surface-secondary-focused": {
+      "light": "moss-400",
+      "dark": "moss-400"
+    },
+    "surface-error-default": {
+      "light": "red-500",
+      "dark": "red-500"
+    },
+    "surface-error-hover": {
+      "light": "red-600",
+      "dark": "red-600"
+    },
+    "surface-error-pressed": {
+      "light": "red-700",
+      "dark": "red-700"
+    },
+    "surface-error-focused": {
+      "light": "red-400",
+      "dark": "red-400"
+    },
+    "text-base-default": {
+      "light": "black-900",
+      "dark": "white-100"
+    },
+    "text-base-neutral": {
+      "light": "grey-700",
+      "dark": "grey-500"
+    },
+    "text-base-on-disabled": {
+      "light": "grey-700",
+      "dark": "grey-400"
+    },
+    "text-primary-default": {
+      "light": "brown-500",
+      "dark": "brown-400"
+    },
+    "text-secondary-default": {
+      "light": "moss-500",
+      "dark": "moss-200"
+    },
+    "text-state-error": {
+      "light": "red-500",
+      "dark": "red-300"
+    },
+    "text-state-success": {
+      "light": "green-500",
+      "dark": "green-300"
+    },
+    "static-white": {
+      "light": "white-100",
+      "dark": "white-100"
+    },
+    "icon-primary-invert": {
+      "light": "brown-25",
+      "dark": "brown-25"
+    },
+    "border-primary-default": {
+      "light": "brown-500",
+      "dark": "brown-500"
+    },
+    "border-primary-hover": {
+      "light": "brown-600",
+      "dark": "brown-600"
+    },
+    "border-primary-pressed": {
+      "light": "brown-700",
+      "dark": "brown-700"
+    },
+    "border-light": {
+      "light": "grey-200",
+      "dark": "grey-800"
+    },
+    "border-strong": {
+      "light": "grey-600",
+      "dark": "grey-600"
+    },
+    "border-secondary": {
+      "light": "moss-200",
+      "dark": "moss-600"
+    },
+    "focus-primary": {
+      "light": "blue-500",
+      "dark": "blue-500"
+    },
+    "status-live": {
+      "light": "moss-500",
+      "dark": "moss-200"
+    },
+    "surface-error-invert": {
+      "light": "red-50",
+      "dark": "red-800"
+    },
+    "surface-success-default": {
+      "light": "green-500",
+      "dark": "green-500"
+    },
+    "surface-success-hover": {
+      "light": "green-600",
+      "dark": "green-600"
+    },
+    "surface-success-focused": {
+      "light": "green-400",
+      "dark": "green-400"
+    },
+    "surface-success-invert": {
+      "light": "green-50",
+      "dark": "green-800"
+    },
+    "surface-warning-default": {
+      "light": "yellow-400",
+      "dark": "yellow-400"
+    },
+    "surface-warning-invert": {
+      "light": "yellow-50",
+      "dark": "yellow-800"
+    },
+    "surface-information-default": {
+      "light": "blue-400",
+      "dark": "blue-400"
+    },
+    "surface-information-invert": {
+      "light": "blue-50",
+      "dark": "blue-800"
+    },
+    "surface-neutral-default": {
+      "light": "grey-500",
+      "dark": "grey-600"
+    },
+    "surface-neutral-hover": {
+      "light": "grey-600",
+      "dark": "grey-500"
+    },
+    "surface-neutral-invert": {
+      "light": "grey-50",
+      "dark": "grey-800"
+    },
+    "text-state-warning": {
+      "light": "yellow-600",
+      "dark": "yellow-400"
+    },
+    "text-state-information": {
+      "light": "blue-600",
+      "dark": "blue-300"
+    },
+    "text-on-warning": {
+      "light": "black-900",
+      "dark": "black-900"
+    },
+    "text-on-information": {
+      "light": "black-900",
+      "dark": "black-900"
+    },
+    "text-on-neutral": {
+      "light": "black-900",
+      "dark": "black-900"
+    },
+    "text-primary-hover": {
+      "light": "brown-600",
+      "dark": "brown-300"
+    },
+    "text-primary-pressed": {
+      "light": "brown-700",
+      "dark": "brown-150"
+    },
+    "text-primary-focused": {
+      "light": "brown-500",
+      "dark": "brown-400"
+    },
+    "text-primary-disabled": {
+      "light": "brown-300",
+      "dark": "brown-700"
+    },
+    "text-secondary-hover": {
+      "light": "moss-600",
+      "dark": "moss-200"
+    },
+    "text-secondary-pressed": {
+      "light": "moss-600",
+      "dark": "moss-200"
+    },
+    "text-secondary-focused": {
+      "light": "moss-500",
+      "dark": "moss-200"
+    },
+    "text-components-placeholder": {
+      "light": "grey-700",
+      "dark": "grey-500"
+    },
+    "text-components-hint": {
+      "light": "grey-700",
+      "dark": "grey-400"
+    },
+    "static-black": {
+      "light": "black-900",
+      "dark": "black-900"
+    },
+    "icon-primary-default": {
+      "light": "brown-500",
+      "dark": "brown-400"
+    },
+    "icon-primary-hover": {
+      "light": "brown-600",
+      "dark": "brown-300"
+    },
+    "icon-primary-pressed": {
+      "light": "brown-700",
+      "dark": "brown-150"
+    },
+    "icon-primary-focused": {
+      "light": "brown-400",
+      "dark": "brown-400"
+    },
+    "icon-primary-disabled": {
+      "light": "brown-300",
+      "dark": "brown-700"
+    },
+    "icon-secondary-default": {
+      "light": "moss-500",
+      "dark": "moss-200"
+    },
+    "icon-secondary-hover": {
+      "light": "moss-600",
+      "dark": "moss-200"
+    },
+    "icon-secondary-pressed": {
+      "light": "moss-600",
+      "dark": "moss-200"
+    },
+    "icon-secondary-focused": {
+      "light": "moss-400",
+      "dark": "moss-200"
+    },
+    "icon-secondary-disabled": {
+      "light": "moss-200",
+      "dark": "moss-600"
+    },
+    "icon-neutral": {
+      "light": "grey-600",
+      "dark": "grey-400"
+    },
+    "icon-disabled": {
+      "light": "grey-500",
+      "dark": "grey-700"
+    },
+    "icon-error": {
+      "light": "red-500",
+      "dark": "red-300"
+    },
+    "icon-success": {
+      "light": "green-500",
+      "dark": "green-300"
+    },
+    "icon-warning": {
+      "light": "yellow-500",
+      "dark": "yellow-400"
+    },
+    "icon-information": {
+      "light": "blue-500",
+      "dark": "blue-300"
+    },
+    "border-primary-focused": {
+      "light": "brown-400",
+      "dark": "brown-400"
+    },
+    "border-primary-disabled": {
+      "light": "brown-100",
+      "dark": "brown-800"
+    },
+    "border-secondary-default": {
+      "light": "moss-500",
+      "dark": "moss-200"
+    },
+    "border-secondary-hover": {
+      "light": "moss-600",
+      "dark": "moss-200"
+    },
+    "border-secondary-pressed": {
+      "light": "moss-600",
+      "dark": "moss-200"
+    },
+    "border-secondary-focused": {
+      "light": "moss-400",
+      "dark": "moss-200"
+    },
+    "border-secondary-disabled": {
+      "light": "moss-50",
+      "dark": "moss-950"
+    },
+    "border-error-default": {
+      "light": "red-500",
+      "dark": "red-300"
+    },
+    "border-error-hover": {
+      "light": "red-600",
+      "dark": "red-400"
+    },
+    "border-error-pressed": {
+      "light": "red-700",
+      "dark": "red-500"
+    },
+    "border-error-focused": {
+      "light": "red-400",
+      "dark": "red-300"
+    },
+    "border-error-disabled": {
+      "light": "red-50",
+      "dark": "red-800"
+    },
+    "border-success": {
+      "light": "green-400",
+      "dark": "green-300"
+    },
+    "border-warning": {
+      "light": "yellow-400",
+      "dark": "yellow-400"
+    },
+    "border-information": {
+      "light": "blue-500",
+      "dark": "blue-300"
+    }
+  },
+  "usage": {
+    "surface-page": "Page ground. Camel: Colors/surface/page.",
+    "surface-component": "Cards, menus, dialogs and fields above the page. Camel: Colors/surface/component.",
+    "surface-disabled": "Fill of a disabled control. Camel: Colors/surface/disabled. Its label is text-base-on-disabled.",
+    "surface-tint": "Warm tonal layer for sections and panels (portfolio addition). Tonal depth, not shadows.",
+    "surface-wash": "Stronger warm wash: image frames, progress track (portfolio addition). In light, text-primary-default on it is 3.77:1, so only at 24px+; focus-primary is 2.96:1, so keep a page-ground gap around focusable items.",
+    "surface-secondary-tint": "Banner ground, in the theme's secondary hue (portfolio addition).",
+    "surface-header": "Translucent sticky-header ground over the page (portfolio addition).",
+    "surface-primary-default": "Primary button fill: the one call to action. Label is static-white. Camel: Colors/surface/primary/default.",
+    "surface-primary-hover": "Primary hover. Camel: Colors/surface/primary/hover.",
+    "surface-primary-pressed": "Primary pressed. Camel: Colors/surface/primary/pressed.",
+    "surface-primary-focused": "Primary fill while keyboard-focused, as in Camel (Colors/surface/primary/focused). static-white on it is only 3.4:1, below 4.5:1 for 14px labels: prefer keeping surface-primary-default on focus and letting focus-primary mark it.",
+    "surface-secondary-default": "Secondary button fill: supporting actions, banner buttons. Label is static-white. Camel: Colors/surface/secondary/default.",
+    "surface-secondary-hover": "Secondary hover. Camel: Colors/surface/secondary/hover. Portfolio value follows the primary pattern.",
+    "surface-secondary-pressed": "Secondary pressed. Camel: Colors/surface/secondary/pressed.",
+    "surface-secondary-focused": "Secondary fill while keyboard-focused. Camel: Colors/surface/secondary/focused.",
+    "surface-error-default": "Danger button fill. Label is static-white. Camel: Colors/surface/error/default.",
+    "surface-error-hover": "Danger hover. Camel: Colors/surface/error/hover.",
+    "surface-error-pressed": "Danger pressed. Camel: Colors/surface/error/pressed.",
+    "surface-error-focused": "Danger fill while keyboard-focused. Camel: Colors/surface/error/focused. static-white on it is below 4.5:1: keep surface-error-default on focus and let focus-primary mark it.",
+    "text-base-default": "Body and heading text on surface-page, surface-component, surface-tint, surface-wash and surface-secondary-tint, in every theme.",
+    "text-base-neutral": "Hints, captions, meta and tag text on surface-page, surface-component, surface-tint, surface-wash and surface-secondary-tint. Camel: Colors/text/base/neutral, which is #808080 there (3.95:1 on white, too low for text); this system uses grey-700 on purpose, and Camel should follow.",
+    "text-base-on-disabled": "Label on surface-disabled. Camel: Colors/text/base/on-disabled. Disabled text is exempt from WCAG contrast.",
+    "text-primary-default": "Brand accents and brand text on surface-page, surface-component and surface-tint. Never body copy. Camel: Colors/text/primary/default.",
+    "text-secondary-default": "Links, quiet buttons, meta lines and counts on surface-page, surface-component, surface-tint and surface-secondary-tint (portfolio addition).",
+    "text-state-error": "Errors on surface-page and surface-component. Always paired with a word or icon. Camel: Colors/text/state/error.",
+    "text-state-success": "Success text on surface-page and surface-component. Always paired with a word or icon; never told from error by hue alone. Camel: Colors/text/state/success.",
+    "static-white": "Text and icons on every filled surface-primary, -secondary and -error fill, in every theme. Camel: Colors/staticWhite.",
+    "icon-primary-invert": "Icon on a filled primary surface. Camel: Colors/icon/primary/invert.",
+    "border-primary-default": "Outlined primary control. Camel: Colors/border & dividers/primary/default.",
+    "border-primary-hover": "Outlined primary, hover. Camel: Colors/border & dividers/primary/hover.",
+    "border-primary-pressed": "Outlined primary, pressed. Camel: Colors/border & dividers/primary/pressed.",
+    "border-light": "Hairline separators and card edges (portfolio addition). Decorative only, never the sole edge of a control.",
+    "border-strong": "Control borders (text fields) and strong separators; 3.95:1 or more on surface-page and surface-component in every theme (portfolio addition).",
+    "border-secondary": "Hairline border of the banner, in the theme's secondary hue (portfolio addition).",
+    "focus-primary": "2px keyboard focus outline, offset 2px, in every theme. Camel: Colors/focus/primary. 3.6:1 or more on surface-page, -component and -tint.",
+    "status-live": "Live-state dot and the dot inside tags, in the theme's secondary hue (portfolio addition).",
+    "surface-error-invert": "Tonal error fill: inline error panels. Camel: Colors/surface/error/invert. Camel keeps it #fbeaea in dark; this system darkens it.",
+    "surface-success-default": "Success fill. Label is static-white. Camel: Colors/surface/success/default.",
+    "surface-success-hover": "Success hover. Camel: Colors/surface/success/hover.",
+    "surface-success-focused": "Success fill while focused. static-white is below 4.5:1 on it: keep surface-success-default on focus and let focus-primary mark it. Camel: Colors/surface/success/focused.",
+    "surface-success-invert": "Tonal success fill: inline confirmations. Camel: Colors/surface/success/invert.",
+    "surface-warning-default": "Warning fill. The label is text-on-warning (dark): white would be 2.5:1. Camel: Colors/surface/warning/default.",
+    "surface-warning-invert": "Tonal warning fill. Camel: Colors/surface/warning/invert.",
+    "surface-information-default": "Information fill. The label is text-on-information (dark): white would be 2.9:1. Camel: Colors/surface/information/default.",
+    "surface-information-invert": "Tonal information fill. Camel: Colors/surface/information/invert.",
+    "surface-neutral-default": "Neutral fill. The label is text-on-neutral (dark). Camel keeps #fff in dark there, which glares; this system uses grey-600. Camel: Colors/surface/neutral/default.",
+    "surface-neutral-hover": "Neutral hover. Camel: Colors/surface/neutral/hover.",
+    "surface-neutral-invert": "Tonal neutral fill: quiet panels. Camel: Colors/surface/neutral/invert.",
+    "text-state-warning": "Warning text on surface-page and surface-component. Always paired with a word or icon. Camel: Colors/text/state/warning. Camel uses yellow-500 (3.1:1 on white); this system steps to yellow-600.",
+    "text-state-information": "Information text on surface-page and surface-component. Camel: Colors/text/state/information. Camel uses blue-500 (3.9:1 on white); this system steps to blue-600.",
+    "text-on-warning": "Label and icon on surface-warning-default, in every theme (workbench addition from the contrast audit).",
+    "text-on-information": "Label and icon on surface-information-default, in every theme (workbench addition from the contrast audit).",
+    "text-on-neutral": "Label and icon on surface-neutral-default and -hover, in every theme (workbench addition from the contrast audit).",
+    "text-primary-hover": "Brand text link, hover. Camel: Colors/text/primary/hover.",
+    "text-primary-pressed": "Brand text link, pressed. Camel: Colors/text/primary/pressed.",
+    "text-primary-focused": "Brand text link, focused. Camel: Colors/text/primary/focused. Camel uses brown-400 (3.4:1 on white); this system keeps brown-500 in light.",
+    "text-primary-disabled": "Brand text link, disabled. Exempt from WCAG contrast. Camel: Colors/text/primary/disabled.",
+    "text-secondary-hover": "Secondary text link, hover. Camel: Colors/text/secondary/hover.",
+    "text-secondary-pressed": "Secondary text link, pressed. Camel: Colors/text/secondary/pressed.",
+    "text-secondary-focused": "Secondary text link, focused. Camel: Colors/text/secondary/focused.",
+    "text-components-placeholder": "Placeholder text in fields. Camel: Colors/text/components/placeholder. Camel uses grey-600 (3.95:1 on white); this system uses grey-700.",
+    "text-components-hint": "Hint and limit text under fields. Camel: Colors/text/components/hint. Camel uses grey-400 (2.1:1 on white); this system uses grey-700. Also covers Camel text/components/limit.",
+    "static-black": "Text and icons that stay dark in every theme. Camel: Colors/staticBlack.",
+    "icon-primary-default": "Brand icon. Camel: Colors/icon/primary/default.",
+    "icon-primary-hover": "Brand icon, hover. Camel: Colors/icon/primary/hover.",
+    "icon-primary-pressed": "Brand icon, pressed. Camel: Colors/icon/primary/pressed.",
+    "icon-primary-focused": "Brand icon, focused. Camel: Colors/icon/primary/focused.",
+    "icon-primary-disabled": "Brand icon, disabled. Camel: Colors/icon/primary/disabled.",
+    "icon-secondary-default": "Secondary icon. Camel: Colors/icon/secondary/default.",
+    "icon-secondary-hover": "Secondary icon, hover. Camel: Colors/icon/secondary/hover.",
+    "icon-secondary-pressed": "Secondary icon, pressed. Camel: Colors/icon/secondary/pressed.",
+    "icon-secondary-focused": "Secondary icon, focused. Camel: Colors/icon/secondary/focused.",
+    "icon-secondary-disabled": "Secondary icon, disabled. Camel: Colors/icon/secondary/disabled.",
+    "icon-neutral": "Neutral icon. Camel: Colors/icon/neutral. Camel uses grey-500 (2.7:1 on white); this system uses grey-600.",
+    "icon-disabled": "Disabled icon. Camel: Colors/icon/disabled.",
+    "icon-error": "Error icon. Camel: Colors/icon/error.",
+    "icon-success": "Success icon. Camel: Colors/icon/success.",
+    "icon-warning": "Warning icon. Camel: Colors/icon/warning.",
+    "icon-information": "Information icon. Camel: Colors/icon/information.",
+    "border-primary-focused": "Outlined primary control, focused. Camel: Colors/border & dividers/primary/focused.",
+    "border-primary-disabled": "Outlined primary control, disabled. Camel: Colors/border & dividers/primary/disabled.",
+    "border-secondary-default": "Outlined secondary control. Camel: Colors/border & dividers/secondary/default.",
+    "border-secondary-hover": "Outlined secondary, hover. Camel: Colors/border & dividers/secondary/hover.",
+    "border-secondary-pressed": "Outlined secondary, pressed. Camel: Colors/border & dividers/secondary/pressed.",
+    "border-secondary-focused": "Outlined secondary, focused. Camel: Colors/border & dividers/secondary/focused.",
+    "border-secondary-disabled": "Outlined secondary, disabled. Camel: Colors/border & dividers/secondary/disabled.",
+    "border-error-default": "Field and control border in error. Camel: Colors/border & dividers/error/default.",
+    "border-error-hover": "Error border, hover. Camel: Colors/border & dividers/error/hover.",
+    "border-error-pressed": "Error border, pressed. Camel: Colors/border & dividers/error/pressed.",
+    "border-error-focused": "Error border, focused. Camel: Colors/border & dividers/error/focused.",
+    "border-error-disabled": "Error border, disabled. Camel: Colors/border & dividers/error/disabled.",
+    "border-success": "Success border. Camel: Colors/border & dividers/success.",
+    "border-warning": "Warning border. Camel: Colors/border & dividers/warning.",
+    "border-information": "Information border. Camel: Colors/border & dividers/information. Camel uses blue-400 (2.9:1 on white); this system uses blue-500.",
+    "space-0": "No gap.",
+    "space-0.5": "Hairline gaps, icon nudges (Camel 0.5).",
+    "space-1": "Icon-to-label gaps, dot offsets.",
+    "space-1.5": "Tight inline gaps (Camel 1.5).",
+    "space-2": "Tight stacks, tag gaps.",
+    "space-2.5": "Inner gaps: used 300+ times in the Camel file while off its own scale. Camel _spacing/2,5 (new).",
+    "space-3": "Tag horizontal padding, form label gap.",
+    "space-4": "Mobile gutter, card inner gaps.",
+    "space-5": "Camel 5.",
+    "space-6": "Button padding, desktop gutter, card padding.",
+    "space-7": "Camel 7.",
+    "space-8": "Between related blocks.",
+    "space-9": "Camel 9.",
+    "space-10": "Camel 10.",
+    "space-11": "Camel 11; the 44px hit target.",
+    "space-12": "Between sections inside a page.",
+    "space-16": "Large section padding (web addition, not in Camel).",
+    "space-24": "Between major page sections (web addition, not in Camel).",
+    "radius-xs": "Fine marks: progress bar ends, small indicators.",
+    "radius-sm": "Small inner elements.",
+    "radius-md": "Controls: buttons, text fields, menus.",
+    "radius-lg": "Cards and image frames.",
+    "radius-xl": "Large surfaces: banners, dialogs, hero cards.",
+    "radius-pill": "Tags, chips, status badges.",
+    "radius-2xl": "Camel 2xl. Large surfaces.",
+    "radius-3xl": "Camel 3xl.",
+    "radius-4xl": "Camel 4xl: use radius-pill for pills.",
+    "shadow-interaction": "Hover on controls.",
+    "shadow-pressed": "Active / pressed state.",
+    "shadow-large": "Overlays: dialogs, the image lightbox.",
+    "control-min-height": "Minimum height of buttons and fields (min-height, never height).",
+    "hit-target-floor": "Absolute minimum hit area; aim for control-min-height.",
+    "border-width": "Every hairline border.",
+    "focus-ring-width": "Focus outline width.",
+    "focus-ring-offset": "Focus outline offset.",
+    "gutter-desktop": "page-shell side gutter at 768px and up.",
+    "gutter-mobile": "page-shell side gutter below 768px.",
+    "grid-cell": "Background measuring grid cell on desktop.",
+    "grid-cell-mobile": "Background measuring grid cell on mobile.",
+    "content-wide": "page-shell--wide max width, for galleries.",
+    "stroke-0.5": "Hairline stroke on dense icons. Camel _stroke/0,5.",
+    "stroke-1": "Default stroke. Camel _stroke/1.",
+    "stroke-1.5": "Icon stroke. Camel _stroke/1,5.",
+    "stroke-2": "Emphasis stroke, focus outline. Camel _stroke/2.",
+    "duration-fast": "Hover, press and focus feedback on controls: color, shadow and small movements.",
+    "duration-base": "Elements entering or leaving: menus, dialogs, panels. Proposed; no component uses it yet.",
+    "duration-slow": "Decorative one-off sweeps, such as the shine across a button on hover.",
+    "duration-loop": "One cycle of an ambient loop, such as the live status dot pulse.",
+    "easing-standard": "Default curve for transitions.",
+    "easing-loop": "Looping animations, so they start and end smoothly.",
+    "easing-linear": "Reduced-motion fallback: color changes with no movement.",
+    "breakpoint-tablet": "Starts tablet layouts. Page gutter grows from 16px to 24px.",
+    "breakpoint-desktop": "Starts desktop layouts and the 12-column grid.",
+    "breakpoint-wide": "Wide screens. Equals content-wide, the maximum content width.",
+    "columns-mobile": "Grid columns below 768px.",
+    "columns-tablet": "Grid columns from 768px.",
+    "columns-desktop": "Grid columns from 1024px.",
+    "icon-size-sm": "Inline with body text and inside buttons, chips, tags and fields.",
+    "icon-size-md": "Icon buttons, list rows, alerts. Proposed; no component uses it yet.",
+    "icon-size-lg": "Navigation, nav cards and standalone icons. The native size of the set."
+  },
+  "fontFamilies": {
+    "display": "\"Zilla Slab\", Georgia, \"Times New Roman\", serif",
+    "sans": "\"Hanken Grotesk\", system-ui, -apple-system, \"Segoe UI\", sans-serif"
+  },
+  "typeStyles": {
+    "display": {
+      "family": "display",
+      "fontSize": "4rem",
+      "lineHeight": 1.08,
+      "fontWeight": 600,
+      "fluid": {
+        "min": "2.5rem",
+        "preferred": "5.4vw"
+      },
+      "letterSpacing": "-0.01em"
+    },
+    "headline": {
+      "family": "display",
+      "fontSize": "3.25rem",
+      "lineHeight": 1.12,
+      "fontWeight": 600,
+      "fluid": {
+        "min": "2.125rem",
+        "preferred": "5vw"
+      }
+    },
+    "title": {
+      "family": "display",
+      "fontSize": "1.875rem",
+      "lineHeight": 1.2,
+      "fontWeight": 600,
+      "fluid": {
+        "min": "1.375rem",
+        "preferred": "2.4vw"
+      }
+    },
+    "body": {
+      "family": "sans",
+      "fontSize": "1.0625rem",
+      "lineHeight": 1.8,
+      "fontWeight": 400
+    },
+    "body-compact": {
+      "family": "sans",
+      "fontSize": "1rem",
+      "lineHeight": 1.5,
+      "fontWeight": 400
+    },
+    "body-small": {
+      "family": "sans",
+      "fontSize": "0.875rem",
+      "lineHeight": 1.6,
+      "fontWeight": 400
+    },
+    "label": {
+      "family": "sans",
+      "fontSize": "0.875rem",
+      "lineHeight": 1.4,
+      "fontWeight": 600
+    }
+  }
+}

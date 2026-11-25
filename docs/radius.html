@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Radius · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
+<style>
+.shape{width:88px;height:56px;background:var(--surface-primary-default);display:inline-block}
+.tags{display:flex;flex-wrap:wrap;gap:4px}.tags span{font-size:.75rem;padding:1px 6px;border-radius:99px;background:var(--surface-wash)}
+.grp td{background:var(--surface-tint);font-weight:600;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-base-neutral)}
+.nest{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6)}
+.outer{background:var(--surface-wash);border:1px solid var(--border-strong)}
+.inner{background:var(--surface-primary-default);height:72px}
+.spec{display:grid;gap:var(--space-3);justify-items:start}
+@media(max-width:800px){.nest{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<p class="crumb">Foundations</p>
+<h1>Radius</h1>
+<p class="lead">How round corners are. A short list of values, each with a job. Components may only use the radii on this page.</p>
+
+<h2 id="why">Why a scale</h2>
+<div class="why"><b>Why</b><p>Corner radius is part of the personality of the interface. Mixing many values makes a product look unfinished; using one value per kind of element makes it look designed. The scale is small on purpose: the bigger the element, the larger its radius, and tags and chips are fully round.</p></div>
+
+<h2 id="the-scale">The scale</h2>
+<div class="sl" id="scale"></div>
+
+<h2 id="limits">What components can use</h2>
+<p>These are the limits. A component's radius must come from the <b>Component</b> group. The <b>Extended</b> group is for large decorative surfaces only (image frames, hero panels), never for controls.</p>
+<div class="cards">
+<div class="card"><h3 class="mt0">Component radii</h3><p><code>radius-xs</code> <code>radius-sm</code> <code>radius-md</code> <code>radius-lg</code> <code>radius-xl</code> <code>radius-pill</code></p><p class="sm mb0">Allowed on buttons, fields, cards, menus, dialogs, tags.</p></div>
+<div class="card"><h3 class="mt0">Extended radii</h3><p><code>radius-2xl</code> <code>radius-3xl</code> <code>radius-4xl</code></p><p class="sm mb0">Large surfaces only. For a pill, use <code>radius-pill</code> instead of <code>radius-4xl</code>.</p></div></div>
+<p class="note">The split between component and extended radii is my proposal from the token descriptions. Tell me if you want a different limit.</p>
+
+<h2 id="components">Radius by component</h2>
+<p>Read from <code>components.css</code>: which radius each component uses today.</p>
+<div class="scroll"><table id="comp"></table></div>
+<div class="why"><b>Pattern</b><p><b>Controls</b> (buttons, fields, selects) use <code>radius-md</code>. <b>Cards</b> (project cards, nav cards) use <code>radius-lg</code>. <b>Large surfaces</b> (banners, panels, dialogs, hero cards) use <code>radius-xl</code>. <b>Labels</b> (tags, chips, badges) use <code>radius-pill</code>. <b>Fine marks</b> (progress, checkbox corners) use <code>radius-xs</code> and <code>radius-sm</code>.</p></div>
+
+<h2 id="nested">Nested corners</h2>
+<p>When a rounded box sits inside another with padding, the inner radius should be the outer radius <b>minus the padding</b>. Then both curves stay concentric and the gap looks even.</p>
+<div class="nest">
+<div><p class="crumb">Do · inner = outer − padding (16 − 8 = 8px)</p><div class="outer" style="border-radius:var(--radius-xl);padding:var(--space-2)"><div class="inner" style="border-radius:var(--radius-md)"></div></div></div>
+<div><p class="crumb">Don't · same radius on both</p><div class="outer" style="border-radius:var(--radius-xl);padding:var(--space-2)"><div class="inner" style="border-radius:var(--radius-xl)"></div></div></div></div>
+<p class="sm">If the result isn't on the scale, use the nearest smaller token. If the padding is larger than the outer radius, the inner element can use <code>radius-xs</code> or none.</p>
+
+<h2 id="live-examples">Live examples</h2>
+<div class="spec" id="live"></div>
+
+<h2 id="rules">Rules</h2>
+<table>
+<tr><th>Rule</th><th>Reason</th></tr>
+<tr><td>Use <code>var(--radius-md)</code>, never <code>border-radius: 7px</code>.</td><td>One edit in <code>tokens.json</code> updates every component.</td></tr>
+<tr><td>Same kind of element, same radius, everywhere.</td><td>Consistency is what makes the system read as one product.</td></tr>
+<tr><td>Don't round only some corners unless the element is attached to an edge (for example a tab bar).</td><td>Mixed corners look like a mistake.</td></tr>
+<tr><td>Don't use <code>radius-pill</code> on large containers.</td><td>On a tall box it becomes an ellipse. Pills are for single-line elements.</td></tr>
+<tr><td>The focus ring follows the element's radius.</td><td>A square ring on a round button looks broken.</td></tr>
+</table>
+<div class="dd">
+<div class="do"><b>Do</b><p class="mt3"><button class="ws-btn ws-btn--primary"><span class="ws-btn__label">Book a walk</span></button></p><p>Buttons take <code>radius-md</code>.</p></div>
+<div class="dont"><b>Don't</b><p class="mt3"><button class="ws-btn ws-btn--primary" style="border-radius:3px"><span class="ws-btn__label">Book a walk</span></button></p><p>A one-off <code>3px</code> that isn't a token.</p></div></div>
+</main>
+<script type="module">
+import {shell,flat,componentUse} from './docs.js';shell('radius.html');
+const f=await flat();const use=await componentUse();
+const $=id=>document.getElementById(id);
+const rs=Object.entries(f.radius);
+const ext=n=>/2xl|3xl|4xl/.test(n);
+const clean=u=>(u||'').replace(/\s*\(?Camel[^.)]*\)?\.?/g,'').trim();
+$('scale').innerHTML=`<div class="sl-cols"><span>Token</span><span>Value</span><span>Shape</span><span>Used for</span></div>`+rs.map(([n,v],i)=>{const g=i===0?'<div class="sl-h">Component radii</div>':n==='radius-2xl'?'<div class="sl-h">Extended · large surfaces only</div>':'';
+ return g+`<div class="sl-r"><div class="sl-n"><b>${n}</b><code>--${n}</code></div><div class="sl-v">${v}</div><div class="sl-p"><span class="shape" style="border-radius:var(--${n})"></span></div><div class="sl-u">${clean(f.usage[n])||'Large surfaces.'}</div></div>`}).join('');
+$('comp').innerHTML=`<tr><th>Token</th><th>Value</th><th>Used by</th></tr>`+rs.map(([n,v])=>{const c=[...(use.radius[n]||[])];return`<tr><td><code>${n}</code></td><td>${v}</td><td>${c.length?`<div class="tags">${c.sort().map(x=>`<span>${x.replace('ws-','')}</span>`).join('')}</div>`:'<span class="muted">not used by a component yet</span>'}</td></tr>`}).join('');
+$('live').innerHTML=`
+<div class="row"><button class="ws-btn ws-btn--primary"><span class="ws-btn__label">Button · md</span></button><input class="ws-field__input" placeholder="Field · md" aria-label="Example field"><span class="ws-tag">Tag · pill</span><span class="ws-chip">Chip · pill</span><span class="ws-badge ws-badge--live"><span class="ws-dot"></span>Badge · pill</span></div>
+<div class="row" style="align-items:stretch"><div class="ws-panel" style="max-width:260px"><p class="ws-panel__count">Panel · xl</p><div class="ws-progress"><div class="ws-progress__bar" style="width:60%"></div></div></div>
+<div class="ws-dialog" style="max-width:300px"><h3 class="ws-dialog__title" style="font-size:1.25rem">Dialog · xl</h3><p class="ws-dialog__text">Large surfaces use xl.</p></div></div>`;
+</script></body></html>

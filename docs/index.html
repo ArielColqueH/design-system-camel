@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Workbench docs</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<body><main>
+<p class="crumb">Start</p><h1>Workbench design system</h1>
+<p class="lead">One set of tokens in two themes, light and dark. The palette is built on coffee brown and olive green. We document it piece by piece: every page says what the token is, why it exists, how to use it, and what not to do.</p>
+<h2>How each page is built</h2>
+<div class="cards">
+<div class="card"><h3>1. What</h3><p>The tokens, shown live with names, values and CSS classes.</p></div>
+<div class="card"><h3>2. Why</h3><p>The decision behind the values, so changes are made on purpose.</p></div>
+<div class="card"><h3>3. How</h3><p>Code to copy, plus Do and Don't examples.</p></div></div>
+<h2>Status</h2>
+<table><tr><th>Foundation</th><th>Status</th></tr>
+<tr><td><a href="typography.html">Typography</a></td><td>Documented</td></tr>
+<tr><td><a href="color.html">Color</a></td><td>Documented</td></tr>
+<tr><td><a href="spacing.html">Spacing</a></td><td>Documented</td></tr>
+<tr><td><a href="radius.html">Radius</a></td><td>Documented</td></tr>
+<tr><td><a href="shadow.html">Shadow</a></td><td>Documented</td></tr>
+<tr><td><a href="sizing.html">Sizing</a></td><td>Documented</td></tr>
+<tr><td><a href="motion.html">Motion</a></td><td>Documented</td></tr>
+<tr><td><a href="breakpoints.html">Breakpoints</a></td><td>Documented</td></tr>
+<tr><td><a href="iconography.html">Iconography</a></td><td>Documented</td></tr>
+<tr><td><a href="button.html">Button</a> (component)</td><td>Documented</td></tr></table>
+<h2>Foundations review: what is still missing</h2>
+<p>Motion, Breakpoints and Iconography are now documented and have tokens. What is left:</p>
+<table><tr><th>Foundation</th><th>Evidence in the code</th><th>Priority</th></tr>
+<tr><td><b>Opacity</b></td><td>Values like <code>0.6</code> and <code>0.7</code> are typed in components for disabled and secondary states.</td><td>Medium</td></tr>
+<tr><td><b>Layering (z-index)</b></td><td>A sticky nav and overlays (dialog, lightbox) exist, but there is no stacking order token.</td><td>Medium</td></tr>
+<tr><td><b>Principles and writing</b></td><td>Not code, but a short page on how the system thinks (flat at rest, tonal depth, accessibility first) and how to write labels (sentence case) helps new designers.</td><td>Low</td></tr>
+</table>
+<p>After these, the natural next step is the first component pages (Button, Form fields).</p>
+</main>
+<script type="module">import {shell} from './docs.js';shell('index.html')</script></body></html>

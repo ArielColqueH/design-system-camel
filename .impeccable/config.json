@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "preview.html"
+        ],
+        "createdAt": "2026-11-25T01:02:43.458Z",
+        "reason": "assistant: false positive; .demo has padding: var(--space-4) (16px) which the detector cannot resolve through the CSS variable"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "docs/shadow.html"
+        ],
+        "createdAt": "2026-11-25T01:02:52.891Z",
+        "reason": "assistant: intentional 'Don't' example documenting a bad colored glow shadow in the Shadow page; no user confirmation"
+      },
+      {
+        "rule": "hard-offset-shadow",
+        "value": "*",
+        "files": [
+          "docs/shadow.html"
+        ],
+        "createdAt": "2026-11-25T01:02:52.911Z",
+        "reason": "assistant: intentional 'Don't' example documenting a hard-offset shadow in the Shadow page; no user confirmation"
+      }
+    ]
+  }
+}

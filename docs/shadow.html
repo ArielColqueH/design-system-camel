@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Shadow · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
+<style>
+.tags{display:flex;flex-wrap:wrap;gap:4px}.tags span{font-size:.75rem;padding:1px 6px;border-radius:99px;background:var(--surface-wash)}
+.pv{width:120px;height:72px;border-radius:var(--radius-lg);background:var(--surface-component);border:1px solid var(--border-light)}
+.stage{padding:var(--space-8);border-radius:var(--radius-lg);background:var(--surface-tint);display:flex;gap:var(--space-6);flex-wrap:wrap;align-items:center}
+.lv{display:grid;gap:var(--space-2);justify-items:center;font-size:.875rem;text-align:center}
+.hov{width:200px;padding:var(--space-6);border-radius:var(--radius-lg);background:var(--surface-component);border:1px solid var(--border-light);cursor:pointer;transition:box-shadow 150ms ease,transform 150ms ease}
+.hov:hover{box-shadow:var(--shadow-interaction);transform:translateY(-2px)}
+.hov:active{box-shadow:var(--shadow-pressed);transform:scale(.98)}
+.anat{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-3);margin:var(--space-3) 0}
+.anat div{border:1px solid var(--border-light);border-radius:var(--radius-md);padding:var(--space-3);font-size:.85rem}
+.anat b{display:block;font-size:1.2rem}.anat small{color:var(--text-base-neutral)}
+@media(max-width:800px){.anat{grid-template-columns:1fr 1fr}}
+</style></head>
+<body><main>
+<p class="crumb">Foundations</p>
+<h1>Shadow</h1>
+<p class="lead">Surfaces stay flat at rest. A shadow appears only when something responds to the user, or floats above the page.</p>
+
+<h2 id="why">Why so few shadows</h2>
+<div class="why"><b>Why</b><p>Shadows are loud. If every card has one, nothing stands out. We use <b>tonal depth</b> (the warm <code>surface-tint</code> and <code>surface-wash</code> layers) to separate areas, and keep shadows for feedback: hovering, pressing, and overlays that sit above everything. That makes motion and interaction easy to read, and keeps the page calm.</p></div>
+
+<h2 id="the-scale">The scale</h2>
+<div class="sl" id="scale"></div>
+<h3>Anatomy of a shadow value</h3>
+<p>Every shadow is written <code>x y blur spread color</code>. Ours never move sideways, are always black with a low opacity, and grow in blur as they rise:</p>
+<div class="anat" id="anat"></div>
+
+<h2 id="behaviour">Try it</h2>
+<p>Hover the card, then press it. Rest has no shadow, hover raises it, pressed pushes it back down.</p>
+<div class="stage"><div class="hov" tabindex="0"><b>Project card</b><p style="margin:4px 0 0;font-size:.85rem;color:var(--text-base-neutral)">Hover and press me</p></div>
+<button class="ws-btn ws-btn--primary"><span class="ws-btn__label">Hover me</span></button>
+<div class="lv"><div class="pv"></div>Rest · none</div></div>
+
+<h2 id="components">Where components use it</h2>
+<div class="scroll"><table id="comp"></table></div>
+
+<h2 id="dark">Light and dark</h2>
+<div class="why"><b>Note</b><p>Shadow values are the same in both themes (black at low opacity). On dark surfaces a black shadow is hard to see, so in dark mode depth mostly comes from the lighter <code>surface-component</code> against the darker <code>surface-page</code>, plus the hairline <code>border-light</code>. Don't rely on a shadow alone to separate things.</p></div>
+<div class="pair">
+<div data-theme="light" style="background:var(--surface-page);padding:var(--space-8);border-radius:var(--radius-lg);border:1px solid var(--border-light)"><div class="pv" style="box-shadow:var(--shadow-large);margin:auto"></div><p class="cap center">light · shadow-large</p></div>
+<div data-theme="dark" style="background:var(--surface-page);padding:var(--space-8);border-radius:var(--radius-lg);border:1px solid var(--border-light)"><div class="pv" style="box-shadow:var(--shadow-large);margin:auto"></div><p class="cap center">dark · shadow-large</p></div></div>
+
+<h2 id="rules">Rules</h2>
+<table>
+<tr><th>Rule</th><th>Reason</th></tr>
+<tr><td>No shadow at rest on cards, panels or fields.</td><td>The system is flat at rest; shadow means "this responds".</td></tr>
+<tr><td><code>shadow-interaction</code> only on hover, <code>shadow-pressed</code> only while pressed.</td><td>The size of the shadow tells you the state.</td></tr>
+<tr><td><code>shadow-large</code> only for overlays: dialogs, menus above content, lightboxes.</td><td>Only things that cover the page should look lifted off it.</td></tr>
+<tr><td>Use the token, never a custom <code>box-shadow</code>. Don't tint shadows with color.</td><td>One consistent light source and softness everywhere.</td></tr>
+<tr><td>Animate in about 150ms. Respect <code>prefers-reduced-motion</code>.</td><td>Feels responsive, and doesn't bother people sensitive to motion.</td></tr>
+<tr><td>Shadow is never the only cue. Focus uses the focus ring, selection uses color and a mark.</td><td>Soft shadows are invisible to many users.</td></tr>
+</table>
+<pre class="card mono">.card { border: 1px solid var(--border-light); }          /* flat at rest */
+.card:hover  { box-shadow: var(--shadow-interaction); }
+.card:active { box-shadow: var(--shadow-pressed); }
+.dialog      { box-shadow: var(--shadow-large); }</pre>
+<div class="dd">
+<div class="do"><b>Do</b><div class="pv" style="margin-top:var(--space-3);box-shadow:var(--shadow-large)"></div><p>One large shadow on the dialog that covers the page.</p></div>
+<div class="dont"><b>Don't</b><div class="pv" style="margin-top:var(--space-3);box-shadow:8px 8px 0 #000, 0 0 30px 10px rgba(167,94,42,.6)"></div><p>Hard offsets, glows or colored shadows.</p></div></div>
+</main>
+<script type="module">
+import {shell,flat,componentUse} from './docs.js';shell('shadow.html');
+const f=await flat();const use=await componentUse();
+const $=id=>document.getElementById(id);
+const sh=Object.entries(f.shadow);
+const lvl={ 'shadow-interaction':'Hover on a control or card','shadow-pressed':'While pressed','shadow-large':'Overlays above the page'};
+$('scale').innerHTML=`<div class="sl-cols"><span>Token</span><span>Level</span><span>Preview</span><span>Used for</span></div><div class="sl-h">Flat at rest</div><div class="sl-r"><div class="sl-n"><b>none</b><code>box-shadow: none</code></div><div class="sl-v">0<small>rest</small></div><div class="sl-p"><div class="pv"></div></div><div class="sl-u">Default for every surface. Depth comes from tonal layers and borders, not shadow.</div></div><div class="sl-h">Responds to the user</div>`+
+sh.map(([n,v],i)=>`<div class="sl-r"><div class="sl-n"><b>${n}</b><code>--${n}</code></div><div class="sl-v">${['1','pressed','2'][i]==='pressed'?'↓ pressed':i===0?'↑ raised':'↑↑ floating'}<small>${v.match(/\d+px/g)[0]} offset</small></div><div class="sl-p"><div class="pv" style="box-shadow:var(--${n})"></div></div><div class="sl-u">${(f.usage[n]||'').replace(/\.$/,'')}. <span class="muted">${lvl[n]||''}</span></div></div>`).join('');
+const parts=v=>{const m=v.match(/(-?\d+)px (-?\d+)px (\d+)px (\d+)px (rgba\([^)]*\))/);return m?{x:m[1],y:m[2],b:m[3],s:m[4],c:m[5]}:null};
+$('anat').innerHTML=sh.map(([n,v])=>{const p=parts(v);return p?`<div><code>${n.replace('shadow-','')}</code><b>${p.y}px / ${p.b}px</b><small>y offset / blur · spread ${p.s} · ${p.c.match(/[\d.]+\)$/)[0].replace(')','')} opacity</small></div>`:''}).join('')+`<div><code>x offset</code><b>0 always</b><small>Light comes from above</small></div>`;
+const c=n=>[...(use.any[n]||[])].sort();
+$('comp').innerHTML=`<tr><th>Token</th><th>Used by</th></tr>`+sh.map(([n])=>`<tr><td><code>${n}</code></td><td>${c(n).length?`<div class="tags">${c(n).map(x=>`<span>${x.replace('ws-','')}</span>`).join('')}</div>`:'<span class="muted">not used by a component yet</span>'}</td></tr>`).join('');
+</script></body></html>

@@ -1,0 +1,12 @@
+# macOS / Node
+.DS_Store
+node_modules/
+
+# Machine-local and third-party tooling (installed per machine by `npx impeccable install`)
+.claude/settings.local.json
+.claude/skills/
+.claude/agents/
+.agents/
+.pi/
+.codex/
+.impeccable/hook.cache.json

@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Typography · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<body><main>
+<p class="crumb">Foundations</p>
+<h1>Typography</h1>
+<p class="lead">A slab serif for headings paired with a humanist sans for reading, matching the coffee-and-olive palette. Defined once in <code>tokens.json</code> and used through <code>.type-*</code> classes.</p>
+
+<h2 id="families">Font families</h2>
+<div class="why"><b>Why</b><p>Fonts carry brand personality, so the pair is chosen once: a <em>display</em> face for headings and a <em>sans</em> face for reading and UI. Components never name a font. They use <code>--font-display</code> and <code>--font-sans</code>, and the theme decides what those mean.</p></div>
+<div class="cards" id="fam"></div>
+
+<h2 id="portfolio">Type scale</h2>
+<p>Seven styles. Sizes are in <code>rem</code> so they follow the visitor's browser font setting. Line height is unitless so it scales with the size.</p>
+<div class="why"><b>Why</b><p>Only three heading sizes (Display, Headline, Title) keep pages calm. Large type gets tight leading (1.08 to 1.2). Reading text gets loose leading (1.5 to 1.8) because long lines need room to breathe.</p></div>
+<div class="ramp" id="ramp1"></div>
+<div class="scroll"><table id="t1"></table></div>
+
+<h2 id="responsive">Responsive behavior</h2>
+<p>The same styles serve desktop web, responsive web and mobile. There are no separate "mobile styles" and no breakpoints for type. The three large styles are <b>fluid</b>: they shrink smoothly between a mobile minimum and a desktop maximum. Body and smaller text stay the same size everywhere.</p>
+<div class="why"><b>Why</b><p>Big headings are the only thing that breaks on a narrow screen: a 64px display line wraps to one word per line on a phone. Reading text is already comfortable at 14 to 17px, so shrinking it would only hurt legibility. One fluid rule per heading replaces a pile of media queries and has no jumps at breakpoints.</p></div>
+
+<h3>How a fluid size is written</h3>
+<pre class="card mono">font-size: clamp(2.5rem, 5.4vw, 4rem);
+            /* min     fluid   max */</pre>
+<p>The browser takes the middle value (a share of the screen width) but never goes below the minimum or above the maximum. The minimum and maximum are in <code>rem</code>, so they still respect the user's browser font-size setting. Never use <code>vw</code> alone: users could not zoom the text.</p>
+
+<h3>Mobile vs web</h3>
+<div class="scroll"><table id="tr"></table></div>
+
+<h3>Try it: drag the screen width</h3>
+<div class="card">
+<label>Screen width: <b id="wv">390</b>px <span id="wn" class="muted"></span>
+<input id="w" type="range" min="320" max="1440" value="390" step="1" style="width:100%"></label>
+<div id="live" style="overflow:hidden;margin-top:var(--space-4)"></div>
+</div>
+
+<h3>Side by side</h3>
+<div class="cards sbs">
+<div><p class="crumb">Mobile · 375px</p><div class="card" id="fm" style="overflow:hidden"></div></div>
+<div><p class="crumb">Desktop · 1280px</p><div class="card" id="fd" style="overflow:hidden"></div></div></div>
+
+<h3>Rules for mobile</h3>
+<table>
+<tr><th>Rule</th><th>Reason</th></tr>
+<tr><td>Body is never smaller than <b>16px</b>; the 14px <code>body-small</code> is for captions only.</td><td>Readable at arm's length. On iOS, form text under 16px makes the browser zoom in when a field is focused.</td></tr>
+<tr><td>Keep display to 2 or 3 lines on a phone. Shorten the copy before shrinking the type.</td><td>At 40px a phone fits about 9 characters per line.</td></tr>
+<tr><td>Reading lines of roughly 35 to 45 characters on mobile, 65 to 75 on desktop.</td><td>Narrow screens do this naturally. Only cap the width with <code>max-width: 65ch</code> on desktop.</td></tr>
+<tr><td>Tap targets are at least 44px tall, whatever the text size (token <code>hit-target-floor</code>).</td><td>Small text in a link still needs a big touch area. Pad it, don't enlarge it.</td></tr>
+<tr><td>Size in <code>rem</code>, never <code>px</code>, on the web.</td><td>Users who raise their default font size get larger text.</td></tr>
+<tr><td>Test at 320px wide and at 200% zoom.</td><td>The two cases most likely to break wrapping.</td></tr>
+</table>
+
+<h3>Responsive web example</h3>
+<pre class="card mono">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;link rel="stylesheet" href="dist/tokens.css"&gt;
+&lt;link rel="stylesheet" href="dist/typography.css"&gt;
+
+&lt;h1 class="type-display"&gt;Systems built with care&lt;/h1&gt;   &lt;!-- 40px phone, 64px desktop --&gt;
+&lt;p class="type-body" style="max-width:65ch"&gt;...&lt;/p&gt;      &lt;!-- 17px everywhere --&gt;</pre>
+
+<h3>Native mobile apps</h3>
+<p>If this system is later used in iOS or Android, take the <b>mobile value</b> as the base size and map it like this. This is guidance, not generated yet.</p>
+<table>
+<tr><th>Platform</th><th>Unit</th><th>Scaling with user settings</th></tr>
+<tr><td>iOS</td><td>1rem = 16pt</td><td>Use Dynamic Type so text follows the user's size setting.</td></tr>
+<tr><td>Android</td><td>1rem = 16sp</td><td><code>sp</code> units follow the system font scale automatically.</td></tr>
+<tr><td>React Native / Flutter</td><td>1rem = 16 logical px</td><td>Leave font scaling on; don't lock text to a fixed size.</td></tr>
+</table>
+<div class="dd">
+<div class="do"><b>Do</b><p class="type-title">Shorten the copy</p><p>Cut words so the heading fits in 2 lines at 375px.</p></div>
+<div class="dont"><b>Don't</b><p style="font:600 20px/1.2 var(--font-display)">Shrink everything with vw</p><p><code>font-size: 5vw</code> can't be zoomed and gets unreadably small on phones.</p></div></div>
+
+<h2 id="naming">Naming</h2>
+<table>
+<tr><th>Pattern</th><th>Example</th><th>Meaning</th></tr>
+<tr><td><code>type-&lt;role&gt;</code></td><td><code>type-title</code></td><td>Family, size and weight are part of the style.</td></tr>
+</table>
+
+<h2 id="usage">Using it</h2>
+<h3>CSS</h3>
+<pre class="card mono">&lt;link rel="stylesheet" href="dist/typography.css"&gt;
+&lt;h1 class="type-display"&gt;Hello&lt;/h1&gt;
+&lt;p class="type-body"&gt;Walk at 3pm&lt;/p&gt;</pre>
+<h3>Rules</h3>
+<table>
+<tr><th>Rule</th><th>Reason</th></tr>
+<tr><td>Pick a style, never set size or weight by hand.</td><td>One edit in <code>tokens.json</code> then updates every screen.</td></tr>
+<tr><td>Choose by role (title, body), not by how big it looks.</td><td>Roles keep hierarchy meaningful when sizes change.</td></tr>
+<tr><td>Keep one H1 per page and don't skip levels.</td><td>Headings are also the outline for screen readers.</td></tr>
+<tr><td>Keep reading lines to about 45 to 75 characters (<code>max-width: 65ch</code>).</td><td>Longer lines are tiring to read.</td></tr>
+<tr><td>Don't go below 14px (<code>body-small</code>) for text people need to read.</td><td>Smaller text is hard to read on phones.</td></tr>
+</table>
+<div class="dd">
+<div class="do"><b>Do</b><p class="type-title">Use a style class</p><p>Apply <code>type-title</code> for section titles.</p></div>
+<div class="dont"><b>Don't</b><p style="font:600 30px/1.2 Georgia">Hard-code the values</p><p>Writing <code>font: 600 30px Georgia</code> drifts away from the system.</p></div></div>
+</main>
+<script type="module">
+import {shell,flat} from './docs.js';shell('typography.html');
+const f=await flat();
+const px=s=>String(s).endsWith('rem')?parseFloat(s)*16:parseFloat(s);
+const lh=(s)=>typeof s.lineHeight==='number'?Math.round(px(s.fontSize)*s.lineHeight*10)/10:px(s.lineHeight);
+const lhLabel=s=>typeof s.lineHeight==='number'?`${s.lineHeight} (${lh(s)}px)`:s.lineHeight;
+const W={400:'Regular',600:'Semibold',700:'Bold'};
+const famVar={display:'--font-display',sans:'--font-sans'};
+const famName=k=>f.fontFamilies[k].split(',')[0].replace(/"/g,'');
+const use={display:'Headings. Hero and big statements.',sans:'Reading text and UI labels.'};
+document.getElementById('fam').innerHTML=Object.keys(f.fontFamilies).map(k=>`<div class="card"><p class="big" style="font-family:var(${famVar[k]})">Aa</p><b>${famName(k)}</b><p style="margin:4px 0">${use[k]}</p><code>${famVar[k]}</code> </div>`).join('');
+
+// Portfolio
+const p=Object.entries(f.typeStyles);
+const ramp=(id,arr)=>document.getElementById(id).innerHTML=arr.map(([k,s])=>`<div><span>${k}</span><span>${px(s.fontSize)}px</span><i style="width:${px(s.fontSize)/64*100}%"></i></div>`).join('');
+ramp('ramp1',p);
+const sample=k=>/^(display|headline)$/.test(k)?'Walk the dog':'The quick brown fox jumps over the lazy dog';
+document.getElementById('t1').innerHTML=`<tr><th>Style</th><th>Class</th><th>Font</th><th>Size</th><th>Line height</th><th>Weight</th><th>Tracking</th></tr>`+
+p.map(([k,s])=>`<tr><td colspan="7" style="padding-bottom:0;border:0"><div class="type-${k}">${sample(k)}</div></td></tr><tr><td><b>${k}</b></td><td><code>.type-${k}</code></td><td>${famName(s.family)}</td><td>${s.fontSize}<br>${px(s.fontSize)}px</td><td>${lhLabel(s)}</td><td>${s.fontWeight} ${W[s.fontWeight]||''}</td><td>${s.letterSpacing||'0'}</td></tr>`).join('');
+
+
+// Responsive
+const clampPx=(s,w)=>{if(!s.fluid)return px(s.fontSize);const pref=parseFloat(s.fluid.preferred)/100*w;return Math.min(px(s.fontSize),Math.max(px(s.fluid.min),pref))};
+const r1=n=>Math.round(n*10)/10;
+const fl=p.filter(([k,s])=>s.fluid);
+document.getElementById('tr').innerHTML=`<tr><th>Style</th><th>Mobile (≤ 375px)</th><th>Tablet (768px)</th><th>Web (1280px)</th><th>Rule</th><th>Reaches max at</th></tr>`+
+p.map(([k,s])=>`<tr><td><b>${k}</b></td><td>${r1(clampPx(s,375))}px</td><td>${r1(clampPx(s,768))}px</td><td>${r1(clampPx(s,1280))}px</td><td>${s.fluid?`<code>clamp(${s.fluid.min}, ${s.fluid.preferred}, ${s.fontSize})</code>`:'Fixed'}</td><td>${s.fluid?Math.round(px(s.fontSize)/(parseFloat(s.fluid.preferred)/100))+'px':'—'}</td></tr>`).join('');
+const spec=(w)=>p.map(([k,s])=>{const z=r1(clampPx(s,w));return `<div style="margin-bottom:var(--space-4)"><code>${k} · ${z}px</code><div class="type-${k}" style="font-size:${z}px">${sample(k)}</div></div>`}).join('');
+const wi=document.getElementById('w');
+const draw=()=>{const w=+wi.value;document.getElementById('wv').textContent=w;document.getElementById('wn').textContent=w<600?'· mobile':w<1024?'· tablet':'· desktop';
+ document.getElementById('live').innerHTML=`<div style="width:${Math.min(w,880)}px;max-width:100%;border:1px dashed var(--border-light);padding:var(--space-4)">${spec(w)}</div>`};
+wi.oninput=draw;draw();
+document.getElementById('fm').innerHTML=spec(375);document.getElementById('fd').innerHTML=spec(1280);
+</script></body></html>

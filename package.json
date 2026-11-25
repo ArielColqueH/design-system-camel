@@ -1,0 +1,9 @@
+{
+  "name": "workbench-design-system",
+  "version": "2.0.0",
+  "description": "Design tokens and components for the portfolio landing page.",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "files": ["tokens.json", "build.mjs", "dist"]
+}

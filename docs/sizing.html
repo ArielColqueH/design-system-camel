@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sizing · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
+<style>
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.tags span{font-size:.75rem;padding:1px 6px;border-radius:99px;background:var(--surface-wash)}
+.box{display:grid;place-items:center;font-size:.75rem;border:1px dashed var(--border-strong);background:var(--surface-tint)}
+.pg{width:150px;height:84px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface-component);position:relative;display:flex;align-items:stretch}
+.pg i{display:block;background:var(--surface-wash);flex:none}.pg b{flex:1;margin:8px 0;background:var(--surface-primary-default);opacity:.35}
+.grid{background-image:linear-gradient(var(--border-strong) 1px,transparent 1px),linear-gradient(90deg,var(--border-strong) 1px,transparent 1px);border:1px solid var(--border-strong)}
+.ln{width:120px;background:var(--text-base-default)}
+.sl-n .tags{margin-top:6px}
+</style></head>
+<body><main>
+<p class="crumb">Foundations</p>
+<h1>Sizing</h1>
+<p class="lead">Fixed dimensions that are not spacing: how tall a control is, how thick a line is, how wide the content gets.</p>
+
+<h2 id="why">Why these are tokens</h2>
+<div class="why"><b>Why</b><p>Spacing says how far apart things are. Sizing says how big a few critical things are, and each one protects something: a touch target someone can actually hit, a focus ring someone can actually see, a line thickness that stays crisp. Having them as tokens means accessibility minimums can't be quietly shrunk in one component.</p></div>
+
+<h2 id="the-scale">All size tokens</h2>
+<div class="sl" id="scale"></div>
+
+<h2 id="touch">Touch targets</h2>
+<p>Two numbers matter. <b>44px</b> (<code>control-min-height</code>) is the target for every button, field and select. <b>24px</b> (<code>hit-target-floor</code>) is the absolute minimum for tiny controls like a checkbox box, and only when 44px is truly impossible.</p>
+<div class="dd">
+<div class="do"><b>Do</b><p class="mt3"><button class="ws-btn ws-btn--primary"><span class="ws-btn__label">44px tall</span></button></p><p>Use <code>min-height</code>, so a larger font or two lines can still grow the control.</p></div>
+<div class="dont"><b>Don't</b><p class="mt3"><button class="ws-btn ws-btn--primary" style="min-height:0;height:26px"><span class="ws-btn__label">26px</span></button></p><p>A fixed small <code>height</code> is hard to tap and won't grow with text size.</p></div></div>
+
+<h2 id="focus">Borders and focus</h2>
+<p>Every hairline is <code>border-width</code> (1px). Keyboard focus is a <code>focus-ring-width</code> (2px) outline set off by <code>focus-ring-offset</code> (2px) in the <code>focus-primary</code> color, so the ring never touches the element and stays visible on any surface. Press <kbd>Tab</kbd> to try it.</p>
+<div class="row"><button class="ws-btn ws-btn--primary"><span class="ws-btn__label">Button</span></button><input class="ws-field__input" placeholder="Field" aria-label="Example field"><a class="ws-focusable olive" href="#focus">Link</a></div>
+<pre class="card mono">:focus-visible { outline: var(--focus-ring-width) solid var(--focus-primary);
+                 outline-offset: var(--focus-ring-offset); }</pre>
+
+<h2 id="layout">Page layout</h2>
+<table>
+<tr><th>Token</th><th>Mobile</th><th>Web</th><th>Meaning</th></tr>
+<tr><td>Side gutter</td><td><code>gutter-mobile</code> <span id="gm"></span></td><td><code>gutter-desktop</code> <span id="gd"></span></td><td>Space between the screen edge and the content. Switches at 768px.</td></tr>
+<tr><td>Measuring grid cell</td><td><code>grid-cell-mobile</code> <span id="cm"></span></td><td><code>grid-cell</code> <span id="cw"></span></td><td>The decorative background grid.</td></tr>
+<tr><td>Content width</td><td>full width minus gutters</td><td>up to <code>content-wide</code> <span id="cww"></span></td><td>Maximum width of wide layouts such as galleries.</td></tr>
+</table>
+<div class="row" style="align-items:flex-end"><div><p class="crumb">Mobile · 16px gutter</p><div class="pg" style="width:110px"><i style="width:16px"></i><b></b><i style="width:16px"></i></div></div>
+<div><p class="crumb">Web · 24px gutter</p><div class="pg" style="width:230px"><i style="width:24px"></i><b></b><i style="width:24px"></i></div></div></div>
+<p class="note">Diagram drawn at real gutter sizes.</p>
+
+<h2 id="stroke">Stroke widths</h2>
+<p>Line thickness for icons and illustrations. <code>stroke-1.5</code> is the usual icon weight, <code>stroke-2</code> is for emphasis, and <code>stroke-0.5</code> only for very dense icons.</p>
+<div class="row" id="strokes"></div>
+
+<h2 id="rules">Rules</h2>
+<table>
+<tr><th>Rule</th><th>Reason</th></tr>
+<tr><td>Controls use <code>min-height: var(--control-min-height)</code>, never <code>height</code>.</td><td>They grow with text zoom and wrapping.</td></tr>
+<tr><td>Never go under 24px for anything clickable. Aim for 44px.</td><td>Touch accuracy.</td></tr>
+<tr><td>Don't remove or thin the focus ring.</td><td>Keyboard users depend on it.</td></tr>
+<tr><td>Use <code>border-width</code> for every border. Heavier borders (<code>stroke-2</code>) only for errors and emphasis.</td><td>Keeps edges quiet and consistent.</td></tr>
+<tr><td>Keep long text out of full-width layouts. Cap reading width with <code>max-width: 65ch</code>.</td><td>Wide lines are hard to read.</td></tr>
+</table>
+</main>
+<script type="module">
+import {shell,flat,componentUse} from './docs.js';shell('sizing.html');
+const f=await flat();const use=await componentUse();
+const $=id=>document.getElementById(id);
+const clean=u=>(u||'').replace(/\s*Camel[^.]*\.?/g,'').trim();
+const px=v=>parseFloat(v);
+const groups=[['Touch targets',['control-min-height','hit-target-floor']],['Borders and focus',['border-width','focus-ring-width','focus-ring-offset']],['Page layout',['gutter-mobile','gutter-desktop','content-wide','grid-cell','grid-cell-mobile']],['Stroke widths',['stroke-0.5','stroke-1','stroke-1.5','stroke-2']]];
+const pv=(n,v)=>{const x=px(v);
+ if(n==='control-min-height')return`<div class="box" style="width:96px;height:${x}px;border-radius:var(--radius-md)">44px</div>`;
+ if(n==='hit-target-floor')return`<div class="box" style="width:${x}px;height:${x}px"></div>`;
+ if(n==='border-width')return`<div style="width:120px;border-top:${v} solid var(--text-base-default)"></div>`;
+ if(n.startsWith('focus-ring'))return`<div class="box" style="width:64px;height:32px;border-radius:var(--radius-md);outline:var(--focus-ring-width) solid var(--focus-primary);outline-offset:var(--focus-ring-offset);margin:6px">btn</div>`;
+ if(n.startsWith('gutter'))return`<div class="pg" style="width:${n.endsWith('mobile')?110:150}px"><i style="width:${x}px"></i><b></b><i style="width:${x}px"></i></div>`;
+ if(n==='content-wide')return`<div style="width:100%;max-width:200px;height:12px;background:var(--surface-primary-default);border-radius:6px;opacity:.5"></div>`;
+ if(n.startsWith('grid-cell'))return`<div class="grid" style="width:126px;height:84px;background-size:${x}px ${x}px"></div>`;
+ if(n.startsWith('stroke'))return`<div class="ln" style="height:${v}"></div>`;
+ return'';};
+const comp=n=>{const c=[...(use.any[n.replace('.','-')]||[])].sort();return c.length?`<div class="tags">${c.map(x=>`<span>${x.replace('ws-','')}</span>`).join('')}</div>`:''};
+$('scale').innerHTML=`<div class="sl-cols"><span>Token</span><span>Value</span><span>Preview</span><span>Used for</span></div>`+groups.map(([g,l])=>`<div class="sl-h">${g}</div>`+l.map(n=>`<div class="sl-r"><div class="sl-n"><b>${n}</b><code>--${n.replace('.','-')}</code></div><div class="sl-v">${f.size[n]}<small>${n.startsWith('stroke')?'line':(px(f.size[n])/16)+'rem'}</small></div><div class="sl-p">${pv(n,f.size[n])}</div><div class="sl-u">${clean(f.usage[n])}${comp(n)}</div></div>`).join('')).join('');
+$('gm').textContent=f.size['gutter-mobile'];$('gd').textContent=f.size['gutter-desktop'];$('cm').textContent=f.size['grid-cell-mobile'];$('cw').textContent=f.size['grid-cell'];$('cww').textContent=f.size['content-wide'];
+$('strokes').innerHTML=['stroke-0.5','stroke-1','stroke-1.5','stroke-2'].map(n=>`<div class="card" style="text-align:center;margin:0"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${px(f.size[n])}" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><br><code>${n}</code><br><small>${f.size[n]}</small></div>`).join('');
+</script></body></html>
