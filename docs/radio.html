@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Radio · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js';
+renderComponent((f,K)=>({
+ current:'radio.html',level:'Atom',name:'Radio',
+ lead:'Picks exactly one option from a short list. Every option stays visible.',
+ builtFrom:'A native radio input, a drawn circle and a label',usedIn:'Forms, settings, option groups',css:['.ws-radio'],
+ hero:'<fieldset class="ws-fieldset"><legend class="ws-field__label">Walk length</legend>'+K.radio({checked:true,name:'rh',label:'30 minutes'})+K.radio({name:'rh',label:'45 minutes'})+K.radio({name:'rh',label:'60 minutes'})+'</fieldset>',
+ when:{use:['Choose one option from two to four','Compare options at a glance','Make a required choice (one is always selected)'],dont:['Pick several options. Use checkboxes.','Choose from five or more options. Use a select.','Run an action. Use a Button.']},
+ why:'A round dot says "only one". Showing every option at once means people can compare without opening anything, which is why radios beat a select for short lists.',
+ anatomy:{html:K.radio({checked:true,name:'ra',label:'30 minutes'}),callouts:[['Row','The whole row is clickable and at least 44px tall.'],['Circle','24px, 2px border. Selected: brand fill with a white dot.'],['Label','16px, to the right. Clicking it selects the option.']]},
+ states:[{cols:['Radio'],rows:[['Default',[K.radio({name:'s1'})]],['Hover',[K.radio({name:'s2',cls:'sim-hover'})]],['Focus',[K.radio({name:'s3',cls:'sim-focus'})]],['Selected',[K.radio({name:'s4',checked:true})]],['Disabled',[K.radio({name:'s5',dis:true})]],['Disabled selected',[K.radio({name:'s6',dis:true,checked:true})]]]}],
+ specs:[['Row height','control-min-height',f.size['control-min-height'],'The clickable row.'],['Circle','hit-target-floor',f.size['hit-target-floor']+' diameter','2px border (stroke-2), radius-pill.'],['Dot','0.625rem','10px','White, centered.'],['Gap','space-3',f.spacing['space-3'],'Between circle and label.'],['Label','1rem','16px','Regular weight, sentence case.'],['Focus ring','focus-ring-width',f.size['focus-ring-width']+' + '+f.size['focus-ring-offset']+' offset','Around the circle.'],['Motion','duration-fast',f.motion['duration-fast'],'Fill and border.']],
+ tokens:[['Circle','Border','border-strong'],['Circle','Hover border','border-primary-hover'],['Circle','Fill','surface-component'],['Circle','Selected fill and border','surface-primary-default'],['Dot','Selected','static-white'],['Circle','Disabled fill','surface-disabled'],['Label','Text','text-base-default'],['Label','Disabled','text-base-on-disabled'],['Focus ring','Focus','focus-primary']],
+ contrast:[['border-strong','surface-component',1,'Circle outline'],['static-white','surface-primary-default',1,'Dot on selected fill'],['text-base-default','surface-page',0,'Label']],
+ behavior:[['Group layout','Stack vertically. Two or three short options may sit in a row.','Always stacked, full width rows.'],['Default choice','Pre-select the safest or most common option so the group is never empty.','Same.'],['Keyboard','Arrow keys move and select within the group; Tab leaves it.','External keyboard works the same. Touch: tap the row.']],
+ pane:t=>`<fieldset class="ws-fieldset"><legend class="ws-field__label">Walk length</legend>${K.radio({checked:true,name:'p'+t,label:'30 minutes'})}${K.radio({name:'p'+t,label:'45 minutes'})}${K.radio({name:'p'+t,dis:true,label:'Disabled'})}</fieldset>`,
+ a11y:['<b>It is a real radio input.</b> Arrow keys move between options, as users expect.','<b>Always a group:</b> use a <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code> so the question is announced with each option.','<b>Same <code>name</code></b> on every radio in a group. Only one can be selected.','<b>Visible labels,</b> connected by wrapping the input in the label.','<b>Target size:</b> the row is 44px even though the circle is 24px.','<b>Disabled:</b> text is exempt from contrast, so don\'t put essential information only in a disabled option.'],
+ rules:[['Use two to four options. Five or more: use a select.','Long lists of radios are hard to scan.'],['Pre-select one option unless "no answer" is valid.','A required group should never start empty.'],['Keep labels short and parallel ("30 minutes", "45 minutes").','Easy to compare.'],['Don\'t use a radio for a single yes/no. Use a checkbox.','One radio can\'t be turned off again.'],['Don\'t restyle the circle or shrink the row.','The 3:1 outline and 44px row are accessibility guarantees.']],
+ dd:{do:['<fieldset class="ws-fieldset"><legend class="ws-field__label">Walk length</legend>'+K.radio({checked:true,name:'dd1',label:'30 minutes'})+K.radio({name:'dd1',label:'45 minutes'})+'</fieldset>','A group with a legend and one option selected.'],dont:[K.radio({name:'dd2',label:'Send me a reminder'}),'A single radio with no group. It can\'t be unselected.']},
+ code:`<fieldset class="ws-fieldset">
+  <legend class="ws-field__label">Walk length</legend>
+  <label class="ws-radio">
+    <input class="ws-radio__input" type="radio" name="length" checked>
+    <span class="ws-radio__box"><span class="ws-radio__dot"></span></span>
+    <span class="ws-radio__label">30 minutes</span>
+  </label>
+</fieldset>`,
+ related:[['Checkbox','checkbox.html','Any number of choices'],['Select','select.html','Five or more options'],['Text field','text-field.html','Free text']]
+}));
+</script></body></html>

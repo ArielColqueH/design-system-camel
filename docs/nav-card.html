@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Nav card · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js';
+renderComponent((f,K)=>({
+ current:'nav-card.html',level:'Molecule',name:'Nav card',
+ lead:'A whole card that is one link: an icon, a title, a short description and a chevron.',
+ builtFrom:'Icon block + Title + Meta text + Chevron icon',usedIn:'Section hubs, project lists, related content',css:['.ws-navcard'],
+ hero:'<div class="fgrid" style="width:100%">'+K.card({t:'Case study',m:'6 min read',ic:'doc'})+K.card({t:'Photography',m:'24 images',ic:'img'})+K.card({t:'Open source',m:'12 repositories',ic:'code'})+'</div>',
+ when:{use:['Link to a larger destination with a title and a short description','Offer a few clear next steps on a hub page','Related content at the end of an article'],dont:['A link inside a sentence. Use a text link.','Switch views on a page. Use tabs.','Run an action. Use a Button.']},
+ why:'The whole card is the target, which makes it easy to hit, and the icon, title and meta line tell you what is behind it before you click. The chevron says "this goes somewhere".',
+ anatomy:{html:K.card({t:'Case study',m:'6 min read',ic:'doc'}),callouts:[['Icon block','44px square, radius-md, warm tint fill, a 24px brand icon.'],['Title','Semibold, one line, truncates with an ellipsis.'],['Meta','14px, neutral color. One short line.'],['Chevron','16px, says "opens another page".']]},
+ states:[{cols:['Nav card'],rows:[['Default',[K.card({})]],['Hover',[K.card({cls:'sim-hover'})]],['Pressed',[K.card({cls:'sim-active'})]],['Focus',[K.card({cls:'sim-focus'})]]]}],
+ specs:[['Padding','space-4',f.spacing['space-4'],'All sides. Gap between parts: space-4.'],['Radius','radius-lg',f.radius['radius-lg'],'Cards.'],['Border','border-width',f.size['border-width'],'border-light. Brand outline on hover.'],['Icon block','control-min-height',f.size['control-min-height']+' square','Radius md. Icon: icon-size-lg.'],['Chevron','icon-size-sm',f.icon['icon-size-sm'],'Right edge.'],['Hover shadow','shadow-interaction','—','Pressed uses shadow-pressed.'],['Focus ring','focus-ring-width',f.size['focus-ring-width']+' + '+f.size['focus-ring-offset']+' offset','Color focus-primary.']],
+ tokens:[['Card','Fill','surface-component'],['Card','Border','border-light'],['Card','Hover border','border-primary-default'],['Icon block','Fill','surface-tint'],['Icon','Icon','icon-primary-default'],['Title','Text','text-base-default'],['Meta','Text','text-base-neutral'],['Chevron','Icon','icon-neutral'],['Focus ring','Focus','focus-primary']],
+ contrast:[['text-base-default','surface-component',0,'Title'],['text-base-neutral','surface-component',0,'Meta'],['icon-primary-default','surface-tint',1,'Icon'],['icon-neutral','surface-component',1,'Chevron']],
+ behavior:[['Layout','Place in a grid, two or three across (<code>space-4</code> gap).','One column, full width, stacked with <code>space-3</code> between.'],['Hover','Brand outline and a soft shadow.','No hover. The pressed shadow is the feedback.'],['Long titles','Truncate with an ellipsis on one line.','Same. Keep the title short so it is not cut.']],
+ pane:t=>K.card({t:'Case study',m:'6 min read',ic:'doc'})+K.card({t:'Photography',m:'24 images',ic:'img'}),
+ a11y:['<b>One link for the whole card:</b> a single <code>&lt;a href&gt;</code>, so keyboard and screen readers get one stop, not three.','<b>The title is the link name,</b> and the meta line is extra information read after it.','<b>Icons are decorative:</b> <code>aria-hidden="true"</code>.','<b>Not color alone:</b> the hover adds a shadow as well as the outline.','<b>Target size:</b> the whole card, at least 44px tall.','<b>Focus:</b> the standard ring around the card.'],
+ rules:[['One card, one destination.','Cards with several links inside are confusing.'],['Title first, then one short meta line.','Scannable in a grid.'],['Same icon style and size in a group.','Consistent rhythm.'],['Don\'t put buttons or other links inside a card.','Nested interactive elements fail for keyboard and screen readers.'],['Don\'t use it for decoration only.','It signals "this is a link".']],
+ dd:{do:[K.card({t:'Case study',m:'6 min read',ic:'doc'}),'One destination, a short title and one line of meta.'],dont:['<a class="ws-navcard" href="#"><span class="ws-navcard__body"><span class="ws-navcard__title" style="white-space:normal">A very long title that explains everything the page contains in far too many words</span><span class="ws-navcard__meta">And a button here too</span></span></a>','A long title, no icon, and extra actions inside.']},
+ code:`<a class="ws-navcard" href="/case-study">
+  <span class="ws-navcard__icon"><svg ...></svg></span>
+  <span class="ws-navcard__body">
+    <span class="ws-navcard__title">Case study</span>
+    <span class="ws-navcard__meta">6 min read</span>
+  </span>
+  <svg class="ws-navcard__chevron" ...></svg>
+</a>`,
+ related:[['Nav bar','nav-bar.html','Main navigation'],['Button','button.html','Actions, not links'],['Tabs','tabs.html','Views on one page']]
+}));
+</script></body></html>

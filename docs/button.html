@@ -23,22 +23,23 @@
 .callouts b{width:24px;height:24px;border-radius:50%;background:var(--surface-primary-default);color:var(--static-white);display:grid;place-items:center;font-size:.875rem}
 .pin{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--surface-primary-default);color:var(--static-white);display:grid;place-items:center;font-size:.875rem;font-weight:600;box-shadow:0 0 0 3px var(--surface-tint)}
 .ctl{display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:end;margin-bottom:var(--space-4)}
-.ctl label{display:grid;gap:4px;font-size:.875rem;color:var(--text-base-neutral)}.ctl select,.ctl input[type=text]{padding:8px;font:inherit;border-radius:var(--radius-sm);border:1px solid var(--border-strong);background:var(--surface-component);color:var(--text-base-default)}
-.ctl .chk{display:flex;gap:6px;align-items:center;padding-bottom:10px}
+.ctl label{display:grid;gap:var(--space-1);font-size:.875rem;color:var(--text-base-neutral)}.ctl select,.ctl input[type=text]{padding:var(--space-2);font:inherit;border-radius:var(--radius-sm);border:1px solid var(--border-strong);background:var(--surface-component);color:var(--text-base-default)}
+.ctl .chk{display:flex;gap:var(--space-1-5);align-items:center;padding-bottom:var(--space-2-5)}
 .ic{display:inline-block;flex:none;line-height:0;width:var(--icon-size-sm);height:var(--icon-size-sm)}.ic svg{display:block;width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:2}
 .mq{max-width:360px;border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:var(--space-4);background:var(--surface-page);display:grid;gap:var(--space-3)}
-.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(128,128,128,.45);vertical-align:-2px;margin-right:4px}
-.atag{display:inline-flex;font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(128,128,128,.45);vertical-align:-2px;margin-right:var(--space-1)}
+.atag{display:inline-flex;font-size:.75rem;font-weight:600;padding:var(--space-0-5) var(--space-2);border-radius:99px;border:1px solid currentColor;white-space:nowrap}
 .atag.aaa{color:var(--text-state-success)}.atag.aa{color:var(--text-secondary-default)}.atag.lg{color:var(--text-state-warning)}.atag.no{color:var(--text-state-error)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
 .pane{padding:var(--space-6);border-radius:var(--radius-lg);border:1px solid var(--border-light);background:var(--surface-page);display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:center}
 @media(max-width:800px){.pair{grid-template-columns:1fr}}
 </style></head>
 <body><main>
-<p class="crumb">Components</p>
+<p class="crumb">Components · Atoms</p>
 <h1>Button</h1>
 <p class="lead">Starts an action or moves to the next step. Four variants, one size, and a clear order of importance.</p>
 
+<div class="atomic"><div><b>Level</b>Atom</div><div><b>Built from</b>A label, an optional icon</div><div><b>Used in</b>Forms, dialogs, banners, nav bar</div><div><b>CSS</b><code>.ws-btn</code></div></div>
 <div class="stage" id="hero"></div>
 
 <h2 id="when">When to use it</h2>

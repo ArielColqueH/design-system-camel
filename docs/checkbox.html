@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Checkbox · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js';
+renderComponent((f,K)=>({
+ current:'checkbox.html',level:'Atom',name:'Checkbox',
+ lead:'Turns one choice on or off, or lets people pick any number from a list.',
+ builtFrom:'A native checkbox, a drawn box and a label',usedIn:'Forms, filters, settings, terms',css:['.ws-check'],
+ hero:'<fieldset class="ws-fieldset"><legend class="ws-field__label">Notify me</legend>'+K.check({checked:true})+K.check({label:'Weekly summary'})+K.check({ind:true,label:'All notifications'})+'</fieldset>',
+ when:{use:['Pick any number of options from a list','Turn one option on, then confirm with a Submit button','Agree to terms'],dont:['Pick exactly one option. Use radios.','Apply a setting instantly. A switch is better (not in the system yet).','Run an action. Use a Button.']},
+ why:'A square box means "any number can be selected". Using it only for independent choices lets people understand the control before they touch it.',
+ anatomy:{html:K.check({checked:true,label:'Send me a reminder'}),callouts:[['Row','The whole row is clickable and at least 44px tall.'],['Box','24px (hit-target-floor), radius-sm, 2px border. Selected: brand fill with a white check.'],['Label','16px, always visible, to the right. Clicking it toggles the box.']]},
+ states:[{cols:['Checkbox'],rows:[['Default',[K.check()]],['Hover',[K.check({cls:'sim-hover'})]],['Focus',[K.check({cls:'sim-focus'})]],['Selected',[K.check({checked:true})]],['Indeterminate',[K.check({ind:true,label:'Some selected'})]],['Error',[K.check({err:true,label:'I agree to the terms'})]],['Disabled',[K.check({dis:true})]],['Disabled selected',[K.check({dis:true,checked:true})]]]}],
+ specs:[['Row height','control-min-height',f.size['control-min-height'],'The clickable row.'],['Box','hit-target-floor',f.size['hit-target-floor']+' square','Radius sm. 2px border (stroke-2).'],['Gap','space-3',f.spacing['space-3'],'Between box and label.'],['Mark','icon-size-sm',f.icon['icon-size-sm'],'The check, 3px stroke. Indeterminate shows a dash.'],['Label','1rem','16px','Regular weight, sentence case.'],['Focus ring','focus-ring-width',f.size['focus-ring-width']+' + '+f.size['focus-ring-offset']+' offset','Drawn around the box.'],['Motion','duration-fast',f.motion['duration-fast'],'Fill and border.']],
+ tokens:[['Box','Border','border-strong'],['Box','Hover border','border-primary-hover'],['Box','Fill','surface-component'],['Box','Selected fill and border','surface-primary-default'],['Mark','Check','static-white'],['Box','Error border','border-error-default'],['Box','Disabled fill','surface-disabled'],['Label','Text','text-base-default'],['Label','Disabled','text-base-on-disabled'],['Focus ring','Focus','focus-primary']],
+ contrast:[['border-strong','surface-component',1,'Box outline'],['static-white','surface-primary-default',1,'Check on selected fill'],['border-error-default','surface-component',1,'Error outline'],['text-base-default','surface-page',0,'Label']],
+ behavior:[['Group layout','Stack vertically, one per row. Two short options may sit side by side.','Always stacked, full width rows.'],['Labels','Short, but may wrap to two lines.','May wrap. Keep them clear when wrapped.'],['Select all','Use an indeterminate parent box when some children are selected.','Same.'],['Hit area','Row is 44px, label included.','Same. A tap anywhere on the row toggles.']],
+ pane:t=>{const g='c'+t;return `<fieldset class="ws-fieldset"><legend class="ws-field__label">Notify me</legend>${K.check({checked:true})}${K.check({label:'Weekly summary'})}${K.check({ind:true,label:'All'})}${K.check({dis:true,label:'Disabled'})}</fieldset>`},
+ a11y:['<b>It is a real checkbox</b> with custom drawing, so keyboard, autofill and screen readers work. Space toggles it.','<b>Every box has a visible label,</b> connected by wrapping the input in the label.','<b>Groups have a name:</b> wrap related boxes in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>.','<b>Indeterminate</b> is set with JavaScript (<code>input.indeterminate = true</code>), not an attribute.','<b>Errors:</b> link the message with <code>aria-describedby</code> and show it with an icon and text, not red alone.','<b>Target size:</b> the row is 44px even though the box is 24px.'],
+ rules:[['Use it for independent choices. For one-of-many use radios.','The shape sets the expectation.'],['Phrase the label as the thing being turned on ("Send me a reminder").','Checked means yes. Avoid negatives.'],['Don\'t pre-check consent boxes.','Consent must be an active choice.'],['Don\'t restyle the box or shrink the row.','The 3:1 outline and 44px row are accessibility guarantees.'],['Keep labels sentence case with no trailing punctuation.','Consistent with buttons and fields.']],
+ dd:{do:[K.check({label:'Send me a reminder'}),'A positive label, unchecked by default.'],dont:[K.check({checked:true,label:'Don\'t not send me reminders'}),'A double negative that nobody can read, pre-checked.']},
+ code:`<fieldset class="ws-fieldset">
+  <legend class="ws-field__label">Notify me</legend>
+  <label class="ws-check">
+    <input class="ws-check__input" type="checkbox" checked>
+    <span class="ws-check__box"><svg class="ws-check__mark" ...></svg><span class="ws-check__dash"></span></span>
+    <span class="ws-check__label">Send me a reminder</span>
+  </label>
+</fieldset>`,
+ related:[['Radio','radio.html','One choice from a few options'],['Text field','text-field.html','The other form control'],['Chip','chip.html','For filtering, not forms']]
+}));
+</script></body></html>

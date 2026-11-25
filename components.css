@@ -101,7 +101,12 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; line-heig
   .ws-nav__tools { display: none; }
 }
 .ws-iconbtn { width: var(--control-min-height); height: var(--control-min-height); display: inline-grid; place-items: center; border: var(--border-width) solid var(--border-light);
-  border-radius: var(--radius-md); background: var(--surface-page); color: var(--text-base-default); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+  border-radius: var(--radius-md); background: var(--surface-page); color: var(--text-base-default); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+  transition: background-color var(--duration-fast) var(--easing-standard), border-color var(--duration-fast) var(--easing-standard); }
+.ws-iconbtn:hover { background: var(--surface-tint); border-color: var(--border-strong); }
+.ws-iconbtn:active { background: var(--surface-wash); }
+.ws-iconbtn:focus-visible { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: var(--focus-ring-offset); }
+.ws-iconbtn:disabled { background: var(--surface-disabled); border-color: var(--surface-disabled); color: var(--text-base-on-disabled); cursor: not-allowed; }
 
 /* Project feature */
 .ws-project { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--space-12); align-items: center; padding: var(--space-6); }
@@ -215,7 +220,7 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; line-heig
 .ws-navcard__chevron { flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--icon-neutral); }
 
 @media (prefers-reduced-motion: reduce) {
-  .ws-check__box, .ws-radio__box, .ws-chip, .ws-navcard { transition: none; }
+  .ws-check__box, .ws-radio__box, .ws-chip, .ws-navcard, .ws-iconbtn { transition: none; }
   .ws-btn, .ws-btn__arrow { transition: background-color var(--duration-fast) var(--easing-linear), color var(--duration-fast) var(--easing-linear); }
   .ws-btn:hover, .ws-btn:active { transform: none; }
   .ws-btn::after { display: none; }
