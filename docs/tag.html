@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tag · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js';
+renderComponent((f,K)=>({
+ current:'tag.html',level:'Atom',name:'Tag',
+ lead:'A small label that names a category or an attribute. It is information, not a control.',
+ builtFrom:'A pill with a short label and an optional dot',usedIn:'Projects, articles, skills, metadata',css:['.ws-tag','.ws-dot'],
+ hero:'<div class="row2">'+K.tag({label:'Branding'})+K.tag({label:'Web'})+K.tag({label:'Mobile'})+K.tag({label:'Open source',dot:true})+'</div>',
+ when:{use:['Name the category or type of something (Branding, Web)','List skills or technologies on a project','Show a short attribute next to a title'],dont:['Show a status (live, closed, error). Use a Badge.','Filter a list. Use a Chip.','Go somewhere. Use a Link.']},
+ why:'Tags tell you what something is about at a glance. Keeping them calm, outlined and not clickable means people never wonder if one is a control, and it leaves color for the things that really need attention.',
+ variants:[{name:'Default',desc:'Outlined pill, neutral text.',html:K.tag(),code:'.ws-tag'},{name:'With dot',desc:'A small dot before the label, for a quiet emphasis.',html:K.tag({label:'Open source',dot:true}),code:'.ws-dot'}],
+ anatomy:{html:K.tag({label:'Open source',dot:true}),callouts:[['Container','Pill (radius-pill), hairline border, page fill.'],['Dot (optional)','8px dot in the secondary color.'],['Label','14px semibold, sentence case, neutral color.']]},
+ statesNote:'A tag is information, so it has no hover, focus or disabled state. If it needs one, it should be a Chip or a Link.',
+ states:[{cols:['Tag'],rows:[['Default',[K.tag()]],['With dot',[K.tag({dot:true})]]]}],
+ specs:[['Padding','space-2 · space-3',f.spacing['space-2']+' · '+f.spacing['space-3'],'Top and bottom · left and right.'],['Radius','radius-pill',f.radius['radius-pill'],'Fully round.'],['Border','border-width',f.size['border-width'],'border-light.'],['Text','0.875rem · 600','14px semibold','Same as labels.'],['Gap','space-2',f.spacing['space-2'],'Between dot and label. Between tags: space-2.']],
+ tokens:[['Container','Fill','surface-page'],['Container','Border','border-light'],['Label','Text','text-base-neutral'],['Dot','Fill','surface-secondary-default']],
+ contrast:[['text-base-neutral','surface-page',0,'Label'],['text-base-neutral','surface-tint',0,'Label on a tinted section']],
+ behavior:[['Groups','Sit in a row and wrap. Gap space-2.','Same. Wrap onto several lines.'],['Length','One to three words. Longer labels belong in text.','Same.'],['Interaction','None.','None. It is not a tap target.']],
+ pane:t=>'<div class="row2">'+K.tag({label:'Branding'})+K.tag({label:'Web'})+K.tag({label:'Open source',dot:true})+'</div>',
+ a11y:['<b>It is plain text</b> in a span. Screen readers just read it.','<b>Groups are lists:</b> wrap several tags in a <code>&lt;ul&gt;</code> so the count is announced.','<b>Color never carries meaning:</b> the dot is decoration, the label says it all.','<b>Contrast:</b> neutral text on the page reaches 4.5:1 in both themes.','<b>Not a control:</b> if it can be clicked, use a Chip or a Link, which have focus and keyboard support.'],
+ rules:[['Use for categories and attributes only.','Status and filters have their own components.'],['Short labels, sentence case.','They sit in a row and must stay scannable.'],['Don\'t make a tag clickable.','It would look like a label but act like a button.'],['Don\'t use color to mean different kinds of tag.','Color alone is not accessible, and the palette stays calm.'],['Five or fewer tags in a group.','More becomes noise.']],
+ dd:{do:['<div class="row2">'+K.tag({label:'Branding'})+K.tag({label:'Web'})+'</div>','Short category labels, neutral.'],dont:['<div class="row2">'+K.tag({label:'Click to see all of our branding and identity projects from last year'})+'</div>','A long sentence that looks clickable.']},
+ code:`<ul class="row" style="list-style:none;padding:0">
+  <li><span class="ws-tag">Branding</span></li>
+  <li><span class="ws-tag"><span class="ws-dot"></span>Open source</span></li>
+</ul>`,
+ related:[['Badge','badge.html','Status, with color and a dot'],['Chip','chip.html','A tag you can switch on'],['Link','link.html','A clickable word']]
+}));
+</script></body></html>

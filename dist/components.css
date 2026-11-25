@@ -219,8 +219,109 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; line-heig
 .ws-navcard__meta { font-size: 0.875rem; line-height: 1.4; color: var(--text-base-neutral); }
 .ws-navcard__chevron { flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--icon-neutral); }
 
+/* ---- Core components added for the docs: Link, Switch, Textarea, Alert, Card, Accordion, Breadcrumb, generic Badge statuses, modal Dialog ---- */
+
+/* Link: text link inside prose. Underlined so it never relies on color alone. */
+.ws-link { color: var(--text-secondary-default); text-decoration: underline; text-decoration-thickness: var(--border-width); text-underline-offset: 3px;
+  transition: color var(--duration-fast) var(--easing-standard); }
+.ws-link:hover { color: var(--text-secondary-hover); }
+.ws-link:active { color: var(--text-secondary-pressed); }
+.ws-link:focus-visible { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-xs); }
+.ws-link[aria-disabled="true"] { color: var(--text-base-on-disabled); text-decoration: none; cursor: not-allowed; }
+.ws-link__icon { display: inline-block; width: var(--icon-size-sm); height: var(--icon-size-sm); vertical-align: -0.2em; margin-left: var(--space-1); }
+
+/* Switch: turns a setting on or off immediately. Native checkbox with role="switch". */
+.ws-switch { position: relative; display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--control-min-height); cursor: pointer; }
+.ws-switch__input { position: absolute; opacity: 0; width: 2.75rem; height: var(--hit-target-floor); margin: 0; cursor: pointer; }
+.ws-switch__track { flex: none; box-sizing: border-box; width: 2.75rem; height: var(--hit-target-floor); display: inline-flex; align-items: center; padding: 0 var(--space-0-5);
+  border: var(--stroke-2) solid var(--border-strong); border-radius: var(--radius-pill); background: var(--surface-component);
+  transition: background-color var(--duration-fast) var(--easing-standard), border-color var(--duration-fast) var(--easing-standard); }
+.ws-switch__thumb { width: var(--space-4); height: var(--space-4); border-radius: var(--radius-pill); background: var(--border-strong);
+  transition: transform var(--duration-fast) var(--easing-standard), background-color var(--duration-fast) var(--easing-standard); }
+.ws-switch__label { font-size: 1rem; line-height: 1.5; color: var(--text-base-default); }
+.ws-switch:hover .ws-switch__track { border-color: var(--border-primary-hover); }
+.ws-switch__input:checked + .ws-switch__track { background: var(--surface-primary-default); border-color: var(--surface-primary-default); }
+.ws-switch__input:checked + .ws-switch__track .ws-switch__thumb { background: var(--static-white); transform: translateX(var(--space-5)); }
+.ws-switch__input:focus-visible + .ws-switch__track { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: var(--focus-ring-offset); }
+.ws-switch__input:disabled { cursor: not-allowed; }
+.ws-switch__input:disabled + .ws-switch__track { background: var(--surface-disabled); border-color: var(--surface-disabled); }
+.ws-switch__input:disabled + .ws-switch__track .ws-switch__thumb { background: var(--text-base-on-disabled); }
+.ws-switch__input:disabled ~ .ws-switch__label { color: var(--text-base-on-disabled); }
+
+/* Textarea: the text field, taller, with an optional counter */
+textarea.ws-field__input { min-height: calc(var(--control-min-height) * 2.5); padding: var(--space-3) var(--space-4); resize: vertical; line-height: 1.5; }
+.ws-field__meta { display: flex; justify-content: space-between; gap: var(--space-4); align-items: flex-start; }
+.ws-field__count { flex: none; font-size: 0.875rem; line-height: 1.6; color: var(--text-base-neutral); margin: 0; font-variant-numeric: tabular-nums; }
+
+/* Alert: a status message that stays in the page flow */
+.ws-alert { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4); border: var(--border-width) solid var(--border-light);
+  border-radius: var(--radius-md); background: var(--surface-component); color: var(--text-base-default); }
+.ws-alert__icon { flex: none; width: var(--icon-size-md); height: var(--icon-size-md); margin-top: var(--space-0-5); }
+.ws-alert__body { flex: 1; min-width: 0; display: grid; gap: var(--space-1); }
+.ws-alert__title { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.ws-alert__text { margin: 0; font-size: 0.875rem; line-height: 1.6; }
+.ws-alert--error { background: var(--surface-error-invert); border-color: var(--border-error-default); }
+.ws-alert--error .ws-alert__icon { color: var(--icon-error); }
+.ws-alert--success { background: var(--surface-success-invert); border-color: var(--border-success); }
+.ws-alert--success .ws-alert__icon { color: var(--icon-success); }
+.ws-alert--warning { background: var(--surface-warning-invert); border-color: var(--border-warning); }
+.ws-alert--warning .ws-alert__icon { color: var(--icon-warning); }
+.ws-alert--info { background: var(--surface-information-invert); border-color: var(--border-information); }
+.ws-alert--info .ws-alert__icon { color: var(--icon-information); }
+
+/* Card: a plain container for related content. Not a link: use Nav card for that. */
+.ws-card { display: grid; gap: var(--space-4); align-content: start; padding: var(--space-6); border: var(--border-width) solid var(--border-light);
+  border-radius: var(--radius-lg); background: var(--surface-component); color: var(--text-base-default); }
+.ws-card--tint { background: var(--surface-tint); }
+.ws-card__media { aspect-ratio: 16 / 9; border-radius: var(--radius-md); background: var(--surface-wash); overflow: hidden; }
+.ws-card__title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; line-height: 1.3; }
+.ws-card__text { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--text-base-neutral); }
+.ws-card__actions { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+
+/* Accordion: native details/summary, one item each */
+.ws-accordion { border-top: var(--border-width) solid var(--border-light); }
+.ws-accordion__item { border-bottom: var(--border-width) solid var(--border-light); }
+.ws-accordion__summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--control-min-height);
+  padding: var(--space-2) 0; cursor: pointer; font-size: 1rem; font-weight: 600; line-height: 1.4; color: var(--text-base-default); }
+.ws-accordion__summary::-webkit-details-marker { display: none; }
+.ws-accordion__summary::after { content: ""; flex: none; width: var(--space-2); height: var(--space-2); border-right: var(--stroke-2) solid currentColor; border-bottom: var(--stroke-2) solid currentColor;
+  transform: rotate(45deg); transition: transform var(--duration-fast) var(--easing-standard); }
+.ws-accordion__item[open] > .ws-accordion__summary::after { transform: rotate(-135deg); }
+.ws-accordion__summary:hover { color: var(--text-primary-hover); }
+.ws-accordion__summary:focus-visible { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-xs); }
+.ws-accordion__panel { padding: 0 0 var(--space-4); font-size: 1rem; line-height: 1.6; color: var(--text-base-neutral); }
+.ws-accordion__panel > :first-child { margin-top: 0; }
+.ws-accordion__panel > :last-child { margin-bottom: 0; }
+
+/* Breadcrumb: where you are in the site, as a list of links */
+.ws-breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); list-style: none; margin: 0; padding: 0; }
+.ws-breadcrumb li { display: inline-flex; align-items: center; min-height: var(--control-min-height); font-size: 0.875rem; line-height: 1.4; }
+.ws-breadcrumb li + li::before { content: "/"; margin-right: var(--space-2); color: var(--text-base-neutral); }
+.ws-breadcrumb a { color: var(--text-secondary-default); text-decoration: underline; text-decoration-thickness: var(--border-width); text-underline-offset: 3px; }
+.ws-breadcrumb a:hover { color: var(--text-secondary-hover); }
+.ws-breadcrumb a:focus-visible { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-xs); }
+.ws-breadcrumb [aria-current="page"] { font-weight: 600; color: var(--text-base-default); }
+
+/* Badge: generic statuses (the live, soon and closed variants above stay for dot statuses) */
+.ws-badge--success { background: var(--surface-success-invert); border-color: var(--border-success); color: var(--text-base-default); }
+.ws-badge--warning { background: var(--surface-warning-invert); border-color: var(--border-warning); color: var(--text-base-default); }
+.ws-badge--error { background: var(--surface-error-invert); border-color: var(--border-error-default); color: var(--text-base-default); }
+.ws-badge--info { background: var(--surface-information-invert); border-color: var(--border-information); color: var(--text-base-default); }
+.ws-badge--success .ws-dot { background: var(--icon-success); }
+.ws-badge--warning .ws-dot { background: var(--icon-warning); }
+.ws-badge--error .ws-dot { background: var(--icon-error); }
+.ws-badge--info .ws-dot { background: var(--icon-information); }
+
+/* Dialog: modal use. Put the class ws-dialog--modal on a native <dialog> and open it with showModal(). */
+.ws-dialog { position: relative; }
+.ws-dialog__close { position: absolute; top: var(--space-3); right: var(--space-3); }
+.ws-dialog--modal { position: fixed; inset: 0; margin: auto; width: calc(100% - var(--space-8)); max-height: calc(100dvh - var(--space-8)); overflow: auto; }
+.ws-dialog--modal:not([open]) { display: none; }
+@media (max-width: 767px) { .ws-dialog__actions { flex-direction: column-reverse; align-items: stretch; } .ws-dialog__actions .ws-btn { justify-content: center; } }
+.ws-dialog--modal::backdrop { background: color-mix(in srgb, var(--black-900) 60%, transparent); }
+
 @media (prefers-reduced-motion: reduce) {
-  .ws-check__box, .ws-radio__box, .ws-chip, .ws-navcard, .ws-iconbtn { transition: none; }
+  .ws-check__box, .ws-radio__box, .ws-chip, .ws-navcard, .ws-iconbtn, .ws-switch__track, .ws-switch__thumb, .ws-link, .ws-accordion__summary::after { transition: none; }
   .ws-btn, .ws-btn__arrow { transition: background-color var(--duration-fast) var(--easing-linear), color var(--duration-fast) var(--easing-linear); }
   .ws-btn:hover, .ws-btn:active { transform: none; }
   .ws-btn::after { display: none; }

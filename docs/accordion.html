@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Accordion · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js';
+renderComponent((f,K)=>({
+ current:'accordion.html',level:'Molecule',name:'Accordion',
+ lead:'A list of headings that each open to reveal more. Good for FAQs and long, optional detail.',
+ builtFrom:'A list of items, each a summary + a panel (native details)',usedIn:'FAQs, help, long reference content',css:['.ws-accordion','.ws-accordion__item','.ws-accordion__summary','.ws-accordion__panel'],
+ hero:'<div style="width:100%;max-width:560px">'+K.accordion()+'</div>',
+ when:{use:['A list of questions and answers (FAQ)','Optional detail that most people can skip','Long content split into scannable headings'],dont:['Content everyone must read. Show it.','Switch between views. Use Tabs.','Hide the main action or key information.']},
+ why:'An accordion lets people scan the questions and open only the ones they need, so a long page stays short. Built on the native details element, it works without JavaScript, and the browser handles keyboard and screen reader behavior.',
+ anatomy:{html:'<div style="width:100%">'+K.accordion({open:0})+'</div>',callouts:[['Summary','The heading you click. 44px tall, semibold, with a chevron on the right.'],['Chevron','Points down when closed, up when open.'],['Panel','The revealed content, neutral color, with space-4 below.'],['Divider','A hairline between items.']]},
+ states:[{cols:['Accordion item'],rows:[['Closed',['<div style="width:100%;max-width:480px">'+K.accordion({open:-1,items:[['How long is a walk?','Walks are 30, 45 or 60 minutes.']]})+'</div>']],['Hover',['<div style="width:100%;max-width:480px">'+K.accordion({open:-1,cls:'sim-hover',items:[['How long is a walk?','Walks are 30, 45 or 60 minutes.']]})+'</div>']],['Focus',['<div style="width:100%;max-width:480px">'+K.accordion({open:-1,cls:'sim-focus',items:[['How long is a walk?','Walks are 30, 45 or 60 minutes.']]})+'</div>']],['Open',['<div style="width:100%;max-width:480px">'+K.accordion({open:0,items:[['How long is a walk?','Walks are 30, 45 or 60 minutes.']]})+'</div>']]]}],
+ specs:[['Summary height','control-min-height',f.size['control-min-height'],'min-height. The whole row is the target.'],['Panel padding','space-4',f.spacing['space-4'],'Bottom of the panel.'],['Divider','border-width',f.size['border-width'],'border-light between items and at the top.'],['Chevron','space-2',f.spacing['space-2']+' square, 2px stroke','Rotates 180 degrees on open.'],['Text','1rem','16px','Summary semibold, panel regular.'],['Focus ring','focus-ring-width',f.size['focus-ring-width']+' + '+f.size['focus-ring-offset']+' offset','Color focus-primary.'],['Motion','duration-fast',f.motion['duration-fast'],'Chevron rotation.']],
+ tokens:[['Summary','Text','text-base-default'],['Summary','Hover text','text-primary-hover'],['Panel','Text','text-base-neutral'],['Divider','Line','border-light'],['Focus ring','Focus','focus-primary']],
+ contrast:[['text-base-default','surface-page',0,'Summary'],['text-primary-hover','surface-page',0,'Summary on hover'],['text-base-neutral','surface-page',0,'Panel text']],
+ behavior:[['Opening','Click or press Enter or Space on the summary. Several can be open at once.','Tap the row. Content below moves down.'],['One at a time','Add the same <code>name</code> attribute to every <code>&lt;details&gt;</code> to make opening one close the others.','Same.'],['Default','Keep all closed, except possibly the first.','Same.'],['Search','The browser can find text inside closed panels and open them.','Same.']],
+ pane:t=>'<div style="width:100%">'+K.accordion({open:0})+'</div>',
+ a11y:['<b>It is native <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code>,</b> so keyboard (Enter, Space) and screen reader support is built in, with no ARIA needed.','<b>Not color alone:</b> the chevron rotates and the content appears.','<b>Do not put buttons or links in the summary:</b> the whole row already toggles.','<b>Use clear questions or headings</b> in summaries, so the list can be scanned.','<b>Target size:</b> the summary is at least 44px tall.','<b>Motion:</b> the chevron turn is removed with reduced motion.'],
+ rules:[['Summaries are short and parallel (all questions, or all topics).','Easy to scan.'],['Don\'t hide essential information.','Closed content is easy to miss.'],['Keep panels short. Link out for long answers.','Long panels make the page jump.'],['Don\'t nest accordions.','Hard to use and to understand.'],['Don\'t use for steps in a process.','Steps need to be seen in order.']],
+ dd:{do:['<div style="width:100%">'+K.accordion({open:-1,items:[['How long is a walk?','30, 45 or 60 minutes.'],['Can I change my booking?','Yes, up to 24 hours before.']]})+'</div>','Short questions, answers one tap away.'],dont:['<div style="width:100%">'+K.accordion({open:-1,items:[['Our complete terms, conditions, privacy notice and cancellation policy for all services','Content.']]})+'</div>','A long sentence as a summary and critical content hidden.']},
+ code:`<div class="ws-accordion">
+  <details class="ws-accordion__item" open>
+    <summary class="ws-accordion__summary">How long is a walk?</summary>
+    <div class="ws-accordion__panel"><p>Walks are 30, 45 or 60 minutes.</p></div>
+  </details>
+  <details class="ws-accordion__item">
+    <summary class="ws-accordion__summary">Can I change my booking?</summary>
+    <div class="ws-accordion__panel"><p>Yes, up to 24 hours before.</p></div>
+  </details>
+</div>`,
+ related:[['Tabs','tabs.html','Switch between views'],['Card','card.html','Group content'],['Link','link.html','Point to the long version']]
+}));
+</script></body></html>

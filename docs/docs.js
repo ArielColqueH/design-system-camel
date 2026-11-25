@@ -5,9 +5,9 @@ const NAV=[
  ["Visual",[["Typography","typography.html"],["Color","color.html"],["Iconography","iconography.html"]]],
  ["Space and shape",[["Spacing","spacing.html"],["Sizing","sizing.html"],["Radius","radius.html"],["Breakpoints","breakpoints.html"]]],
  ["Depth and motion",[["Shadow","shadow.html"],["Motion","motion.html"]]],
- ["Atoms",[["Button","button.html"],["Icon button","icon-button.html"],["Checkbox","checkbox.html"],["Radio","radio.html"],["Chip","chip.html"]]],
- ["Molecules",[["Text field","text-field.html"],["Select","select.html"],["Tabs","tabs.html"],["Nav card","nav-card.html"]]],
- ["Organisms",[["Nav bar","nav-bar.html"]]],
+ ["Atoms",[["Button","button.html"],["Icon button","icon-button.html"],["Link","link.html"],["Checkbox","checkbox.html"],["Radio","radio.html"],["Switch","switch.html"],["Chip","chip.html"],["Tag","tag.html"],["Badge","badge.html"],["Progress","progress.html"]]],
+ ["Molecules",[["Text field","text-field.html"],["Textarea","textarea.html"],["Select","select.html"],["Tabs","tabs.html"],["Nav card","nav-card.html"],["Card","card.html"],["Alert","alert.html"],["Accordion","accordion.html"],["Breadcrumb","breadcrumb.html"]]],
+ ["Organisms",[["Nav bar","nav-bar.html"],["Dialog","dialog.html"]]],
  ["Patterns",[["Forms","form-fields.html"],["Navigation","navigation.html"]]],
 ];
 const PAGES=NAV.flatMap(([,l])=>l).filter(([,h])=>h);
@@ -24,8 +24,14 @@ export function shell(current){
 
   // sidebar
   const side=el('nav',{class:'side',id:'side','aria-label':'Documentation'});
-  side.innerHTML=`<a class="brand" href="index.html">Workbench</a>`+NAV.map(([g,items])=>`<h2 class="gl">${g}</h2><ul>`+items.map(([n,h])=>h?`<li><a class="l" href="${h}" ${h===current?'aria-current="page"':''}>${n}</a></li>`:`<li><span class="soon">${n}<small>soon</small></span></li>`).join('')+`</ul>`).join('')+
+  // Groups are collapsible. Open by default: the group of the current page.
+  const saved2=(()=>{try{return JSON.parse(localStorage.getItem('wb-nav')||'{}')}catch{return{}}})();
+  const COMP=['Atoms','Molecules','Organisms','Patterns'];
+  const isOpen=(g,items)=>g in saved2?saved2[g]:(items.some(([,h])=>h===current)||g==='Start');
+  side.innerHTML=`<a class="brand" href="index.html">Workbench</a>`+NAV.map(([g,items])=>`<details class="grp" data-g="${g}"${isOpen(g,items)?' open':''}><summary class="gl">${g}</summary><ul>`+items.map(([n,h])=>h?`<li><a class="l" href="${h}" ${h===current?'aria-current="page"':''}>${n}</a></li>`:`<li><span class="soon">${n}<small>soon</small></span></li>`).join('')+`</ul></details>`).join('')+
    `<label class="theme">Theme<select id="theme">${['light','dark'].map(t=>`<option ${t===saved?'selected':''}>${t}</option>`).join('')}</select></label>`;
+  // remember only groups the reader opens or closes themselves (not the initial state)
+  side.querySelectorAll('details.grp > summary').forEach(s=>s.addEventListener('click',()=>setTimeout(()=>{const d=s.parentElement;let m={};try{m=JSON.parse(localStorage.getItem('wb-nav')||'{}')}catch{}m[d.dataset.g]=d.open;localStorage.setItem('wb-nav',JSON.stringify(m))})));
   const wrap=el('div',{class:'shell'});main.replaceWith(wrap);wrap.append(side,main);
   side.querySelector('#theme').onchange=e=>{document.documentElement.dataset.theme=e.target.value;localStorage.setItem('wb-theme',e.target.value)};
 
@@ -46,7 +52,7 @@ export function shell(current){
     b.onclick=async()=>{try{await navigator.clipboard.writeText(pre.innerText);b.textContent='Copied'}catch{b.textContent='Press Ctrl+C'}setTimeout(()=>b.textContent='Copy',1400)}});
 
   // heading anchors + "On this page"
-  const heads=[...main.querySelectorAll('h2[id]')];
+  const heads=[...main.querySelectorAll(':scope > h2[id]')];
   const items=heads.map(h=>({id:h.id,text:h.textContent.trim()}));
   heads.forEach(h=>h.append(el('a',{class:'anchor',href:'#'+h.id,'aria-label':'Link to section '+h.textContent.trim()},'#')));
   if(items.length>2){

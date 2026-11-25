@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Textarea · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js';
+renderComponent((f,K)=>({
+ current:'textarea.html',level:'Molecule',name:'Textarea',
+ lead:'Lets people write more than a line: a message, a description, feedback.',
+ builtFrom:'Label + multi-line input + Hint (+ optional character counter)',usedIn:'Contact forms, feedback, notes',css:['.ws-field','textarea.ws-field__input','.ws-field__meta','.ws-field__count'],
+ hero:'<div style="width:360px;max-width:100%">'+K.textarea({label:'Message',hint:'Tell us a little about your project',count:'0 / 500'})+'</div>',
+ when:{use:['Collect a message or a description of more than one line','Free text where length varies','Feedback or notes'],dont:['A short answer such as a name or email. Use a Text field.','Choose from known options. Use Radio, Checkbox or Select.','Rich formatting. A textarea is plain text only.']},
+ why:'The textarea is the text field made taller. It shares the same label, border, error and focus behavior, so a form with both still feels like one thing, and people learn how every free-text answer works.',
+ anatomy:{html:K.textarea({label:'Message',hint:'Tell us a little about your project',count:'0 / 500'}),pins:'<span class="pin" style="left:-34px;top:-8px">1</span><span class="pin" style="left:-34px;top:40px">2</span><span class="pin" style="left:-34px;top:150px">3</span>',callouts:[['Label','Always visible, above. Label type.'],['Input','At least 110px tall (two and a half controls), vertical resize, 16px text, same border as a text field.'],['Hint and counter','The hint on the left, an optional character count on the right.']]},
+ states:[{cols:['Textarea'],rows:[['Default',[K.textarea()]],['Hover',[K.textarea({cls:'sim-hover'})]],['Focus',[K.textarea({cls:'sim-focus'})]],['Filled',[K.textarea({value:'We are planning a new identity for the studio.',count:'46 / 500'})]],['Error',[K.textarea({err:true,hint:'Write at least 10 characters',count:'4 / 500'})]],['Disabled',[K.textarea({dis:true,hint:'Available after booking'})]]]}],
+ specs:[['Min height','control-min-height × 2.5',f.size['control-min-height']+' × 2.5','About five lines of text. Users can resize vertically.'],['Padding','space-3 · space-4',f.spacing['space-3']+' · '+f.spacing['space-4'],'Top and bottom · left and right.'],['Border','border-width + border-strong',f.size['border-width'],'Error raises it to stroke-2.'],['Radius','radius-md',f.radius['radius-md'],'Same as the text field.'],['Text','1rem · line-height 1.5','16px','Prevents iOS zoom.'],['Counter','0.875rem','14px','Right-aligned, tabular numbers.'],['Focus ring','focus-ring-width',f.size['focus-ring-width']+' + '+f.size['focus-ring-offset']+' offset','Color focus-primary.']],
+ tokens:[['Input','Outline','border-strong'],['Input','Hover outline','border-primary-hover'],['Input','Fill','surface-component'],['Input','Text','text-base-default'],['Input','Error outline','border-error-default'],['Hint, counter','Text','text-base-neutral'],['Error message','Text','text-state-error'],['Input','Disabled fill','surface-disabled'],['Focus ring','Focus','focus-primary']],
+ contrast:[['border-strong','surface-component',1,'Input outline'],['text-base-default','surface-component',0,'Typed text'],['text-base-neutral','surface-page',0,'Hint and counter'],['text-state-error','surface-page',0,'Error message']],
+ behavior:[['Size','Starts at about five lines. The user can drag the corner to resize vertically.','Same. Resizing by touch is limited, so give enough height up front.'],['Counter','Show only when there is a limit. Turn the message red near the limit.','Same.'],['Keyboard','Enter adds a new line; it never submits the form.','Same. The Return key adds a line.'],['Width','Same as the other fields, up to about 480px.','Full width.']],
+ pane:t=>K.textarea({label:'Message',hint:'Tell us a little about your project',count:'0 / 500'})+K.textarea({label:'Message',err:true,hint:'Write at least 10 characters',value:'Hi'}),
+ a11y:['<b>A visible label,</b> connected with <code>for</code> and <code>id</code>.','<b>Link the hint and counter</b> with <code>aria-describedby</code>.','<b>Do not announce every keystroke:</b> announce the counter politely only when nearing the limit.','<b>Errors:</b> <code>aria-invalid="true"</code> and a message with an icon, not color alone.','<b>A limit is a courtesy:</b> prefer <code>maxlength</code> with a clear counter over silently cutting text.','<b>Target size:</b> well over 44px tall.'],
+ rules:[['Use for text longer than a line.','A single line is a Text field.'],['Show a counter only when a limit exists.','Otherwise it adds noise.'],['Allow vertical resize only.','Horizontal resize can break the layout.'],['Never disable pasting.','It frustrates people and does not improve security.'],['Don\'t restyle border or height.','The 3:1 outline and sizes are guarantees.']],
+ dd:{do:[K.textarea({label:'Message',hint:'Tell us a little about your project',count:'0 / 500'}),'A label, a hint and a counter for the limit.'],dont:['<div class="ws-field"><textarea class="ws-field__input" aria-label="Message" placeholder="Message" style="resize:horizontal"></textarea></div>','Only a placeholder for a label, and horizontal resizing.']},
+ code:`<div class="ws-field">
+  <label class="ws-field__label" for="msg">Message</label>
+  <textarea class="ws-field__input" id="msg" aria-describedby="msg-hint" maxlength="500"></textarea>
+  <div class="ws-field__meta">
+    <p class="ws-field__hint" id="msg-hint">Tell us a little about your project</p>
+    <p class="ws-field__count">0 / 500</p>
+  </div>
+</div>`,
+ related:[['Text field','text-field.html','A single line'],['Select','select.html','Pick from a list'],['Alert','alert.html','Report a form error summary']]
+}));
+</script></body></html>
