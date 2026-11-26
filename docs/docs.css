@@ -220,3 +220,10 @@ h2 .anchor{display:inline-flex;align-items:center;justify-content:center;min-wid
 .sim-hover.ws-accordion__summary{color:var(--text-primary-hover)}
 .sim-focus.ws-accordion__summary{outline:var(--focus-ring-width) solid var(--focus-primary);outline-offset:var(--focus-ring-offset);border-radius:var(--radius-xs)}
 .ws-dialog .ws-iconbtn.ws-dialog__close{background:var(--surface-component)}
+
+/* Footer: DESIGN.md download */
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-4);margin-top:var(--space-8);padding-top:var(--space-6);border-top:var(--border-width) solid var(--border-light);color:var(--text-base-neutral);font-size:.875rem}
+.foot p{margin:0}
+.foot .dl{display:inline-flex;align-items:center;min-height:var(--control-min-height);padding:0 var(--space-5);border-radius:var(--radius-md);background:var(--surface-primary-default);color:var(--static-white);font-weight:600;text-decoration:none}
+.foot .dl:hover{background:var(--surface-primary-hover)}.foot .dl:active{background:var(--surface-primary-pressed)}
+.foot .dl:focus-visible{outline:var(--focus-ring-width) solid var(--focus-primary);outline-offset:var(--focus-ring-offset)}

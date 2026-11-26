@@ -67,10 +67,13 @@ export function shell(current){
     addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(spy)}},{passive:true});spy();
   }
 
+  // footer: download DESIGN.md (shown on every page, after prev/next)
+  const addFooter=()=>main.append(el('footer',{class:'foot'},`<p>Use this system in your own project or give it to an AI tool as context.</p><a class="dl" href="../DESIGN.md" download="DESIGN.md">Download DESIGN.md</a>`));
   // previous / next
   const at=PAGES.findIndex(([,h])=>h===current);
   if(at>-1){const pv=PAGES[at-1],nx=PAGES[at+1];
     main.append(el('nav',{class:'nextprev','aria-label':'Pages'},(pv?`<a rel="prev" href="${pv[1]}"><small>Previous</small><span>${pv[0]}</span></a>`:'<span></span>')+(nx?`<a rel="next" href="${nx[1]}"><small>Next</small><span>${nx[0]}</span></a>`:'<span></span>')))}
+  addFooter();
 }
 export const flat=()=>fetch('../dist/tokens.flat.json').then(r=>r.json());
 
