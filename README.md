@@ -1,4 +1,4 @@
-# Workbench tokens
+# Camel Design System tokens
 
 One set of design tokens for the portfolio landing page. `tokens.json` is the source of truth. `node build.mjs` turns it into everything in `dist/`. Nothing here depends on Figma.
 
@@ -6,14 +6,14 @@ One set of design tokens for the portfolio landing page. `tokens.json` is the so
 
 | File | What it is |
 |---|---|
-| `tokens.json` | Source. Edit this, then rebuild. Same file the Workbench design-system page shows. |
+| `tokens.json` | Source. Edit this, then rebuild. Same file the Camel Design System page shows. |
 | `build.mjs` | Build script, Node 18+, no dependencies. |
 | `dist/tokens.css` | CSS custom properties for every token, with a block per theme. |
 | `dist/typography.css` | One `.type-*` class per type style. |
-| `dist/components.css` | The `ws-` components (Button, Tag, TextField, Checkbox…). Optional. |
+| `dist/components.css` | The `cm-` components (Button, Tag, TextField, Checkbox…). Optional. |
 | `dist/tokens.flat.json` | Every theme resolved to plain values, for anything that is not CSS. |
 | `dist/tailwind.preset.cjs` | Tailwind preset whose values point at the CSS variables. |
-| `components.css` | Source of the `ws-` components (copied to `dist/`). |
+| `components.css` | Source of the `cm-` components (copied to `dist/`). |
 | `docs/` | The documentation site (typography, color, spacing, radius, shadow, sizing, motion, breakpoints, iconography, Button). |
 | `icons/` | Curated [Tabler Icons](https://tabler.io/icons) (outline, MIT; license included). |
 
@@ -51,7 +51,7 @@ Tailwind:
 
 ```js
 // tailwind.config.js
-module.exports = { presets: [require("./workbench/dist/tailwind.preset.cjs")], content: ["./src/**/*.{html,js,ts,jsx,tsx}"] };
+module.exports = { presets: [require("./camel-design-system/dist/tailwind.preset.cjs")], content: ["./src/**/*.{html,js,ts,jsx,tsx}"] };
 ```
 
 ```html

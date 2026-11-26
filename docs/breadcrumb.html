@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Breadcrumb · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Breadcrumb · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
 <body><main></main>
 <script type="module">
@@ -6,7 +6,7 @@ import {renderComponent} from './component.js';
 renderComponent((f,K)=>({
  current:'breadcrumb.html',level:'Molecule',name:'Breadcrumb',
  lead:'Shows where the current page sits in the site, and lets people step back up.',
- builtFrom:'A list of Links separated by slashes, ending with the current page',usedIn:'Case studies, articles, documentation',css:['.ws-breadcrumb'],
+ builtFrom:'A list of Links separated by slashes, ending with the current page',usedIn:'Case studies, articles, documentation',css:['.cm-breadcrumb'],
  hero:K.crumbs({items:['Home','Work','Case study']}),
  when:{use:['Pages that are two or more levels deep','Content with a clear hierarchy (Work > Case study)','Help people go back up without the back button'],dont:['Main navigation. Use the Nav bar.','Switch views. Use Tabs.','Show steps in a process.']},
  why:'People land deep inside a site from search or a shared link. A breadcrumb answers "where am I?" and "how do I go up one level?" in one line, without taking up the room of a full menu.',
@@ -21,7 +21,7 @@ renderComponent((f,K)=>({
  a11y:['<b>A landmark:</b> wrap in <code>&lt;nav aria-label="Breadcrumb"&gt;</code>, so it is listed separately from the main navigation.','<b>An ordered list:</b> <code>&lt;ol&gt;</code>, so the order and the count are announced.','<b>Current page:</b> <code>aria-current="page"</code> on a plain element, not a link to itself.','<b>Separators are decoration:</b> added with CSS, so screen readers do not read "slash".','<b>Underlined links:</b> not color alone.','<b>Target size:</b> 44px rows.'],
  rules:[['Mirror the real structure of the site.','Breadcrumbs that do not match the hierarchy mislead.'],['End with the current page, not a link.','A link to the same page is confusing.'],['Short labels that match the page titles.','Recognition.'],['Don\'t use on top-level pages.','There is nothing above to go to.'],['Don\'t replace the nav bar.','It shows the path, not the whole site.']],
  dd:{do:[K.crumbs({items:['Home','Work','Case study']}),'Real levels, ending on the current page.'],dont:[K.crumbs({items:['Home','Welcome to my very long and descriptive page about everything','Case study of the booking flow redesign for the walking app']}),'Long labels and an unrelated path.']},
- code:`<nav class="ws-breadcrumb" aria-label="Breadcrumb">
+ code:`<nav class="cm-breadcrumb" aria-label="Breadcrumb">
   <ol>
     <li><a href="/">Home</a></li>
     <li><a href="/work">Work</a></li>

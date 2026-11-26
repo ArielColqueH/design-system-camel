@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Chip · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Chip · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
 <body><main></main>
 <script type="module">
@@ -6,11 +6,11 @@ import {renderComponent} from './component.js';
 renderComponent((f,K)=>({
  current:'chip.html',level:'Atom',name:'Chip',
  lead:'A small toggle for filtering a list or a gallery. Pressed means the filter is on.',
- builtFrom:'A button with a pill shape and an optional icon',usedIn:'Filters, tag pickers',css:['.ws-chip'],
+ builtFrom:'A button with a pill shape and an optional icon',usedIn:'Filters, tag pickers',css:['.cm-chip'],
  hero:'<div class="row2">'+K.chip({on:true,label:'Branding'})+K.chip({label:'Web'})+K.chip({label:'Mobile'})+K.chip({label:'Filter',icon:'x',on:true})+K.chip({dis:true,label:'Disabled'})+'</div>',
  when:{use:['Narrow a list or gallery (by type, by year)','Switch a filter on and off instantly','Show which filters are active'],dont:['Submit or confirm. Use a Button.','Go to another page. Use a link or a nav card.','Choose an answer in a form. Use radios, checkboxes or a select.']},
  why:'A chip changes what you see, not what you send. Keeping it for filtering (instant, reversible) stops people mixing it up with form answers, and its pill shape sets it apart from buttons.',
- variants:[{name:'Filter',desc:'A plain toggle. Pressed is filled with the warm tint and a brand outline.',html:'<div class="row2">'+K.chip({label:'Web'})+K.chip({on:true,label:'Web'})+'</div>',code:'.ws-chip'},{name:'With icon',desc:'An icon after the label, for example a close mark on an active filter.',html:'<div class="row2">'+K.chip({label:'Branding',icon:'x',on:true})+'</div>',code:'.ws-chip__icon'}],
+ variants:[{name:'Filter',desc:'A plain toggle. Pressed is filled with the warm tint and a brand outline.',html:'<div class="row2">'+K.chip({label:'Web'})+K.chip({on:true,label:'Web'})+'</div>',code:'.cm-chip'},{name:'With icon',desc:'An icon after the label, for example a close mark on an active filter.',html:'<div class="row2">'+K.chip({label:'Branding',icon:'x',on:true})+'</div>',code:'.cm-chip__icon'}],
  anatomy:{html:K.chip({on:true,label:'Branding',icon:'x'}),callouts:[['Container','44px tall, pill radius, 1px outline. Selected adds the warm tint and brand outline.'],['Label','14px, semibold, sentence case.'],['Icon (optional)','16px, after the label.']]},
  states:[{cols:['Chip'],rows:[['Default',[K.chip()]],['Hover',[K.chip({cls:'sim-hover'})]],['Focus',[K.chip({cls:'sim-focus'})]],['Selected',[K.chip({on:true})]],['Disabled',[K.chip({dis:true})]]]}],
  specs:[['Height','control-min-height',f.size['control-min-height'],'min-height, like every control.'],['Padding','space-4',f.spacing['space-4'],'Left and right.'],['Radius','radius-pill',f.radius['radius-pill'],'Fully round.'],['Border','border-width',f.size['border-width'],'border-strong at rest, brand when selected.'],['Gap','space-2',f.spacing['space-2'],'Between label and icon. Between chips: space-2.'],['Text','0.875rem · 600','14px semibold','Same as Button labels.'],['Focus ring','focus-ring-width',f.size['focus-ring-width']+' + '+f.size['focus-ring-offset']+' offset','Color focus-primary.'],['Motion','duration-fast',f.motion['duration-fast'],'Fill and border.']],
@@ -21,8 +21,8 @@ renderComponent((f,K)=>({
  a11y:['<b>It is a toggle button:</b> use <code>&lt;button type="button" aria-pressed="true|false"&gt;</code>. Screen readers announce "pressed".','<b>Selection is not color alone:</b> pressed adds a tint and a brand outline, and the state is announced.','<b>Announce the result:</b> when the list changes, say how many items remain, for example in a polite live region.','<b>Target size:</b> 44px tall.','<b>Focus:</b> the standard 2px ring.'],
  rules:[['Use for filtering only, not for form answers.','Different jobs should look different.'],['Short labels, one or two words.','They sit in a row and must stay scannable.'],['Show the active filters clearly, and offer a way to clear them all.','People must be able to undo.'],['Don\'t use as a button that runs an action.','It reads as a filter.'],['Don\'t restyle the pill.','The 44px target and the contrast are guarantees.']],
  dd:{do:['<div class="row2">'+K.chip({on:true,label:'Branding'})+K.chip({label:'Web'})+'</div>','Short labels, with the active filter clear.'],dont:[K.chip({label:'Click here to submit your answer'}),'A long sentence used as a submit action.']},
- code:`<button class="ws-chip" type="button" aria-pressed="false">Web</button>
-<button class="ws-chip" type="button" aria-pressed="true">Branding</button>
+ code:`<button class="cm-chip" type="button" aria-pressed="false">Web</button>
+<button class="cm-chip" type="button" aria-pressed="true">Branding</button>
 
 <!-- toggle it from JavaScript -->
 chip.addEventListener("click", () =>

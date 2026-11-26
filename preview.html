@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Workbench design system preview</title>
+<html lang="en"><head><meta charset="utf-8"><title>Camel Design System preview</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="dist/tokens.css">
 <link rel="stylesheet" href="dist/typography.css">
@@ -23,11 +23,11 @@ h3{font-size:.95rem;margin:var(--space-6) 0 var(--space-2);color:var(--text-base
 .bx{background:var(--surface-primary-default);height:16px}
 .sh{width:120px;height:64px;background:var(--surface-component);border-radius:var(--radius-md)}
 </style></head><body>
-<div class="bar"><strong>Workbench</strong>
+<div class="bar"><strong>Camel Design System</strong>
 <a href="#colors">Colors</a><a href="#type">Typography</a><a href="#space">Space</a><a href="#radius">Radius</a><a href="#shadow">Shadow</a><a href="#components">Components</a><a href="#primitives">Primitives</a>
 <select id="theme" aria-label="Theme"><option>light</option><option>dark</option></select></div>
 <div class="wrap">
-<h1 class="type-display">Workbench design system</h1>
+<h1 class="type-display">Camel Design System</h1>
 <p class="type-body">Live preview of everything built into <code>dist/</code>. Switch theme in the top-right.</p>
 
 <h2 id="colors">Semantic colors</h2><div id="colorsOut"></div>
@@ -38,28 +38,28 @@ h3{font-size:.95rem;margin:var(--space-6) 0 var(--space-2);color:var(--text-base
 
 <h2 id="components">Components</h2>
 <h3>Buttons</h3><div class="demo row">
-<button class="ws-btn ws-btn--primary"><span class="ws-btn__label">Primary</span></button>
-<button class="ws-btn ws-btn--secondary"><span class="ws-btn__label">Secondary</span></button>
-<button class="ws-btn ws-btn--ghost"><span class="ws-btn__label">Ghost</span></button>
-<button class="ws-btn ws-btn--quiet"><span class="ws-btn__label">Quiet</span></button></div>
+<button class="cm-btn cm-btn--primary"><span class="cm-btn__label">Primary</span></button>
+<button class="cm-btn cm-btn--secondary"><span class="cm-btn__label">Secondary</span></button>
+<button class="cm-btn cm-btn--ghost"><span class="cm-btn__label">Ghost</span></button>
+<button class="cm-btn cm-btn--quiet"><span class="cm-btn__label">Quiet</span></button></div>
 <h3>Tags, badges, chips</h3><div class="demo row">
-<span class="ws-tag"><span class="ws-dot ws-dot--live"></span>Tag</span>
-<span class="ws-badge ws-badge--live"><span class="ws-dot ws-dot--live"></span>Live</span>
-<span class="ws-badge ws-badge--soon"><span class="ws-dot"></span>Soon</span>
-<span class="ws-badge ws-badge--closed"><span class="ws-dot"></span>Closed</span>
-<button class="ws-chip">Chip</button></div>
+<span class="cm-tag"><span class="cm-dot cm-dot--live"></span>Tag</span>
+<span class="cm-badge cm-badge--live"><span class="cm-dot cm-dot--live"></span>Live</span>
+<span class="cm-badge cm-badge--soon"><span class="cm-dot"></span>Soon</span>
+<span class="cm-badge cm-badge--closed"><span class="cm-dot"></span>Closed</span>
+<button class="cm-chip">Chip</button></div>
 <h3>Form fields</h3><div class="demo row" style="align-items:flex-start">
-<div class="ws-field"><label class="ws-field__label">Name</label><input class="ws-field__input" placeholder="Your name"><p class="ws-field__hint">Helper text</p></div>
-<div class="ws-field ws-field--error"><label class="ws-field__label">Email</label><input class="ws-field__input" value="nope"><p class="ws-field__hint">Enter a valid email</p></div>
-<div class="ws-select"><select class="ws-select__control"><option>Select…</option><option>One</option></select></div>
-<label class="ws-check"><input class="ws-check__input" type="checkbox" checked><span class="ws-check__box"></span><span class="ws-check__label">Checkbox</span></label>
-<label class="ws-radio"><input class="ws-radio__input" type="radio" name="r" checked><span class="ws-radio__box"><span class="ws-radio__dot"></span></span><span class="ws-radio__label">Radio</span></label></div>
-<h3>Tabs</h3><div class="demo"><div class="ws-tabs"><button class="ws-tab" aria-selected="true">Overview</button><button class="ws-tab">Tokens</button><button class="ws-tab">Usage</button></div></div>
-<h3>Nav</h3><div class="demo" style="padding:0"><nav class="ws-nav" style="position:static"><a class="ws-nav__brand" href="#">Brand</a><ul class="ws-nav__links"><li><a href="#" aria-current="page">Home</a></li><li><a href="#">Work</a></li><li><a href="#">About</a></li></ul></nav></div>
-<h3>Panel &amp; progress</h3><div class="demo"><div class="ws-panel" style="max-width:360px"><span class="ws-badge ws-badge--live"><span class="ws-dot ws-dot--live"></span>Live</span><p class="ws-panel__count">12 of 20 spots</p><div class="ws-progress"><div class="ws-progress__bar" style="width:60%"></div></div><p class="ws-panel__dates">Jan 5 – Feb 2</p></div></div>
-<h3>Banner</h3><div class="demo"><div class="ws-banner"><div><h4 class="ws-banner__title">Banner title</h4><p class="ws-banner__text">Supporting text for the banner.</p></div><button class="ws-btn ws-btn--primary"><span class="ws-btn__label">Action</span></button></div></div>
-<h3>Dialog</h3><div class="demo"><div class="ws-dialog"><h4 class="ws-dialog__title">Dialog</h4><p class="ws-dialog__text">Are you sure you want to continue?</p><div class="ws-dialog__actions"><button class="ws-btn ws-btn--quiet"><span class="ws-btn__label">Cancel</span></button><button class="ws-btn ws-btn--primary"><span class="ws-btn__label">Confirm</span></button></div></div></div>
-<h3>Nav card</h3><div class="demo"><a class="ws-navcard" href="#" style="max-width:360px"><span class="ws-navcard__body"><span class="ws-navcard__title">Nav card</span><span class="ws-navcard__meta">Meta text</span></span></a></div>
+<div class="cm-field"><label class="cm-field__label">Name</label><input class="cm-field__input" placeholder="Your name"><p class="cm-field__hint">Helper text</p></div>
+<div class="cm-field cm-field--error"><label class="cm-field__label">Email</label><input class="cm-field__input" value="nope"><p class="cm-field__hint">Enter a valid email</p></div>
+<div class="cm-select"><select class="cm-select__control"><option>Select…</option><option>One</option></select></div>
+<label class="cm-check"><input class="cm-check__input" type="checkbox" checked><span class="cm-check__box"></span><span class="cm-check__label">Checkbox</span></label>
+<label class="cm-radio"><input class="cm-radio__input" type="radio" name="r" checked><span class="cm-radio__box"><span class="cm-radio__dot"></span></span><span class="cm-radio__label">Radio</span></label></div>
+<h3>Tabs</h3><div class="demo"><div class="cm-tabs"><button class="cm-tab" aria-selected="true">Overview</button><button class="cm-tab">Tokens</button><button class="cm-tab">Usage</button></div></div>
+<h3>Nav</h3><div class="demo" style="padding:0"><nav class="cm-nav" style="position:static"><a class="cm-nav__brand" href="#">Brand</a><ul class="cm-nav__links"><li><a href="#" aria-current="page">Home</a></li><li><a href="#">Work</a></li><li><a href="#">About</a></li></ul></nav></div>
+<h3>Panel &amp; progress</h3><div class="demo"><div class="cm-panel" style="max-width:360px"><span class="cm-badge cm-badge--live"><span class="cm-dot cm-dot--live"></span>Live</span><p class="cm-panel__count">12 of 20 spots</p><div class="cm-progress"><div class="cm-progress__bar" style="width:60%"></div></div><p class="cm-panel__dates">Jan 5 – Feb 2</p></div></div>
+<h3>Banner</h3><div class="demo"><div class="cm-banner"><div><h4 class="cm-banner__title">Banner title</h4><p class="cm-banner__text">Supporting text for the banner.</p></div><button class="cm-btn cm-btn--primary"><span class="cm-btn__label">Action</span></button></div></div>
+<h3>Dialog</h3><div class="demo"><div class="cm-dialog"><h4 class="cm-dialog__title">Dialog</h4><p class="cm-dialog__text">Are you sure you want to continue?</p><div class="cm-dialog__actions"><button class="cm-btn cm-btn--quiet"><span class="cm-btn__label">Cancel</span></button><button class="cm-btn cm-btn--primary"><span class="cm-btn__label">Confirm</span></button></div></div></div>
+<h3>Nav card</h3><div class="demo"><a class="cm-navcard" href="#" style="max-width:360px"><span class="cm-navcard__body"><span class="cm-navcard__title">Nav card</span><span class="cm-navcard__meta">Meta text</span></span></a></div>
 
 <h2 id="primitives">Primitives</h2><div id="primOut"></div>
 </div>

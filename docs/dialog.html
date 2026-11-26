@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Dialog · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Dialog · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
 <body><main></main>
 <script type="module">
@@ -6,8 +6,8 @@ import {renderComponent} from './component.js';
 renderComponent((f,K)=>({
  current:'dialog.html',level:'Organism',name:'Dialog',
  lead:'A window that interrupts the page to ask for a decision or a short answer. Use it sparingly.',
- builtFrom:'Close icon button + Title + Text + Actions (Buttons), on a backdrop',usedIn:'Confirmations, short forms, warnings before a destructive action',css:['.ws-dialog','.ws-dialog--modal','.ws-dialog__title','.ws-dialog__text','.ws-dialog__actions'],
- hero:'<div class="row2"><button class="ws-btn ws-btn--primary" type="button" data-open-dialog="demo-dialog"><span class="ws-btn__label">Open the dialog</span></button><span class="muted sm">A real modal: press Esc or Cancel to close it.</span></div><dialog class="ws-dialog ws-dialog--modal" id="demo-dialog" aria-labelledby="demo-title" aria-describedby="demo-text"><button class="ws-iconbtn ws-dialog__close" type="button" aria-label="Close" data-close><span style="width:var(--icon-size-md);height:var(--icon-size-md);display:block">'+K.sv(K.I.x)+'</span></button><h2 class="ws-dialog__title" id="demo-title">Cancel this booking?</h2><p class="ws-dialog__text" id="demo-text">You can rebook any time. We will send a confirmation to your email.</p><div class="ws-dialog__actions"><button class="ws-btn ws-btn--ghost" type="button" data-close><span class="ws-btn__label">Keep booking</span></button><button class="ws-btn ws-btn--primary" type="button" data-close><span class="ws-btn__label">Cancel booking</span></button></div></dialog>',
+ builtFrom:'Close icon button + Title + Text + Actions (Buttons), on a backdrop',usedIn:'Confirmations, short forms, warnings before a destructive action',css:['.cm-dialog','.cm-dialog--modal','.cm-dialog__title','.cm-dialog__text','.cm-dialog__actions'],
+ hero:'<div class="row2"><button class="cm-btn cm-btn--primary" type="button" data-open-dialog="demo-dialog"><span class="cm-btn__label">Open the dialog</span></button><span class="muted sm">A real modal: press Esc or Cancel to close it.</span></div><dialog class="cm-dialog cm-dialog--modal" id="demo-dialog" aria-labelledby="demo-title" aria-describedby="demo-text"><button class="cm-iconbtn cm-dialog__close" type="button" aria-label="Close" data-close><span style="width:var(--icon-size-md);height:var(--icon-size-md);display:block">'+K.sv(K.I.x)+'</span></button><h2 class="cm-dialog__title" id="demo-title">Cancel this booking?</h2><p class="cm-dialog__text" id="demo-text">You can rebook any time. We will send a confirmation to your email.</p><div class="cm-dialog__actions"><button class="cm-btn cm-btn--ghost" type="button" data-close><span class="cm-btn__label">Keep booking</span></button><button class="cm-btn cm-btn--primary" type="button" data-close><span class="cm-btn__label">Cancel booking</span></button></div></dialog>',
  when:{use:['Confirm an action that is hard to undo','Ask for one short piece of input that blocks what comes next','Warn about something before the user continues'],dont:['Show information. Use an Alert in the page.','Show long content or a whole form. Use a page.','Ask for something the user did not expect or trigger.']},
  why:'A dialog stops everything and demands attention, so each one costs the user a moment. Reserving it for decisions that really need one keeps it meaningful, and building it on the native dialog element gives correct focus handling, keyboard behavior and a backdrop for free.',
  anatomy:{html:K.dialogStatic(),callouts:[['Close button','An icon button in the top right corner. Always present.'],['Title','Zilla Slab, 30px. A question or a short statement of what is being decided.'],['Text','One or two sentences, neutral color. The consequence.'],['Actions','Right aligned on web, stacked on a phone. The main action is last.']]},
@@ -20,17 +20,17 @@ renderComponent((f,K)=>({
  pane:t=>K.dialogStatic(),
  a11y:['<b>Use the native <code>&lt;dialog&gt;</code></b> and <code>showModal()</code>: it traps focus, makes the page behind inert and closes on Esc.','<b>Name it:</b> <code>aria-labelledby</code> points to the title, <code>aria-describedby</code> to the text.','<b>Focus goes in, then back:</b> move focus to the first control (or the safest action) on open, and return it to the opener on close.','<b>Always a close button,</b> plus a clear cancel action.','<b>The main action is clear:</b> a primary Button with a specific label ("Cancel booking"), not "OK".','<b>No dialog from nowhere:</b> only open one in response to something the user did.'],
  rules:[['Use only for decisions or short input that blocks the next step.','Every dialog interrupts.'],['A question or statement as the title, with a specific action label.','"Cancel booking" beats "OK".'],['The safest action is the easiest to reach.','Prevents mistakes.'],['Never stack dialogs.','Confusing and hard to escape.'],['Don\'t put long content or forms in a dialog.','Use a page.'],['Never open one automatically on load.','It blocks people before they have done anything.']],
- dd:{do:[K.dialogStatic({title:'Cancel this booking?',text:'You can rebook any time.'}),'A question, a consequence, and specific actions.'],dont:['<div class="ws-dialog"><h3 class="ws-dialog__title">Are you sure?</h3><p class="ws-dialog__text">Please confirm.</p><div class="ws-dialog__actions"><button class="ws-btn ws-btn--primary" type="button"><span class="ws-btn__label">OK</span></button></div></div>','A vague question, a vague action and no way out.']},
- code:`<button class="ws-btn ws-btn--primary" id="open-cancel">Cancel booking</button>
+ dd:{do:[K.dialogStatic({title:'Cancel this booking?',text:'You can rebook any time.'}),'A question, a consequence, and specific actions.'],dont:['<div class="cm-dialog"><h3 class="cm-dialog__title">Are you sure?</h3><p class="cm-dialog__text">Please confirm.</p><div class="cm-dialog__actions"><button class="cm-btn cm-btn--primary" type="button"><span class="cm-btn__label">OK</span></button></div></div>','A vague question, a vague action and no way out.']},
+ code:`<button class="cm-btn cm-btn--primary" id="open-cancel">Cancel booking</button>
 
-<dialog class="ws-dialog ws-dialog--modal" id="cancel"
+<dialog class="cm-dialog cm-dialog--modal" id="cancel"
         aria-labelledby="cancel-title" aria-describedby="cancel-text">
-  <button class="ws-iconbtn ws-dialog__close" aria-label="Close">...</button>
-  <h2 class="ws-dialog__title" id="cancel-title">Cancel this booking?</h2>
-  <p class="ws-dialog__text" id="cancel-text">You can rebook any time.</p>
-  <div class="ws-dialog__actions">
-    <button class="ws-btn ws-btn--ghost">Keep booking</button>
-    <button class="ws-btn ws-btn--primary">Cancel booking</button>
+  <button class="cm-iconbtn cm-dialog__close" aria-label="Close">...</button>
+  <h2 class="cm-dialog__title" id="cancel-title">Cancel this booking?</h2>
+  <p class="cm-dialog__text" id="cancel-text">You can rebook any time.</p>
+  <div class="cm-dialog__actions">
+    <button class="cm-btn cm-btn--ghost">Keep booking</button>
+    <button class="cm-btn cm-btn--primary">Cancel booking</button>
   </div>
 </dialog>
 

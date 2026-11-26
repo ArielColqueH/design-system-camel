@@ -1,9 +1,14 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Typography · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Typography · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
 <body><main>
 <p class="crumb">Foundations</p>
 <h1>Typography</h1>
 <p class="lead">A slab serif for headings paired with a humanist sans for reading, matching the coffee-and-olive palette. Defined once in <code>tokens.json</code> and used through <code>.type-*</code> classes.</p>
+<section class="decide" aria-label="At a glance">
+<div class="dy"><h2>Why we chose this</h2><p>Two families, each with one job. <b>Zilla Slab</b>, a slab serif, gives headings the warm, crafted voice of the coffee-and-olive palette. <b>Hanken Grotesk</b> is plain and open, so long reading and UI labels stay clear. A third family would only compete with these two.</p></div>
+<div class="use"><h2>Use it for</h2><ul><li>Headings, hero and section titles: <code>.type-display</code>, <code>.type-headline</code>, <code>.type-title</code></li><li>Paragraphs and descriptions: <code>.type-body</code></li><li>Buttons, fields, tags and captions: <code>.type-label</code>, <code>.type-body-small</code></li></ul></div>
+<div class="no"><h2>Don't</h2><ul><li>Set a size or weight by hand. Pick a style by its role.</li><li>Use the slab for body text or UI labels.</li><li>Size text in <code>px</code>. Sizes are <code>rem</code> so people's browser settings still work.</li></ul></div>
+</section>
 
 <h2 id="families">Font families</h2>
 <div class="why"><b>Why</b><p>Fonts carry brand personality, so the pair is chosen once: a <em>display</em> face for headings and a <em>sans</em> face for reading and UI. Components never name a font. They use <code>--font-display</code> and <code>--font-sans</code>, and the theme decides what those mean.</p></div>
@@ -67,8 +72,12 @@
 <tr><td>React Native / Flutter</td><td>1rem = 16 logical px</td><td>Leave font scaling on; don't lock text to a fixed size.</td></tr>
 </table>
 <div class="dd">
-<div class="do"><b>Do</b><p class="type-title">Shorten the copy</p><p>Cut words so the heading fits in 2 lines at 375px.</p></div>
-<div class="dont"><b>Don't</b><p style="font:600 20px/1.2 var(--font-display)">Shrink everything with vw</p><p><code>font-size: 5vw</code> can't be zoomed and gets unreadably small on phones.</p></div></div>
+<div class="do"><b>Do</b><p class="type-title">Shorten the copy</p><p>Cut words so the heading fits in 2 lines at 375px.</p><pre class="ddc">h1 {
+  font-size: clamp(2.5rem, 5.4vw, 4rem);
+}</pre></div>
+<div class="dont"><b>Don't</b><p style="font:600 20px/1.2 var(--font-display)">Shrink everything with vw</p><p><code>font-size: 5vw</code> can't be zoomed and gets unreadably small on phones.</p><pre class="ddc">h1 {
+  font-size: 5vw;
+}</pre></div></div>
 
 <h2 id="naming">Naming</h2>
 <table>
@@ -91,8 +100,17 @@
 <tr><td>Don't go below 14px (<code>body-small</code>) for text people need to read.</td><td>Smaller text is hard to read on phones.</td></tr>
 </table>
 <div class="dd">
-<div class="do"><b>Do</b><p class="type-title">Use a style class</p><p>Apply <code>type-title</code> for section titles.</p></div>
-<div class="dont"><b>Don't</b><p style="font:600 30px/1.2 Georgia">Hard-code the values</p><p>Writing <code>font: 600 30px Georgia</code> drifts away from the system.</p></div></div>
+<div class="do"><b>Do</b><p class="type-title">Use a style class</p><p>Apply <code>type-title</code> for section titles.</p><pre class="ddc">&lt;h1 class="type-display"&gt;Camel&lt;/h1&gt;
+&lt;h2 class="type-title"&gt;Our work&lt;/h2&gt;
+&lt;p class="type-body"&gt;Walk at 3pm.&lt;/p&gt;
+&lt;button class="cm-btn cm-btn--primary"&gt;
+  &lt;span class="cm-btn__label type-label"&gt;Book&lt;/span&gt;
+&lt;/button&gt;</pre></div>
+<div class="dont"><b>Don't</b><p style="font:600 30px/1.2 Georgia">Hard-code the values</p><p>Writing <code>font: 600 30px Georgia</code> drifts away from the system.</p><pre class="ddc">&lt;h1 style="font: 600 64px Georgia"&gt;Camel&lt;/h1&gt;
+&lt;h2 style="font-size: 30px"&gt;Our work&lt;/h2&gt;
+&lt;p style="font-size: 17px; line-height: 1.8"&gt;
+  Walk at 3pm.
+&lt;/p&gt;</pre></div></div>
 </main>
 <script type="module">
 import {shell,flat} from './docs.js';shell('typography.html');

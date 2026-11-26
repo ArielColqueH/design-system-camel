@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tabs · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tabs · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
 <body><main></main>
 <script type="module">
@@ -6,7 +6,7 @@ import {renderComponent} from './component.js';
 renderComponent((f,K)=>({
  current:'tabs.html',level:'Molecule',name:'Tabs',
  lead:'Switches between related views of the same content on one page, without leaving it.',
- builtFrom:'A tab list of Tab buttons + a tab panel for each',usedIn:'Case studies, settings, content with several views',css:['.ws-tabs','.ws-tab'],
+ builtFrom:'A tab list of Tab buttons + a tab panel for each',usedIn:'Case studies, settings, content with several views',css:['.cm-tabs','.cm-tab'],
  hero:'<div style="width:100%">'+K.tabs('tabhero',['Overview','Process','Results','Credits'])+'</div>',
  when:{use:['Show different views of the same thing (Overview, Process, Results)','Reduce a long page into parts that belong together','Keep the context while switching'],dont:['Move between pages. Use the nav bar or links.','Show steps in order. Use a stepper (not in the system yet).','Filter a list. Use chips.']},
  why:'Tabs change the view, not the page: the address stays the same and the heading above them stays put. Keeping that distinction clear, with tabs for views and links for pages, means the back button and the address always do what people expect.',
@@ -21,9 +21,9 @@ renderComponent((f,K)=>({
  a11y:['<b>Use the ARIA tabs pattern:</b> <code>role="tablist"</code>, <code>role="tab"</code> with <code>aria-selected</code> and <code>aria-controls</code>, and <code>role="tabpanel"</code> with <code>aria-labelledby</code>.','<b>Only the selected tab is in the tab order</b> (<code>tabindex="0"</code>); the others are <code>-1</code> and reached with arrow keys.','<b>Not color alone:</b> the selected tab is underlined as well as colored.','<b>The panel is focusable</b> (<code>tabindex="0"</code>) so keyboard users can scroll it.','<b>Target size:</b> 44px tall.','<b>Don\'t use for navigation.</b> If tabs change the address, they are links.'],
  rules:[['Three to five tabs. More than that, rethink the content.','Many tabs hide content.'],['Labels are one or two words.','They sit in a row and must be scannable.'],['The first tab is selected by default.','Never show a tab list with no panel.'],['Tabs are for views, links are for pages.','Different keyboard and browser behavior.'],['Don\'t nest tabs inside tabs.','Hard to understand and to use.']],
  dd:{do:[K.tabs('tdd1',['Overview','Process','Results']),'Short noun labels, the first one selected.'],dont:[K.tabs('tdd2',['Click here to read the full overview','Everything about the process','All of the results and numbers']).replace(/aria-selected="true"/,'aria-selected="false"'),'Long sentence labels and nothing selected.']},
- code:`<div class="ws-tabs" role="tablist" aria-label="Project views">
-  <button class="ws-tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Overview</button>
-  <button class="ws-tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Process</button>
+ code:`<div class="cm-tabs" role="tablist" aria-label="Project views">
+  <button class="cm-tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Overview</button>
+  <button class="cm-tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Process</button>
 </div>
 <div role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">...</div>
 <div role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>...</div>`,

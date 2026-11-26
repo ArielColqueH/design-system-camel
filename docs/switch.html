@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Switch · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Switch · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
 <body><main></main>
 <script type="module">
@@ -6,8 +6,8 @@ import {renderComponent} from './component.js';
 renderComponent((f,K)=>({
  current:'switch.html',level:'Atom',name:'Switch',
  lead:'Turns one setting on or off, and the change takes effect straight away.',
- builtFrom:'A native checkbox with role="switch", a track, a thumb and a label',usedIn:'Settings, preferences',css:['.ws-switch'],
- hero:'<fieldset class="ws-fieldset"><legend class="ws-field__label">Notifications</legend>'+K.sw({on:true})+K.sw({label:'Weekly summary'})+K.sw({label:'Marketing emails',dis:true})+'</fieldset>',
+ builtFrom:'A native checkbox with role="switch", a track, a thumb and a label',usedIn:'Settings, preferences',css:['.cm-switch'],
+ hero:'<fieldset class="cm-fieldset"><legend class="cm-field__label">Notifications</legend>'+K.sw({on:true})+K.sw({label:'Weekly summary'})+K.sw({label:'Marketing emails',dis:true})+'</fieldset>',
  when:{use:['Turn a setting on or off with immediate effect (notifications, dark mode)','A preference with two clear states','Settings screens'],dont:['A choice that is submitted later with a button. Use a Checkbox.','Pick one of several options. Use Radio.','Agree to terms. Use a Checkbox.']},
  why:'A switch says "this happens now". A checkbox says "this will be sent later". Keeping that difference clear stops people flipping a switch and wondering whether they still have to press Save.',
  anatomy:{html:K.sw({on:true,label:'Email notifications'}),callouts:[['Row','The whole row is clickable and at least 44px tall.'],['Track','44 × 24px pill. On: brand fill. Off: outlined.'],['Thumb','16px circle that slides. White on, grey off.'],['Label','Names the setting, not the action.']]},
@@ -16,14 +16,14 @@ renderComponent((f,K)=>({
  tokens:[['Track','Off border','border-strong'],['Track','Hover border','border-primary-hover'],['Track','On fill and border','surface-primary-default'],['Thumb','Off','border-strong'],['Thumb','On','static-white'],['Track','Disabled','surface-disabled'],['Label','Text','text-base-default'],['Focus ring','Focus','focus-primary']],
  contrast:[['border-strong','surface-component',1,'Off track outline'],['static-white','surface-primary-default',1,'On thumb against the fill'],['text-base-default','surface-page',0,'Label']],
  behavior:[['Effect','Immediate. No Save button for this setting.','Immediate. Confirm with a short message if it is important.'],['Label','Short, names the setting ("Email notifications").','Same.'],['Layout','Switch on the left, label on the right, stacked in a list.','Same. In a settings list the switch may sit at the right edge.'],['Hit area','The whole 44px row.','The whole row.']],
- pane:t=>'<fieldset class="ws-fieldset"><legend class="ws-field__label">Notifications</legend>'+K.sw({on:true})+K.sw({label:'Weekly summary'})+K.sw({dis:true,label:'Disabled'})+'</fieldset>',
+ pane:t=>'<fieldset class="cm-fieldset"><legend class="cm-field__label">Notifications</legend>'+K.sw({on:true})+K.sw({label:'Weekly summary'})+K.sw({dis:true,label:'Disabled'})+'</fieldset>',
  a11y:['<b>It is a native checkbox</b> with <code>role="switch"</code>. Screen readers say "on" and "off", and Space toggles it.','<b>The state is not color alone:</b> the thumb moves from left to right and the track fills.','<b>A visible label,</b> connected by wrapping the input in the label.','<b>Group related switches</b> with a <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code>.','<b>Target size:</b> the row is 44px, though the track is 24px.','<b>Motion:</b> the slide is removed when reduced motion is on.'],
  rules:[['Use only when the change applies immediately.','Otherwise a checkbox plus a Save button is clearer.'],['Label the setting, not the action ("Email notifications", not "Turn on").','The state shows whether it is on.'],['Never use for consent or agreements.','Consent must be an active choice with a checkbox.'],['Don\'t restyle the track or shrink the row.','The 44px row and the 3:1 outline are guarantees.'],['Don\'t use a switch for a single action. Use a Button.','A switch holds a state.']],
  dd:{do:[K.sw({on:true,label:'Email notifications'}),'A setting that applies immediately, named as a thing.'],dont:[K.sw({label:'I agree to the terms and conditions'}),'Consent on a switch. Use a checkbox.']},
- code:`<label class="ws-switch">
-  <input class="ws-switch__input" type="checkbox" role="switch" checked>
-  <span class="ws-switch__track"><span class="ws-switch__thumb"></span></span>
-  <span class="ws-switch__label">Email notifications</span>
+ code:`<label class="cm-switch">
+  <input class="cm-switch__input" type="checkbox" role="switch" checked>
+  <span class="cm-switch__track"><span class="cm-switch__thumb"></span></span>
+  <span class="cm-switch__label">Email notifications</span>
 </label>`,
  related:[['Checkbox','checkbox.html','A choice sent later'],['Radio','radio.html','One of several options'],['Alert','alert.html','Confirm a setting changed']]
 }));

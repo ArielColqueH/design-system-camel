@@ -1,9 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Radius · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Radius · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
 <style>
 .shape{width:88px;height:56px;background:var(--surface-primary-default);display:inline-block}
 .tags{display:flex;flex-wrap:wrap;gap:4px}.tags span{font-size:.75rem;padding:1px 6px;border-radius:99px;background:var(--surface-wash)}
-.grp td{background:var(--surface-tint);font-weight:600;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-base-neutral)}
+.grp td{background:var(--surface-tint);font-weight:600;font-size:.8125rem;color:var(--text-base-neutral)}
 .nest{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6)}
 .outer{background:var(--surface-wash);border:1px solid var(--border-strong)}
 .inner{background:var(--surface-primary-default);height:72px}
@@ -14,9 +14,11 @@
 <p class="crumb">Foundations</p>
 <h1>Radius</h1>
 <p class="lead">How round corners are. A short list of values, each with a job. Components may only use the radii on this page.</p>
-
-<h2 id="why">Why a scale</h2>
-<div class="why"><b>Why</b><p>Corner radius is part of the personality of the interface. Mixing many values makes a product look unfinished; using one value per kind of element makes it look designed. The scale is small on purpose: the bigger the element, the larger its radius, and tags and chips are fully round.</p></div>
+<section class="decide" aria-label="At a glance">
+<div class="dy"><h2>Why we chose this</h2><p>Corner radius is part of the personality. <b>One value per kind of element</b> makes the product look designed. The bigger the element, the larger its radius, and labels are fully round.</p></div>
+<div class="use"><h2>Use it for</h2><ul><li>Buttons, fields and selects: <code>radius-md</code></li><li>Cards: <code>radius-lg</code>. Banners, panels and dialogs: <code>radius-xl</code></li><li>Tags, chips and badges: <code>radius-pill</code></li></ul></div>
+<div class="no"><h2>Don't</h2><ul><li>Type a one-off like <code>3px</code>.</li><li>Use <code>radius-pill</code> on a large container.</li><li>Round only some corners, unless the element is attached to an edge.</li></ul></div>
+</section>
 
 <h2 id="the-scale">The scale</h2>
 <div class="sl" id="scale"></div>
@@ -53,8 +55,12 @@
 <tr><td>The focus ring follows the element's radius.</td><td>A square ring on a round button looks broken.</td></tr>
 </table>
 <div class="dd">
-<div class="do"><b>Do</b><p class="mt3"><button class="ws-btn ws-btn--primary"><span class="ws-btn__label">Book a walk</span></button></p><p>Buttons take <code>radius-md</code>.</p></div>
-<div class="dont"><b>Don't</b><p class="mt3"><button class="ws-btn ws-btn--primary" style="border-radius:3px"><span class="ws-btn__label">Book a walk</span></button></p><p>A one-off <code>3px</code> that isn't a token.</p></div></div>
+<div class="do"><b>Do</b><p class="mt3"><button class="cm-btn cm-btn--primary"><span class="cm-btn__label">Book a walk</span></button></p><p>Buttons take <code>radius-md</code>.</p><pre class="ddc">.cm-btn  { border-radius: var(--radius-md); }
+.cm-card { border-radius: var(--radius-lg); }
+.cm-tag  { border-radius: var(--radius-pill); }</pre></div>
+<div class="dont"><b>Don't</b><p class="mt3"><button class="cm-btn cm-btn--primary" style="border-radius:3px"><span class="cm-btn__label">Book a walk</span></button></p><p>A one-off <code>3px</code> that isn't a token.</p><pre class="ddc">.cm-btn   { border-radius: 7px; }
+.cm-card  { border-radius: 10px 10px 0 0; }
+.big-panel { border-radius: var(--radius-pill); }</pre></div></div>
 </main>
 <script type="module">
 import {shell,flat,componentUse} from './docs.js';shell('radius.html');
@@ -65,9 +71,9 @@ const ext=n=>/2xl|3xl|4xl/.test(n);
 const clean=u=>(u||'').replace(/\s*\(?Camel[^.)]*\)?\.?/g,'').trim();
 $('scale').innerHTML=`<div class="sl-cols"><span>Token</span><span>Value</span><span>Shape</span><span>Used for</span></div>`+rs.map(([n,v],i)=>{const g=i===0?'<div class="sl-h">Component radii</div>':n==='radius-2xl'?'<div class="sl-h">Extended · large surfaces only</div>':'';
  return g+`<div class="sl-r"><div class="sl-n"><b>${n}</b><code>--${n}</code></div><div class="sl-v">${v}</div><div class="sl-p"><span class="shape" style="border-radius:var(--${n})"></span></div><div class="sl-u">${clean(f.usage[n])||'Large surfaces.'}</div></div>`}).join('');
-$('comp').innerHTML=`<tr><th>Token</th><th>Value</th><th>Used by</th></tr>`+rs.map(([n,v])=>{const c=[...(use.radius[n]||[])];return`<tr><td><code>${n}</code></td><td>${v}</td><td>${c.length?`<div class="tags">${c.sort().map(x=>`<span>${x.replace('ws-','')}</span>`).join('')}</div>`:'<span class="muted">not used by a component yet</span>'}</td></tr>`}).join('');
+$('comp').innerHTML=`<tr><th>Token</th><th>Value</th><th>Used by</th></tr>`+rs.map(([n,v])=>{const c=[...(use.radius[n]||[])];return`<tr><td><code>${n}</code></td><td>${v}</td><td>${c.length?`<div class="tags">${c.sort().map(x=>`<span>${x.replace('cm-','')}</span>`).join('')}</div>`:'<span class="muted">not used by a component yet</span>'}</td></tr>`}).join('');
 $('live').innerHTML=`
-<div class="row"><button class="ws-btn ws-btn--primary"><span class="ws-btn__label">Button · md</span></button><input class="ws-field__input" placeholder="Field · md" aria-label="Example field"><span class="ws-tag">Tag · pill</span><span class="ws-chip">Chip · pill</span><span class="ws-badge ws-badge--live"><span class="ws-dot"></span>Badge · pill</span></div>
-<div class="row" style="align-items:stretch"><div class="ws-panel" style="max-width:260px"><p class="ws-panel__count">Panel · xl</p><div class="ws-progress"><div class="ws-progress__bar" style="width:60%"></div></div></div>
-<div class="ws-dialog" style="max-width:300px"><h3 class="ws-dialog__title" style="font-size:1.25rem">Dialog · xl</h3><p class="ws-dialog__text">Large surfaces use xl.</p></div></div>`;
+<div class="row"><button class="cm-btn cm-btn--primary"><span class="cm-btn__label">Button · md</span></button><input class="cm-field__input" placeholder="Field · md" aria-label="Example field"><span class="cm-tag">Tag · pill</span><span class="cm-chip">Chip · pill</span><span class="cm-badge cm-badge--live"><span class="cm-dot"></span>Badge · pill</span></div>
+<div class="row" style="align-items:stretch"><div class="cm-panel" style="max-width:260px"><p class="cm-panel__count">Panel · xl</p><div class="cm-progress"><div class="cm-progress__bar" style="width:60%"></div></div></div>
+<div class="cm-dialog" style="max-width:300px"><h3 class="cm-dialog__title" style="font-size:1.25rem">Dialog · xl</h3><p class="cm-dialog__text">Large surfaces use xl.</p></div></div>`;
 </script></body></html>

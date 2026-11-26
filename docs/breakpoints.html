@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Breakpoints · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Breakpoints · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
 <style>
 .tags{display:flex;flex-wrap:wrap;gap:4px}.tags span{font-size:.75rem;padding:1px 6px;border-radius:99px;background:var(--surface-wash)}
@@ -16,11 +16,12 @@
 <p class="crumb">Foundations</p>
 <h1>Breakpoints</h1>
 <p class="lead">The screen widths where the layout changes. Three breakpoints, designed mobile first.</p>
+<section class="decide" aria-label="At a glance">
+<div class="dy"><h2>Why we chose this</h2><p>Fewer breakpoints mean fewer layouts to design, build and test. <b>Three</b> cover phones, tablets and laptops (768, 1024 and 1280px). The base styles are the phone layout and rules are added as the screen grows, so the smallest screens stay simplest.</p></div>
+<div class="use"><h2>Use it for</h2><ul><li>Write the phone layout first, then add <code>@media (min-width: …)</code></li><li>Grid columns: 4 on mobile, 8 on tablet, 12 on desktop</li><li>Change the layout where the content breaks, using these three values only</li></ul></div>
+<div class="no"><h2>Don't</h2><ul><li>Add a one-off like <code>min-width: 900px</code>.</li><li>Target devices (&quot;iPhone&quot;, &quot;iPad&quot;).</li><li>Write desktop first and undo it with <code>max-width</code>.</li></ul></div>
+</section>
 
-<h2 id="why">Why three, and why mobile first</h2>
-<div class="why"><b>Why</b><p>Fewer breakpoints mean fewer layouts to design, build and test. Three cover phones, tablets and laptops, plus a wide limit. <b>Mobile first</b> means the base styles are the phone layout, and we only add rules as the screen grows (<code>min-width</code>). That keeps the smallest, most constrained screens simplest and avoids undoing desktop styles on mobile.</p></div>
-
-<div class="live" id="live"><span>Your window:</span><b id="w">0</b><span>px →</span><b id="r"></b></div>
 <h2 id="the-scale">The breakpoints</h2>
 <div class="ranges" id="ranges"></div>
 <div class="sl" id="scale"></div>
@@ -59,8 +60,23 @@ const isTablet = matchMedia("(min-width: 768px)").matches;</pre>
 <tr><td>No horizontal scrolling at 320px.</td><td>The smallest supported width.</td></tr>
 <tr><td>Test at 320, 375, 768, 1024, 1280 and 1440px, and at 200% zoom.</td><td>Edge of each range plus the extremes.</td></tr></table>
 <div class="dd">
-<div class="do"><b>Do</b><p class="mt3">Base styles for phone, then <code>@media (min-width: 768px)</code>.</p></div>
-<div class="dont"><b>Don't</b><p class="mt3">Desktop styles first, then <code>max-width</code> overrides to undo them.</p></div></div>
+<div class="do"><b>Do</b><p class="mt3">Base styles for phone, then <code>@media (min-width: 768px)</code>.</p><pre class="ddc">.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (min-width: 768px) {
+  .grid { grid-template-columns: repeat(8, 1fr); }
+}
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: repeat(12, 1fr); }
+}</pre></div>
+<div class="dont"><b>Don't</b><p class="mt3">Desktop styles first, then <code>max-width</code> overrides to undo them.</p><pre class="ddc">.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+}
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(4, 1fr); }
+}</pre></div></div>
 </main>
 <script type="module">
 import {shell,flat,componentUse} from './docs.js';shell('breakpoints.html');

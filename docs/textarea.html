@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Textarea · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Textarea · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
 <body><main></main>
 <script type="module">
@@ -6,7 +6,7 @@ import {renderComponent} from './component.js';
 renderComponent((f,K)=>({
  current:'textarea.html',level:'Molecule',name:'Textarea',
  lead:'Lets people write more than a line: a message, a description, feedback.',
- builtFrom:'Label + multi-line input + Hint (+ optional character counter)',usedIn:'Contact forms, feedback, notes',css:['.ws-field','textarea.ws-field__input','.ws-field__meta','.ws-field__count'],
+ builtFrom:'Label + multi-line input + Hint (+ optional character counter)',usedIn:'Contact forms, feedback, notes',css:['.cm-field','textarea.cm-field__input','.cm-field__meta','.cm-field__count'],
  hero:'<div style="width:360px;max-width:100%">'+K.textarea({label:'Message',hint:'Tell us a little about your project',count:'0 / 500'})+'</div>',
  when:{use:['Collect a message or a description of more than one line','Free text where length varies','Feedback or notes'],dont:['A short answer such as a name or email. Use a Text field.','Choose from known options. Use Radio, Checkbox or Select.','Rich formatting. A textarea is plain text only.']},
  why:'The textarea is the text field made taller. It shares the same label, border, error and focus behavior, so a form with both still feels like one thing, and people learn how every free-text answer works.',
@@ -19,13 +19,13 @@ renderComponent((f,K)=>({
  pane:t=>K.textarea({label:'Message',hint:'Tell us a little about your project',count:'0 / 500'})+K.textarea({label:'Message',err:true,hint:'Write at least 10 characters',value:'Hi'}),
  a11y:['<b>A visible label,</b> connected with <code>for</code> and <code>id</code>.','<b>Link the hint and counter</b> with <code>aria-describedby</code>.','<b>Do not announce every keystroke:</b> announce the counter politely only when nearing the limit.','<b>Errors:</b> <code>aria-invalid="true"</code> and a message with an icon, not color alone.','<b>A limit is a courtesy:</b> prefer <code>maxlength</code> with a clear counter over silently cutting text.','<b>Target size:</b> well over 44px tall.'],
  rules:[['Use for text longer than a line.','A single line is a Text field.'],['Show a counter only when a limit exists.','Otherwise it adds noise.'],['Allow vertical resize only.','Horizontal resize can break the layout.'],['Never disable pasting.','It frustrates people and does not improve security.'],['Don\'t restyle border or height.','The 3:1 outline and sizes are guarantees.']],
- dd:{do:[K.textarea({label:'Message',hint:'Tell us a little about your project',count:'0 / 500'}),'A label, a hint and a counter for the limit.'],dont:['<div class="ws-field"><textarea class="ws-field__input" aria-label="Message" placeholder="Message" style="resize:horizontal"></textarea></div>','Only a placeholder for a label, and horizontal resizing.']},
- code:`<div class="ws-field">
-  <label class="ws-field__label" for="msg">Message</label>
-  <textarea class="ws-field__input" id="msg" aria-describedby="msg-hint" maxlength="500"></textarea>
-  <div class="ws-field__meta">
-    <p class="ws-field__hint" id="msg-hint">Tell us a little about your project</p>
-    <p class="ws-field__count">0 / 500</p>
+ dd:{do:[K.textarea({label:'Message',hint:'Tell us a little about your project',count:'0 / 500'}),'A label, a hint and a counter for the limit.'],dont:['<div class="cm-field"><textarea class="cm-field__input" aria-label="Message" placeholder="Message" style="resize:horizontal"></textarea></div>','Only a placeholder for a label, and horizontal resizing.']},
+ code:`<div class="cm-field">
+  <label class="cm-field__label" for="msg">Message</label>
+  <textarea class="cm-field__input" id="msg" aria-describedby="msg-hint" maxlength="500"></textarea>
+  <div class="cm-field__meta">
+    <p class="cm-field__hint" id="msg-hint">Tell us a little about your project</p>
+    <p class="cm-field__count">0 / 500</p>
   </div>
 </div>`,
  related:[['Text field','text-field.html','A single line'],['Select','select.html','Pick from a list'],['Alert','alert.html','Report a form error summary']]

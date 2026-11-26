@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Card · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Card · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
 <body><main></main>
 <script type="module">
@@ -6,11 +6,11 @@ import {renderComponent} from './component.js';
 renderComponent((f,K)=>({
  current:'card.html',level:'Molecule',name:'Card',
  lead:'A plain container that groups related content: a title, some text and an action.',
- builtFrom:'Optional media + Title + Text + Actions (Buttons or Links)',usedIn:'Feature lists, case studies, pricing, summaries',css:['.ws-card','.ws-card--tint','.ws-card__media'],
+ builtFrom:'Optional media + Title + Text + Actions (Buttons or Links)',usedIn:'Feature lists, case studies, pricing, summaries',css:['.cm-card','.cm-card--tint','.cm-card__media'],
  hero:'<div class="fgrid" style="width:100%">'+K.cardBox({title:'Walking in the park',text:'A short guide to the routes we use and what to bring.'})+K.cardBox({title:'Evening walks',text:'Longer routes after work, with time to talk.',tint:true})+'</div>',
  when:{use:['Group a title, text and an action that belong together','Show several similar items in a grid','Set a block of content apart from its surroundings'],dont:['Link the whole block to a page. Use a Nav card.','Wrap everything on the page. Too many cards flatten the hierarchy.','Nest a card inside a card.']},
  why:'A card draws a line around things that belong together. Keeping it plain (no shadow, a hairline border, one corner radius) means the content inside leads, and the page stays calm when there are many.',
- variants:[{name:'Default',desc:'White fill with a hairline border.',html:K.cardBox({title:'Walking in the park',text:'A short guide to the routes we use.',actions:false}),code:'.ws-card'},{name:'Tint',desc:'The warm tint fill, to set a card apart on a white page.',html:K.cardBox({title:'Evening walks',text:'Longer routes after work.',tint:true,actions:false}),code:'.ws-card--tint'},{name:'With media',desc:'A 16:9 image area at the top.',html:K.cardBox({title:'Case study',text:'How we rebuilt the booking flow.',media:true,actions:false}),code:'.ws-card__media'}],
+ variants:[{name:'Default',desc:'White fill with a hairline border.',html:K.cardBox({title:'Walking in the park',text:'A short guide to the routes we use.',actions:false}),code:'.cm-card'},{name:'Tint',desc:'The warm tint fill, to set a card apart on a white page.',html:K.cardBox({title:'Evening walks',text:'Longer routes after work.',tint:true,actions:false}),code:'.cm-card--tint'},{name:'With media',desc:'A 16:9 image area at the top.',html:K.cardBox({title:'Case study',text:'How we rebuilt the booking flow.',media:true,actions:false}),code:'.cm-card__media'}],
  anatomy:{html:K.cardBox({title:'Walking in the park',text:'A short guide to the routes we use and what to bring.',media:true}),callouts:[['Media (optional)','16:9, radius-md, warm wash while loading.'],['Title','Zilla Slab, 20px. One or two lines.'],['Text','16px, neutral color, up to three lines.'],['Actions','One Button or Link, at the end.']]},
  statesNote:'A card is a container, so it has no states of its own. Anything clickable inside it (a Button or Link) has the states of that component.',
  states:[{cols:['Card'],rows:[['Default',['<div style="max-width:320px">'+K.cardBox({title:'Walking in the park',text:'A short guide to the routes we use.',actions:false})+'</div>']],['Tint',['<div style="max-width:320px">'+K.cardBox({title:'Evening walks',text:'Longer routes after work.',tint:true,actions:false})+'</div>']]]}],
@@ -21,13 +21,13 @@ renderComponent((f,K)=>({
  pane:t=>K.cardBox({title:'Walking in the park',text:'A short guide to the routes we use.'})+K.cardBox({title:'Evening walks',text:'Longer routes after work.',tint:true,actions:false}),
  a11y:['<b>A card is a group, not a control:</b> it has no role and no focus stop. The controls inside it do.','<b>Use a real heading</b> for the title (<code>h2</code> or <code>h3</code> to fit the page outline), not just styled text.','<b>If the whole card must be clickable,</b> use the Nav card, which is one link, instead of nesting links and buttons.','<b>Contrast:</b> the text passes AA on white and on the tint, in both themes.','<b>Lists of cards</b> should be a <code>&lt;ul&gt;</code> so the count is announced.'],
  rules:[['One idea per card.','If you need a second heading, it is two cards.'],['Never nest cards.','The hierarchy becomes muddy.'],['One action at the end, or none.','Several actions compete.'],['Don\'t add shadow.','Flat at rest, shadow only on interaction.'],['Keep to two or three across on web.','Wider and each card loses its weight.']],
- dd:{do:[K.cardBox({title:'Walking in the park',text:'A short guide to the routes we use.'}),'One idea, a title, short text and one action.'],dont:['<div class="ws-card"><div class="ws-card"><h3 class="ws-card__title">A card in a card</h3><p class="ws-card__text">Nested containers.</p></div></div>','A card inside a card.']},
- code:`<div class="ws-card">
-  <div class="ws-card__media"></div>
-  <h3 class="ws-card__title">Walking in the park</h3>
-  <p class="ws-card__text">A short guide to the routes we use.</p>
-  <div class="ws-card__actions">
-    <button class="ws-btn ws-btn--secondary"><span class="ws-btn__label">Read more</span></button>
+ dd:{do:[K.cardBox({title:'Walking in the park',text:'A short guide to the routes we use.'}),'One idea, a title, short text and one action.'],dont:['<div class="cm-card"><div class="cm-card"><h3 class="cm-card__title">A card in a card</h3><p class="cm-card__text">Nested containers.</p></div></div>','A card inside a card.']},
+ code:`<div class="cm-card">
+  <div class="cm-card__media"></div>
+  <h3 class="cm-card__title">Walking in the park</h3>
+  <p class="cm-card__text">A short guide to the routes we use.</p>
+  <div class="cm-card__actions">
+    <button class="cm-btn cm-btn--secondary"><span class="cm-btn__label">Read more</span></button>
   </div>
 </div>`,
  related:[['Nav card','nav-card.html','A whole card that is one link'],['Button','button.html','The action in a card'],['Accordion','accordion.html','Collapse long content']]

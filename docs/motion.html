@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Motion · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Motion · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
 <style>
 .tags{display:flex;flex-wrap:wrap;gap:4px}.tags span{font-size:.75rem;padding:1px 6px;border-radius:99px;background:var(--surface-wash)}
@@ -13,13 +13,15 @@
 <p class="crumb">Foundations</p>
 <h1>Motion</h1>
 <p class="lead">Short, quiet movement that confirms what the user just did. Motion never decorates a page at rest.</p>
-
-<h2 id="why">Why so little motion</h2>
-<div class="why"><b>Why</b><p>Motion is feedback: a button answers a hover, a dialog arrives from somewhere. Done well it makes the interface feel alive and trustworthy. Done too much it slows people down and makes some people ill. So we keep three rules: <b>fast</b> (most things take 150ms), <b>purposeful</b> (it explains a change) and <b>optional</b> (everything has a reduced-motion version).</p></div>
+<section class="decide" aria-label="At a glance">
+<div class="dy"><h2>Why we chose this</h2><p>Motion is feedback, not decoration. It is <b>fast</b> (most things take 150ms), <b>purposeful</b> (it explains a change) and <b>optional</b> (everything has a reduced-motion version), because for some people movement causes dizziness.</p></div>
+<div class="use"><h2>Use it for</h2><ul><li>Hover, press and focus feedback: <code>duration-fast</code></li><li>Menus, dialogs and panels entering or leaving: <code>duration-base</code> (300ms)</li><li>Only <code>transform</code>, <code>opacity</code>, color and shadow</li></ul></div>
+<div class="no"><h2>Don't</h2><ul><li>Invent a timing that isn't a token, or make it bouncy.</li><li>Animate <code>width</code>, <code>height</code> or <code>top</code>.</li><li>Ship an animation without a reduced-motion version.</li></ul></div>
+</section>
 
 <h2 id="the-scale">Durations</h2>
 <div class="sl" id="dur"></div>
-<p><button class="ws-btn ws-btn--primary" id="play"><span class="ws-btn__label">Play all</span></button></p>
+<p><button class="cm-btn cm-btn--primary" id="play"><span class="cm-btn__label">Play all</span></button></p>
 
 <h2 id="easing">Easing</h2>
 <p>Easing is the speed curve of a movement. Our default is gentle: quick start, soft landing.</p>
@@ -37,7 +39,7 @@
 <tr><td>One-off decorative sweep or shine</td><td><code>duration-slow</code> 600ms</td><td><code>easing-standard</code></td></tr>
 <tr><td>Ambient loop, like the live dot</td><td><code>duration-loop</code> 1600ms</td><td><code>easing-loop</code></td></tr>
 </table>
-<div class="row mt3"><span class="ws-badge ws-badge--live"><span class="ws-dot ws-dot--live"></span>Live dot · duration-loop</span></div>
+<div class="row mt3"><span class="cm-badge cm-badge--live"><span class="cm-dot cm-dot--live"></span>Live dot · duration-loop</span></div>
 
 <h2 id="reduced">Reduced motion</h2>
 <div class="why"><b>Why</b><p>Some people turn on "reduce motion" in their system because movement causes dizziness or distraction. We must respect it. The rule: remove movement (sliding, scaling, shine, pulsing) but keep feedback, so a button still changes color on hover.</p></div>
@@ -47,8 +49,8 @@
 <tr><td>Checkbox, radio, chip and nav card animate</td><td>No transition</td></tr>
 <tr><td>Live dot pulses</td><td>Static dot</td></tr></table>
 <pre class="card mono">@media (prefers-reduced-motion: reduce) {
-  .ws-btn { transition: background-color var(--duration-fast) var(--easing-linear); }
-  .ws-dot--live { animation: none; }
+  .cm-btn { transition: background-color var(--duration-fast) var(--easing-linear); }
+  .cm-dot--live { animation: none; }
 }</pre>
 
 <h2 id="platforms">Mobile and web</h2>
@@ -66,8 +68,22 @@
 <tr><td>Anything that loops can be stopped, or is tiny and decorative.</td><td>Constant movement is distracting.</td></tr>
 <tr><td>Every new animation ships with a reduced-motion version.</td><td>No exceptions.</td></tr></table>
 <div class="dd">
-<div class="do"><b>Do</b><p class="mt3"><button class="ws-btn ws-btn--secondary"><span class="ws-btn__label">150ms feedback</span></button></p><p>Quick, subtle, and still readable with reduced motion.</p></div>
-<div class="dont"><b>Don't</b><p class="mt3"><button class="ws-btn ws-btn--secondary" style="transition:transform 1.2s cubic-bezier(.5,-2,.5,3)" onmouseover="this.style.transform='rotate(8deg) scale(1.2)'" onmouseout="this.style.transform=''"><span class="ws-btn__label">Bouncy and slow</span></button></p><p>Long, bouncy, or invented timings that aren't tokens.</p></div></div>
+<div class="do"><b>Do</b><p class="mt3"><button class="cm-btn cm-btn--secondary"><span class="cm-btn__label">150ms feedback</span></button></p><p>Quick, subtle, and still readable with reduced motion.</p><pre class="ddc">.cm-btn {
+  transition: background-color var(--duration-fast)
+              var(--easing-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cm-btn {
+    transition: background-color var(--duration-fast)
+                var(--easing-linear);
+  }
+}</pre></div>
+<div class="dont"><b>Don't</b><p class="mt3"><button class="cm-btn cm-btn--secondary" style="transition:transform 1.2s cubic-bezier(.5,-2,.5,3)" onmouseover="this.style.transform='rotate(8deg) scale(1.2)'" onmouseout="this.style.transform=''"><span class="cm-btn__label">Bouncy and slow</span></button></p><p>Long, bouncy, or invented timings that aren't tokens.</p><pre class="ddc">.cm-btn {
+  transition: all 0.8s cubic-bezier(.68, -.55, .27, 1.55);
+}
+.cm-btn:hover {
+  width: 220px;
+}</pre></div></div>
 </main>
 <script type="module">
 import {shell,flat,componentUse} from './docs.js';shell('motion.html');
@@ -82,6 +98,6 @@ $('eas').innerHTML=`<div class="sl-cols"><span>Token</span><span>Value</span><sp
 let on=false;const play=()=>{on=!on;document.querySelectorAll('.track').forEach(t=>t.classList.toggle('go',on))};
 $('play').onclick=play;
 const c=n=>[...(use.any[n]||[])].sort();
-$('comp').innerHTML=`<tr><th>Token</th><th>Value</th><th>Used by</th></tr>`+m.map(([n,v])=>`<tr><td><code>${n}</code></td><td>${v}</td><td>${c(n).length?`<div class="tags">${c(n).map(x=>`<span>${x.replace('ws-','')}</span>`).join('')}</div>`:'<span class="muted">not used by a component yet</span>'}</td></tr>`).join('');
+$('comp').innerHTML=`<tr><th>Token</th><th>Value</th><th>Used by</th></tr>`+m.map(([n,v])=>`<tr><td><code>${n}</code></td><td>${v}</td><td>${c(n).length?`<div class="tags">${c(n).map(x=>`<span>${x.replace('cm-','')}</span>`).join('')}</div>`:'<span class="muted">not used by a component yet</span>'}</td></tr>`).join('');
 const mq=matchMedia('(prefers-reduced-motion: reduce)');const show=()=>$('rm').textContent=mq.matches?'Reduce motion is ON':'Reduce motion is off';show();mq.onchange=show;
 </script></body></html>

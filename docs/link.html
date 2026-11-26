@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Link · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Link · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
 <body><main></main>
 <script type="module">
@@ -6,11 +6,11 @@ import {renderComponent} from './component.js';
 renderComponent((f,K)=>({
  current:'link.html',level:'Atom',name:'Link',
  lead:'Takes the reader to another page or place, from inside a sentence or a list.',
- builtFrom:'Anchor text, with an optional external-link icon',usedIn:'Paragraphs, lists, footers, cards',css:['.ws-link'],
+ builtFrom:'Anchor text, with an optional external-link icon',usedIn:'Paragraphs, lists, footers, cards',css:['.cm-link'],
  hero:'<p style="margin:0;max-width:52ch">Our routes are explained in the '+K.link({label:'walking guide'})+', and you can see past work in the '+K.link({label:'case study',ext:true})+'.</p>',
  when:{use:['Go to another page, or to a place on this page','Point to a source, a document or related reading','Any navigation inside running text'],dont:['Run an action such as save or send. Use a Button.','Main site navigation. Use the Nav bar.','A large, described destination. Use a Nav card.']},
  why:'Links are the oldest control on the web, and people know what an underlined colored word does. We keep that recognizable look, in the calm olive of the secondary color, so a link is never mistaken for plain text or for a button.',
- variants:[{name:'Default',desc:'Olive text, underlined. The underline means it is never color alone.',html:K.link(),code:'.ws-link'},{name:'External',desc:'Adds an arrow icon for links that leave the site.',html:K.link({label:'Read the source',ext:true}),code:'.ws-link__icon'}],
+ variants:[{name:'Default',desc:'Olive text, underlined. The underline means it is never color alone.',html:K.link(),code:'.cm-link'},{name:'External',desc:'Adds an arrow icon for links that leave the site.',html:K.link({label:'Read the source',ext:true}),code:'.cm-link__icon'}],
  anatomy:{html:'<p style="margin:0">Read the '+K.link({label:'case study',ext:true})+'</p>',callouts:[['Text','Describes the destination in a few words. Never "click here".'],['Underline','1px, offset 3px below the text. Always present.'],['Icon (optional)','16px arrow after the text for links that leave the site.']]},
  states:[{cols:['Link'],rows:[['Default',[K.link()]],['Hover',[K.link({cls:'sim-hover'})]],['Pressed',[K.link({cls:'sim-active'})]],['Focus',[K.link({cls:'sim-focus'})]],['Disabled',[K.link({dis:true})]]]}],
  specs:[['Text','inherits','Body size','A link takes the size of the text around it.'],['Underline','border-width',f.size['border-width']+', offset 3px','Always underlined.'],['Icon','icon-size-sm',f.icon['icon-size-sm'],'Optional, after the text, with a space-1 gap.'],['Focus ring','focus-ring-width',f.size['focus-ring-width']+' + '+f.size['focus-ring-offset']+' offset','Color focus-primary.'],['Motion','duration-fast',f.motion['duration-fast'],'Color change.']],
@@ -21,10 +21,10 @@ renderComponent((f,K)=>({
  a11y:['<b>Describe the destination:</b> "Read the walking guide", never "click here" or "more". Screen reader users often list all links out of context.','<b>Not color alone:</b> the underline marks a link, so it works for color-blind readers and in greyscale.','<b>It is an anchor</b> (<code>&lt;a href&gt;</code>), which gives Enter, middle click and "open in new tab" for free.','<b>Disabled links:</b> use <code>aria-disabled="true"</code>, and consider whether the link should be removed instead.','<b>New tab:</b> warn people in the link text ("opens in a new tab").','<b>Focus:</b> the standard 2px ring.'],
  rules:[['Underline every link in text.','Color alone is not enough.'],['Describe where it goes, in two to six words.','Scannable and meaningful out of context.'],['Don\'t use a link to run an action, or a button to navigate.','Different keyboard and browser behavior.'],['Don\'t style plain text to look like a link.','People will click it.'],['Keep link text short, not a whole sentence.','Long links are hard to scan and tap.']],
  dd:{do:['<p style="margin:0">Read the '+K.link({label:'walking guide'})+' for routes.</p>','Meaningful text that describes the destination.'],dont:['<p style="margin:0">To read about our routes '+K.link({label:'click here'})+'.</p>','"Click here" says nothing out of context.']},
- code:`<a class="ws-link" href="/guide">walking guide</a>
+ code:`<a class="cm-link" href="/guide">walking guide</a>
 
-<a class="ws-link" href="https://example.com" target="_blank" rel="noopener">
-  Read the source <span class="ws-link__icon"><svg ...></svg></span>
+<a class="cm-link" href="https://example.com" target="_blank" rel="noopener">
+  Read the source <span class="cm-link__icon"><svg ...></svg></span>
 </a>`,
  related:[['Button','button.html','Actions, not navigation'],['Nav card','nav-card.html','A larger link with a description'],['Breadcrumb','breadcrumb.html','Links showing where you are']]
 }));

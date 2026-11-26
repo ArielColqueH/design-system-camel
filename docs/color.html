@@ -1,9 +1,22 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Color · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Color · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
 <style>
 
 .ramp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));border-radius:var(--radius-md);overflow:hidden;border:var(--border-width) solid var(--border-light);margin:var(--space-2) 0}
 .ramp-row div{min-width:0;padding:var(--space-8) var(--space-1) var(--space-2);font-size:.75rem;line-height:1.35;text-align:center;word-break:break-all}
+.l3{display:grid;gap:var(--space-3);margin:var(--space-4) 0 var(--space-2)}
+.l3-h,.l3-r{display:grid;grid-template-columns:64px minmax(0,1fr) 32px minmax(0,1.3fr) 32px minmax(0,1fr);gap:var(--space-3);align-items:center}
+.l3-h span{font-size:.8125rem;font-weight:600;color:var(--text-base-neutral)}
+.l3-t{font-weight:600}
+.l3-c{display:grid;gap:var(--space-1);justify-items:start;min-height:96px;align-content:center;padding:var(--space-4);border:1px solid var(--border-light);border-radius:var(--radius-md);background:var(--surface-tint)}
+.l3-c small{color:var(--text-base-neutral);font-size:.8125rem}
+.l3-sw{display:block;width:40px;height:24px;border-radius:var(--radius-sm);box-shadow:inset 0 0 0 1px rgba(128,128,128,.35)}
+.l3-ui{background:var(--surface-page);justify-items:center}
+.l3-a{display:grid;place-items:center;color:var(--icon-primary-default)}
+.l3t td:first-child{font-weight:600;white-space:nowrap}
+.l3t td{vertical-align:top;line-height:1.5}
+.l3t .no-c{color:var(--text-state-error);font-weight:600}.l3t .yes-c{color:var(--text-state-success);font-weight:600}
+@media(max-width:900px){.l3-h{display:none}.l3-r{grid-template-columns:1fr;gap:var(--space-2)}.l3-a{transform:rotate(90deg)}.l3-t{margin-top:var(--space-2)}}
 .layers{display:grid;gap:var(--space-2);margin:var(--space-6) 0}
 .layer{display:grid;grid-template-columns:48px 1fr;gap:var(--space-4);padding:var(--space-4) var(--space-6);border:1px solid var(--border-light);border-radius:var(--radius-md);background:var(--surface-component)}
 .layer .n{font-family:var(--font-display);font-size:2rem;color:var(--text-primary-default);line-height:1}
@@ -11,7 +24,7 @@
 .arrow{text-align:center;color:var(--text-base-neutral);font-size:.875rem}
 .chain{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-3);margin-top:var(--space-4)}
 .chain>div{border:1px solid var(--border-light);border-radius:var(--radius-md);padding:var(--space-4);font-size:.85rem;background:var(--surface-component)}
-.chain b{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-base-neutral);margin-bottom:var(--space-1-5)}
+.chain b{display:block;font-size:.8125rem;color:var(--text-base-neutral);margin-bottom:var(--space-1-5)}
 .chip2{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:var(--space-1-5);border:1px solid rgba(128,128,128,.4)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
 .pane{padding:var(--space-6);border-radius:var(--radius-lg);border:1px solid var(--border-light);background:var(--surface-page);color:var(--text-base-default);display:grid;gap:var(--space-4);align-content:start}
@@ -30,9 +43,9 @@ input.search{width:100%;padding:var(--space-2-5) var(--space-3);font:inherit;bor
 .a-success{background:var(--surface-success-invert);border-color:var(--border-success)}.a-success svg{color:var(--icon-success)}
 .a-warning{background:var(--surface-warning-invert);border-color:var(--border-warning)}.a-warning svg{color:var(--icon-warning)}
 .a-info{background:var(--surface-information-invert);border-color:var(--border-information)}.a-info svg{color:var(--icon-information)}
-.f-success .ws-field__input{border-color:var(--border-success);border-width:2px}.f-success .ws-field__hint{color:var(--text-state-success)}
-.f-warning .ws-field__input{border-color:var(--border-warning);border-width:2px}.f-warning .ws-field__hint{color:var(--text-state-warning)}
-.f-info .ws-field__input{border-color:var(--border-information);border-width:2px}.f-info .ws-field__hint{color:var(--text-state-information)}
+.f-success .cm-field__input{border-color:var(--border-success);border-width:2px}.f-success .cm-field__hint{color:var(--text-state-success)}
+.f-warning .cm-field__input{border-color:var(--border-warning);border-width:2px}.f-warning .cm-field__hint{color:var(--text-state-warning)}
+.f-info .cm-field__input{border-color:var(--border-information);border-width:2px}.f-info .cm-field__hint{color:var(--text-state-information)}
 .fgrid{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:start}
 .hint-i{display:flex;gap:var(--space-1-5);align-items:flex-start}.hint-i svg{width:16px;height:16px;flex:none;margin-top:3px}
 .atag{display:inline-flex;align-items:center;gap:var(--space-1);font-size:.75rem;font-weight:600;padding:var(--space-0-5) var(--space-2);border-radius:var(--radius-pill);border:1px solid currentColor;white-space:nowrap}
@@ -54,27 +67,45 @@ input.search{width:100%;padding:var(--space-2-5) var(--space-3);font:inherit;bor
 <p class="crumb">Foundations</p>
 <h1>Color</h1>
 <p class="lead">Coffee brown and olive green on warm neutrals, in light and dark. Every color is defined once in <code>tokens.json</code> and reaches the screen through three layers.</p>
+<section class="decide" aria-label="At a glance">
+<div class="dy"><h2>Why we chose this</h2><p>Brown is the brand and the one main action. Olive supports it. Warm neutrals carry the page. Every color has a <b>role name</b> (<code>surface-primary-default</code>), not a value, and both themes use the same names, so a component never needs to know which theme is on.</p></div>
+<div class="use"><h2>Use it for</h2><ul><li>The main action of a view: <code>surface-primary-default</code> with <code>static-white</code> text</li><li>Supporting actions and calm links: the <code>secondary</code> olive tokens</li><li>Success, warning, error and info: only to report a status</li></ul></div>
+<div class="no"><h2>Don't</h2><ul><li>Type a hex value or a primitive like <code>brown-500</code> in a component. Use the role token.</li><li>Put two primary buttons in one view.</li><li>Let color be the only signal. Add text or an icon.</li></ul></div>
+</section>
 
-<h2 id="palette">The palette</h2>
-<div class="why"><b>Why</b><p>Two brand hues keep the identity simple. <b>Coffee brown</b> is the primary: main actions, brand accents, warm backgrounds. <b>Olive green</b> is the secondary: supporting actions, links and quiet elements. Greys, red, yellow, green and blue exist for text, borders and status messages (see Status colors) so the brand hues are never overloaded.</p></div>
-<h3>Primary · Brown</h3><div class="ramp-row" id="r-brown"></div>
-<h3>Secondary · Moss (olive green)</h3><div class="ramp-row" id="r-moss"></div>
-<div class="why"><b>Is a shorter secondary ramp okay?</b><p>Yes, as long as every role is covered, and the secondary never needs to be as deep as the primary: it has no large brand surfaces, only buttons, links, a tint and a border. Moss started with 6 steps and every role was covered, but there were gaps in the middle (no step between <code>moss-200</code> and <code>moss-400</code>) and at the dark end. We extended it to the same 12 steps as brown, with the original six values unchanged, so a future role (a hover tint, a dark surface, a divider) never has to borrow a color from another hue.</p></div>
-<p>Step numbers are not equal across ramps. <code>moss-500</code> is about as dark as <code>brown-600</code>. Choose by role, never by matching step numbers.</p>
-<div class="scroll"><table id="cov"></table></div>
-<h3>Supporting ramps</h3><div id="r-more"></div>
-
+<h2 id="roles">Which color for which job</h2>
+<p>Pick by the job, never by the look. These are the tokens you will use most. The swatches follow the active theme, so flip the theme in the header to see both.</p>
+<table class="fnd"><tr><th>Token</th><th>Use it for</th></tr><tr><td><span class="sw" style="background:var(--surface-page);width:18px;height:18px;border-radius:5px"></span> <code>surface-page</code></td><td>The page ground. Everything else sits on it.</td></tr><tr><td><span class="sw" style="background:var(--surface-component);width:18px;height:18px;border-radius:5px"></span> <code>surface-component</code></td><td>Cards, menus, dialogs and fields, one step above the page.</td></tr><tr><td><span class="sw" style="background:var(--surface-tint);width:18px;height:18px;border-radius:5px"></span> <code>surface-tint</code></td><td>A warm layer to group a section or a panel without a shadow.</td></tr><tr><td><span class="sw" style="background:var(--surface-primary-default);width:18px;height:18px;border-radius:5px"></span> <code>surface-primary-default</code></td><td>The <b>one main action</b> of a view. Its label is <code>static-white</code>.</td></tr><tr><td><span class="sw" style="background:var(--surface-secondary-default);width:18px;height:18px;border-radius:5px"></span> <code>surface-secondary-default</code></td><td>Supporting actions next to a primary one.</td></tr><tr><td><span class="sw" style="background:var(--text-base-default);width:18px;height:18px;border-radius:5px"></span> <code>text-base-default</code></td><td>Body text and headings.</td></tr><tr><td><span class="sw" style="background:var(--text-base-neutral);width:18px;height:18px;border-radius:5px"></span> <code>text-base-neutral</code></td><td>Secondary text: hints, captions, meta.</td></tr><tr><td><span class="sw" style="background:var(--text-primary-default);width:18px;height:18px;border-radius:5px"></span> <code>text-primary-default</code></td><td>Brand accents and brand-colored text.</td></tr><tr><td><span class="sw" style="background:var(--text-secondary-default);width:18px;height:18px;border-radius:5px"></span> <code>text-secondary-default</code></td><td>Calm links inside paragraphs.</td></tr><tr><td><span class="sw" style="background:var(--border-light);width:18px;height:18px;border-radius:5px"></span> <code>border-light</code></td><td>Dividers and the default border of cards and fields.</td></tr><tr><td><span class="sw" style="background:var(--border-strong);width:18px;height:18px;border-radius:5px"></span> <code>border-strong</code></td><td>Borders that must be seen: inputs, outlined buttons.</td></tr><tr><td><span class="sw" style="background:var(--focus-primary);width:18px;height:18px;border-radius:5px"></span> <code>focus-primary</code></td><td>The keyboard focus ring. Always visible, never removed.</td></tr><tr><td><span class="sw" style="background:var(--surface-error-default);width:18px;height:18px;border-radius:5px"></span> <code>surface-error-default</code></td><td>Errors: fill. Pair with <code>text-state-error</code> for messages.</td></tr><tr><td><span class="sw" style="background:var(--text-state-success);width:18px;height:18px;border-radius:5px"></span> <code>text-state-success</code></td><td>Success messages. Warning and info have their own <code>-state-</code> tokens.</td></tr></table>
+<p class="note">All 94 semantic tokens, with their light and dark values, are in the <a href="color.html?view=reference">token reference</a>.</p>
 <h2 id="layers">The three-layer structure</h2>
-<p>Color is organised in three layers. Each layer may only use the layer directly below it. This is the one pattern to follow when you add or use color.</p>
-<div class="layers">
-<div class="layer"><span class="n">3</span><div><h3>Component</h3><p>Buttons, fields, banners. They ask for a <em>role</em> (<code>var(--surface-primary-default)</code>), never for a hue. Lives in <code>components.css</code>.</p></div></div>
-<div class="arrow">uses ↓</div>
-<div class="layer"><span class="n">2</span><div><h3>Semantic (the roles)</h3><p>Names that say what a color is <em>for</em>: <code>surface-primary-hover</code>, <code>text-base-neutral</code>. Each one points to a primitive, differently in light and in dark. This is where theming happens.</p></div></div>
-<div class="arrow">points to ↓</div>
-<div class="layer"><span class="n">1</span><div><h3>Primitive (the raw colors)</h3><p>The palette: <code>brown-500</code> is <code>#a75e2a</code>. Fixed values, no meaning. Nothing in the UI uses them directly.</p></div></div>
-</div>
-<div class="why"><b>Why</b><p>If components used <code>brown-500</code>, dark mode, a rebrand or a contrast fix would mean editing every component. With roles in between, you change one line in <code>tokens.json</code> and every component follows. It also keeps the meaning explicit: you never wonder if a brown is "the brand" or "just a brown".</p></div>
+<p>Colors reach the screen in three steps. Think of a paint shop. The <b>cans of paint</b> are the raw colors. The <b>labels</b> on them say what each can is for: walls, trim, doors. The <b>rooms</b> are what people actually see. A room always asks for "wall paint", never for "can number 500". So when you repaint, you change what is inside the wall can once, and every wall follows.</p>
+
+<h3>See it work: one role, two themes</h3>
+<p>The role <code>surface-secondary-default</code> means "the fill of a supporting button". In light it points to one green, in dark to a slightly lighter one. The button only knows the role, so it switches by itself.</p>
+<div class="l3" id="l3"></div>
+
+<h3>The three layers</h3>
+<div class="scroll"><table class="l3t">
+<tr><th></th><th>1 · Raw colors <span class="muted">(primitives)</span></th><th>2 · Roles <span class="muted">(semantic tokens)</span></th><th>3 · Components</th></tr>
+<tr><td>In plain words</td><td>The paint cans. Every shade we own, named by hue and darkness.</td><td>The labels on the cans: what each color is <em>for</em>.</td><td>What people see, built from labels, never from cans.</td></tr>
+<tr><td>Example</td><td><code>brown-500</code> is <code>#a75e2a</code></td><td><code>surface-primary-default</code></td><td><code>.cm-btn--primary</code></td></tr>
+<tr><td>Changes with the theme?</td><td>No. A raw color is always the same.</td><td><b>Yes.</b> Each role picks a raw color for light and another for dark.</td><td>No. Components never know which theme is on.</td></tr>
+<tr><td>Who edits it</td><td>Design system owners, rarely.</td><td>Design system owners, when a role is missing or a value changes.</td><td>Anyone building screens.</td></tr>
+<tr><td>Where it lives</td><td><code>tokens.json</code>, primitives</td><td><code>tokens.json</code>, semantic</td><td><code>components.css</code> and your own code</td></tr>
+<tr><td>Use it in your code?</td><td class="no-c">Never</td><td class="yes-c">Always</td><td>You use the components themselves</td></tr>
+</table></div>
+
+<h3>What do I change when…</h3>
+<div class="scroll"><table class="l3t">
+<tr><th>You want to</th><th>Change this layer</th><th>What happens</th></tr>
+<tr><td>Fix a color that looks wrong in dark mode</td><td>2 · Roles: point the role to another raw color for dark</td><td>Every component using that role updates. No component code changes.</td></tr>
+<tr><td>Rebrand to a different brown</td><td>1 · Raw colors: change the brown steps</td><td>Every role that points to brown follows, and so does every component.</td></tr>
+<tr><td>Make one button look different</td><td>3 · Component: use another role, for example the secondary one</td><td>Only that component changes.</td></tr>
+<tr><td>Use "a slightly lighter brown" for something new</td><td>2 · Roles: add a role that says what it is for</td><td>The new need gets a name, so it can be reused and works in both themes.</td></tr>
+</table></div>
+
 <h3>Follow one token through the layers</h3>
+<p>Pick any role to see which raw color it uses in each theme, and how a component writes it.</p>
 <label>Token <select id="pick" class="sel"></select></label>
 <div class="chain" id="chain"></div>
 <h3>Rules</h3>
@@ -85,6 +116,15 @@ input.search{width:100%;padding:var(--space-2-5) var(--space-3);font:inherit;bor
 <tr><td>Every semantic token needs a light <em>and</em> a dark value.</td><td>No screen should be left with a color from the other theme.</td></tr>
 </table>
 <p class="note">Today the component layer consumes semantic tokens directly. If we later need per-component overrides (for example <code>button-primary-bg</code>), they would be added here as a thin layer that points to semantic tokens.</p>
+
+<h2 id="palette">The palette</h2>
+<div class="why"><b>Why</b><p>Two brand hues keep the identity simple. <b>Coffee brown</b> is the primary: main actions, brand accents, warm backgrounds. <b>Olive green</b> is the secondary: supporting actions, links and quiet elements. Greys, red, yellow, green and blue exist for text, borders and status messages (see Status colors) so the brand hues are never overloaded.</p></div>
+<h3>Primary · Brown</h3><div class="ramp-row" id="r-brown"></div>
+<h3>Secondary · Moss (olive green)</h3><div class="ramp-row" id="r-moss"></div>
+<p>Olive has the same 12 steps as brown, so a future role (a hover tint, a dark surface, a divider) never has to borrow a color from another hue.</p>
+<p>Step numbers are not equal across ramps. <code>moss-500</code> is about as dark as <code>brown-600</code>. Choose by role, never by matching step numbers.</p>
+<div class="scroll"><table id="cov"></table></div>
+<h3>Supporting ramps</h3><div id="r-more"></div>
 
 <h2 id="themes">Light and dark</h2>
 <div class="why"><b>Why</b><p>The same token names exist in both themes. Only their values change. Components never know which theme is active, so dark mode needs no component code. Dark is a designed theme, not an inversion: surfaces go to near-black, brand colors get lighter so they keep their contrast, and warm tints become deep browns.</p></div>
@@ -124,8 +164,14 @@ document.documentElement.dataset.theme = dark ? "dark" : "light";</pre>
 <p>Text must reach <b>4.5:1</b> (WCAG AA) against the surface it sits on. Ratios below are computed live from the token values.</p>
 <div class="scroll"><table id="contrastT"></table></div>
 <div class="dd">
-<div class="do"><b>Do</b><p>Pair text with its listed surface: <code>text-base-default</code> on <code>surface-page</code>, <code>text-on-warning</code> on <code>surface-warning-default</code>.</p></div>
-<div class="dont"><b>Don't</b><p>Put white text on yellow or light blue fills, or use <code>text-primary-default</code> for body copy. The usage line of each token says where it is safe.</p></div></div>
+<div class="do"><b>Do</b><p>Pair text with its listed surface: <code>text-base-default</code> on <code>surface-page</code>, <code>text-on-warning</code> on <code>surface-warning-default</code>.</p><pre class="ddc">.notice {
+  background: var(--surface-warning-default);
+  color: var(--text-on-warning);
+}</pre></div>
+<div class="dont"><b>Don't</b><p>Put white text on yellow or light blue fills, or use <code>text-primary-default</code> for body copy. The usage line of each token says where it is safe.</p><pre class="ddc">.notice {
+  background: var(--surface-warning-default);
+  color: var(--static-white);
+}</pre></div></div>
 
 <h2 id="a11y">Accessibility</h2>
 <p>Color is only one way of saying something. These are the guarantees built into the tokens, so teams don't have to re-check them.</p>
@@ -142,21 +188,31 @@ document.documentElement.dataset.theme = dark ? "dark" : "light";</pre>
 <div class="row" style="margin:var(--space-3) 0"><span class="atag aaa">AAA · 7:1</span><span class="atag aa">AA · 4.5:1</span><span class="atag lg">Large text / UI · 3:1</span><span class="atag no">Fails</span></div>
 <h3>Never color alone</h3>
 <div class="dd">
-<div class="do"><b>Do</b><div class="alert a-error" style="margin-top:var(--space-2)"><svg><use href="#i-error"/></svg><span><b>Payment failed</b>Check your card number and try again.</span></div><p>Icon, bold word and message. Still clear in greyscale.</p></div>
-<div class="dont"><b>Don't</b><p style="color:var(--text-state-error);margin-top:var(--space-2)">Payment</p><p>Red text alone. Someone who can't tell red from brown, or a screen reader, gets no message.</p></div></div>
+<div class="do"><b>Do</b><div class="alert a-error" style="margin-top:var(--space-2)"><svg><use href="#i-error"/></svg><span><b>Payment failed</b>Check your card number and try again.</span></div><p>Icon, bold word and message. Still clear in greyscale.</p><pre class="ddc">&lt;p class="error" role="alert"&gt;
+  &lt;svg aria-hidden="true"&gt;…&lt;/svg&gt;
+  &lt;b&gt;Payment failed.&lt;/b&gt;
+  Check your card number and try again.
+&lt;/p&gt;
+
+.error { color: var(--text-state-error); }</pre></div>
+<div class="dont"><b>Don't</b><p style="color:var(--text-state-error);margin-top:var(--space-2)">Payment</p><p>Red text alone. Someone who can't tell red from brown, or a screen reader, gets no message.</p><pre class="ddc">&lt;p style="color: red"&gt;Payment&lt;/p&gt;</pre></div></div>
 <h3>Focus ring</h3>
 <p>Press <kbd>Tab</kbd> to move through these. The ring is the same on every control.</p>
-<div class="row"><button class="ws-btn ws-btn--primary"><span class="ws-btn__label">Primary</span></button><button class="ws-btn ws-btn--secondary"><span class="ws-btn__label">Secondary</span></button><a class="ws-focusable olive" href="#a11y">A text link</a><input class="ws-field__input" placeholder="A field" aria-label="Example field"></div>
+<div class="row"><button class="cm-btn cm-btn--primary"><span class="cm-btn__label">Primary</span></button><button class="cm-btn cm-btn--secondary"><span class="cm-btn__label">Secondary</span></button><a class="cm-focusable olive" href="#a11y">A text link</a><input class="cm-field__input" placeholder="A field" aria-label="Example field"></div>
 <h3>Color-blindness simulator</h3>
 <p>Switch the view and check that the four statuses and the two brand colors can still be told apart. This is an approximation.</p>
 <label>View <select id="cb" class="sel"><option value="none">Normal vision</option><option value="url(#f-pro)">Protanopia (no red)</option><option value="url(#f-deu)">Deuteranopia (no green)</option><option value="url(#f-tri)">Tritanopia (no blue)</option><option value="grayscale(1)">Greyscale</option></select></label>
-<div id="cbBox" class="mt3"><div class="alerts" id="alerts2"></div><div class="row mt3"><button class="ws-btn ws-btn--primary"><span class="ws-btn__label">Primary brown</span></button><button class="ws-btn ws-btn--secondary"><span class="ws-btn__label">Secondary olive</span></button></div></div>
+<div id="cbBox" class="mt3"><div class="alerts" id="alerts2"></div><div class="row mt3"><button class="cm-btn cm-btn--primary"><span class="cm-btn__label">Primary brown</span></button><button class="cm-btn cm-btn--secondary"><span class="cm-btn__label">Secondary olive</span></button></div></div>
 <h3>Checklist before shipping a screen</h3>
 <ul class="checks"><li><span>Text uses a <code>text-*</code> token on a surface its usage line lists.</span></li><li><span>Every status shows an icon and a word, not just a color.</span></li><li><span>Keyboard focus is visible on every control.</span></li><li><span>The screen was checked in light and dark.</span></li><li><span>Greyscale preview still shows the hierarchy.</span></li></ul>
 
 <h2 id="reference">Semantic token reference</h2>
-<p>Every role, with its light and dark swatch (left and right), CSS variable and what it is for.</p>
-<input class="search" id="q" aria-label="Filter tokens" placeholder="Filter, e.g. surface, hover, error…">
+<p>Every role, its CSS variable and what it is for. Filter by category or search.</p>
+<div class="tkbar">
+<input class="search" id="q" aria-label="Filter tokens" placeholder="Filter, for example hover, error, border…">
+<div class="tkt" id="tkt" role="group" aria-label="Show tokens for"></div>
+</div>
+<p class="note tklg"><span class="dual tkdual" aria-hidden="true"><i style="background:var(--surface-page);box-shadow:inset 0 0 0 1px var(--border-strong)"></i><i style="background:var(--text-base-default)"></i></span> Each swatch shows the light value on the left and the dark value on the right. Click a name to copy it. <span id="tkn" aria-live="polite"></span></p>
 <div id="ref"></div>
 
 <h2 id="naming">Naming and use</h2>
@@ -169,8 +225,22 @@ document.documentElement.dataset.theme = dark ? "dark" : "light";</pre>
         border: 1px solid var(--border-light); }
 .card:hover { background: var(--surface-tint); }</pre>
 <div class="dd">
-<div class="do"><b>Do</b><p><code>background: var(--surface-primary-default)</code></p></div>
-<div class="dont"><b>Don't</b><p><code>background: #a75e2a</code> or <code>var(--brown-500)</code> in a component.</p></div></div>
+<div class="do"><b>Do</b><p><code>background: var(--surface-primary-default)</code></p><pre class="ddc">.cta {
+  background: var(--surface-primary-default);
+  color: var(--static-white);
+}
+.card {
+  background: var(--surface-component);
+  border: 1px solid var(--border-light);
+}</pre></div>
+<div class="dont"><b>Don't</b><p><code>background: #a75e2a</code> or <code>var(--brown-500)</code> in a component.</p><pre class="ddc">.cta {
+  background: #a75e2a;
+  color: #fff;
+}
+.card {
+  background: var(--white-100);
+  border: 1px solid var(--grey-200);
+}</pre></div></div>
 </main>
 <script type="module">
 import {shell,flat} from './docs.js';shell('color.html');
@@ -185,20 +255,27 @@ $('r-more').innerHTML=['grey','red','green','yellow','blue','black','white'].map
 
 // layers
 const feat=['surface-primary-default','surface-primary-hover','surface-secondary-default','surface-page','surface-component','surface-tint','text-base-default','text-base-neutral','text-secondary-default','border-light'];
-const compUse={surface:'.ws-btn--primary { background: …; }',text:'.ws-panel { color: …; }',border:'.ws-panel { border: 1px solid …; }'};
+const compUse={surface:'.cm-btn--primary { background: …; }',text:'.cm-panel { color: …; }',border:'.cm-panel { border: 1px solid …; }'};
 $('pick').innerHTML=feat.map(n=>`<option>${n}</option>`).join('');
 const chain=()=>{const n=$('pick').value,r=f.refs[n];const sw=h=>`<span class="chip2" style="background:${h}"></span>`;
- $('chain').innerHTML=`<div><b>3 · Component</b><code>${compUse[n.split('-')[0]]?.replace('…',`var(--${n})`)||`var(--${n})`}</code></div>
+ $('chain').innerHTML=`<div><b>1 · Primitive</b>${sw(L[n])}${r.light} <code>${L[n]}</code><br><br>${sw(D[n])}${r.dark} <code>${D[n]}</code></div>
  <div><b>2 · Semantic</b><code>--${n}</code><br><br>Light → <code>${r.light}</code><br>Dark → <code>${r.dark}</code></div>
- <div><b>1 · Primitive</b>${sw(L[n])}${r.light} <code>${L[n]}</code><br><br>${sw(D[n])}${r.dark} <code>${D[n]}</code></div>`};
+ <div><b>3 · Component</b><code>${compUse[n.split('-')[0]]?.replace('…',`var(--${n})`)||`var(--${n})`}</code></div>`};
 $('pick').onchange=chain;chain();
 
+// three layers, live: the same role resolves to a different raw color per theme
+{const n='surface-secondary-default',r=f.refs[n],arrow='<span class="l3-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></span>';
+ $('l3').innerHTML=`<div class="l3-h"><span></span><span>1 · Raw color</span><span></span><span>2 · Role</span><span></span><span>3 · Component</span></div>`+
+ [['light','Light',r.light,L[n]],['dark','Dark',r.dark,D[n]]].map(([t,lab,p,hex])=>`<div class="l3-r"><span class="l3-t">${lab}</span>
+  <div class="l3-c"><i class="l3-sw" style="background:${hex}"></i><code>${p}</code><small>${hex}</small></div>${arrow}
+  <div class="l3-c"><code>${n}</code><small>Same name in both themes</small></div>${arrow}
+  <div class="l3-c l3-ui" data-theme="${t}"><button class="cm-btn cm-btn--secondary" type="button"><span class="cm-btn__label">See pricing</span></button></div></div>`).join('');}
 // light/dark panes
 const pane=t=>`<div class="pane" data-theme="${t}"><b>${t}</b>
-<div class="row"><button class="ws-btn ws-btn--primary"><span class="ws-btn__label">Primary</span></button><button class="ws-btn ws-btn--secondary"><span class="ws-btn__label">Secondary</span></button><button class="ws-btn ws-btn--quiet"><span class="ws-btn__label">Quiet</span></button></div>
-<div class="row"><span class="ws-badge ws-badge--live"><span class="ws-dot"></span>Live</span><span class="ws-badge ws-badge--soon"><span class="ws-dot"></span>Soon</span><span class="ws-tag">Tag</span></div>
-<div class="ws-field"><label class="ws-field__label">Name</label><input class="ws-field__input" placeholder="Your name" aria-label="Name"><p class="ws-field__hint">Helper text</p></div>
-<div class="ws-panel"><p class="ws-panel__count">12 of 20 spots</p><div class="ws-progress"><div class="ws-progress__bar" style="width:60%"></div></div></div></div>`;
+<div class="row"><button class="cm-btn cm-btn--primary"><span class="cm-btn__label">Primary</span></button><button class="cm-btn cm-btn--secondary"><span class="cm-btn__label">Secondary</span></button><button class="cm-btn cm-btn--quiet"><span class="cm-btn__label">Quiet</span></button></div>
+<div class="row"><span class="cm-badge cm-badge--live"><span class="cm-dot"></span>Live</span><span class="cm-badge cm-badge--soon"><span class="cm-dot"></span>Soon</span><span class="cm-tag">Tag</span></div>
+<div class="cm-field"><label class="cm-field__label">Name</label><input class="cm-field__input" placeholder="Your name" aria-label="Name"><p class="cm-field__hint">Helper text</p></div>
+<div class="cm-panel"><p class="cm-panel__count">12 of 20 spots</p><div class="cm-progress"><div class="cm-progress__bar" style="width:60%"></div></div></div></div>`;
 $('pair').innerHTML=pane('light')+pane('dark');
 const key=['surface-page','surface-component','surface-tint','surface-wash','surface-primary-default','surface-secondary-default','text-base-default','text-base-neutral','text-primary-default','text-secondary-default','border-light','border-strong'];
 $('diff').innerHTML=`<tr><th>Token</th><th>Light</th><th>Dark</th><th>Idea</th></tr>`+key.map(n=>`<tr><td><code>${n}</code></td><td><span class="chip2" style="background:${L[n]}"></span>${f.refs[n].light} <code>${L[n]}</code></td><td><span class="chip2" style="background:${D[n]}"></span>${f.refs[n].dark} <code>${D[n]}</code></td><td>${f.refs[n].light===f.refs[n].dark?'Same in both':'Swaps'}</td></tr>`).join('');
@@ -225,8 +302,8 @@ const SV={error:'i-error',success:'i-success',warning:'i-warning',info:'i-info'}
 const AL=[['error','Payment failed','Check your card number and try again.'],['warning','Almost full','Only 2 spots left for this date.'],['success','Booking confirmed','A confirmation was sent to your email.'],['info','New schedule','Times change on Monday.']];
 const alertHtml=AL.map(([k,t,m])=>`<div class="alert a-${k}" role="${k==='error'?'alert':'status'}"><svg aria-hidden="true"><use href="#${SV[k]}"/></svg><span><b>${t}</b>${m}</span></div>`).join('');
 $('alerts').innerHTML=alertHtml;$('alerts2').innerHTML=alertHtml;
-const FM=[['','Name','Helper text','',''],['error','Email','Enter a valid email','error','ws-field--error'],['warning','Password','Weak password: add a number','warning','f-warning'],['success','Username','Username is available','success','f-success'],['info','Phone','We only call about your booking','info','f-info']];
-$('forms').innerHTML=FM.map(([k,l,h])=>{const cls=k==='error'?'ws-field--error':k?'f-'+k:'';return`<div class="ws-field ${cls}"><label class="ws-field__label">${l}</label><input class="ws-field__input" aria-label="${l}" value="${k?'sample':''}" ${k==='error'?'aria-invalid="true"':''}><p class="ws-field__hint hint-i">${k?`<svg aria-hidden="true"><use href="#${SV[k]}"/></svg>`:''}<span>${h}</span></p></div>`}).join('');
+const FM=[['','Name','Helper text','',''],['error','Email','Enter a valid email','error','cm-field--error'],['warning','Password','Weak password: add a number','warning','f-warning'],['success','Username','Username is available','success','f-success'],['info','Phone','We only call about your booking','info','f-info']];
+$('forms').innerHTML=FM.map(([k,l,h])=>{const cls=k==='error'?'cm-field--error':k?'f-'+k:'';return`<div class="cm-field ${cls}"><label class="cm-field__label">${l}</label><input class="cm-field__input" aria-label="${l}" value="${k?'sample':''}" ${k==='error'?'aria-invalid="true"':''}><p class="cm-field__hint hint-i">${k?`<svg aria-hidden="true"><use href="#${SV[k]}"/></svg>`:''}<span>${h}</span></p></div>`}).join('');
 $('cb').onchange=e=>$('cbBox').style.filter=e.target.value==='none'?'':e.target.value;
 
 // contrast
@@ -237,10 +314,30 @@ const tag=(v,ui)=>{const c=v>=7&&!ui?['aaa','AAA']:v>=4.5?['aa','AA']:v>=3?['lg'
 const cell=(th,a,b)=>{const v=cr(th[a],th[b]);if(v==null)return'—';return`${v.toFixed(2)}:1 ${tag(v,/^(border|icon)/.test(a))}`};
 $('contrastT').innerHTML=`<tr><th>Foreground</th><th>On</th><th>Light</th><th>Dark</th></tr>`+pairs.map(([a,b])=>`<tr><td><code>${a}</code></td><td><code>${b}</code></td><td>${cell(L,a,b)}</td><td>${cell(D,a,b)}</td></tr>`).join('')+`<tr><td colspan="4" class="cap">Text needs 4.5:1 (AA). Borders and icons need 3:1.</td></tr>`;
 
-// reference
+// reference: category filter, then one card per color role with its states
 const names=Object.keys(L);
-const groups=['surface','text','icon','border','focus','status','static'];
-const draw=q=>{$('ref').innerHTML=groups.map(g=>{const l=names.filter(n=>n.split('-')[0]===g&&(!q||n.includes(q)));if(!l.length)return'';
- return`<h3>${g}</h3><div class="scroll"><table class="tk">${l.map(n=>`<tr><td><span class="dual"><i style="background:${L[n]}"></i><i style="background:${D[n]}"></i></span></td><td><code>--${n}</code></td><td class="cap">${(f.usage[n]||'').split(' Camel')[0]}</td></tr>`).join('')}</table></div>`}).join('')};
-$('q').oninput=e=>draw(e.target.value.trim().toLowerCase());draw('');
+const TABS=[['all','All'],['surface','Surface'],['text','Text'],['icon','Icon'],['border','Border'],['other','Other']];
+const propOf=n=>{const p=n.split('-')[0];return['surface','text','icon','border'].includes(p)?p:'other'};
+const ROLE=['general','primary','secondary','base','error','success','warning','information','neutral'];
+const roleOf=n=>{const p=n.split('-');return p.length>=3?p[1]:'general'};
+const sentence=t=>t[0].toUpperCase()+t.slice(1);
+let tab='all',query='';
+const rows=n=>`<li class="tkr"><span class="dual"><i style="background:${L[n]}"></i><i style="background:${D[n]}"></i></span><span class="tkn"><button type="button" class="tkc-copy" data-n="${n}" title="Copy var(--${n})"><code>--${n}</code></button><span class="cap">${(f.usage[n]||'').split(' Camel')[0]}</span></span></li>`;
+const draw=()=>{
+  const q=query.trim().toLowerCase();
+  const list=names.filter(n=>(tab==='all'||propOf(n)===tab)&&(!q||n.includes(q)||(f.usage[n]||'').toLowerCase().includes(q)));
+  $('tkn').textContent=list.length+' of '+names.length+' tokens';
+  if(!list.length){$('ref').innerHTML='<div class="tkempty"><b>No tokens match.</b> Try a word like surface, hover or error.</div>';return}
+  const by={};list.forEach(n=>{const k=propOf(n);(by[k]=by[k]||{});(by[k][roleOf(n)]=by[k][roleOf(n)]||[]).push(n)});
+  $('ref').innerHTML=['surface','text','icon','border','other'].filter(k=>by[k]).map(k=>{
+    const roles=Object.keys(by[k]).sort((a,b)=>(ROLE.indexOf(a)<0?99:ROLE.indexOf(a))-(ROLE.indexOf(b)<0?99:ROLE.indexOf(b)));
+    return(tab==='all'?`<h3 class="tkh">${sentence(k)} <span class="muted">${roles.reduce((c,r)=>c+by[k][r].length,0)}</span></h3>`:'')+
+      `<div class="tkcards">`+roles.map(r=>`<section class="tkcard"><h4>${r==='general'?'General':sentence(r)}<span class="muted">${by[k][r].length}</span></h4><ul>${by[k][r].map(rows).join('')}</ul></section>`).join('')+`</div>`}).join('');
+};
+$('tkt').innerHTML=TABS.map(([id,l])=>`<button type="button" data-t="${id}" aria-pressed="${id==='all'}">${l}</button>`).join('');
+$('tkt').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;[...$('tkt').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+$('q').oninput=e=>{query=e.target.value;draw()};
+$('ref').onclick=async e=>{const b=e.target.closest('.tkc-copy');if(!b)return;const t='var(--'+b.dataset.n+')';
+  try{await navigator.clipboard.writeText(t)}catch{}const c=b.querySelector('code'),old=c.textContent;c.textContent='Copied';setTimeout(()=>c.textContent=old,1100)};
+draw();
 </script></body></html>

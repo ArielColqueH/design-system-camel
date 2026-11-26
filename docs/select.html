@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Select · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Select · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
 <body><main></main>
 <script type="module">
@@ -6,7 +6,7 @@ import {renderComponent} from './component.js';
 renderComponent((f,K)=>({
  current:'select.html',level:'Molecule',name:'Select',
  lead:'Lets people pick one option from a longer list, opened from a single field.',
- builtFrom:'Label + native select + chevron icon + Hint',usedIn:'Forms, filters with many values',css:['.ws-select','.ws-select__control','.ws-select__chevron'],
+ builtFrom:'Label + native select + chevron icon + Hint',usedIn:'Forms, filters with many values',css:['.cm-select','.cm-select__control','.cm-select__chevron'],
  hero:'<div style="width:260px;max-width:100%">'+K.select({label:'Walk length',hint:'You can change it later'})+'</div><div style="width:260px;max-width:100%">'+K.select({label:'Country',options:['Chile','Peru','Argentina','Uruguay','Colombia']})+'</div>',
  when:{use:['Choose one option from five or more','Save space in a dense form','Values people already know how to scan (countries, years)'],dont:['Choose from two to four options. Radios show them all at once.','Pick several options. Use checkboxes.','Navigate to another page. Use links or tabs.']},
  why:'A select keeps a long list out of the way until it is needed. It is a native control, so phones show their own picker, which is faster and more accessible than any custom list.',
@@ -19,12 +19,12 @@ renderComponent((f,K)=>({
  pane:t=>K.select({label:'Walk length',hint:'You can change it later'})+K.select({label:'Walk length',err:true,hint:'Choose a length',options:['Choose a length']})+K.select({label:'Disabled',dis:true}),
  a11y:['<b>It is a native select,</b> so keyboard, screen readers, autofill and mobile pickers work with no extra code.','<b>A visible label,</b> connected with <code>for</code> and <code>id</code>.','<b>Errors:</b> <code>aria-invalid="true"</code> and <code>aria-describedby</code> pointing to the message, with an icon and text.','<b>Not color alone:</b> an error adds the thicker outline, an icon and words.','<b>Group long lists</b> with <code>&lt;optgroup&gt;</code>.','<b>Target size:</b> 44px minimum height.'],
  rules:[['Use for five or more options. For two to four use radios.','Short lists should be visible.'],['Order options logically (alphabetical, numeric, or by popularity).','People scan for what they expect.'],['Start with a clear prompt, not an option that looks like an answer.','A default that looks chosen gets submitted by mistake.'],['Don\'t build a custom dropdown.','Native selects are accessible and work on phones.'],['Don\'t restyle the control height or border.','The 44px height and 3:1 outline are guarantees.']],
- dd:{do:[K.select({label:'Walk length'}),'A native select with a visible label.'],dont:['<div class="ws-field"><div class="ws-select"><select class="ws-select__control" aria-label="Walk length"><option>Walk length</option></select></div></div>','The label is the first option, so it vanishes once an option is chosen.']},
- code:`<div class="ws-field">
-  <label class="ws-field__label" for="len">Walk length</label>
-  <div class="ws-select">
-    <select class="ws-select__control" id="len"><option>30 minutes</option><option>45 minutes</option></select>
-    <svg class="ws-select__chevron" ...></svg>
+ dd:{do:[K.select({label:'Walk length'}),'A native select with a visible label.'],dont:['<div class="cm-field"><div class="cm-select"><select class="cm-select__control" aria-label="Walk length"><option>Walk length</option></select></div></div>','The label is the first option, so it vanishes once an option is chosen.']},
+ code:`<div class="cm-field">
+  <label class="cm-field__label" for="len">Walk length</label>
+  <div class="cm-select">
+    <select class="cm-select__control" id="len"><option>30 minutes</option><option>45 minutes</option></select>
+    <svg class="cm-select__chevron" ...></svg>
   </div>
 </div>`,
  related:[['Radio','radio.html','Two to four options'],['Text field','text-field.html','Free text'],['Forms pattern','form-fields.html','How controls combine in a form']]

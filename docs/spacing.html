@@ -1,8 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Spacing · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Spacing · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
 <style>
 .bar{height:16px;background:var(--surface-primary-default);border-radius:3px;min-width:1px}
-.grp td{background:var(--surface-tint);font-weight:600;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-base-neutral)}
+.grp td{background:var(--surface-tint);font-weight:600;font-size:.8125rem;color:var(--text-base-neutral)}
 .demo2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);align-items:start}
 .box{background:var(--surface-wash);outline:1px dashed var(--border-strong)}
 .pad{background:color-mix(in srgb,var(--surface-primary-default) 25%,transparent)}
@@ -15,12 +15,14 @@
 <p class="crumb">Foundations</p>
 <h1>Spacing</h1>
 <p class="lead">One scale of gaps for every padding, margin and gap in the product. If a space isn't on the scale, it isn't allowed.</p>
-
-<h2 id="why">Why a scale</h2>
-<div class="why"><b>Why</b><p>Designers and developers pick from the same 18 values instead of inventing 13px or 22px. Layouts line up, screens feel related, and changing the rhythm of the whole product is a one-line edit in <code>tokens.json</code>. The scale is built on a <b>4px base</b>: almost every step is a multiple of 4, with a few half-steps (2, 6, 10px) for tight details like icon nudges.</p></div>
+<section class="decide" aria-label="At a glance">
+<div class="dy"><h2>Why we chose this</h2><p>One scale, built on a <b>4px</b> base, for every padding, margin and gap. Related things sit close, separate things sit far apart, and the whole product keeps one rhythm. Changing it later is a one-line edit in <code>tokens.json</code>.</p></div>
+<div class="use"><h2>Use it for</h2><ul><li>Inside components, like buttons, tags and fields: <code>space-1</code> to <code>space-6</code></li><li>Between blocks on a page: <code>space-7</code> to <code>space-12</code></li><li>Between page sections: <code>space-16</code> and <code>space-24</code></li></ul></div>
+<div class="no"><h2>Don't</h2><ul><li>Type a value like <code>13px</code>. If it isn't on the scale, it isn't allowed.</li><li>Use space to set a size. Sizing is a separate foundation.</li><li>Use a small gap between unrelated things.</li></ul></div>
+</section>
 
 <h2 id="the-scale">The scale</h2>
-<p>CSS variables can't contain a dot, so <code>space-2.5</code> is <code>--space-2-5</code> in CSS. In Tailwind the dot stays (<code>p-2.5</code>).</p>
+<p>The scale is built on a <b>4px base</b>: almost every step is a multiple of 4, with a few half-steps (2, 6, 10px) for tight details like icon nudges. CSS variables can't contain a dot, so <code>space-2.5</code> is <code>--space-2-5</code> in CSS. In Tailwind the dot stays (<code>p-2.5</code>).</p>
 <div class="sl" id="scale"></div>
 
 <h2 id="groups">Choosing a step</h2>
@@ -66,8 +68,18 @@
 <tr><td>Don't skip the scale to "fine tune". If none fits, ask for a new token.</td><td>One-off values are how systems drift.</td></tr>
 </table>
 <div class="dd">
-<div class="do"><b>Do</b><div class="stack" style="gap:var(--space-2);margin-top:var(--space-3)"><div>Label</div><div>Input</div></div><p>Related items close (<code>space-2</code>), then a bigger gap before the next group.</p></div>
-<div class="dont"><b>Don't</b><div class="stack" style="gap:13px;margin-top:var(--space-3)"><div>Label</div><div>Input</div></div><p>Arbitrary values like <code>13px</code> that aren't on the scale.</p></div></div>
+<div class="do"><b>Do</b><div class="stack" style="gap:var(--space-2);margin-top:var(--space-3)"><div>Label</div><div>Input</div></div><p>Related items close (<code>space-2</code>), then a bigger gap before the next group.</p><pre class="ddc">.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+}</pre></div>
+<div class="dont"><b>Don't</b><div class="stack" style="gap:13px;margin-top:var(--space-3)"><div>Label</div><div>Input</div></div><p>Arbitrary values like <code>13px</code> that aren't on the scale.</p><pre class="ddc">.card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+}
+.card &gt; * + * { margin-top: 13px; }</pre></div></div>
 </main>
 <script type="module">
 import {shell,flat,componentUse} from './docs.js';shell('spacing.html');
@@ -83,7 +95,9 @@ $('scale').innerHTML=`<div class="sl-cols"><span>Token</span><span>Size</span><s
 const ch=[['Fine','space-0.5 to space-2.5','2 to 10px','Icon nudges, dot offsets, gaps between an icon and its label, tight stacks.'],['Component','space-3 to space-6','12 to 24px','Padding inside buttons, tags, cards, fields and the gap between their parts.'],['Layout','space-7 to space-12','28 to 48px','Between blocks on a page: form groups, cards in a list, sections inside a page.'],['Section','space-16, space-24','64 and 96px','Large padding between major page sections on web.']];
 $('choose').innerHTML=ch.map(([a,b,c,d])=>`<div class="card"><h3 class="mt0">${a}</h3><code>${b}</code> <code>${c}</code><p class="sm mb0">${d}</p></div>`).join('');
 const rows=sp.map(([n])=>[n,[...(use.space[n]||[])]]);
-$('comp').innerHTML=`<tr><th>Token</th><th>px</th><th>Used by</th></tr>`+rows.map(([n,c])=>`<tr><td><code>${n}</code></td><td>${f.spacing[n]}</td><td>${c.length?`<div class="tags">${c.sort().map(x=>`<span>${x.replace('ws-','')}</span>`).join('')}</div>`:'<span class="muted">not used by a component yet</span>'}</td></tr>`).join('');
+{const used=rows.filter(([,c])=>c.length),idle=rows.filter(([,c])=>!c.length).map(([n])=>`<code>${n}</code>`);
+$('comp').innerHTML=`<tr><th>Token</th><th>px</th><th>Used by</th></tr>`+used.map(([n,c])=>`<tr><td><code>${n}</code></td><td>${f.spacing[n]}</td><td><div class="tags">${c.sort().map(x=>`<span>${x.replace('cm-','')}</span>`).join('')}</div></td></tr>`).join('');
+$('comp').closest('.scroll,table').insertAdjacentHTML('afterend',`<p class="note">Not used by any component yet: ${idle.join(' ')}. They are available for layouts and new components.</p>`)}
 const opts=sp.filter(([n])=>n!=='space-0').map(([n,v])=>`<option value="${n}">${n} · ${v}</option>`).join('');
 $('sp').innerHTML=opts;$('sg').innerHTML=opts;$('sp').value='space-6';$('sg').value='space-4';
 const draw=()=>{const p=$('sp').value,g=$('sg').value;$('boxdemo').style.padding=`var(--${p.replace('.','-')})`;$('boxdemo').style.background=`var(--surface-wash)`;$('stk').style.gap=`var(--${g.replace('.','-')})`;

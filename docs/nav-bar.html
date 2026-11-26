@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Nav bar · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Nav bar · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
 <body><main></main>
 <script type="module">
@@ -6,7 +6,7 @@ import {renderComponent} from './component.js';
 renderComponent((f,K)=>({
  current:'nav-bar.html',level:'Organism',name:'Nav bar',
  lead:'The bar at the top of every page: the brand, the main sections and a few tools. On a phone, it collapses behind a Menu button.',
- builtFrom:'Brand link + Nav links + Icon buttons (+ Menu toggle on mobile)',usedIn:'Every page of the site',css:['.ws-nav','.ws-nav__links','.ws-nav__tools','.ws-nav__toggle'],
+ builtFrom:'Brand link + Nav links + Icon buttons (+ Menu toggle on mobile)',usedIn:'Every page of the site',css:['.cm-nav','.cm-nav__links','.cm-nav__tools','.cm-nav__toggle'],
  hero:'<div class="frame" style="width:100%">'+K.navbar()+'</div>',
  when:{use:['Move between the main sections of the site','Always show where you are','Give quick access to a few tools (search, theme)'],dont:['Switch views on one page. Use tabs.','Hold more than five links. Move the rest into a page.','Open a menu of menus. Keep it one level.']},
  why:'People need to answer three questions at any moment: where am I, where can I go, and where do I find the basics. A bar in the same place with the current page marked answers all three without asking them to think.',
@@ -21,16 +21,16 @@ renderComponent((f,K)=>({
  a11y:['<b>Landmark:</b> wrap the bar in <code>&lt;nav aria-label="Main"&gt;</code>. If a page has two navs, give each a different label.','<b>Current page:</b> mark it with <code>aria-current="page"</code>. The underline and color follow that attribute, so the visual and the announcement always agree.','<b>Menu button:</b> <code>aria-expanded</code> and <code>aria-controls</code>. Escape closes the menu and focus returns to the button.','<b>Skip link:</b> put "Skip to content" before the bar so keyboard users can jump past it.','<b>Not color alone:</b> the current page has an underline as well as a color change.','<b>Target size:</b> every link and button is at least 44px tall.'],
  rules:[['Five or fewer links in the bar.','More than five and people stop reading them.'],['Labels are one or two words, sentence case, nouns ("Work", "About").','Scannable and predictable.'],['Always mark the current page.','Orientation.'],['Don\'t hide the links behind hover.','There is no hover on a phone.'],['Don\'t use a button for navigation or a link for an action.','Right element, right keyboard behavior.'],['Don\'t nest menus inside menus.','Hard to use on touch and with a keyboard.']],
  dd:{do:['<div class="frame">'+K.navbar({tools:false})+'</div>','Four short nouns, the current page marked.'],dont:['<div class="frame">'+K.navbar({links:['Click here to see my recent projects','Everything about me','All my writing and articles','Get in touch with me today'],cur:-1,tools:false})+'</div>','Long vague labels and no current page.']},
- code:`<nav class="ws-nav" aria-label="Main">
-  <a class="ws-nav__brand" href="/">Workbench</a>
-  <button class="ws-nav__toggle" aria-expanded="false" aria-controls="links">Menu</button>
-  <ul class="ws-nav__links" id="links">
+ code:`<nav class="cm-nav" aria-label="Main">
+  <a class="cm-nav__brand" href="/">Camel</a>
+  <button class="cm-nav__toggle" aria-expanded="false" aria-controls="links">Menu</button>
+  <ul class="cm-nav__links" id="links">
     <li><a href="/work" aria-current="page">Work</a></li>
     <li><a href="/about">About</a></li>
   </ul>
 </nav>
 
-<!-- on a phone, the Menu button toggles the data-open attribute on .ws-nav -->`,
+<!-- on a phone, the Menu button toggles the data-open attribute on .cm-nav -->`,
  related:[['Icon button','icon-button.html','The tools on the right'],['Tabs','tabs.html','Views, not pages'],['Nav card','nav-card.html','Larger destinations']]
 }));
 </script></body></html>

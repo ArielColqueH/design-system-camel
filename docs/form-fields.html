@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Forms · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Forms · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
 <body><main>
 <p class="crumb">Patterns</p>
@@ -55,7 +55,7 @@
 import {shell} from './docs.js';
 import * as K from './kit.js';
 const $=document.getElementById.bind(document);
-$('demoForm').innerHTML=`<form class="fgrid" style="max-width:420px;display:grid;gap:var(--space-6)" onsubmit="return false">${K.field({label:'Name',hint:'As on your booking',ph:'Your name'})}${K.field({label:'Email address',type:'email',hint:'We only use it to confirm your booking'})}${K.select({label:'Walk length'})}<fieldset class="ws-fieldset"><legend class="ws-field__label">Time of day</legend>${K.radio({checked:true,name:'td',label:'Morning'})}${K.radio({name:'td',label:'Afternoon'})}</fieldset>${K.check({label:'Send me a reminder'})}<div><button class="ws-btn ws-btn--primary" type="submit"><span class="ws-btn__label">Book a walk</span></button></div></form>`;
+$('demoForm').innerHTML=`<form class="fgrid" style="max-width:420px;display:grid;gap:var(--space-6)" onsubmit="return false">${K.field({label:'Name',hint:'As on your booking',ph:'Your name'})}${K.field({label:'Email address',type:'email',hint:'We only use it to confirm your booking'})}${K.select({label:'Walk length'})}<fieldset class="cm-fieldset"><legend class="cm-field__label">Time of day</legend>${K.radio({checked:true,name:'td',label:'Morning'})}${K.radio({name:'td',label:'Afternoon'})}</fieldset>${K.check({label:'Send me a reminder'})}<div><button class="cm-btn cm-btn--primary" type="submit"><span class="cm-btn__label">Book a walk</span></button></div></form>`;
 shell('form-fields.html');
 K.wireAll(document);
 </script></body></html>

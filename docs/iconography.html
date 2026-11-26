@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Iconography · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Iconography · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
 <style>
 .ic{display:inline-block;flex:none;line-height:0}.ic svg{display:block;width:100%;height:100%;stroke-width:var(--sw,1.5);fill:none;stroke:currentColor}
@@ -18,6 +18,11 @@
 <p class="crumb">Foundations</p>
 <h1>Iconography</h1>
 <p class="lead">One icon family, a small size scale, and rules that keep icons clear and accessible.</p>
+<section class="decide" aria-label="At a glance">
+<div class="dy"><h2>Why we chose this</h2><p>One family, <b>Tabler Icons</b> (outline, MIT), so every icon shares the same 24px grid, rounded line ends and stroke. They match the soft corners of the radius scale and take any color through <code>currentColor</code>.</p></div>
+<div class="use"><h2>Use it for</h2><ul><li>Next to a word, to make an action quicker to recognise</li><li>Alone only for universal actions: close, search, menu</li><li>At <code>icon-size-sm</code> (16), <code>-md</code> (20) or <code>-lg</code> (24)</li></ul></div>
+<div class="no"><h2>Don't</h2><ul><li>Mix in another icon family, or an emoji, for UI.</li><li>Scale to an odd size like 18px or fill an outline icon.</li><li>Hard-code a color. Use an icon token.</li></ul></div>
+</section>
 
 <h2 id="library">The icon library</h2>
 <div class="why"><b>Why Tabler Icons</b><p>We use <b>Tabler Icons</b> (outline style). It is free and open source under the <b>MIT license</b>, so it is safe for commercial work. It has thousands of icons so we rarely need to draw our own. All icons sit on the same 24px grid with rounded line ends, which matches the soft corners of our radius scale. And because they are drawn with strokes, they use our <code>stroke-*</code> tokens and take any color through <code>currentColor</code>.</p></div>
@@ -52,10 +57,10 @@
 
 .icon { width: var(--icon-size-sm); height: var(--icon-size-sm);
         stroke: currentColor; stroke-width: var(--stroke-1-5); fill: none; }
-.ws-btn--primary .icon { color: var(--icon-primary-invert); }</pre>
+.cm-btn--primary .icon { color: var(--icon-primary-invert); }</pre>
 <h3>Icon buttons</h3>
 <p>An icon alone is a button with no label, so it needs an accessible name and a 44px target.</p>
-<div class="row"><button class="ws-iconbtn" aria-label="Close" id="ib1"></button><button class="ws-iconbtn" aria-label="Search" id="ib2"></button><button class="ws-btn ws-btn--primary" id="ib3"><span class="ws-btn__label">Send</span></button></div>
+<div class="row"><button class="cm-iconbtn" aria-label="Close" id="ib1"></button><button class="cm-iconbtn" aria-label="Search" id="ib2"></button><button class="cm-btn cm-btn--primary" id="ib3"><span class="cm-btn__label">Send</span></button></div>
 
 <h2 id="a11y">Accessibility</h2>
 <ul class="checks">
@@ -74,8 +79,16 @@
 <tr><td>Prefer a text label with the icon. Use icon-only just for universal ones (close, search, menu).</td><td>Many icons are ambiguous.</td></tr>
 <tr><td>Don't fill outline icons or add a second color.</td><td>Keeps the set quiet and consistent.</td></tr></table>
 <div class="dd">
-<div class="do"><b>Do</b><p class="pair2 mt3"><span class="ic" data-i="check" style="width:16px;height:16px;color:var(--icon-success)"></span><span>Booking confirmed</span></p><p>Icon at a token size with a word.</p></div>
-<div class="dont"><b>Don't</b><p class="pair2 mt3"><span style="font-size:18px">✅</span><span class="ic" data-i="check" style="width:18px;height:18px;color:#2e7d32;--sw:3"></span></p><p>Emoji, odd sizes, hard-coded colors and heavy strokes.</p></div></div>
+<div class="do"><b>Do</b><p class="pair2 mt3"><span class="ic" data-i="check" style="width:16px;height:16px;color:var(--icon-success)"></span><span>Booking confirmed</span></p><p>Icon at a token size with a word.</p><pre class="ddc">&lt;button class="cm-btn cm-btn--primary"&gt;
+  &lt;svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+       stroke="currentColor" stroke-width="1.5"
+       aria-hidden="true"&gt;…&lt;/svg&gt;
+  &lt;span class="cm-btn__label"&gt;Download&lt;/span&gt;
+&lt;/button&gt;</pre></div>
+<div class="dont"><b>Don't</b><p class="pair2 mt3"><span style="font-size:18px">✅</span><span class="ic" data-i="check" style="width:18px;height:18px;color:#2e7d32;--sw:3"></span></p><p>Emoji, odd sizes, hard-coded colors and heavy strokes.</p><pre class="ddc">&lt;button&gt;
+  &lt;svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+       stroke="#a75e2a" stroke-width="3"&gt;…&lt;/svg&gt;
+&lt;/button&gt;</pre></div></div>
 </main>
 <div class="toast" id="toast"></div>
 <script type="module">
@@ -93,7 +106,7 @@ const sizes=['icon-size-sm','icon-size-md','icon-size-lg'];
 const clean=u=>(u||'').trim();
 const c=n=>[...(use.any[n]||[])].sort();
 const rec={16:2,20:1.5,24:1.5};
-$('sizes').innerHTML=`<div class="sl-cols"><span>Token</span><span>Size</span><span>Preview</span><span>Used for</span></div>`+(await Promise.all(sizes.map(async n=>{const s=px(f.icon[n]);return`<div class="sl-r"><div class="sl-n"><b>${n}</b><code>--${n}</code></div><div class="sl-v">${f.icon[n]}<small>${s/16}rem · stroke ${rec[s]}</small></div><div class="sl-p">${await icon('map-pin',s,rec[s],'icon-primary-default')}&nbsp;${await icon('search',s,rec[s],'icon-secondary-default')}&nbsp;${await icon('circle-check',s,rec[s],'icon-success')}</div><div class="sl-u">${clean(f.usage[n])}${c(n).length?`<div class="tags" style="margin-top:6px">${c(n).map(x=>`<span>${x.replace('ws-','')}</span>`).join('')}</div>`:''}</div></div>`}))).join('');
+$('sizes').innerHTML=`<div class="sl-cols"><span>Token</span><span>Size</span><span>Preview</span><span>Used for</span></div>`+(await Promise.all(sizes.map(async n=>{const s=px(f.icon[n]);return`<div class="sl-r"><div class="sl-n"><b>${n}</b><code>--${n}</code></div><div class="sl-v">${f.icon[n]}<small>${s/16}rem · stroke ${rec[s]}</small></div><div class="sl-p">${await icon('map-pin',s,rec[s],'icon-primary-default')}&nbsp;${await icon('search',s,rec[s],'icon-secondary-default')}&nbsp;${await icon('circle-check',s,rec[s],'icon-success')}</div><div class="sl-u">${clean(f.usage[n])}${c(n).length?`<div class="tags" style="margin-top:6px">${c(n).map(x=>`<span>${x.replace('cm-','')}</span>`).join('')}</div>`:''}</div></div>`}))).join('');
 const strokes=['stroke-1','stroke-1.5','stroke-2'];
 $('mx').innerHTML=`<tr><th></th>${strokes.map(s=>`<th>${s}<br><small>${f.size[s]}</small></th>`).join('')}</tr>`+(await Promise.all([16,20,24].map(async s=>`<tr><th>${s}px</th>${(await Promise.all(strokes.map(async st=>`<td>${await icon('settings',s,px(f.size[st]),'text-base-default')}</td>`))).join('')}</tr>`))).join('');
 $('sz').innerHTML=sizes.map(n=>`<option value="${px(f.icon[n])}">${n} · ${f.icon[n]}</option>`).join('');$('sz').value='24';
@@ -109,5 +122,5 @@ const sample={'icon-primary-invert':'on'};
 $('colors').innerHTML=`<div class="sl-cols"><span>Token</span><span>Light / dark</span><span>Preview</span><span>Used for</span></div>`+(await Promise.all(groups.map(async([g,l])=>`<div class="sl-h">${g}</div>`+(await Promise.all(l.map(async n=>`<div class="sl-r"><div class="sl-n"><b>${n}</b><code>--${n}</code></div><div class="sl-v"><span class="chip2" style="display:inline-block;width:14px;height:14px;border-radius:4px;background:${f.themes.light[n]};border:1px solid rgba(128,128,128,.4)"></span> <span class="chip2" style="display:inline-block;width:14px;height:14px;border-radius:4px;background:${f.themes.dark[n]};border:1px solid rgba(128,128,128,.4)"></span></div><div class="sl-p" style="${n==='icon-primary-invert'?'background:var(--surface-primary-default);border-radius:8px;justify-content:center':''}">${await icon(n.includes('error')?'circle-x':n.includes('success')?'circle-check':n.includes('warning')?'alert-triangle':n.includes('information')?'info-circle':n.includes('invert')?'check':'star',24,1.5,n)}</div><div class="sl-u">${clean((f.usage[n]||'').split(' Camel')[0])}</div></div>`))).join('')))).join('');
 document.querySelectorAll('[data-i]').forEach(async e=>e.innerHTML=await load(e.dataset.i));
 $('ib1').innerHTML=await icon('x',20,1.5,'icon-neutral');$('ib2').innerHTML=await icon('search',20,1.5,'icon-neutral');
-$('ib3').innerHTML=`<span class="ws-btn__label">Send</span>`+await icon('send',16,2,'icon-primary-invert');
+$('ib3').innerHTML=`<span class="cm-btn__label">Send</span>`+await icon('send',16,2,'icon-primary-invert');
 </script></body></html>

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Progress · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Progress · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
 <body><main></main>
 <script type="module">
@@ -6,7 +6,7 @@ import {renderComponent} from './component.js';
 renderComponent((f,K)=>({
  current:'progress.html',level:'Atom',name:'Progress',
  lead:'A bar that shows how far along something is: a goal, a quota, an upload.',
- builtFrom:'A track and a filled bar, with a text value beside it',usedIn:'Participation counts, uploads, multi-step flows',css:['.ws-progress','.ws-progress__bar'],
+ builtFrom:'A track and a filled bar, with a text value beside it',usedIn:'Participation counts, uploads, multi-step flows',css:['.cm-progress','.cm-progress__bar'],
  hero:'<div style="width:320px;max-width:100%;display:grid;gap:var(--space-2)"><p class="mb0 sm"><b>12 of 20 spots filled</b></p>'+K.progress({value:60})+'</div>',
  when:{use:['Show how much of a known total is done or used','A goal or quota ("12 of 20 spots")','A task with a known length'],dont:['Show an unknown wait. A spinner is the right tool (not in the system yet).','Show status. Use a Badge.','Step through a form. Use a step indicator (not in the system yet).']},
  why:'A bar is faster to read than a number, but a number is more exact. Showing both, with the bar as the quick read, means everyone gets the answer they need without effort.',
@@ -23,9 +23,9 @@ renderComponent((f,K)=>({
  rules:[['Always show the value as text.','Exact, and works without sight of the bar.'],['Only for a known total.','A bar that does not reflect real progress misleads.'],['Don\'t use color changes to mean "good" or "bad".','Status has its own component.'],['Don\'t shrink it below 8px.','Too thin to see.'],['Keep the label and value close to the bar.','They belong together.']],
  dd:{do:['<div style="display:grid;gap:var(--space-2)"><p class="mb0 sm">12 of 20 spots filled</p>'+K.progress({value:60})+'</div>','A bar with its value in words.'],dont:[K.progress({value:60}),'A bare bar with no label or value.']},
  code:`<p>12 of 20 spots filled</p>
-<div class="ws-progress" role="progressbar" aria-label="Spots filled"
+<div class="cm-progress" role="progressbar" aria-label="Spots filled"
      aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
-  <div class="ws-progress__bar" style="width:60%"></div>
+  <div class="cm-progress__bar" style="width:60%"></div>
 </div>`,
  related:[['Badge','badge.html','Status as a label'],['Alert','alert.html','Report completion or failure'],['Card','card.html','Hold a goal with its text']]
 }));

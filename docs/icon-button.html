@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Icon button · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Icon button · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
 <body><main></main>
 <script type="module">
@@ -6,7 +6,7 @@ import {renderComponent} from './component.js';
 renderComponent((f,K)=>({
  current:'icon-button.html',level:'Atom',name:'Icon button',
  lead:'A square button that shows only an icon. For universal actions: close, search, switch theme.',
- builtFrom:'An icon (Tabler, 20px) in a 44px square',usedIn:'Nav bar tools, dialogs, toolbars',css:['.ws-iconbtn'],
+ builtFrom:'An icon (Tabler, 20px) in a 44px square',usedIn:'Nav bar tools, dialogs, toolbars',css:['.cm-iconbtn'],
  hero:K.iconbtn({k:'x',label:'Close'})+K.iconbtn({k:'search',label:'Search'})+K.iconbtn({k:'sun',label:'Switch theme'})+K.iconbtn({k:'copy',label:'Copy',dis:true}),
  when:{use:['Close a dialog, panel or banner','Open search or switch the theme','Repeat a well-known action in a tight space (copy, menu)'],dont:['Anything where the icon alone could be misread. Use a Button with a label.','Go to another page. Use a link or a nav card.','Show status. Use a badge or a tag.']},
  why:'Icons save space, but only the universal ones are understood without a word. Keeping icon buttons to that short list, and giving each an accessible name, means they never become a guessing game.',
@@ -21,7 +21,7 @@ renderComponent((f,K)=>({
  a11y:['<b>It needs a name.</b> Set <code>aria-label</code> ("Close", "Search"). An icon alone is invisible to screen readers.','<b>It is a button.</b> Use <code>&lt;button type="button"&gt;</code>, which gives Enter and Space for free.','<b>Toggles</b> (like a theme switch) add <code>aria-pressed</code> so the state is announced.','<b>Target size:</b> 44px, even though the icon is 20px.','<b>Focus:</b> the same 2px ring as every control.','<b>The icon is decorative:</b> mark the svg <code>aria-hidden="true"</code>.'],
  rules:[['Always set an aria-label.','Without it the control has no name.'],['Use only universal icons: close, search, menu, theme, copy. Otherwise use a Button with a label.','Most icons are ambiguous.'],['Stay at 44px. Don\'t shrink to fit a toolbar.','Small targets are hard to hit.'],['One icon per button. Don\'t add a label inside.','That is a Button with an icon.'],['Don\'t mix icon sets or stroke weights.','They look uneven. See Iconography.']],
  dd:{do:[K.iconbtn({k:'x',label:'Close'}),'A universal icon with an aria-label.'],dont:['<span style="display:inline-block;width:24px;height:24px;border:1px solid var(--border-strong);border-radius:4px"></span>','A small, unlabelled box that is hard to hit and has no name.']},
- code:`<button class="ws-iconbtn" type="button" aria-label="Close">
+ code:`<button class="cm-iconbtn" type="button" aria-label="Close">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
     <path d="M18 6L6 18M6 6l12 12"/>
   </svg>

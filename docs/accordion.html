@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Accordion · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Accordion · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
 <body><main></main>
 <script type="module">
@@ -6,7 +6,7 @@ import {renderComponent} from './component.js';
 renderComponent((f,K)=>({
  current:'accordion.html',level:'Molecule',name:'Accordion',
  lead:'A list of headings that each open to reveal more. Good for FAQs and long, optional detail.',
- builtFrom:'A list of items, each a summary + a panel (native details)',usedIn:'FAQs, help, long reference content',css:['.ws-accordion','.ws-accordion__item','.ws-accordion__summary','.ws-accordion__panel'],
+ builtFrom:'A list of items, each a summary + a panel (native details)',usedIn:'FAQs, help, long reference content',css:['.cm-accordion','.cm-accordion__item','.cm-accordion__summary','.cm-accordion__panel'],
  hero:'<div style="width:100%;max-width:560px">'+K.accordion()+'</div>',
  when:{use:['A list of questions and answers (FAQ)','Optional detail that most people can skip','Long content split into scannable headings'],dont:['Content everyone must read. Show it.','Switch between views. Use Tabs.','Hide the main action or key information.']},
  why:'An accordion lets people scan the questions and open only the ones they need, so a long page stays short. Built on the native details element, it works without JavaScript, and the browser handles keyboard and screen reader behavior.',
@@ -20,14 +20,14 @@ renderComponent((f,K)=>({
  a11y:['<b>It is native <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code>,</b> so keyboard (Enter, Space) and screen reader support is built in, with no ARIA needed.','<b>Not color alone:</b> the chevron rotates and the content appears.','<b>Do not put buttons or links in the summary:</b> the whole row already toggles.','<b>Use clear questions or headings</b> in summaries, so the list can be scanned.','<b>Target size:</b> the summary is at least 44px tall.','<b>Motion:</b> the chevron turn is removed with reduced motion.'],
  rules:[['Summaries are short and parallel (all questions, or all topics).','Easy to scan.'],['Don\'t hide essential information.','Closed content is easy to miss.'],['Keep panels short. Link out for long answers.','Long panels make the page jump.'],['Don\'t nest accordions.','Hard to use and to understand.'],['Don\'t use for steps in a process.','Steps need to be seen in order.']],
  dd:{do:['<div style="width:100%">'+K.accordion({open:-1,items:[['How long is a walk?','30, 45 or 60 minutes.'],['Can I change my booking?','Yes, up to 24 hours before.']]})+'</div>','Short questions, answers one tap away.'],dont:['<div style="width:100%">'+K.accordion({open:-1,items:[['Our complete terms, conditions, privacy notice and cancellation policy for all services','Content.']]})+'</div>','A long sentence as a summary and critical content hidden.']},
- code:`<div class="ws-accordion">
-  <details class="ws-accordion__item" open>
-    <summary class="ws-accordion__summary">How long is a walk?</summary>
-    <div class="ws-accordion__panel"><p>Walks are 30, 45 or 60 minutes.</p></div>
+ code:`<div class="cm-accordion">
+  <details class="cm-accordion__item" open>
+    <summary class="cm-accordion__summary">How long is a walk?</summary>
+    <div class="cm-accordion__panel"><p>Walks are 30, 45 or 60 minutes.</p></div>
   </details>
-  <details class="ws-accordion__item">
-    <summary class="ws-accordion__summary">Can I change my booking?</summary>
-    <div class="ws-accordion__panel"><p>Yes, up to 24 hours before.</p></div>
+  <details class="cm-accordion__item">
+    <summary class="cm-accordion__summary">Can I change my booking?</summary>
+    <div class="cm-accordion__panel"><p>Yes, up to 24 hours before.</p></div>
   </details>
 </div>`,
  related:[['Tabs','tabs.html','Switch between views'],['Card','card.html','Group content'],['Link','link.html','Point to the long version']]

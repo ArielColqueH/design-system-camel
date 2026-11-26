@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sizing · Workbench</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sizing · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
 <style>
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.tags span{font-size:.75rem;padding:1px 6px;border-radius:99px;background:var(--surface-wash)}
@@ -13,9 +13,11 @@
 <p class="crumb">Foundations</p>
 <h1>Sizing</h1>
 <p class="lead">Fixed dimensions that are not spacing: how tall a control is, how thick a line is, how wide the content gets.</p>
-
-<h2 id="why">Why these are tokens</h2>
-<div class="why"><b>Why</b><p>Spacing says how far apart things are. Sizing says how big a few critical things are, and each one protects something: a touch target someone can actually hit, a focus ring someone can actually see, a line thickness that stays crisp. Having them as tokens means accessibility minimums can't be quietly shrunk in one component.</p></div>
+<section class="decide" aria-label="At a glance">
+<div class="dy"><h2>Why we chose this</h2><p>Spacing says how far apart things are. Sizing says how big a few critical things are, and each one protects someone: a <b>touch target</b> they can hit, a <b>focus ring</b> they can see, a <b>line</b> that stays crisp. As tokens, these minimums can't be quietly shrunk inside one component.</p></div>
+<div class="use"><h2>Use it for</h2><ul><li>Every control height: <code>min-height: var(--control-min-height)</code> (44px)</li><li>Every border and focus ring: <code>border-width</code>, <code>focus-ring-width</code></li><li>The widest the content gets: <code>content-wide</code> (1280px)</li></ul></div>
+<div class="no"><h2>Don't</h2><ul><li>Set a fixed <code>height</code> on a control. Use <code>min-height</code> so it can grow.</li><li>Make anything clickable smaller than 24px. Aim for 44px.</li><li>Remove or thin the focus ring.</li></ul></div>
+</section>
 
 <h2 id="the-scale">All size tokens</h2>
 <div class="sl" id="scale"></div>
@@ -23,12 +25,23 @@
 <h2 id="touch">Touch targets</h2>
 <p>Two numbers matter. <b>44px</b> (<code>control-min-height</code>) is the target for every button, field and select. <b>24px</b> (<code>hit-target-floor</code>) is the absolute minimum for tiny controls like a checkbox box, and only when 44px is truly impossible.</p>
 <div class="dd">
-<div class="do"><b>Do</b><p class="mt3"><button class="ws-btn ws-btn--primary"><span class="ws-btn__label">44px tall</span></button></p><p>Use <code>min-height</code>, so a larger font or two lines can still grow the control.</p></div>
-<div class="dont"><b>Don't</b><p class="mt3"><button class="ws-btn ws-btn--primary" style="min-height:0;height:26px"><span class="ws-btn__label">26px</span></button></p><p>A fixed small <code>height</code> is hard to tap and won't grow with text size.</p></div></div>
+<div class="do"><b>Do</b><p class="mt3"><button class="cm-btn cm-btn--primary"><span class="cm-btn__label">44px tall</span></button></p><p>Use <code>min-height</code>, so a larger font or two lines can still grow the control.</p><pre class="ddc">.field {
+  min-height: var(--control-min-height);
+}
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-primary);
+  outline-offset: var(--focus-ring-offset);
+}</pre></div>
+<div class="dont"><b>Don't</b><p class="mt3"><button class="cm-btn cm-btn--primary" style="min-height:0;height:26px"><span class="cm-btn__label">26px</span></button></p><p>A fixed small <code>height</code> is hard to tap and won't grow with text size.</p><pre class="ddc">.field {
+  height: 26px;
+}
+:focus {
+  outline: none;
+}</pre></div></div>
 
 <h2 id="focus">Borders and focus</h2>
 <p>Every hairline is <code>border-width</code> (1px). Keyboard focus is a <code>focus-ring-width</code> (2px) outline set off by <code>focus-ring-offset</code> (2px) in the <code>focus-primary</code> color, so the ring never touches the element and stays visible on any surface. Press <kbd>Tab</kbd> to try it.</p>
-<div class="row"><button class="ws-btn ws-btn--primary"><span class="ws-btn__label">Button</span></button><input class="ws-field__input" placeholder="Field" aria-label="Example field"><a class="ws-focusable olive" href="#focus">Link</a></div>
+<div class="row"><button class="cm-btn cm-btn--primary"><span class="cm-btn__label">Button</span></button><input class="cm-field__input" placeholder="Field" aria-label="Example field"><a class="cm-focusable olive" href="#focus">Link</a></div>
 <pre class="card mono">:focus-visible { outline: var(--focus-ring-width) solid var(--focus-primary);
                  outline-offset: var(--focus-ring-offset); }</pre>
 
@@ -74,7 +87,7 @@ const pv=(n,v)=>{const x=px(v);
  if(n.startsWith('grid-cell'))return`<div class="grid" style="width:126px;height:84px;background-size:${x}px ${x}px"></div>`;
  if(n.startsWith('stroke'))return`<div class="ln" style="height:${v}"></div>`;
  return'';};
-const comp=n=>{const c=[...(use.any[n.replace('.','-')]||[])].sort();return c.length?`<div class="tags">${c.map(x=>`<span>${x.replace('ws-','')}</span>`).join('')}</div>`:''};
+const comp=n=>{const c=[...(use.any[n.replace('.','-')]||[])].sort();return c.length?`<div class="tags">${c.map(x=>`<span>${x.replace('cm-','')}</span>`).join('')}</div>`:''};
 $('scale').innerHTML=`<div class="sl-cols"><span>Token</span><span>Value</span><span>Preview</span><span>Used for</span></div>`+groups.map(([g,l])=>`<div class="sl-h">${g}</div>`+l.map(n=>`<div class="sl-r"><div class="sl-n"><b>${n}</b><code>--${n.replace('.','-')}</code></div><div class="sl-v">${f.size[n]}<small>${n.startsWith('stroke')?'line':(px(f.size[n])/16)+'rem'}</small></div><div class="sl-p">${pv(n,f.size[n])}</div><div class="sl-u">${clean(f.usage[n])}${comp(n)}</div></div>`).join('')).join('');
 $('gm').textContent=f.size['gutter-mobile'];$('gd').textContent=f.size['gutter-desktop'];$('cm').textContent=f.size['grid-cell-mobile'];$('cw').textContent=f.size['grid-cell'];$('cww').textContent=f.size['content-wide'];
 $('strokes').innerHTML=['stroke-0.5','stroke-1','stroke-1.5','stroke-2'].map(n=>`<div class="card" style="text-align:center;margin:0"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${px(f.size[n])}" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><br><code>${n}</code><br><small>${f.size[n]}</small></div>`).join('');

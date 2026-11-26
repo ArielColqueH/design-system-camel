@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Foundations · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<body><main>
+<p class="crumb">Foundations</p><h1>About foundations</h1>
+<p class="lead">The bases every component is built from. Each foundation is decided once, here, and every component inherits it. Read these first: the rest of the system only combines them.</p>
+
+<section class="decide" aria-label="At a glance">
+<div class="dy"><h2>Why foundations come first</h2><p>A button, a card and a dialog look like one family only because they share the same color, type, space, corners and motion. If those are decided once, <b>components can't drift</b>. If they are decided per component, no two ever agree.</p></div>
+<div class="use"><h2>Open them when you</h2><ul><li>Need to know <b>which value</b> to use and why it exists</li><li>Are about to type a hex, a <code>px</code> or a timing</li><li>Build a new component, before you write its CSS</li></ul></div>
+<div class="no"><h2>Don't</h2><ul><li>Use a raw value in a component. Use the token.</li><li>Add a one-off value because it looks close enough.</li><li>Change a foundation to fix one component. Change it for all.</li></ul></div>
+</section>
+
+<h2 id="layers">How the layers fit</h2>
+<p>Values move through three layers. A component only ever reads the last one, so changing a brand color or adding a dark theme never means editing a component.</p>
+<div class="flow">
+<div class="st"><h3>Primitives</h3><p>The raw values: every color step, size and duration. They have no meaning yet.</p><p><code>brown-500</code> <code>space-4</code></p></div>
+<div class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></div>
+<div class="st k"><h3>Semantic tokens</h3><p>A role, with one value per theme. This is what you use in your own code.</p><p><code>surface-primary-default</code> <code>text-base-neutral</code></p></div>
+<div class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></div>
+<div class="st"><h3>Components</h3><p>Read only semantic tokens, so they follow the theme and the scales automatically.</p><p><code>.cm-btn</code> <code>.cm-card</code></p></div>
+</div>
+
+<h2 id="all">The nine foundations</h2>
+<p>Open the one that matches the question you have. Order is the order we suggest reading them.</p>
+<table class="fnd">
+<tr><th>Foundation</th><th>The decision</th><th>Use it for</th></tr>
+<tr class="grp-r"><td colspan="3">Visual</td></tr>
+<tr><td><a class="fl" href="color.html">Color</a></td><td>Brown is the one main action, olive supports it, warm neutrals carry the page. Roles, not values.</td><td>Every fill, text color, border and status</td></tr>
+<tr><td><a class="fl" href="typography.html">Typography</a></td><td>A slab serif for headings, a plain sans for reading and UI. Two families only.</td><td>Every piece of text, through <code>.type-*</code> styles</td></tr>
+<tr><td><a class="fl" href="iconography.html">Iconography</a></td><td>One outline family at three sizes, colored through <code>currentColor</code>.</td><td>Actions, status and navigation cues</td></tr>
+<tr class="grp-r"><td colspan="3">Space and shape</td></tr>
+<tr><td><a class="fl" href="spacing.html">Spacing</a></td><td>One 4px-based scale: small inside components, larger between blocks and sections.</td><td>Padding, margin and gap</td></tr>
+<tr><td><a class="fl" href="sizing.html">Sizing</a></td><td>Accessibility minimums as tokens: 44px controls, a visible focus ring, crisp lines.</td><td>Control height, borders, focus ring, content width</td></tr>
+<tr><td><a class="fl" href="radius.html">Radius</a></td><td>One corner per kind of element. The bigger the element, the rounder the corner.</td><td>Controls, cards, dialogs and labels</td></tr>
+<tr><td><a class="fl" href="breakpoints.html">Breakpoints</a></td><td>Three widths (768, 1024, 1280px), phone first, with a 4, 8 and 12 column grid.</td><td>Where a layout changes</td></tr>
+<tr class="grp-r"><td colspan="3">Depth and motion</td></tr>
+<tr><td><a class="fl" href="shadow.html">Shadow</a></td><td>Flat at rest. A shadow means something responds or floats.</td><td>Hover, pressed and overlays</td></tr>
+<tr><td><a class="fl" href="motion.html">Motion</a></td><td>Short, quiet and optional. Feedback, never decoration.</td><td>Transitions and loops, always with a reduced-motion version</td></tr>
+</table>
+
+<h2 id="rule">The one rule</h2>
+<div class="dd">
+<div class="do"><b>Do</b><p>Use a semantic token: <code>padding: var(--space-4)</code>, <code>color: var(--text-base-default)</code>.</p></div>
+<div class="dont"><b>Don't</b><p>Type the value: <code>padding: 15px</code>, <code>color: #0b0b0b</code>. It breaks the theme and drifts.</p></div>
+</div>
+</main>
+<script type="module">import {shell} from './docs.js';shell('foundations.html')</script></body></html>

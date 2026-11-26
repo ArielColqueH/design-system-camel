@@ -1,4 +1,4 @@
-# Workbench design system
+# Camel Design System
 
 One set of design tokens in two themes (light and dark). The palette is built on coffee brown and olive green. Source of truth: `tokens.json`. Docs: every foundation and component has its own page under `/docs/`.
 
@@ -9,7 +9,7 @@ Use this file as context for a designer or an AI tool: it says what the system i
 - **Flat at rest, tonal depth.** Separate layers with tinted surfaces (`surface-tint`, `surface-wash`), not shadows. Shadows appear only on interaction and overlays.
 - **Accessibility first.** Controls are at least 44px tall. The focus ring is 2px with a 2px offset, always visible on keyboard focus. Check contrast before pairing a text token with a surface token.
 - **One call to action.** Only one primary button per view. Supporting actions use the secondary (green) style.
-- **Sentence case** for every label, button and heading.
+- **Sentence case** for every label, button and heading: a capital on the first letter, lowercase for the rest. Never set text in all capitals (no `text-transform: uppercase`) and never capitalize every word. Acronyms such as CSS or WCAG keep their capitals.
 - **Use tokens, never raw values.** Components read CSS variables, so both themes work without changes.
 
 ## Themes
@@ -102,7 +102,7 @@ Tablet 768px, desktop 1024px, wide 1280px. Columns: 4 on mobile, 8 on tablet, 12
 
 ## Components
 
-Components follow atomic design, are prefixed `ws-`, and ship in `dist/components.css`.
+Components follow atomic design, are prefixed `cm-`, and ship in `dist/components.css`.
 
 - **Atoms:** Button, Icon button, Link, Checkbox, Radio, Switch, Chip, Tag, Badge, Progress
 - **Molecules:** Text field, Textarea, Select, Tabs, Nav card, Card, Alert, Accordion, Breadcrumb
@@ -132,6 +132,6 @@ Every component page documents: when to use it, anatomy, states, specs, tokens, 
 | `tokens.json` | Source. Edit, then run `npm run build`. |
 | `dist/tokens.css` | CSS custom properties for both themes |
 | `dist/typography.css` | `.type-*` classes |
-| `dist/components.css` | The `ws-` components |
+| `dist/components.css` | The `cm-` components |
 | `dist/tokens.flat.json` | Resolved values for non-CSS tools |
 | `dist/tailwind.preset.cjs` | Tailwind preset pointing at the CSS variables |
