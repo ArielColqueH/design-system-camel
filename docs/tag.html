@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tag · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/typography.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/components.css?v=mx4lep2n"><link rel="stylesheet" href="docs.css?v=mx4lep2n"></head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js';
+import {renderComponent} from './component.js?v=mx4lep2n';
 renderComponent((f,K)=>({
  current:'tag.html',level:'Atom',name:'Tag',
  lead:'A small label that names a category or an attribute. It is information, not a control.',
@@ -11,7 +11,7 @@ renderComponent((f,K)=>({
  when:{use:['Name the category or type of something (Branding, Web)','List skills or technologies on a project','Show a short attribute next to a title'],dont:['Show a status (live, closed, error). Use a Badge.','Filter a list. Use a Chip.','Go somewhere. Use a Link.']},
  why:'Tags tell you what something is about at a glance. Keeping them calm, outlined and not clickable means people never wonder if one is a control, and it leaves color for the things that really need attention.',
  variants:[{name:'Default',desc:'Outlined pill, neutral text.',html:K.tag(),code:'.cm-tag'},{name:'With dot',desc:'A small dot before the label, for a quiet emphasis.',html:K.tag({label:'Open source',dot:true}),code:'.cm-dot'}],
- anatomy:{html:K.tag({label:'Open source',dot:true}),callouts:[['Container','Pill (radius-pill), hairline border, page fill.'],['Dot (optional)','8px dot in the secondary color.'],['Label','14px semibold, sentence case, neutral color.']]},
+ anatomy:{html:K.tag({label:'Open source',dot:true}),zoom:2,center:true,map:[{"s":".cm-tag","a":"l","side":"l"},{"s":".cm-dot","a":"t","side":"t","m":"hw"},{"s":".cm-tag","a":"b","side":"b","text":true}],mx:[{"between":[".cm-dot","~.cm-tag"]}],callouts:[['Container','Pill (radius-pill), hairline border, page fill.'],['Dot (optional)','8px dot in the secondary color.'],['Label','14px semibold, sentence case, neutral color.']]},
  statesNote:'A tag is information, so it has no hover, focus or disabled state. If it needs one, it should be a Chip or a Link.',
  states:[{cols:['Tag'],rows:[['Default',[K.tag()]],['With dot',[K.tag({dot:true})]]]}],
  specs:[['Padding','space-2 · space-3',f.spacing['space-2']+' · '+f.spacing['space-3'],'Top and bottom · left and right.'],['Radius','radius-pill',f.radius['radius-pill'],'Fully round.'],['Border','border-width',f.size['border-width'],'border-light.'],['Text','0.875rem · 600','14px semibold','Same as labels.'],['Gap','space-2',f.spacing['space-2'],'Between dot and label. Between tags: space-2.']],

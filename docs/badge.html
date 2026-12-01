@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Badge · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/typography.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/components.css?v=mx4lep2n"><link rel="stylesheet" href="docs.css?v=mx4lep2n"></head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js';
+import {renderComponent} from './component.js?v=mx4lep2n';
 renderComponent((f,K)=>({
  current:'badge.html',level:'Atom',name:'Badge',
  lead:'A small label that shows the status of something: live, new, closed, failed.',
@@ -11,7 +11,7 @@ renderComponent((f,K)=>({
  when:{use:['Show the state of an item (Published, Failed, Draft)','Mark something as new or live','Add status next to a title in a list or card'],dont:['Name a category. Use a Tag.','Show a message that needs a sentence. Use an Alert.','Make it clickable. Use a Chip or a Button.']},
  why:'Status is the one place where color earns its keep. Each badge pairs a color with a word and a dot, so the meaning never depends on color alone, and the four status colors match the Alert so people learn them once.',
  variants:[{name:'Status',desc:'Success, warning, error and info use the same status colors as Alert.',html:'<div class="row2">'+K.badge({label:'Published',v:'success'})+K.badge({label:'Failed',v:'error'})+'</div>',code:'.cm-badge--success / --warning / --error / --info'},{name:'Dot status',desc:'Live, soon and closed: a quieter pill whose text color carries the status.',html:'<div class="row2">'+K.badge({label:'Live',v:'live'})+K.badge({label:'Closed',v:'closed'})+'</div>',code:'.cm-badge--live / --soon / --closed'},{name:'Neutral',desc:'No status color, for a plain count or note.',html:K.badge({label:'12 items',v:'closed',dot:false}),code:'.cm-badge'}],
- anatomy:{html:K.badge({label:'Published',v:'success'}),callouts:[['Container','Pill, tinted with the status color, with a matching border.'],['Dot','8px, in the status icon color. Decorative.'],['Label','14px semibold, always the main carrier of meaning.']]},
+ anatomy:{html:K.badge({label:'Published',v:'success'}),zoom:2,center:true,map:[{"s":".cm-badge","a":"l","side":"l"},{"s":".cm-dot","a":"t","side":"t","m":"hw"},{"s":".cm-badge","a":"b","side":"b","text":true}],mx:[{"between":[".cm-dot","~.cm-badge"]}],callouts:[['Container','Pill, tinted with the status color, with a matching border.'],['Dot','8px, in the status icon color. Decorative.'],['Label','14px semibold, always the main carrier of meaning.']]},
  statesNote:'A badge shows state, but has none of its own: no hover, focus or disabled state. Its variant is the state.',
  states:[{cols:['Badge'],rows:[['Success',[K.badge({label:'Published',v:'success'})]],['Warning',[K.badge({label:'Draft',v:'warning'})]],['Error',[K.badge({label:'Failed',v:'error'})]],['Info',[K.badge({label:'New',v:'info'})]],['Live',[K.badge({label:'Live',v:'live'})]],['Soon',[K.badge({label:'Soon',v:'soon'})]],['Closed',[K.badge({label:'Closed',v:'closed'})]]]}],
  specs:[['Padding','space-1 · space-3',f.spacing['space-1']+' · '+f.spacing['space-3'],'Top and bottom · left and right.'],['Radius','radius-pill',f.radius['radius-pill'],'Fully round.'],['Border','border-width',f.size['border-width'],'Status border color.'],['Dot','8px','8px','Gap to label: space-2.'],['Text','0.875rem · 600','14px semibold','Text color is the normal text color on status badges.']],

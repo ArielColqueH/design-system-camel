@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Checkbox · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/typography.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/components.css?v=mx4lep2n"><link rel="stylesheet" href="docs.css?v=mx4lep2n"></head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js';
+import {renderComponent} from './component.js?v=mx4lep2n';
 renderComponent((f,K)=>({
  current:'checkbox.html',level:'Atom',name:'Checkbox',
  lead:'Turns one choice on or off, or lets people pick any number from a list.',
@@ -10,7 +10,7 @@ renderComponent((f,K)=>({
  hero:'<fieldset class="cm-fieldset"><legend class="cm-field__label">Notify me</legend>'+K.check({checked:true})+K.check({label:'Weekly summary'})+K.check({ind:true,label:'All notifications'})+'</fieldset>',
  when:{use:['Pick any number of options from a list','Turn one option on, then confirm with a Submit button','Agree to terms'],dont:['Pick exactly one option. Use radios.','Apply a setting instantly. A switch is better (not in the system yet).','Run an action. Use a Button.']},
  why:'A square box means "any number can be selected". Using it only for independent choices lets people understand the control before they touch it.',
- anatomy:{html:K.check({checked:true,label:'Send me a reminder'}),callouts:[['Row','The whole row is clickable and at least 44px tall.'],['Box','24px (hit-target-floor), radius-sm, 2px border. Selected: brand fill with a white check.'],['Label','16px, always visible, to the right. Clicking it toggles the box.']]},
+ anatomy:{html:K.check({checked:true,label:'Send me a reminder'}),zoom:2,center:true,map:[{"s":".cm-check","a":"l","side":"l"},{"s":".cm-check__box","a":"t","side":"t","m":"hw"},{"s":".cm-check__label","a":"t","side":"t"}],mx:[{"between":[".cm-check__box",".cm-check__label"]}],callouts:[['Row','The whole row is clickable and at least 44px tall.'],['Box','24px (hit-target-floor), radius-sm, 2px border. Selected: brand fill with a white check.'],['Label','16px, always visible, to the right. Clicking it toggles the box.']]},
  states:[{cols:['Checkbox'],rows:[['Default',[K.check()]],['Hover',[K.check({cls:'sim-hover'})]],['Focus',[K.check({cls:'sim-focus'})]],['Selected',[K.check({checked:true})]],['Indeterminate',[K.check({ind:true,label:'Some selected'})]],['Error',[K.check({err:true,label:'I agree to the terms'})]],['Disabled',[K.check({dis:true})]],['Disabled selected',[K.check({dis:true,checked:true})]]]}],
  specs:[['Row height','control-min-height',f.size['control-min-height'],'The clickable row.'],['Box','hit-target-floor',f.size['hit-target-floor']+' square','Radius sm. 2px border (stroke-2).'],['Gap','space-3',f.spacing['space-3'],'Between box and label.'],['Mark','icon-size-sm',f.icon['icon-size-sm'],'The check, 3px stroke. Indeterminate shows a dash.'],['Label','1rem','16px','Regular weight, sentence case.'],['Focus ring','focus-ring-width',f.size['focus-ring-width']+' + '+f.size['focus-ring-offset']+' offset','Drawn around the box.'],['Motion','duration-fast',f.motion['duration-fast'],'Fill and border.']],
  tokens:[['Box','Border','border-strong'],['Box','Hover border','border-primary-hover'],['Box','Fill','surface-component'],['Box','Selected fill and border','surface-primary-default'],['Mark','Check','static-white'],['Box','Error border','border-error-default'],['Box','Disabled fill','surface-disabled'],['Label','Text','text-base-default'],['Label','Disabled','text-base-on-disabled'],['Focus ring','Focus','focus-primary']],

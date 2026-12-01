@@ -4,6 +4,12 @@
   "description": "Design tokens and components for the portfolio landing page.",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.mjs" },
-  "files": ["tokens.json", "build.mjs", "dist"]
+  "scripts": {
+    "build": "node build.mjs && node stamp-docs.mjs"
+  },
+  "files": [
+    "tokens.json",
+    "build.mjs",
+    "dist"
+  ]
 }

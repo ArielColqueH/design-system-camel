@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Link · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/typography.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/components.css?v=mx4lep2n"><link rel="stylesheet" href="docs.css?v=mx4lep2n"></head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js';
+import {renderComponent} from './component.js?v=mx4lep2n';
 renderComponent((f,K)=>({
  current:'link.html',level:'Atom',name:'Link',
  lead:'Takes the reader to another page or place, from inside a sentence or a list.',
@@ -11,7 +11,7 @@ renderComponent((f,K)=>({
  when:{use:['Go to another page, or to a place on this page','Point to a source, a document or related reading','Any navigation inside running text'],dont:['Run an action such as save or send. Use a Button.','Main site navigation. Use the Nav bar.','A large, described destination. Use a Nav card.']},
  why:'Links are the oldest control on the web, and people know what an underlined colored word does. We keep that recognizable look, in the calm olive of the secondary color, so a link is never mistaken for plain text or for a button.',
  variants:[{name:'Default',desc:'Olive text, underlined. The underline means it is never color alone.',html:K.link(),code:'.cm-link'},{name:'External',desc:'Adds an arrow icon for links that leave the site.',html:K.link({label:'Read the source',ext:true}),code:'.cm-link__icon'}],
- anatomy:{html:'<p style="margin:0">Read the '+K.link({label:'case study',ext:true})+'</p>',callouts:[['Text','Describes the destination in a few words. Never "click here".'],['Underline','1px, offset 3px below the text. Always present.'],['Icon (optional)','16px arrow after the text for links that leave the site.']]},
+ anatomy:{html:'<p style="margin:0">Read the '+K.link({label:'case study',ext:true})+'</p>',zoom:2,center:true,map:[{"s":".cm-link","a":"t","side":"t","text":true},{"s":".cm-link","a":"b","side":"b","text":true,"underline":true},{"s":".cm-link__icon","a":"t","side":"t","m":"hw"}],mx:[{"between":["~.cm-link",".cm-link__icon"]}],callouts:[['Text','Describes the destination in a few words. Never "click here".'],['Underline','1px, offset 3px below the text. Always present.'],['Icon (optional)','16px arrow after the text for links that leave the site.']]},
  states:[{cols:['Link'],rows:[['Default',[K.link()]],['Hover',[K.link({cls:'sim-hover'})]],['Pressed',[K.link({cls:'sim-active'})]],['Focus',[K.link({cls:'sim-focus'})]],['Disabled',[K.link({dis:true})]]]}],
  specs:[['Text','inherits','Body size','A link takes the size of the text around it.'],['Underline','border-width',f.size['border-width']+', offset 3px','Always underlined.'],['Icon','icon-size-sm',f.icon['icon-size-sm'],'Optional, after the text, with a space-1 gap.'],['Focus ring','focus-ring-width',f.size['focus-ring-width']+' + '+f.size['focus-ring-offset']+' offset','Color focus-primary.'],['Motion','duration-fast',f.motion['duration-fast'],'Color change.']],
  tokens:[['Link','Default','text-secondary-default'],['Link','Hover','text-secondary-hover'],['Link','Pressed','text-secondary-pressed'],['Link','Disabled','text-base-on-disabled'],['Focus ring','Focus','focus-primary']],

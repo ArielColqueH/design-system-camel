@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Iconography · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
+<link rel="stylesheet" href="../dist/tokens.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/typography.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/components.css?v=mx4lep2n"><link rel="stylesheet" href="docs.css?v=mx4lep2n">
 <style>
 .exg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--space-4);margin:var(--space-4) 0}
 .ex{display:grid;grid-template-rows:auto 1fr auto;gap:var(--space-4);padding:var(--space-5);border:1px solid var(--border-light);border-radius:var(--radius-lg);background:var(--surface-tint)}
@@ -130,7 +130,7 @@
 </main>
 <div class="toast" id="toast"></div>
 <script type="module">
-import {shell,flat,componentUse} from './docs.js';shell('iconography.html');
+import {shell,flat,componentUse} from './docs.js?v=mx4lep2n';shell('iconography.html');
 const f=await flat();const use=await componentUse();
 const $=id=>document.getElementById(id);
 const NAMES="arrow-right arrow-left arrow-up-right chevron-down chevron-right x menu-2 check plus minus search mail phone brand-github brand-linkedin external-link download copy calendar clock map-pin user home settings info-circle alert-triangle circle-check circle-x alert-circle eye eye-off sun moon star heart link photo file-text code send bell trash pencil filter dots refresh".split(' ');

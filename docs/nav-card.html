@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Nav card · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/typography.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/components.css?v=mx4lep2n"><link rel="stylesheet" href="docs.css?v=mx4lep2n"></head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js';
+import {renderComponent} from './component.js?v=mx4lep2n';
 renderComponent((f,K)=>({
  current:'nav-card.html',level:'Molecule',name:'Nav card',
  lead:'A whole card that is one link: an icon, a title, a short description and a chevron.',
@@ -10,7 +10,7 @@ renderComponent((f,K)=>({
  hero:'<div class="fgrid" style="width:100%">'+K.card({t:'Case study',m:'6 min read',ic:'doc'})+K.card({t:'Photography',m:'24 images',ic:'img'})+K.card({t:'Open source',m:'12 repositories',ic:'code'})+'</div>',
  when:{use:['Link to a larger destination with a title and a short description','Offer a few clear next steps on a hub page','Related content at the end of an article'],dont:['A link inside a sentence. Use a text link.','Switch views on a page. Use tabs.','Run an action. Use a Button.']},
  why:'The whole card is the target, which makes it easy to hit, and the icon, title and meta line tell you what is behind it before you click. The chevron says "this goes somewhere".',
- anatomy:{html:K.card({t:'Case study',m:'6 min read',ic:'doc'}),callouts:[['Icon block','44px square, radius-md, warm tint fill, a 24px brand icon.'],['Title','Semibold, one line, truncates with an ellipsis.'],['Meta','14px, neutral color. One short line.'],['Chevron','16px, says "opens another page".']]},
+ anatomy:{html:K.card({t:'Case study',m:'6 min read',ic:'doc'}),map:[{"s":".cm-navcard__icon","a":"t","side":"t","m":"hw"},{"s":".cm-navcard__title","a":"t","side":"t"},{"s":".cm-navcard__meta","a":"b","side":"b"},{"s":".cm-navcard__chevron","a":"t","side":"t","m":"hw"}],mx:[{"between":[".cm-navcard__icon",".cm-navcard__body"]},{"between":[".cm-navcard__title",".cm-navcard__meta"]}],callouts:[['Icon block','44px square, radius-md, warm tint fill, a 24px brand icon.'],['Title','Semibold, one line, truncates with an ellipsis.'],['Meta','14px, neutral color. One short line.'],['Chevron','16px, says "opens another page".']]},
  states:[{cols:['Nav card'],rows:[['Default',[K.card({})]],['Hover',[K.card({cls:'sim-hover'})]],['Pressed',[K.card({cls:'sim-active'})]],['Focus',[K.card({cls:'sim-focus'})]]]}],
  specs:[['Padding','space-4',f.spacing['space-4'],'All sides. Gap between parts: space-4.'],['Radius','radius-lg',f.radius['radius-lg'],'Cards.'],['Border','border-width',f.size['border-width'],'border-light. Brand outline on hover.'],['Icon block','control-min-height',f.size['control-min-height']+' square','Radius md. Icon: icon-size-lg.'],['Chevron','icon-size-sm',f.icon['icon-size-sm'],'Right edge.'],['Hover shadow','shadow-interaction','—','Pressed uses shadow-pressed.'],['Focus ring','focus-ring-width',f.size['focus-ring-width']+' + '+f.size['focus-ring-offset']+' offset','Color focus-primary.']],
  tokens:[['Card','Fill','surface-component'],['Card','Border','border-light'],['Card','Hover border','border-primary-default'],['Icon block','Fill','surface-tint'],['Icon','Icon','icon-primary-default'],['Title','Text','text-base-default'],['Meta','Text','text-base-neutral'],['Chevron','Icon','icon-neutral'],['Focus ring','Focus','focus-primary']],

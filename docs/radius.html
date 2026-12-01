@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Radius · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
+<link rel="stylesheet" href="../dist/tokens.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/typography.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/components.css?v=mx4lep2n"><link rel="stylesheet" href="docs.css?v=mx4lep2n">
 <style>
 .shape{width:88px;height:56px;background:var(--surface-primary-default);display:inline-block}
 .tags{display:flex;flex-wrap:wrap;gap:4px}.tags span{font-size:.75rem;padding:1px 6px;border-radius:99px;background:var(--surface-wash)}
@@ -63,7 +63,7 @@
 .big-panel { border-radius: var(--radius-pill); }</pre></div></div>
 </main>
 <script type="module">
-import {shell,flat,componentUse} from './docs.js';shell('radius.html');
+import {shell,flat,componentUse} from './docs.js?v=mx4lep2n';shell('radius.html');
 const f=await flat();const use=await componentUse();
 const $=id=>document.getElementById(id);
 const rs=Object.entries(f.radius);

@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Switch · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/typography.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/components.css?v=mx4lep2n"><link rel="stylesheet" href="docs.css?v=mx4lep2n"></head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js';
+import {renderComponent} from './component.js?v=mx4lep2n';
 renderComponent((f,K)=>({
  current:'switch.html',level:'Atom',name:'Switch',
  lead:'Turns one setting on or off, and the change takes effect straight away.',
@@ -10,7 +10,7 @@ renderComponent((f,K)=>({
  hero:'<fieldset class="cm-fieldset"><legend class="cm-field__label">Notifications</legend>'+K.sw({on:true})+K.sw({label:'Weekly summary'})+K.sw({label:'Marketing emails',dis:true})+'</fieldset>',
  when:{use:['Turn a setting on or off with immediate effect (notifications, dark mode)','A preference with two clear states','Settings screens'],dont:['A choice that is submitted later with a button. Use a Checkbox.','Pick one of several options. Use Radio.','Agree to terms. Use a Checkbox.']},
  why:'A switch says "this happens now". A checkbox says "this will be sent later". Keeping that difference clear stops people flipping a switch and wondering whether they still have to press Save.',
- anatomy:{html:K.sw({on:true,label:'Email notifications'}),callouts:[['Row','The whole row is clickable and at least 44px tall.'],['Track','44 × 24px pill. On: brand fill. Off: outlined.'],['Thumb','16px circle that slides. White on, grey off.'],['Label','Names the setting, not the action.']]},
+ anatomy:{html:K.sw({on:true,label:'Email notifications'}),zoom:2,center:true,map:[{"s":".cm-switch","a":"l","side":"l"},{"s":".cm-switch__track","a":"t","side":"t","m":"hw"},{"s":".cm-switch__thumb","a":"b","side":"b","m":"hw"},{"s":".cm-switch__label","a":"t","side":"t"}],mx:[{"between":[".cm-switch__track",".cm-switch__label"]}],callouts:[['Row','The whole row is clickable and at least 44px tall.'],['Track','44 × 24px pill. On: brand fill. Off: outlined.'],['Thumb','16px circle that slides. White on, grey off.'],['Label','Names the setting, not the action.']]},
  states:[{cols:['Switch'],rows:[['Off',[K.sw()]],['Hover',[K.sw({cls:'sim-hover'})]],['Focus',[K.sw({cls:'sim-focus'})]],['On',[K.sw({on:true})]],['Disabled off',[K.sw({dis:true})]],['Disabled on',[K.sw({dis:true,on:true})]]]}],
  specs:[['Row height','control-min-height',f.size['control-min-height'],'The clickable row.'],['Track','hit-target-floor',f.size['hit-target-floor']+' tall · 44px wide','2px border (stroke-2), radius-pill.'],['Thumb','space-4',f.spacing['space-4']+' circle','Slides by space-5 (20px).'],['Gap','space-3',f.spacing['space-3'],'Between track and label.'],['Focus ring','focus-ring-width',f.size['focus-ring-width']+' + '+f.size['focus-ring-offset']+' offset','Around the track.'],['Motion','duration-fast',f.motion['duration-fast'],'Fill and slide. Removed for reduced motion.']],
  tokens:[['Track','Off border','border-strong'],['Track','Hover border','border-primary-hover'],['Track','On fill and border','surface-primary-default'],['Thumb','Off','border-strong'],['Thumb','On','static-white'],['Track','Disabled','surface-disabled'],['Label','Text','text-base-default'],['Focus ring','Focus','focus-primary']],

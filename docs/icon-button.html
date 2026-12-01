@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Icon button · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/typography.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/components.css?v=mx4lep2n"><link rel="stylesheet" href="docs.css?v=mx4lep2n"></head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js';
+import {renderComponent} from './component.js?v=mx4lep2n';
 renderComponent((f,K)=>({
  current:'icon-button.html',level:'Atom',name:'Icon button',
  lead:'A square button that shows only an icon. For universal actions: close, search, switch theme.',
@@ -10,7 +10,7 @@ renderComponent((f,K)=>({
  hero:K.iconbtn({k:'x',label:'Close'})+K.iconbtn({k:'search',label:'Search'})+K.iconbtn({k:'sun',label:'Switch theme'})+K.iconbtn({k:'copy',label:'Copy',dis:true}),
  when:{use:['Close a dialog, panel or banner','Open search or switch the theme','Repeat a well-known action in a tight space (copy, menu)'],dont:['Anything where the icon alone could be misread. Use a Button with a label.','Go to another page. Use a link or a nav card.','Show status. Use a badge or a tag.']},
  why:'Icons save space, but only the universal ones are understood without a word. Keeping icon buttons to that short list, and giving each an accessible name, means they never become a guessing game.',
- anatomy:{html:K.iconbtn({k:'search',label:'Search'}),callouts:[['Container','44 × 44px, radius-md, hairline border, page fill. Hover shows the tint fill.'],['Icon','20px (icon-size-md), 2px stroke, takes the text color through currentColor.'],['Accessible name','Set with aria-label. It is never shown, but it is what a screen reader says.']]},
+ anatomy:{html:K.iconbtn({k:'search',label:'Search'}),zoom:2,center:true,map:[{"s":".cm-iconbtn","a":"l","side":"l","m":"hw"},{"s":".cm-iconbtn > span","a":"t","side":"t","m":"hw"},{"s":".cm-iconbtn","a":"b","side":"b"}],mx:[],callouts:[['Container','44 × 44px, radius-md, hairline border, page fill. Hover shows the tint fill.'],['Icon','20px (icon-size-md), 2px stroke, takes the text color through currentColor.'],['Accessible name','Set with aria-label. It is never shown, but it is what a screen reader says.']]},
  states:[{cols:['Icon button'],rows:[['Default',[K.iconbtn()]],['Hover',[K.iconbtn({cls:'sim-hover'})]],['Pressed',[K.iconbtn({cls:'sim-active'})]],['Focus',[K.iconbtn({cls:'sim-focus'})]],['Disabled',[K.iconbtn({dis:true})]]]}],
  specs:[['Size','control-min-height',f.size['control-min-height']+' square','Width and height. The target is always 44px.'],['Icon','icon-size-md',f.icon['icon-size-md'],'Centered. 2px stroke.'],['Radius','radius-md',f.radius['radius-md'],'Same as Button and fields.'],['Border','border-width',f.size['border-width'],'border-light at rest, border-strong on hover.'],['Gap between buttons','space-2',f.spacing['space-2'],'Minimum space between two icon buttons.'],['Focus ring','focus-ring-width',f.size['focus-ring-width']+' + '+f.size['focus-ring-offset']+' offset','Color focus-primary.'],['Motion','duration-fast',f.motion['duration-fast'],'Fill and border change.']],
  tokens:[['Container','Default fill','surface-page'],['Container','Default border','border-light'],['Icon','Default','text-base-default'],['Container','Hover fill','surface-tint'],['Container','Hover border','border-strong'],['Container','Pressed fill','surface-wash'],['Container','Disabled fill','surface-disabled'],['Icon','Disabled','text-base-on-disabled'],['Focus ring','Focus','focus-primary']],

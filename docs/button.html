@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Button · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
+<link rel="stylesheet" href="../dist/tokens.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/typography.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/components.css?v=mx4lep2n"><link rel="stylesheet" href="docs.css?v=mx4lep2n">
 <style>
 /* Display-only: force a state so it can be shown without hovering */
 .sim-hover.cm-btn--primary{background:var(--surface-primary-hover)}.sim-hover.cm-btn--secondary{background:var(--surface-secondary-hover)}
@@ -39,8 +39,7 @@
 <h1>Button</h1>
 <p class="lead">Starts an action or moves to the next step. Four variants, one size, and a clear order of importance.</p>
 
-<div class="atomic"><div><b>Level</b>Atom</div><div><b>Built from</b>A label, an optional icon</div><div><b>Used in</b>Forms, dialogs, banners, nav bar</div><div><b>CSS</b><code>.cm-btn</code></div></div>
-<div class="stage" id="hero"></div>
+<div id="csum"></div>
 
 <h2 id="when">When to use it</h2>
 <div class="cards">
@@ -57,8 +56,7 @@
 <div class="scroll"><table class="smat" id="states"></table></div>
 
 <h2 id="anatomy">Anatomy</h2>
-<div class="anat"><div class="wrap" id="anat"></div></div>
-<div class="callouts" id="callouts"></div>
+<div id="anatx"></div>
 
 <h2 id="specs-h">Specs</h2>
 <div class="sl" id="specs"></div>
@@ -93,14 +91,7 @@
 <div class="pair" id="pair"></div>
 
 <h2 id="playground">Playground</h2>
-<div class="ctl">
-<label>Variant<select id="pv"><option>primary</option><option>secondary</option><option>quiet</option><option>ghost</option></select></label>
-<label>Label<input type="text" id="pl" value="Book a walk"></label>
-<label>Element<select id="pe"><option value="button">button</option><option value="a">link (a)</option></select></label>
-<label class="chk"><input type="checkbox" id="pa" checked> Arrow</label>
-<label class="chk"><input type="checkbox" id="pd"> Disabled</label></div>
-<div class="stage" id="pstage"></div>
-<pre class="card mono" id="pcode"></pre>
+<div id="pgx"></div>
 
 <h2 id="content">Writing the label</h2>
 <table><tr><th>Do</th><th>Don't</th></tr>
@@ -146,7 +137,10 @@
 &lt;button class="cm-btn cm-btn--primary" disabled&gt;...&lt;/button&gt;</pre>
 </main>
 <script type="module">
-import {shell,flat} from './docs.js';shell('button.html');
+import {shell,flat} from './docs.js?v=mx4lep2n';import {anatomyMarkup,wireAnatomy} from './anatomy.js?v=mx4lep2n';import {PG,playgroundMarkup,wirePlayground} from './playgrounds.js?v=mx4lep2n';import {summaryMarkup,wireSummary} from './component.js?v=mx4lep2n';
+document.getElementById('csum').outerHTML=summaryMarkup({name:'Button',level:'Atom',builtFrom:'A label, an optional icon',usedIn:'Forms, dialogs, banners, nav bar',css:['.cm-btn','.cm-btn--primary','.cm-btn--secondary','.cm-btn--quiet','.cm-btn--ghost'],current:'button.html'},'<div id="hero" style="display:contents"></div>');
+document.getElementById('pgx').outerHTML=playgroundMarkup(PG['button.html']);
+shell('button.html');wireSummary(document);wirePlayground(document.querySelector('main'),PG['button.html']);
 const f=await flat();
 const $=id=>document.getElementById(id);
 const L=f.themes.light,D=f.themes.dark;
@@ -159,8 +153,8 @@ $('variants').innerHTML=V.map(([v,n,d,l])=>`<div class="card"><h3>${n}</h3><p st
 const S=[['Default',''],['Hover','sim-hover'],['Pressed','sim-active'],['Focus','sim-focus'],['Disabled','dis']];
 $('states').innerHTML=`<tr><th></th>${V.map(([,n])=>`<th>${n}</th>`).join('')}</tr>`+S.map(([s,c])=>`<tr><td>${s}</td>${V.map(([v,,,l])=>`<td>${btn(v,l.split(' ')[0],c==='dis'?{dis:1}:{cls:c})}</td>`).join('')}</tr>`).join('');
 // anatomy
-$('anat').innerHTML=btn('primary','Book a walk',{arrow:true})+`<span class="pin" style="left:-12px;top:-12px">1</span><span class="pin" style="left:34px;top:-30px">2</span><span class="pin" style="right:30px;top:-30px">3</span><span class="pin" style="right:-12px;bottom:-12px">4</span><span class="pin" style="left:50%;bottom:-30px">5</span>`;
-$('callouts').innerHTML=[['Container','Fill from the variant, radius-md, min-height 44px.'],['Label','Sentence case, type-label (14px, semibold), truncates with an ellipsis.'],['Gap','space-2 (8px) between label and icon.'],['Icon (optional)','icon-size-sm (16px) at the end, slides 3px on hover.'],['Padding','space-6 (24px) left and right. Quiet and ghost have none, so they read as text.']].map(([a,b],i)=>`<div><b>${i+1}</b><span><strong>${a}</strong> · ${b}</span></div>`).join('');
+$('anatx').innerHTML=anatomyMarkup({html:btn('primary','Book a walk',{arrow:true}),callouts:[['Container','Fill from the variant, radius-md, min-height 44px.'],['Label','Sentence case, type-label (14px, semibold), truncates with an ellipsis.'],['Gap','space-2 (8px) between label and icon.'],['Icon (optional)','icon-size-sm (16px) at the end, slides 3px on hover.'],['Padding','space-6 (24px) left and right. Quiet and ghost have none, so they read as text.']],
+ zoom:2,center:true,map:[{s:'.cm-btn',a:'l',side:'l'},{s:'.cm-btn__label',a:'t',side:'t'},{between:['.cm-btn__label','.cm-btn__arrow'],a:'c',side:'b'},{s:'.cm-btn__arrow',a:'t',side:'t',m:'hw'},{s:'.cm-btn',pad:'r',a:'c',side:'r'}],mx:[]});wireAnatomy($('anatx'),f);
 // specs
 const px=v=>parseFloat(v);
 const spec=[['Height','control-min-height',f.size['control-min-height'],'min-height, never a fixed height'],['Padding','space-6',f.spacing['space-6'],'Left and right (primary, secondary)'],['Gap','space-2',f.spacing['space-2'],'Between label and icon'],['Radius','radius-md',f.radius['radius-md'],'Controls'],['Icon','icon-size-sm',f.icon['icon-size-sm'],'Optional trailing icon'],['Focus ring','focus-ring-width',f.size['focus-ring-width']+' + '+f.size['focus-ring-offset']+' offset','Color focus-primary'],['Hover shadow','shadow-interaction','—','Primary and secondary only'],['Motion','duration-fast',f.motion['duration-fast'],'Hover and press feedback. Shine sweep uses duration-slow']];
@@ -184,10 +178,5 @@ $('iconrow').innerHTML=`<button class="cm-btn cm-btn--primary"><span class="cm-b
 const pane=t=>`<div class="pane" data-theme="${t}" style="color:var(--text-base-default)"><b style="width:100%;font-size:.8125rem">${t[0].toUpperCase()+t.slice(1)}</b>${V.map(([v,,,l])=>btn(v,l.split(' ')[0],{arrow:v!=='ghost'})).join('')}${btn('primary','Disabled',{dis:1})}</div>`;
 $('pair').innerHTML=pane('light')+pane('dark');
 // playground
-const draw=()=>{const v=$('pv').value,l=$('pl').value||'Label',e=$('pe').value,a=$('pa').checked,d=$('pd').checked;
- const inner=`<span class="cm-btn__label">${l.replace(/</g,'&lt;')}</span>${a?ARROW:''}`;
- const attrs=e==='a'?` href="#playground"${d?' aria-disabled="true"':''}`:(d?' disabled':'');
- $('pstage').innerHTML=`<${e} class="cm-btn cm-btn--${v}"${attrs}>${inner}</${e}>`;
- $('pcode').textContent=`<${e} class="cm-btn cm-btn--${v}"${attrs}>\n  <span class="cm-btn__label">${l}</span>${a?'\n  <svg class="cm-btn__arrow" ...>...</svg>':''}\n</${e}>`};
-['pv','pl','pe','pa','pd'].forEach(i=>$(i).oninput=draw);draw();
+
 </script></body></html>

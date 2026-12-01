@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Radio · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/typography.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/components.css?v=mx4lep2n"><link rel="stylesheet" href="docs.css?v=mx4lep2n"></head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js';
+import {renderComponent} from './component.js?v=mx4lep2n';
 renderComponent((f,K)=>({
  current:'radio.html',level:'Atom',name:'Radio',
  lead:'Picks exactly one option from a short list. Every option stays visible.',
@@ -10,7 +10,7 @@ renderComponent((f,K)=>({
  hero:'<fieldset class="cm-fieldset"><legend class="cm-field__label">Walk length</legend>'+K.radio({checked:true,name:'rh',label:'30 minutes'})+K.radio({name:'rh',label:'45 minutes'})+K.radio({name:'rh',label:'60 minutes'})+'</fieldset>',
  when:{use:['Choose one option from two to four','Compare options at a glance','Make a required choice (one is always selected)'],dont:['Pick several options. Use checkboxes.','Choose from five or more options. Use a select.','Run an action. Use a Button.']},
  why:'A round dot says "only one". Showing every option at once means people can compare without opening anything, which is why radios beat a select for short lists.',
- anatomy:{html:K.radio({checked:true,name:'ra',label:'30 minutes'}),callouts:[['Row','The whole row is clickable and at least 44px tall.'],['Circle','24px, 2px border. Selected: brand fill with a white dot.'],['Label','16px, to the right. Clicking it selects the option.']]},
+ anatomy:{html:K.radio({checked:true,name:'ra',label:'30 minutes'}),zoom:2,center:true,map:[{"s":".cm-radio","a":"l","side":"l"},{"s":".cm-radio__box","a":"t","side":"t","m":"hw"},{"s":".cm-radio__label","a":"t","side":"t"}],mx:[{"between":[".cm-radio__box",".cm-radio__label"]}],callouts:[['Row','The whole row is clickable and at least 44px tall.'],['Circle','24px, 2px border. Selected: brand fill with a white dot.'],['Label','16px, to the right. Clicking it selects the option.']]},
  states:[{cols:['Radio'],rows:[['Default',[K.radio({name:'s1'})]],['Hover',[K.radio({name:'s2',cls:'sim-hover'})]],['Focus',[K.radio({name:'s3',cls:'sim-focus'})]],['Selected',[K.radio({name:'s4',checked:true})]],['Disabled',[K.radio({name:'s5',dis:true})]],['Disabled selected',[K.radio({name:'s6',dis:true,checked:true})]]]}],
  specs:[['Row height','control-min-height',f.size['control-min-height'],'The clickable row.'],['Circle','hit-target-floor',f.size['hit-target-floor']+' diameter','2px border (stroke-2), radius-pill.'],['Dot','0.625rem','10px','White, centered.'],['Gap','space-3',f.spacing['space-3'],'Between circle and label.'],['Label','1rem','16px','Regular weight, sentence case.'],['Focus ring','focus-ring-width',f.size['focus-ring-width']+' + '+f.size['focus-ring-offset']+' offset','Around the circle.'],['Motion','duration-fast',f.motion['duration-fast'],'Fill and border.']],
  tokens:[['Circle','Border','border-strong'],['Circle','Hover border','border-primary-hover'],['Circle','Fill','surface-component'],['Circle','Selected fill and border','surface-primary-default'],['Dot','Selected','static-white'],['Circle','Disabled fill','surface-disabled'],['Label','Text','text-base-default'],['Label','Disabled','text-base-on-disabled'],['Focus ring','Focus','focus-primary']],

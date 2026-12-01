@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Typography · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/typography.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/components.css?v=mx4lep2n"><link rel="stylesheet" href="docs.css?v=mx4lep2n"></head>
 <body><main>
 <p class="crumb">Foundations</p>
 <h1>Typography</h1>
@@ -57,8 +57,8 @@
 
 <h3>Responsive web example</h3>
 <pre class="card mono">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-&lt;link rel="stylesheet" href="dist/tokens.css"&gt;
-&lt;link rel="stylesheet" href="dist/typography.css"&gt;
+&lt;link rel="stylesheet" href="dist/tokens.css?v=mx4lep2n"&gt;
+&lt;link rel="stylesheet" href="dist/typography.css?v=mx4lep2n"&gt;
 
 &lt;h1 class="type-display"&gt;Systems built with care&lt;/h1&gt;   &lt;!-- 40px phone, 64px desktop --&gt;
 &lt;p class="type-body" style="max-width:65ch"&gt;...&lt;/p&gt;      &lt;!-- 17px everywhere --&gt;</pre>
@@ -87,7 +87,7 @@
 
 <h2 id="usage">Using it</h2>
 <h3>CSS</h3>
-<pre class="card mono">&lt;link rel="stylesheet" href="dist/typography.css"&gt;
+<pre class="card mono">&lt;link rel="stylesheet" href="dist/typography.css?v=mx4lep2n"&gt;
 &lt;h1 class="type-display"&gt;Hello&lt;/h1&gt;
 &lt;p class="type-body"&gt;Walk at 3pm&lt;/p&gt;</pre>
 <h3>Rules</h3>
@@ -113,7 +113,7 @@
 &lt;/p&gt;</pre></div></div>
 </main>
 <script type="module">
-import {shell,flat} from './docs.js';shell('typography.html');
+import {shell,flat} from './docs.js?v=mx4lep2n';shell('typography.html');
 const f=await flat();
 const px=s=>String(s).endsWith('rem')?parseFloat(s)*16:parseFloat(s);
 const lh=(s)=>typeof s.lineHeight==='number'?Math.round(px(s.fontSize)*s.lineHeight*10)/10:px(s.lineHeight);

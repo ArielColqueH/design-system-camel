@@ -60,7 +60,7 @@ const SUBS={
 // Every other component page splits the same way.
 const COMP_SUBS=[['specs','Specs and tokens','Exact sizes, the tokens each part uses, and contrast.',['specs','tokens','contrast']],
  ['behavior','Behavior and accessibility','Web and mobile behavior, light and dark, and the accessibility checklist.',['behavior','themes','a11y']],
- ['playground','Playground','Try the options live.',['playground']]];
+ ['playground','Playground','Every option, live, with the code to copy.',['playground']]];
 const subsFor=(h,secId)=>SUBS[h]||(secId==='components'?COMP_SUBS:[]);
 const LANDING={start:'index.html',foundations:'foundations.html'};
 // Sidebar rule: group rows show a page-count badge only when this is true. Off by default; the counts add noise when every group is short.
@@ -223,7 +223,7 @@ const mark=(t,terms)=>{let h=esc(t);for(const q of terms){if(!q)continue;const i
 function search(trigger,current){
   const entries=SECTIONS.flatMap(s=>s.groups.flatMap(([g,l])=>l.map(([name,href])=>({name,href,sec:s.label,grp:g,alias:ALIAS[href]||'',lead:'',heads:[]}))));
   // sub-pages are searchable too (playground only where a page declares it, since not every component has one)
-  SECTIONS.forEach(sc=>sc.groups.forEach(([g,l])=>l.forEach(([name,href])=>(SUBS[href]||(sc.id==='components'?COMP_SUBS.filter(x=>x[0]!=='playground'):[])).forEach(([id,sn,desc])=>
+  SECTIONS.forEach(sc=>sc.groups.forEach(([g,l])=>l.forEach(([name,href])=>(SUBS[href]||(sc.id==='components'?COMP_SUBS:[])).forEach(([id,sn,desc])=>
     entries.push({name:name+' › '+sn,href:href+'?view='+id,sec:sc.label,grp:g,alias:'',lead:desc,heads:[],sub:true})))));
   let loaded=null;
   const load=()=>loaded||(loaded=Promise.all(entries.filter(e=>!e.sub).map(e=>fetch(e.href).then(r=>r.text()).then(html=>{
@@ -284,7 +284,7 @@ function search(trigger,current){
   });
 }
 
-export const flat=()=>fetch('../dist/tokens.flat.json').then(r=>r.json());
+export const flat=()=>fetch('../dist/tokens.flat.json?v=mx4lep2n').then(r=>r.json());
 
 // Reads components.css and returns which spacing / radius tokens each component rule uses.
 export async function componentUse(){

@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Breakpoints · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
+<link rel="stylesheet" href="../dist/tokens.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/typography.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/components.css?v=mx4lep2n"><link rel="stylesheet" href="docs.css?v=mx4lep2n">
 <style>
 .tags{display:flex;flex-wrap:wrap;gap:4px}.tags span{font-size:.75rem;padding:1px 6px;border-radius:99px;background:var(--surface-wash)}
 .live{position:sticky;top:8px;z-index:3;display:flex;gap:var(--space-4);align-items:center;flex-wrap:wrap;padding:var(--space-3) var(--space-4);border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface-component)}
@@ -79,7 +79,7 @@ const isTablet = matchMedia("(min-width: 768px)").matches;</pre>
 }</pre></div></div>
 </main>
 <script type="module">
-import {shell,flat,componentUse} from './docs.js';shell('breakpoints.html');
+import {shell,flat,componentUse} from './docs.js?v=mx4lep2n';shell('breakpoints.html');
 const f=await flat();const use=await componentUse();
 const $=id=>document.getElementById(id);
 const B=f.breakpoint;const bp={tablet:parseInt(B['breakpoint-tablet']),desktop:parseInt(B['breakpoint-desktop']),wide:parseInt(B['breakpoint-wide'])};
@@ -87,7 +87,7 @@ const gm=parseInt(f.size['gutter-mobile']),gd=parseInt(f.size['gutter-desktop'])
 const cols=w=>w>=bp.desktop?+B['columns-desktop']:w>=bp.tablet?+B['columns-tablet']:+B['columns-mobile'];
 const name=w=>w>=bp.wide?'Wide':w>=bp.desktop?'Desktop':w>=bp.tablet?'Tablet':'Mobile';
 $('ranges').innerHTML=`<div class="a" data-r="Mobile">Mobile<br>&lt; ${bp.tablet}</div><div class="b" data-r="Tablet">Tablet<br>${bp.tablet}–${bp.desktop-1}</div><div class="c" data-r="Desktop">Desktop<br>${bp.desktop}–${bp.wide-1}</div><div class="d" data-r="Wide">Wide<br>${bp.wide}+</div>`;
-const track=()=>{const w=innerWidth;$('w').textContent=w;$('r').textContent=name(w);document.querySelectorAll('.ranges div').forEach(d=>d.classList.toggle('on',d.dataset.r===name(w)))};
+const track=()=>{if(!$('w'))return;const w=innerWidth;$('w').textContent=w;$('r').textContent=name(w);document.querySelectorAll('.ranges div').forEach(d=>d.classList.toggle('on',d.dataset.r===name(w)))};
 addEventListener('resize',track);track();
 const clean=u=>(u||'').trim();
 const rows=[['Breakpoints',['breakpoint-tablet','breakpoint-desktop','breakpoint-wide']],['Grid columns',['columns-mobile','columns-tablet','columns-desktop']]];

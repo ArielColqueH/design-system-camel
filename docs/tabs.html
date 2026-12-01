@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tabs · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/typography.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/components.css?v=mx4lep2n"><link rel="stylesheet" href="docs.css?v=mx4lep2n"></head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js';
+import {renderComponent} from './component.js?v=mx4lep2n';
 renderComponent((f,K)=>({
  current:'tabs.html',level:'Molecule',name:'Tabs',
  lead:'Switches between related views of the same content on one page, without leaving it.',
@@ -10,7 +10,7 @@ renderComponent((f,K)=>({
  hero:'<div style="width:100%">'+K.tabs('tabhero',['Overview','Process','Results','Credits'])+'</div>',
  when:{use:['Show different views of the same thing (Overview, Process, Results)','Reduce a long page into parts that belong together','Keep the context while switching'],dont:['Move between pages. Use the nav bar or links.','Show steps in order. Use a stepper (not in the system yet).','Filter a list. Use chips.']},
  why:'Tabs change the view, not the page: the address stays the same and the heading above them stays put. Keeping that distinction clear, with tabs for views and links for pages, means the back button and the address always do what people expect.',
- anatomy:{html:K.tabs('tabanat',['Overview','Process','Results'],0),callouts:[['Tab list','A row of tabs with a hairline under it. Scrolls sideways if it is too wide.'],['Selected tab','Brand-colored text with a 2px underline.'],['Panel','The content for the selected tab, directly below.']]},
+ anatomy:{html:K.tabs('tabanat',['Overview','Process','Results'],0),map:[{"s":".cm-tabs","a":"l","side":"l","m":"h"},{"s":".cm-tab[aria-selected=true]","a":"t","side":"t"},{"s":"[role=tabpanel]:not([hidden])","a":"r","side":"r"}],mx:[{"between":[".cm-tab:nth-child(1)",".cm-tab:nth-child(2)"]},{"between":[".cm-tabs","[role=tabpanel]:not([hidden])"]}],callouts:[['Tab list','A row of tabs with a hairline under it. Scrolls sideways if it is too wide.'],['Selected tab','Brand-colored text with a 2px underline.'],['Panel','The content for the selected tab, directly below.']]},
  states:[{cols:['Tab'],rows:[['Default',[K.tabOne()]],['Hover',[K.tabOne({cls:'sim-hover'})]],['Focus',[K.tabOne({cls:'sim-focus'})]],['Selected',[K.tabOne({sel:true})]],['Disabled',[K.tabOne({dis:true})]]]}],
  specs:[['Tab height','control-min-height',f.size['control-min-height'],'44px.'],['Tab padding','space-4',f.spacing['space-4'],'Left and right. Gap between tabs: space-2.'],['Selected marker','stroke-2',f.size['stroke-2'],'Underline in the brand color.'],['Text','0.875rem · 600','14px semibold','Label type, sentence case.'],['Focus ring','focus-ring-width',f.size['focus-ring-width']+' + '+f.size['focus-ring-offset']+' offset','Drawn inside the tab so it is not clipped.'],['Overflow','overflow-x',"auto",'The list scrolls sideways when tabs do not fit.']],
  tokens:[['Tab','Default text','text-base-neutral'],['Tab','Hover text','text-primary-hover'],['Tab','Selected text','text-primary-default'],['Tab','Selected underline','surface-primary-default'],['Tab list','Bottom border','border-light'],['Tab','Disabled text','text-base-on-disabled'],['Focus ring','Focus','focus-primary']],

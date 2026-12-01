@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Breadcrumb · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/typography.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/components.css?v=mx4lep2n"><link rel="stylesheet" href="docs.css?v=mx4lep2n"></head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js';
+import {renderComponent} from './component.js?v=mx4lep2n';
 renderComponent((f,K)=>({
  current:'breadcrumb.html',level:'Molecule',name:'Breadcrumb',
  lead:'Shows where the current page sits in the site, and lets people step back up.',
@@ -10,7 +10,7 @@ renderComponent((f,K)=>({
  hero:K.crumbs({items:['Home','Work','Case study']}),
  when:{use:['Pages that are two or more levels deep','Content with a clear hierarchy (Work > Case study)','Help people go back up without the back button'],dont:['Main navigation. Use the Nav bar.','Switch views. Use Tabs.','Show steps in a process.']},
  why:'People land deep inside a site from search or a shared link. A breadcrumb answers "where am I?" and "how do I go up one level?" in one line, without taking up the room of a full menu.',
- anatomy:{html:K.crumbs({items:['Home','Work','Case study']}),callouts:[['Links','Every level above the current page, in the link style. 44px rows.'],['Separator','A slash, in neutral color, added by CSS so screen readers do not read it.'],['Current page','Plain semibold text, not a link, marked <code>aria-current="page"</code>.']]},
+ anatomy:{html:K.crumbs({items:['Home','Work','Case study']}),map:[{"s":"li:first-child a","a":"t","side":"t"},{"s":"li:nth-child(2)","a":"l","side":"b","dx":13},{"s":"[aria-current]","a":"b","side":"b"}],mx:[{"between":["li:first-child a","li:nth-child(2) a"]},{"between":["li:nth-child(2) a","li:nth-child(3) span"]}],callouts:[['Links','Every level above the current page, in the link style. 44px rows.'],['Separator','A slash, in neutral color, added by CSS so screen readers do not read it.'],['Current page','Plain semibold text, not a link, marked <code>aria-current="page"</code>.']]},
  statesNote:'The links inside a breadcrumb have the states of the Link component.',
  states:[{cols:['Breadcrumb'],rows:[['Default',[K.crumbs()]],['Two levels',[K.crumbs({items:['Home','Work']})]],['Four levels',[K.crumbs({items:['Home','Work','2026','Case study']})]]]}],
  specs:[['Row height','control-min-height',f.size['control-min-height'],'Each item. Links are easy to tap.'],['Gap','space-2',f.spacing['space-2'],'Between items and separators.'],['Text','0.875rem','14px','Links regular, current page semibold.'],['Separator','/','neutral color','Generated with CSS.'],['Focus ring','focus-ring-width',f.size['focus-ring-width']+' + '+f.size['focus-ring-offset']+' offset','Around each link.']],

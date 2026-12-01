@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Progress · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/typography.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/components.css?v=mx4lep2n"><link rel="stylesheet" href="docs.css?v=mx4lep2n"></head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js';
+import {renderComponent} from './component.js?v=mx4lep2n';
 renderComponent((f,K)=>({
  current:'progress.html',level:'Atom',name:'Progress',
  lead:'A bar that shows how far along something is: a goal, a quota, an upload.',
@@ -10,7 +10,7 @@ renderComponent((f,K)=>({
  hero:'<div style="width:320px;max-width:100%;display:grid;gap:var(--space-2)"><p class="mb0 sm"><b>12 of 20 spots filled</b></p>'+K.progress({value:60})+'</div>',
  when:{use:['Show how much of a known total is done or used','A goal or quota ("12 of 20 spots")','A task with a known length'],dont:['Show an unknown wait. A spinner is the right tool (not in the system yet).','Show status. Use a Badge.','Step through a form. Use a step indicator (not in the system yet).']},
  why:'A bar is faster to read than a number, but a number is more exact. Showing both, with the bar as the quick read, means everyone gets the answer they need without effort.',
- anatomy:{html:'<div style="display:grid;gap:var(--space-2)"><p class="mb0 sm"><b>12 of 20 spots filled</b></p>'+K.progress({value:60})+'</div>',callouts:[['Text value','States the amount in words: "12 of 20 spots filled". This is the exact answer.'],['Track','8px tall pill in the warm wash color.'],['Bar','Fills from the left in the secondary color.']]},
+ anatomy:{html:'<div style="display:grid;gap:var(--space-2)"><p class="mb0 sm"><b>12 of 20 spots filled</b></p>'+K.progress({value:60})+'</div>',map:[{"s":"p","a":"t","side":"t"},{"s":".cm-progress","a":"l","side":"l","m":"h"},{"s":".cm-progress__bar","a":"b","side":"b"}],mx:[{"between":["p",".cm-progress"]}],callouts:[['Text value','States the amount in words: "12 of 20 spots filled". This is the exact answer.'],['Track','8px tall pill in the warm wash color.'],['Bar','Fills from the left in the secondary color.']]},
  statesNote:'Progress shows a value, not an interaction state. The rows below show the bar at different values.',
  states:[{cols:['Progress'],rows:[['0%',['<div style="width:260px;max-width:100%">'+K.progress({value:0})+'</div>']],['25%',['<div style="width:260px;max-width:100%">'+K.progress({value:25})+'</div>']],['60%',['<div style="width:260px;max-width:100%">'+K.progress({value:60})+'</div>']],['100%',['<div style="width:260px;max-width:100%">'+K.progress({value:100})+'</div>']]]}],
  specs:[['Height','8px','8px','Slim, since the text carries the detail.'],['Radius','radius-pill',f.radius['radius-pill'],'Track and bar.'],['Width','fills its container','100%','Set the width of the container, not the bar.'],['Text','0.875rem','14px','Semibold value above or beside the bar.']],

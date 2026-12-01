@@ -1,21 +1,21 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/typography.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/components.css?v=mx4lep2n"><link rel="stylesheet" href="docs.css?v=mx4lep2n"></head>
 <body><main>
 <p class="crumb">Get started</p><h1>Camel Design System</h1>
 <p class="lead">One set of tokens in two themes, light and dark. The palette is built on coffee brown and olive green. We document it piece by piece: every page says what the token is, why it exists, how to use it, and what not to do.</p>
-<h2>How each page is built</h2>
+<h2 id="how-each-page-is-built">How each page is built</h2>
 <div class="cards">
 <div class="card"><h3>1. What</h3><p>The tokens, shown live with names, values and CSS classes.</p></div>
 <div class="card"><h3>2. Why</h3><p>The decision behind the values, so changes are made on purpose.</p></div>
 <div class="card"><h3>3. How</h3><p>Code to copy, plus Do and Don't examples.</p></div></div>
-<h2>How components are organized</h2>
+<h2 id="how-components-are-organized">How components are organized</h2>
 <p>Components follow atomic design. Each one has its own page with the same sections: when to use it, anatomy, states, specs, tokens, contrast, behavior on web and mobile, accessibility, rules, and code.</p>
 <div class="cards">
 <div class="card"><h3>Atoms</h3><p>The smallest parts that work alone: Button, Icon button, Link, Checkbox, Radio, Switch, Chip, Tag, Badge, Progress.</p></div>
 <div class="card"><h3>Molecules</h3><p>Atoms combined into one unit: Text field, Textarea, Select, Tabs, Nav card, Card, Alert, Accordion, Breadcrumb.</p></div>
 <div class="card"><h3>Organisms</h3><p>Molecules and atoms forming a section of a page: Nav bar, Dialog.</p></div></div>
 <p>Patterns pages (Forms, Navigation) explain how components combine and how to choose between them.</p>
-<h2>Status</h2>
+<h2 id="status">Status</h2>
 <table><tr><th>Foundation</th><th>Status</th></tr>
 <tr><td><a href="typography.html">Typography</a></td><td>Documented</td></tr>
 <tr><td><a href="color.html">Color</a></td><td>Documented</td></tr>
@@ -30,7 +30,7 @@
 <tr><td>Molecules: <a href="text-field.html">Text field</a>, <a href="textarea.html">Textarea</a>, <a href="select.html">Select</a>, <a href="tabs.html">Tabs</a>, <a href="nav-card.html">Nav card</a>, <a href="card.html">Card</a>, <a href="alert.html">Alert</a>, <a href="accordion.html">Accordion</a>, <a href="breadcrumb.html">Breadcrumb</a></td><td>Documented</td></tr>
 <tr><td>Organisms: <a href="nav-bar.html">Nav bar</a>, <a href="dialog.html">Dialog</a></td><td>Documented</td></tr>
 <tr><td>Patterns: <a href="form-fields.html">Forms</a>, <a href="navigation.html">Navigation</a></td><td>Documented</td></tr></table>
-<h2>Foundations review: what is still missing</h2>
+<h2 id="foundations-review-what-is-still-missing">Foundations review: what is still missing</h2>
 <p>Motion, Breakpoints and Iconography are now documented and have tokens. What is left:</p>
 <table><tr><th>Foundation</th><th>Evidence in the code</th><th>Priority</th></tr>
 <tr><td><b>Opacity</b></td><td>Values like <code>0.6</code> and <code>0.7</code> are typed in components for disabled and secondary states.</td><td>Medium</td></tr>
@@ -39,4 +39,4 @@
 </table>
 <p>After these, the natural next step is the first component pages (Button, Form fields).</p>
 </main>
-<script type="module">import {shell} from './docs.js';shell('index.html')</script></body></html>
+<script type="module">import {shell} from './docs.js?v=mx4lep2n';shell('index.html')</script></body></html>
