@@ -16,6 +16,7 @@ One set of design tokens for the portfolio landing page. `tokens.json` is the so
 | `components.css` | Source of the `cm-` components (copied to `dist/`). |
 | `docs/` | The documentation site (typography, color, spacing, radius, shadow, sizing, motion, breakpoints, iconography, Button). |
 | `icons/` | Curated [Tabler Icons](https://tabler.io/icons) (outline, MIT; license included). |
+| `icons/tabler/` | The full Tabler outline set as one SVG sprite plus a search index, for the docs gallery. Rebuild with `node build-icons.mjs <path to unpacked @tabler/icons>`. |
 
 ## Themes
 

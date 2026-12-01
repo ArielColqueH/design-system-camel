@@ -43,7 +43,7 @@ const SUBS={
    ['states','States and status','Hover, pressed and focus colors, plus success, warning, error and info.',['interactive-states','status']],
    ['a11y','Contrast and accessibility','How we measure contrast, what the tokens guarantee, keyboard focus and a color-blindness check.',['contrast','a11y','focus','cvd','ship']],
    ['reference','Token reference','All 94 semantic tokens with their light and dark values.',['reference']]],
- 'iconography.html':[['set','Icon set','The library, its license, and every icon we ship, with search.',['library','gallery']]],
+ 'iconography.html':[['set','Icon set','The library, its license, and all 5,525 Tabler outline icons, with search, a detail view and copy for the name or the SVG.',['library','gallery']]],
  'spacing.html':[['practice','In practice','Where components use each step, and a padding and gap playground.',['components','try']]],
  'sizing.html':[['layout','Layout and strokes','Page widths, gutters and line thickness.',['layout','stroke']]],
  'radius.html':[['practice','In practice','Radius by component, nested corners and live examples.',['components','nested','live-examples']]],
