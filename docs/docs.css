@@ -81,7 +81,6 @@ main :is(p,li,td,th,.lead) a:not([class]):focus-visible{outline:var(--focus-ring
 .list{margin:0;padding-left:1.2em;line-height:1.7}
 .demo-row{display:flex;gap:var(--space-4);align-items:center}
 .btn-block{width:100%;justify-content:center}
-.sel{padding:var(--space-2);font:inherit;border-radius:var(--radius-sm);border:var(--border-width) solid var(--border-strong);background:var(--surface-component);color:var(--text-base-default)}
 main small{font-size:.8125rem}
 
 main input::placeholder{color:var(--text-components-placeholder);opacity:1}
@@ -96,8 +95,6 @@ main input::placeholder{color:var(--text-components-placeholder);opacity:1}
 .callouts b{width:24px;height:24px;border-radius:50%;background:var(--surface-primary-default);color:var(--static-white);display:grid;place-items:center;font-size:.8rem}
 .ctl{display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:end;margin-bottom:var(--space-4)}
 .ctl label{display:grid;gap:var(--space-1);font-size:.875rem;color:var(--text-base-neutral)}
-.ctl input[type=text]{padding:var(--space-2);font:inherit;border-radius:var(--radius-sm);border:var(--border-width) solid var(--border-strong);background:var(--surface-component);color:var(--text-base-default)}
-.ctl .chk{display:flex;gap:var(--space-2);align-items:center;padding-bottom:var(--space-2)}
 .sim-hover.cm-field__input,.sim-hover .cm-select__control{border-color:var(--border-primary-hover)}
 .sim-hover .cm-check__box,.sim-hover .cm-radio__box{border-color:var(--border-primary-hover)}
 .sim-hover.cm-chip{border-color:var(--border-primary-hover)}
@@ -140,8 +137,7 @@ main input::placeholder{color:var(--text-components-placeholder);opacity:1}
 .demoph{display:flex;gap:var(--space-8);flex-wrap:wrap;align-items:flex-start}
 .sim-hover.cm-iconbtn{background:var(--surface-tint);border-color:var(--border-strong)}.sim-active.cm-iconbtn{background:var(--surface-wash)}
 .sim-focus.cm-iconbtn{outline:var(--focus-ring-width) solid var(--focus-primary);outline-offset:var(--focus-ring-offset)}
-.ctl .sel{padding:var(--space-2);font:inherit;border-radius:var(--radius-sm)}
-
+.ctl 
 
 /* forced states: link, switch, accordion */
 .sim-hover.cm-link{color:var(--text-secondary-hover)}.sim-active.cm-link{color:var(--text-secondary-pressed)}
@@ -538,3 +534,15 @@ main input[type=range]{accent-color:var(--surface-secondary-default)}
 .tkdual i{width:14px;height:18px}
 .tklg #tkn{margin-left:auto;font-weight:600;color:var(--text-base-default)}
 @media(max-width:700px){.tklg #tkn{margin-left:0}}
+
+/* Demo controls use the system's cm-select */
+.ctl label .cm-select,label>.cm-select{min-width:200px;font-size:1rem;color:var(--text-base-default)}
+.ctl label{align-content:start}
+.ctl .cm-check{min-height:var(--control-min-height);align-self:end}
+.ctl .cm-field__input{min-width:180px}
+.ctl label.cm-check{display:inline-flex;flex-direction:row;align-items:center;gap:var(--space-2);font-size:1rem;color:var(--text-base-default)}
+.ctl-col{flex-direction:column;align-items:stretch;gap:var(--space-4)}
+.vc figcaption{min-height:112px;align-content:start}
+
+/* Rows of demo controls always keep a gap */
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}

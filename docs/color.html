@@ -4,6 +4,20 @@
 
 .ramp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));border-radius:var(--radius-md);overflow:hidden;border:var(--border-width) solid var(--border-light);margin:var(--space-2) 0}
 .ramp-row div{min-width:0;padding:var(--space-8) var(--space-1) var(--space-2);font-size:.75rem;line-height:1.35;text-align:center;word-break:break-all}
+.more{margin-top:var(--space-6)}
+.more .cm-accordion__summary{min-height:64px;padding:var(--space-2) 0;color:var(--text-base-default)}
+.more .cm-accordion__summary:hover .mo-t b{color:var(--text-primary-hover)}
+.mo-t{display:grid;gap:2px}
+.mo-t b{font-size:1.0625rem}
+.mo-t small{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);font-size:.875rem;font-weight:400;color:var(--text-base-neutral)}
+.more .cm-accordion__panel{padding:var(--space-2) 0 var(--space-6);color:var(--text-base-default)}
+.more .cm-accordion__panel>h3:first-child,.more .cm-accordion__panel>p:first-child{margin-top:0}
+.vc-bar{max-width:340px;margin:var(--space-4) 0 var(--space-3)}
+.vcs-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.cg-t{display:none}
+.l3-steps{display:grid;gap:var(--space-3);margin:var(--space-4) 0;padding:0;list-style:none;counter-reset:l3}
+.l3-steps li{counter-increment:l3;display:grid;grid-template-columns:36px 1fr;gap:var(--space-3);align-items:start;padding:var(--space-4);border:1px solid var(--border-light);border-radius:var(--radius-md);background:var(--surface-tint);line-height:1.55}
+.l3-steps li::before{content:counter(l3);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--surface-primary-default);color:var(--static-white);font-weight:600;font-size:.875rem}
 .l3{display:grid;gap:var(--space-3);margin:var(--space-4) 0 var(--space-2)}
 .l3-h,.l3-r{display:grid;grid-template-columns:64px minmax(0,1fr) 32px minmax(0,1.3fr) 32px minmax(0,1fr);gap:var(--space-3);align-items:center}
 .l3-h span{font-size:.8125rem;font-weight:600;color:var(--text-base-neutral)}
@@ -17,6 +31,46 @@
 .l3t td{vertical-align:top;line-height:1.5}
 .l3t .no-c{color:var(--text-state-error);font-weight:600}.l3t .yes-c{color:var(--text-state-success);font-weight:600}
 @media(max-width:900px){.l3-h{display:none}.l3-r{grid-template-columns:1fr;gap:var(--space-2)}.l3-a{transform:rotate(90deg)}.l3-t{margin-top:var(--space-2)}}
+.fm-pair{align-items:start}
+.fm-pair .pane{padding:var(--space-5);gap:var(--space-3)}
+.fm{display:grid;gap:var(--space-5);padding:var(--space-6);border:1px solid var(--border-light);border-radius:var(--radius-xl);background:var(--surface-component)}
+.fm-h{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-4)}
+.fm-t{margin:0;font-family:var(--font-display);font-size:1.5rem;line-height:1.2}
+.fm-s{margin:var(--space-1) 0 0;font-size:.875rem;color:var(--text-base-neutral)}
+.fm-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:var(--space-4)}
+.fm-fs{margin:0;padding:0;border:0;min-width:0}
+.fm-fs legend{margin:0 0 var(--space-2);padding:0;font-size:.875rem;font-weight:600}
+.fm-r{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5)}
+.fm-c{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.fm-o{display:grid;gap:var(--space-3)}
+.fm-f{display:flex;justify-content:flex-end;gap:var(--space-3);padding-top:var(--space-4);border-top:1px solid var(--border-light)}
+@media(max-width:480px){.fm{padding:var(--space-4)}.fm-f{flex-direction:column-reverse}.fm-f .cm-btn{width:100%;justify-content:center}}
+.cdemo{padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);font-weight:600;margin:var(--space-3) 0 0}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-3);margin:var(--space-4) 0 var(--space-2)}
+.cl-i{display:grid;gap:var(--space-1);align-content:start;justify-items:start;padding:var(--space-3) var(--space-4);border:1px solid var(--border-light);border-radius:var(--radius-md);background:var(--surface-tint)}
+.cl-i b{font-size:.9375rem}.cl-i span:last-child{font-size:.875rem;line-height:1.45;color:var(--text-base-neutral)}
+.cg-t{margin:var(--space-8) 0 var(--space-3)!important}
+.cg{border:1px solid var(--border-light);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface-component)}
+.cg-h,.cg-r{display:grid;grid-template-columns:minmax(200px,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:var(--space-4);align-items:center;padding:var(--space-3) var(--space-5)}
+.cg-h{background:var(--surface-tint);font-size:.8125rem;font-weight:600;color:var(--text-base-neutral);border-bottom:1px solid var(--border-light)}
+.cg-r+.cg-r{border-top:1px solid var(--border-light)}
+.cp{display:grid;gap:2px;justify-items:start}.cp .cap{font-size:.8125rem}
+.cc{display:flex;align-items:center;gap:var(--space-3)}
+.cr{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}.cr b{font-variant-numeric:tabular-nums}
+.cs{display:grid;place-items:center;flex:none;width:56px;height:40px;border-radius:var(--radius-sm);font-family:var(--font-display);font-size:1.25rem;font-weight:600;box-shadow:inset 0 0 0 1px rgba(128,128,128,.35)}
+.cs-b{border:2px solid;box-shadow:none}
+.checks.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:var(--space-3) var(--space-6)}
+.stage.foc{gap:var(--space-4);align-items:center}
+@media(max-width:800px){.cg-h{display:none}.cg-h,.cg-r{grid-template-columns:1fr;gap:var(--space-3)}.cg-r{padding:var(--space-4)}}
+.vcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--space-4);margin:var(--space-4) 0 var(--space-3)}
+.vc{margin:0;display:grid;grid-template-rows:auto 1fr;border:1px solid var(--border-light);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface-component)}
+.vc figcaption{display:grid;gap:var(--space-1);padding:var(--space-4) var(--space-5);background:var(--surface-tint);border-bottom:1px solid var(--border-light)}
+.vc figcaption b{font-family:var(--font-display);font-size:1.125rem}
+.vc figcaption span{font-size:.875rem;line-height:1.45;color:var(--text-base-neutral)}
+.vc-s{display:grid;gap:var(--space-4);align-content:start;padding:var(--space-5);background:var(--surface-page)}
+.vc-g{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2)}
+.vc-g .alert{padding:var(--space-3);align-items:center}
+.vc-b{display:flex;flex-wrap:wrap;gap:var(--space-3)}
 .layers{display:grid;gap:var(--space-2);margin:var(--space-6) 0}
 .layer{display:grid;grid-template-columns:48px 1fr;gap:var(--space-4);padding:var(--space-4) var(--space-6);border:1px solid var(--border-light);border-radius:var(--radius-md);background:var(--surface-component)}
 .layer .n{font-family:var(--font-display);font-size:2rem;color:var(--text-primary-default);line-height:1}
@@ -78,67 +132,76 @@ input.search{width:100%;padding:var(--space-2-5) var(--space-3);font:inherit;bor
 <table class="fnd"><tr><th>Token</th><th>Use it for</th></tr><tr><td><span class="sw" style="background:var(--surface-page);width:18px;height:18px;border-radius:5px"></span> <code>surface-page</code></td><td>The page ground. Everything else sits on it.</td></tr><tr><td><span class="sw" style="background:var(--surface-component);width:18px;height:18px;border-radius:5px"></span> <code>surface-component</code></td><td>Cards, menus, dialogs and fields, one step above the page.</td></tr><tr><td><span class="sw" style="background:var(--surface-tint);width:18px;height:18px;border-radius:5px"></span> <code>surface-tint</code></td><td>A warm layer to group a section or a panel without a shadow.</td></tr><tr><td><span class="sw" style="background:var(--surface-primary-default);width:18px;height:18px;border-radius:5px"></span> <code>surface-primary-default</code></td><td>The <b>one main action</b> of a view. Its label is <code>static-white</code>.</td></tr><tr><td><span class="sw" style="background:var(--surface-secondary-default);width:18px;height:18px;border-radius:5px"></span> <code>surface-secondary-default</code></td><td>Supporting actions next to a primary one.</td></tr><tr><td><span class="sw" style="background:var(--text-base-default);width:18px;height:18px;border-radius:5px"></span> <code>text-base-default</code></td><td>Body text and headings.</td></tr><tr><td><span class="sw" style="background:var(--text-base-neutral);width:18px;height:18px;border-radius:5px"></span> <code>text-base-neutral</code></td><td>Secondary text: hints, captions, meta.</td></tr><tr><td><span class="sw" style="background:var(--text-primary-default);width:18px;height:18px;border-radius:5px"></span> <code>text-primary-default</code></td><td>Brand accents and brand-colored text.</td></tr><tr><td><span class="sw" style="background:var(--text-secondary-default);width:18px;height:18px;border-radius:5px"></span> <code>text-secondary-default</code></td><td>Calm links inside paragraphs.</td></tr><tr><td><span class="sw" style="background:var(--border-light);width:18px;height:18px;border-radius:5px"></span> <code>border-light</code></td><td>Dividers and the default border of cards and fields.</td></tr><tr><td><span class="sw" style="background:var(--border-strong);width:18px;height:18px;border-radius:5px"></span> <code>border-strong</code></td><td>Borders that must be seen: inputs, outlined buttons.</td></tr><tr><td><span class="sw" style="background:var(--focus-primary);width:18px;height:18px;border-radius:5px"></span> <code>focus-primary</code></td><td>The keyboard focus ring. Always visible, never removed.</td></tr><tr><td><span class="sw" style="background:var(--surface-error-default);width:18px;height:18px;border-radius:5px"></span> <code>surface-error-default</code></td><td>Errors: fill. Pair with <code>text-state-error</code> for messages.</td></tr><tr><td><span class="sw" style="background:var(--text-state-success);width:18px;height:18px;border-radius:5px"></span> <code>text-state-success</code></td><td>Success messages. Warning and info have their own <code>-state-</code> tokens.</td></tr></table>
 <p class="note">All 94 semantic tokens, with their light and dark values, are in the <a href="color.html?view=reference">token reference</a>.</p>
 <h2 id="layers">The three-layer structure</h2>
-<p>Colors reach the screen in three steps. Think of a paint shop. The <b>cans of paint</b> are the raw colors. The <b>labels</b> on them say what each can is for: walls, trim, doors. The <b>rooms</b> are what people actually see. A room always asks for "wall paint", never for "can number 500". So when you repaint, you change what is inside the wall can once, and every wall follows.</p>
+<p>Color is split into three layers, the same way you would structure variables in Figma or custom properties in CSS. Each layer has one job and may only reference the layer before it. The result is that a brand change, a dark theme or a contrast fix is a one-line edit, not a hunt through every component.</p>
+<ol class="l3-steps">
+<li><div><b>Primitives hold values.</b> A fixed palette with no meaning: a hue and a step, such as <code>moss-500</code> = <code>#4d6534</code>.</div></li>
+<li><div><b>Roles hold intent.</b> Names that say what a color does in the interface, such as <code>surface-secondary-default</code>. Each role is an alias to a primitive, set separately for light and for dark.</div></li>
+<li><div><b>Components consume roles.</b> A button binds its fill to a role. It never sees the palette and never knows which theme is on.</div></li>
+</ol>
 
 <h3>See it work: one role, two themes</h3>
-<p>The role <code>surface-secondary-default</code> means "the fill of a supporting button". In light it points to one green, in dark to a slightly lighter one. The button only knows the role, so it switches by itself.</p>
+<p>The same chain, drawn live from the token values. The role name never changes. Only the primitive it resolves to does, so the component repaints with no code of its own.</p>
 <div class="l3" id="l3"></div>
 
-<h3>The three layers</h3>
-<div class="scroll"><table class="l3t">
-<tr><th></th><th>1 · Raw colors <span class="muted">(primitives)</span></th><th>2 · Roles <span class="muted">(semantic tokens)</span></th><th>3 · Components</th></tr>
-<tr><td>In plain words</td><td>The paint cans. Every shade we own, named by hue and darkness.</td><td>The labels on the cans: what each color is <em>for</em>.</td><td>What people see, built from labels, never from cans.</td></tr>
+
+
+<div class="cm-accordion more"><details class="cm-accordion__item"><summary class="cm-accordion__summary"><span class="mo-t"><b>The same idea in your tools</b><small>How each layer maps to Figma variables and to CSS</small></span></summary><div class="cm-accordion__panel"><div class="scroll"><table class="l3t">
+<tr><th>Layer</th><th>In Figma</th><th>In code</th></tr>
+<tr><td>1 · Primitives</td><td>A variable collection named "Primitives", with one mode. Values are raw colors, grouped as <code>brown/500</code>.</td><td>Custom properties holding a value: <code>--moss-500: #4d6534;</code></td></tr>
+<tr><td>2 · Roles</td><td>A collection named "Semantic" with two modes, <b>Light</b> and <b>Dark</b>. Each variable is an alias to a primitive, so each mode points somewhere different.</td><td>Custom properties set inside <code>[data-theme="light"]</code> and <code>[data-theme="dark"]</code>, each referencing a primitive.</td></tr>
+<tr><td>3 · Components</td><td>Fills, strokes and text bound to Semantic variables. Never to a primitive and never to a raw color.</td><td>Selectors that read only roles: <code>background: var(--surface-secondary-default);</code></td></tr>
+</table></div></div></details><details class="cm-accordion__item"><summary class="cm-accordion__summary"><span class="mo-t"><b>One button, through the three layers</b><small>The real CSS of one button, layer by layer</small></span></summary><div class="cm-accordion__panel"><p>This is the real definition of the secondary button's fill. Read it from the bottom up: the button asks for a role, the active theme decides which primitive the role points to, and the primitive is just a value.</p>
+<pre class="card mono">/* 3 · Component: components.css. Knows only the role. */
+.cm-btn--secondary { background: var(--surface-secondary-default); }
+
+/* 2 · Role: tokens.css. One alias per theme. */
+[data-theme="light"] { --surface-secondary-default: var(--moss-500); }
+[data-theme="dark"]  { --surface-secondary-default: var(--moss-400); }
+
+/* 1 · Primitive: tokens.css. A plain value, the same in every theme. */
+--moss-500: #4d6534;   --moss-400: #5c793e;</pre></div></details><details class="cm-accordion__item"><summary class="cm-accordion__summary"><span class="mo-t"><b>The three layers compared</b><small>What each layer is, who edits it, where it lives</small></span></summary><div class="cm-accordion__panel"><div class="scroll"><table class="l3t">
+<tr><th></th><th>1 · Primitives <span class="muted">(raw values)</span></th><th>2 · Roles <span class="muted">(semantic tokens)</span></th><th>3 · Components</th></tr>
+<tr><td>What it is</td><td>The palette: a fixed scale of values, named by hue and step. No meaning attached.</td><td>Intent: a name for what a color does (surface, text, border, icon, state). It aliases a primitive per theme.</td><td>The consumer: UI that binds to roles and nothing else.</td></tr>
 <tr><td>Example</td><td><code>brown-500</code> is <code>#a75e2a</code></td><td><code>surface-primary-default</code></td><td><code>.cm-btn--primary</code></td></tr>
-<tr><td>Changes with the theme?</td><td>No. A raw color is always the same.</td><td><b>Yes.</b> Each role picks a raw color for light and another for dark.</td><td>No. Components never know which theme is on.</td></tr>
-<tr><td>Who edits it</td><td>Design system owners, rarely.</td><td>Design system owners, when a role is missing or a value changes.</td><td>Anyone building screens.</td></tr>
+<tr><td>Changes with the theme?</td><td>No. A primitive always holds the same value.</td><td><b>Yes.</b> Each role aliases one primitive for light and another for dark.</td><td>No. Components never know which theme is on.</td></tr>
+<tr><td>Who edits it</td><td>Design system owners, rarely: a rebrand or a new hue.</td><td>Design system owners, when a role is missing or a value changes.</td><td>Designers and developers building screens.</td></tr>
 <tr><td>Where it lives</td><td><code>tokens.json</code>, primitives</td><td><code>tokens.json</code>, semantic</td><td><code>components.css</code> and your own code</td></tr>
 <tr><td>Use it in your code?</td><td class="no-c">Never</td><td class="yes-c">Always</td><td>You use the components themselves</td></tr>
-</table></div>
-
-<h3>What do I change when…</h3>
-<div class="scroll"><table class="l3t">
+</table></div></div></details><details class="cm-accordion__item"><summary class="cm-accordion__summary"><span class="mo-t"><b>What do I change when…</b><small>Four common changes and the layer each one touches</small></span></summary><div class="cm-accordion__panel"><div class="scroll"><table class="l3t">
 <tr><th>You want to</th><th>Change this layer</th><th>What happens</th></tr>
-<tr><td>Fix a color that looks wrong in dark mode</td><td>2 · Roles: point the role to another raw color for dark</td><td>Every component using that role updates. No component code changes.</td></tr>
-<tr><td>Rebrand to a different brown</td><td>1 · Raw colors: change the brown steps</td><td>Every role that points to brown follows, and so does every component.</td></tr>
+<tr><td>Fix a color that looks wrong in dark mode</td><td>2 · Roles: alias the role to another primitive in the Dark mode</td><td>Every component using that role updates. No component code changes.</td></tr>
+<tr><td>Rebrand to a different brown</td><td>1 · Primitives: change the brown steps</td><td>Every role that points to brown follows, and so does every component.</td></tr>
 <tr><td>Make one button look different</td><td>3 · Component: use another role, for example the secondary one</td><td>Only that component changes.</td></tr>
-<tr><td>Use "a slightly lighter brown" for something new</td><td>2 · Roles: add a role that says what it is for</td><td>The new need gets a name, so it can be reused and works in both themes.</td></tr>
-</table></div>
-
-<h3>Follow one token through the layers</h3>
-<p>Pick any role to see which raw color it uses in each theme, and how a component writes it.</p>
+<tr><td>Use "a slightly lighter brown" for something new</td><td>2 · Roles: add a role that says what it is for, with a value in both modes</td><td>The new need gets a name, so it can be reused and works in both themes.</td></tr>
+</table></div></div></details><details class="cm-accordion__item"><summary class="cm-accordion__summary"><span class="mo-t"><b>Follow one token through the layers</b><small>Pick any role and trace it to its raw values</small></span></summary><div class="cm-accordion__panel"><p>Pick any role to see which raw color it uses in each theme, and how a component writes it.</p>
 <label>Token <select id="pick" class="sel"></select></label>
-<div class="chain" id="chain"></div>
-<h3>Rules</h3>
-<table><tr><th>Rule</th><th>Reason</th></tr>
+<div class="chain" id="chain"></div></div></details><details class="cm-accordion__item"><summary class="cm-accordion__summary"><span class="mo-t"><b>Rules</b><small>Four rules that keep the layers clean</small></span></summary><div class="cm-accordion__panel"><table><tr><th>Rule</th><th>Reason</th></tr>
 <tr><td>Components use semantic tokens only. Never a primitive, never a hex.</td><td>Otherwise theming and rebrands break.</td></tr>
 <tr><td>Pick by role, not by look. If "a lighter brown" is what you want, the role is missing: add a semantic token.</td><td>Keeps the system small and meaningful.</td></tr>
 <tr><td>Only the semantic layer may reference primitives.</td><td>One place to change what a role means.</td></tr>
 <tr><td>Every semantic token needs a light <em>and</em> a dark value.</td><td>No screen should be left with a color from the other theme.</td></tr>
 </table>
-<p class="note">Today the component layer consumes semantic tokens directly. If we later need per-component overrides (for example <code>button-primary-bg</code>), they would be added here as a thin layer that points to semantic tokens.</p>
+<p class="note">Today the component layer consumes semantic tokens directly. If we later need per-component overrides (for example <code>button-primary-bg</code>), they would be added here as a thin layer that points to semantic tokens.</p></div></details></div>
 
 <h2 id="palette">The palette</h2>
 <div class="why"><b>Why</b><p>Two brand hues keep the identity simple. <b>Coffee brown</b> is the primary: main actions, brand accents, warm backgrounds. <b>Olive green</b> is the secondary: supporting actions, links and quiet elements. Greys, red, yellow, green and blue exist for text, borders and status messages (see Status colors) so the brand hues are never overloaded.</p></div>
 <h3>Primary · Brown</h3><div class="ramp-row" id="r-brown"></div>
 <h3>Secondary · Moss (olive green)</h3><div class="ramp-row" id="r-moss"></div>
-<p>Olive has the same 12 steps as brown, so a future role (a hover tint, a dark surface, a divider) never has to borrow a color from another hue.</p>
+<div class="cm-accordion more"><details class="cm-accordion__item"><summary class="cm-accordion__summary"><span class="mo-t"><b>Which roles use each step</b><small>How many roles point to every brown and olive step</small></span></summary><div class="cm-accordion__panel"><p>Olive has the same 12 steps as brown, so a future role (a hover tint, a dark surface, a divider) never has to borrow a color from another hue.</p>
 <p>Step numbers are not equal across ramps. <code>moss-500</code> is about as dark as <code>brown-600</code>. Choose by role, never by matching step numbers.</p>
-<div class="scroll"><table id="cov"></table></div>
-<h3>Supporting ramps</h3><div id="r-more"></div>
+<div class="scroll"><table id="cov"></table></div></div></details><details class="cm-accordion__item"><summary class="cm-accordion__summary"><span class="mo-t"><b>Supporting ramps</b><small>Grey, red, green, yellow, blue, black and white</small></span></summary><div class="cm-accordion__panel"><div id="r-more"></div></div></details></div>
 
 <h2 id="themes">Light and dark</h2>
 <div class="why"><b>Why</b><p>The same token names exist in both themes. Only their values change. Components never know which theme is active, so dark mode needs no component code. Dark is a designed theme, not an inversion: surfaces go to near-black, brand colors get lighter so they keep their contrast, and warm tints become deep browns.</p></div>
-<h3>Same components, two themes</h3>
-<div class="pair" id="pair"></div>
-<h3>How the themes differ</h3>
-<div class="scroll"><table id="diff"></table></div>
-<h3>Switching</h3>
-<pre class="card mono">&lt;html data-theme="dark"&gt;           &lt;!-- or "light" (default) --&gt;
+<h3>A real form, in both themes</h3>
+<p>The same booking form, built once. Nothing in it knows which theme is on: fields, the error message, chips, the switch, the alert and the buttons all read role tokens, so each side repaints by itself. Try the controls: they work in both.</p>
+<div class="pair fm-pair" id="pair"></div>
+<div class="cm-accordion more"><details class="cm-accordion__item"><summary class="cm-accordion__summary"><span class="mo-t"><b>How the themes differ</b><small>The key roles, side by side in light and dark</small></span></summary><div class="cm-accordion__panel"><div class="scroll"><table id="diff"></table></div></div></details><details class="cm-accordion__item"><summary class="cm-accordion__summary"><span class="mo-t"><b>Switching</b><small>Set the theme in code, or follow the system setting</small></span></summary><div class="cm-accordion__panel"><pre class="card mono">&lt;html data-theme="dark"&gt;           &lt;!-- or "light" (default) --&gt;
 
 // follow the system setting
 const dark = matchMedia("(prefers-color-scheme: dark)").matches;
 document.documentElement.dataset.theme = dark ? "dark" : "light";</pre>
-<p>You can also set <code>data-theme</code> on any wrapper to preview one theme inside another, as the panels above do.</p>
+<p>You can also set <code>data-theme</code> on any wrapper to preview one theme inside another, as the panels above do.</p></div></details></div>
 
 <h2 id="interactive-states">Interactive states</h2>
 <p>Primary and secondary actions share one set of states. Each has a <code>-default</code>, <code>-hover</code>, <code>-pressed</code>, <code>-focused</code> and <code>-disabled</code> token.</p>
@@ -151,42 +214,41 @@ document.documentElement.dataset.theme = dark ? "dark" : "light";</pre>
 <div class="why"><b>Why these hues</b><p>Our two brand hues are warm: brown sits at about 53° and olive at 130°. A standard orange "warning" (about 50°) and a standard green "success" (about 145°) landed almost on top of them, so a warning looked like the primary brand color and success looked like the secondary button. We moved each status hue to its own space on the wheel: <b>red 22°</b> (crimson, away from brown), <b>yellow 85°</b> (golden, between brown and olive), <b>green 162°</b> (emerald, cooler than olive) and <b>blue 243°</b> (the only cool hue, unchanged). Each step keeps the same contrast as before, so nothing needed re-auditing.</p></div>
 <h3>Alerts</h3>
 <div class="alerts" id="alerts"></div>
-<h3>Form controls</h3>
-<div class="fgrid" id="forms"></div>
+<div class="cm-accordion more"><details class="cm-accordion__item"><summary class="cm-accordion__summary"><span class="mo-t"><b>Form controls</b><small>Fields in their error, warning, success and info states</small></span></summary><div class="cm-accordion__panel"><div class="fgrid" id="forms"></div>
 <table><tr><th>Status</th><th>Surface</th><th>Text</th><th>Icon</th><th>Border</th></tr>
 <tr><td>Error</td><td><code>surface-error-invert</code></td><td><code>text-state-error</code></td><td><code>icon-error</code></td><td><code>border-error-default</code></td></tr>
 <tr><td>Warning</td><td><code>surface-warning-invert</code></td><td><code>text-state-warning</code></td><td><code>icon-warning</code></td><td><code>border-warning</code></td></tr>
 <tr><td>Success</td><td><code>surface-success-invert</code></td><td><code>text-state-success</code></td><td><code>icon-success</code></td><td><code>border-success</code></td></tr>
 <tr><td>Information</td><td><code>surface-information-invert</code></td><td><code>text-state-information</code></td><td><code>icon-information</code></td><td><code>border-information</code></td></tr></table>
-<p class="note">Never use the brand brown or olive to mean a status. A solid status fill (<code>surface-*-default</code>) takes white text, except warning, which takes <code>text-on-warning</code> (dark).</p>
+<p class="note">Never use the brand brown or olive to mean a status. A solid status fill (<code>surface-*-default</code>) takes white text, except warning, which takes <code>text-on-warning</code> (dark).</p></div></details></div>
 
 <h2 id="contrast">Contrast</h2>
-<p>Text must reach <b>4.5:1</b> (WCAG AA) against the surface it sits on. Ratios below are computed live from the token values.</p>
-<div class="scroll"><table id="contrastT"></table></div>
+<p>Text has to stand out from the surface it sits on. We measure it as a ratio, from 1:1 (invisible) to 21:1 (black on white). Every pair below is computed live from the token values, in both themes, and each sample is drawn with the real colors.</p>
+<div class="cl" id="cleg" aria-label="How to read the ratings"></div>
+<p class="note" id="csum" aria-live="polite"></p>
+<div id="contrastG"></div>
 <div class="dd">
-<div class="do"><b>Do</b><p>Pair text with its listed surface: <code>text-base-default</code> on <code>surface-page</code>, <code>text-on-warning</code> on <code>surface-warning-default</code>.</p><pre class="ddc">.notice {
+<div class="do"><b>Do</b><div class="cdemo" style="background:var(--surface-warning-default);color:var(--text-on-warning)">Almost full: 2 spots left</div><p>Pair text with its listed surface: <code>text-base-default</code> on <code>surface-page</code>, <code>text-on-warning</code> on <code>surface-warning-default</code>.</p><pre class="ddc">.notice {
   background: var(--surface-warning-default);
   color: var(--text-on-warning);
 }</pre></div>
-<div class="dont"><b>Don't</b><p>Put white text on yellow or light blue fills, or use <code>text-primary-default</code> for body copy. The usage line of each token says where it is safe.</p><pre class="ddc">.notice {
+<div class="dont"><b>Don't</b><div class="cdemo" style="background:var(--surface-warning-default);color:var(--static-white)">Almost full: 2 spots left</div><p>Put white text on yellow or light blue fills, or use <code>text-primary-default</code> for body copy. The usage line of each token says where it is safe.</p><pre class="ddc">.notice {
   background: var(--surface-warning-default);
   color: var(--static-white);
 }</pre></div></div>
 
-<h2 id="a11y">Accessibility</h2>
-<p>Color is only one way of saying something. These are the guarantees built into the tokens, so teams don't have to re-check them.</p>
-<ul class="checks">
-<li><span><b>Contrast is audited.</b> Every text role lists the surfaces it is safe on. Body text meets AA (4.5:1), most reach AAA (7:1). Control borders meet 3:1.</span></li>
+<h2 id="a11y">Built in, so teams don't re-check</h2>
+<p>These guarantees come with the tokens. If you use the roles as listed, you get them without testing each screen.</p>
+<ul class="checks two">
+<li><span><b>Contrast is audited.</b> Every text role lists the surfaces it is safe on. Body text meets AA, most reach AAA, and control borders meet 3:1.</span></li>
 <li><span><b>Color never works alone.</b> Status is always a color plus an icon plus a word.</span></li>
 <li><span><b>Focus is always visible.</b> One ring (<code>focus-primary</code>) works on every surface, in light and dark.</span></li>
 <li><span><b>Both themes are checked.</b> Dark values are chosen for contrast, not just inverted.</span></li>
-<li><span><b>Status colors stay distinct</b> from each other and from the brand, including for common color-blindness (simulate below).</span></li>
-<li><span><b>Disabled is exempt but labelled.</b> Disabled text has its own token and is also dimmed by shape, not by color alone.</span></li>
+<li><span><b>Status colors stay distinct</b> from each other and from the brand, including for common color blindness.</span></li>
+<li><span><b>Disabled is exempt but labelled.</b> It has its own token and is also dimmed by shape, not by color alone.</span></li>
 </ul>
-<h3>Rating tags</h3>
-<p>The contrast table uses these tags:</p>
-<div class="row" style="margin:var(--space-3) 0"><span class="atag aaa">AAA · 7:1</span><span class="atag aa">AA · 4.5:1</span><span class="atag lg">Large text / UI · 3:1</span><span class="atag no">Fails</span></div>
 <h3>Never color alone</h3>
+<p>A person who can't tell red from brown, or who uses a screen reader, still needs the message.</p>
 <div class="dd">
 <div class="do"><b>Do</b><div class="alert a-error" style="margin-top:var(--space-2)"><svg><use href="#i-error"/></svg><span><b>Payment failed</b>Check your card number and try again.</span></div><p>Icon, bold word and message. Still clear in greyscale.</p><pre class="ddc">&lt;p class="error" role="alert"&gt;
   &lt;svg aria-hidden="true"&gt;…&lt;/svg&gt;
@@ -196,15 +258,17 @@ document.documentElement.dataset.theme = dark ? "dark" : "light";</pre>
 
 .error { color: var(--text-state-error); }</pre></div>
 <div class="dont"><b>Don't</b><p style="color:var(--text-state-error);margin-top:var(--space-2)">Payment</p><p>Red text alone. Someone who can't tell red from brown, or a screen reader, gets no message.</p><pre class="ddc">&lt;p style="color: red"&gt;Payment&lt;/p&gt;</pre></div></div>
-<h3>Focus ring</h3>
-<p>Press <kbd>Tab</kbd> to move through these. The ring is the same on every control.</p>
-<div class="row"><button class="cm-btn cm-btn--primary"><span class="cm-btn__label">Primary</span></button><button class="cm-btn cm-btn--secondary"><span class="cm-btn__label">Secondary</span></button><a class="cm-focusable olive" href="#a11y">A text link</a><input class="cm-field__input" placeholder="A field" aria-label="Example field"></div>
-<h3>Color-blindness simulator</h3>
-<p>Switch the view and check that the four statuses and the two brand colors can still be told apart. This is an approximation.</p>
-<label>View <select id="cb" class="sel"><option value="none">Normal vision</option><option value="url(#f-pro)">Protanopia (no red)</option><option value="url(#f-deu)">Deuteranopia (no green)</option><option value="url(#f-tri)">Tritanopia (no blue)</option><option value="grayscale(1)">Greyscale</option></select></label>
-<div id="cbBox" class="mt3"><div class="alerts" id="alerts2"></div><div class="row mt3"><button class="cm-btn cm-btn--primary"><span class="cm-btn__label">Primary brown</span></button><button class="cm-btn cm-btn--secondary"><span class="cm-btn__label">Secondary olive</span></button></div></div>
-<h3>Checklist before shipping a screen</h3>
-<ul class="checks"><li><span>Text uses a <code>text-*</code> token on a surface its usage line lists.</span></li><li><span>Every status shows an icon and a word, not just a color.</span></li><li><span>Keyboard focus is visible on every control.</span></li><li><span>The screen was checked in light and dark.</span></li><li><span>Greyscale preview still shows the hierarchy.</span></li></ul>
+
+<h2 id="focus">Keyboard focus</h2>
+<p>Press <kbd>Tab</kbd> to move through these. The ring is the same on every control, in the same blue, with the same gap, so it is never lost on a colored fill.</p>
+<div class="stage foc"><button class="cm-btn cm-btn--primary"><span class="cm-btn__label">Primary</span></button><button class="cm-btn cm-btn--secondary"><span class="cm-btn__label">Secondary</span></button><a class="cm-focusable olive" href="#focus">A text link</a><input class="cm-field__input" placeholder="A field" aria-label="Example field"></div>
+<h2 id="cvd">How people see it</h2>
+<p>About 1 in 12 men and 1 in 200 women see color differently. Below, the same four statuses and the two brand buttons, as each group sees them. The test: can you still tell them apart? They should work through their <b>icon and word</b>, so color is never the only clue.</p>
+<div class="vc-bar"><div class="cm-field"><label class="cm-field__label" for="vsel">Compare normal vision with</label><div class="cm-select"><select class="cm-select__control" id="vsel"></select><svg class="cm-select__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
+<div class="vcs vcs-2" id="vcs"></div>
+<p class="note">These are approximations made with color filters, not a medical simulation. For a final check, test with real people and real assistive tools.</p>
+<h2 id="ship">Checklist before shipping a screen</h2>
+<ul class="checks two"><li><span>Text uses a <code>text-*</code> token on a surface its usage line lists.</span></li><li><span>Every status shows an icon and a word, not just a color.</span></li><li><span>Keyboard focus is visible on every control.</span></li><li><span>The screen was checked in light and dark.</span></li><li><span>The greyscale view still shows the hierarchy.</span></li></ul>
 
 <h2 id="reference">Semantic token reference</h2>
 <p>Every role, its CSS variable and what it is for. Filter by category or search.</p>
@@ -243,7 +307,8 @@ document.documentElement.dataset.theme = dark ? "dark" : "light";</pre>
 }</pre></div></div>
 </main>
 <script type="module">
-import {shell,flat} from './docs.js';shell('color.html');
+import {shell,flat} from './docs.js';
+import * as K from './kit.js';shell('color.html');
 const f=await flat();
 const $=id=>document.getElementById(id);
 const L=f.themes.light,D=f.themes.dark;
@@ -265,18 +330,29 @@ $('pick').onchange=chain;chain();
 
 // three layers, live: the same role resolves to a different raw color per theme
 {const n='surface-secondary-default',r=f.refs[n],arrow='<span class="l3-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></span>';
- $('l3').innerHTML=`<div class="l3-h"><span></span><span>1 · Raw color</span><span></span><span>2 · Role</span><span></span><span>3 · Component</span></div>`+
+ $('l3').innerHTML=`<div class="l3-h"><span></span><span>1 · Primitive</span><span></span><span>2 · Role</span><span></span><span>3 · Component</span></div>`+
  [['light','Light',r.light,L[n]],['dark','Dark',r.dark,D[n]]].map(([t,lab,p,hex])=>`<div class="l3-r"><span class="l3-t">${lab}</span>
   <div class="l3-c"><i class="l3-sw" style="background:${hex}"></i><code>${p}</code><small>${hex}</small></div>${arrow}
   <div class="l3-c"><code>${n}</code><small>Same name in both themes</small></div>${arrow}
   <div class="l3-c l3-ui" data-theme="${t}"><button class="cm-btn cm-btn--secondary" type="button"><span class="cm-btn__label">See pricing</span></button></div></div>`).join('');}
 // light/dark panes
-const pane=t=>`<div class="pane" data-theme="${t}"><b>${t}</b>
-<div class="row"><button class="cm-btn cm-btn--primary"><span class="cm-btn__label">Primary</span></button><button class="cm-btn cm-btn--secondary"><span class="cm-btn__label">Secondary</span></button><button class="cm-btn cm-btn--quiet"><span class="cm-btn__label">Quiet</span></button></div>
-<div class="row"><span class="cm-badge cm-badge--live"><span class="cm-dot"></span>Live</span><span class="cm-badge cm-badge--soon"><span class="cm-dot"></span>Soon</span><span class="cm-tag">Tag</span></div>
-<div class="cm-field"><label class="cm-field__label">Name</label><input class="cm-field__input" placeholder="Your name" aria-label="Name"><p class="cm-field__hint">Helper text</p></div>
-<div class="cm-panel"><p class="cm-panel__count">12 of 20 spots</p><div class="cm-progress"><div class="cm-progress__bar" style="width:60%"></div></div></div></div>`;
-$('pair').innerHTML=pane('light')+pane('dark');
+const pane=t=>`<div class="pane" data-theme="${t}"><b class="t">${t==='light'?'Light':'Dark'}</b>
+<form class="fm" onsubmit="return false" novalidate>
+ <div class="fm-h"><div><h4 class="fm-t">Book a walk</h4><p class="fm-s">Step 2 of 3 · Your details</p></div>${K.badge({label:'Spots left',v:'live'})}</div>
+ ${K.progress({value:66,label:'Booking progress'})}
+ ${K.alertBox({v:'info',title:'Walks run from 7:00 to 19:00',text:'We confirm your slot by email within one hour.'})}
+ <div class="fm-g">
+  ${K.field({label:'Full name',hint:'As it appears on your booking',value:'Mia Rojas',ph:'Your name'})}
+  ${K.field({label:'Email address',hint:'Enter an email like name@example.com',value:'mia@',err:true,type:'email'})}
+ </div>
+ ${K.select({label:'Walk length',options:['30 minutes','45 minutes','60 minutes']})}
+ <fieldset class="fm-fs"><legend>Preferred time</legend><div class="fm-r">${['Morning','Afternoon','Evening'].map((l,i)=>K.radio({label:l,checked:i===1,name:'time-'+t})).join('')}</div></fieldset>
+ <fieldset class="fm-fs"><legend>Add-ons</legend><div class="fm-c">${K.chip({label:'Water bowl',on:true})}${K.chip({label:'Photo updates'})}${K.chip({label:'Basic training'})}</div></fieldset>
+ ${K.textarea({label:'Notes for the walker',hint:'Anything we should know about the route or your dog',value:'Likes the park near the river. Pulls on the leash.'})}
+ <div class="fm-o">${K.sw({on:true,label:'Send me a reminder the day before'})}${K.check({label:'I accept the booking terms',checked:true})}</div>
+ <div class="fm-f"><button class="cm-btn cm-btn--ghost" type="button"><span class="cm-btn__label">Cancel</span></button><button class="cm-btn cm-btn--primary" type="button"><span class="cm-btn__label">Book a walk</span></button></div>
+</form></div>`;
+$('pair').innerHTML=pane('light')+pane('dark');K.wireAll($('pair'));
 const key=['surface-page','surface-component','surface-tint','surface-wash','surface-primary-default','surface-secondary-default','text-base-default','text-base-neutral','text-primary-default','text-secondary-default','border-light','border-strong'];
 $('diff').innerHTML=`<tr><th>Token</th><th>Light</th><th>Dark</th><th>Idea</th></tr>`+key.map(n=>`<tr><td><code>${n}</code></td><td><span class="chip2" style="background:${L[n]}"></span>${f.refs[n].light} <code>${L[n]}</code></td><td><span class="chip2" style="background:${D[n]}"></span>${f.refs[n].dark} <code>${D[n]}</code></td><td>${f.refs[n].light===f.refs[n].dark?'Same in both':'Swaps'}</td></tr>`).join('');
 
@@ -301,18 +377,49 @@ $('wheelT').innerHTML=`<table><tr><th>Color</th><th>Step</th><th>Hue</th></tr>`+
 const SV={error:'i-error',success:'i-success',warning:'i-warning',info:'i-info'};
 const AL=[['error','Payment failed','Check your card number and try again.'],['warning','Almost full','Only 2 spots left for this date.'],['success','Booking confirmed','A confirmation was sent to your email.'],['info','New schedule','Times change on Monday.']];
 const alertHtml=AL.map(([k,t,m])=>`<div class="alert a-${k}" role="${k==='error'?'alert':'status'}"><svg aria-hidden="true"><use href="#${SV[k]}"/></svg><span><b>${t}</b>${m}</span></div>`).join('');
-$('alerts').innerHTML=alertHtml;$('alerts2').innerHTML=alertHtml;
+$('alerts').innerHTML=alertHtml;
+// how people see it: every vision type at once, same content, one filter each
+const VIS=[['Normal vision','How the design is meant to look.','none'],
+ ['Protanopia','Reds look dark and brownish. Error and warning move closer together.','url(#f-pro)'],
+ ['Deuteranopia','Greens and reds blur together. Success and error move closer together.','url(#f-deu)'],
+ ['Tritanopia','Blues and yellows blur together. Info and warning move closer together.','url(#f-tri)'],
+ ['Greyscale','No hue at all. Only brightness, icons and words are left.','grayscale(1)']];
+const STAT=[['error','Error'],['warning','Warning'],['success','Success'],['info','Info']];
+const vcard=([n,d,fl],id)=>`<figure class="vc"${id?` id="${id}"`:''}><figcaption><b>${n}</b><span>${d}</span></figcaption>
+<div class="vc-s"${fl==='none'?'':` style="filter:${fl}"`}><div class="vc-g">${STAT.map(([k,t])=>`<div class="alert a-${k}"><svg aria-hidden="true"><use href="#${SV[k]}"/></svg><span><b>${t}</b></span></div>`).join('')}</div>
+<div class="vc-b"><button class="cm-btn cm-btn--primary" type="button"><span class="cm-btn__label">Brown</span></button><button class="cm-btn cm-btn--secondary" type="button"><span class="cm-btn__label">Olive</span></button></div></div></figure>`;
+$('vsel').innerHTML=VIS.slice(1).map(([n],i)=>`<option value="${i+1}">${n}</option>`).join('');
+const vdraw=()=>{$('vcs').innerHTML=vcard(VIS[0])+vcard(VIS[+$('vsel').value],'vcmp')};
+$('vsel').onchange=vdraw;vdraw();
+
 const FM=[['','Name','Helper text','',''],['error','Email','Enter a valid email','error','cm-field--error'],['warning','Password','Weak password: add a number','warning','f-warning'],['success','Username','Username is available','success','f-success'],['info','Phone','We only call about your booking','info','f-info']];
 $('forms').innerHTML=FM.map(([k,l,h])=>{const cls=k==='error'?'cm-field--error':k?'f-'+k:'';return`<div class="cm-field ${cls}"><label class="cm-field__label">${l}</label><input class="cm-field__input" aria-label="${l}" value="${k?'sample':''}" ${k==='error'?'aria-invalid="true"':''}><p class="cm-field__hint hint-i">${k?`<svg aria-hidden="true"><use href="#${SV[k]}"/></svg>`:''}<span>${h}</span></p></div>`}).join('');
-$('cb').onchange=e=>$('cbBox').style.filter=e.target.value==='none'?'':e.target.value;
 
 // contrast
 const lum=h=>{const m=/^#([0-9a-f]{6})/i.exec(h);if(!m)return null;const n=parseInt(m[1],16);return[n>>16,(n>>8)&255,n&255].map(c=>{c/=255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4}).reduce((a,c,i)=>a+c*[.2126,.7152,.0722][i],0)};
 const cr=(a,b)=>{const x=lum(a),y=lum(b);if(x==null||y==null)return null;return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
-const pairs=[['text-base-default','surface-page'],['text-base-neutral','surface-page'],['text-primary-default','surface-page'],['text-secondary-default','surface-page'],['static-white','surface-primary-default'],['static-white','surface-secondary-default'],['text-on-warning','surface-warning-default'],['text-on-information','surface-information-default'],['text-state-error','surface-page'],['text-state-success','surface-page'],['text-state-warning','surface-page'],['text-state-information','surface-page'],['border-strong','surface-page'],['icon-warning','surface-page']];
-const tag=(v,ui)=>{const c=v>=7&&!ui?['aaa','AAA']:v>=4.5?['aa','AA']:v>=3?['lg',ui?'UI 3:1':'Large only']:['no','Fails'];return`<span class="atag ${c[0]}">${c[1]}</span>`};
-const cell=(th,a,b)=>{const v=cr(th[a],th[b]);if(v==null)return'—';return`${v.toFixed(2)}:1 ${tag(v,/^(border|icon)/.test(a))}`};
-$('contrastT').innerHTML=`<tr><th>Foreground</th><th>On</th><th>Light</th><th>Dark</th></tr>`+pairs.map(([a,b])=>`<tr><td><code>${a}</code></td><td><code>${b}</code></td><td>${cell(L,a,b)}</td><td>${cell(D,a,b)}</td></tr>`).join('')+`<tr><td colspan="4" class="cap">Text needs 4.5:1 (AA). Borders and icons need 3:1.</td></tr>`;
+const GROUPS=[['Body text on the page',[['text-base-default','surface-page'],['text-base-neutral','surface-page']]],
+ ['Brand text on the page',[['text-primary-default','surface-page'],['text-secondary-default','surface-page']]],
+ ['Text on colored fills',[['static-white','surface-primary-default'],['static-white','surface-secondary-default'],['text-on-warning','surface-warning-default'],['text-on-information','surface-information-default']]],
+ ['Status text on the page',[['text-state-error','surface-page'],['text-state-success','surface-page'],['text-state-warning','surface-page'],['text-state-information','surface-page']]],
+ ['Borders and icons on the page',[['border-strong','surface-page'],['icon-warning','surface-page']]]];
+const tagOf=(v,ui)=>v>=7&&!ui?['aaa','AAA']:v>=4.5?['aa','AA']:v>=3?['lg',ui?'UI 3:1':'Large only']:['no','Fails'];
+const tag=(v,ui)=>{const c=tagOf(v,ui);return`<span class="atag ${c[0]}">${c[1]}</span>`};
+const ICON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>';
+const sample=(th,a,b)=>{const fg=th[a],bg=th[b];
+ if(a.startsWith('border'))return`<span class="cs cs-b" style="background:${bg};border-color:${fg}"></span>`;
+ if(a.startsWith('icon'))return`<span class="cs" style="background:${bg};color:${fg}">${ICON}</span>`;
+ return`<span class="cs" style="background:${bg};color:${fg}">Aa</span>`};
+const cell=(th,a,b)=>{const v=cr(th[a],th[b]);if(v==null)return'<div class="cc">—</div>';const ui=/^(border|icon)/.test(a);return`<div class="cc">${sample(th,a,b)}<span class="cr"><b>${v.toFixed(2)}:1</b>${tag(v,ui)}</span></div>`};
+const cnt={aaa:0,aa:0,lg:0,no:0};
+const worst=l=>{let w=99,ui=false;l.forEach(([a,b])=>[L,D].forEach(th=>{const v=cr(th[a],th[b]);if(v!=null&&v<w){w=v;ui=/^(border|icon)/.test(a)}}));return tagOf(w,ui)};
+$('contrastG').innerHTML='<div class="cm-accordion more">'+GROUPS.map(([t,l],gi)=>{const [wc,wl]=worst(l);
+  const rows=l.map(([a,b])=>{[L,D].forEach(th=>{const v=cr(th[a],th[b]);if(v!=null)cnt[tagOf(v,/^(border|icon)/.test(a))[0]]++});
+    return`<div class="cg-r"><div class="cp"><code>${a}</code><span class="cap">on <code>${b}</code></span></div>${cell(L,a,b)}${cell(D,a,b)}</div>`}).join('');
+  return`<details class="cm-accordion__item"${gi===0?' open':''}><summary class="cm-accordion__summary"><span class="mo-t"><b>${t}</b><small>${l.length} pairs · lowest rating <span class="atag ${wc}">${wl}</span></small></span></summary><div class="cm-accordion__panel"><div class="cg"><div class="cg-h" aria-hidden="true"><span>Pair</span><span>Light</span><span>Dark</span></div>${rows}</div></div></details>`}).join('')+'</div>';
+$('cleg').innerHTML=[['aaa','AAA','7:1 or more','Best. Safe for any text.'],['aa','AA','4.5:1 or more','Passes for body text.'],['lg','UI 3:1','3:1 or more','Passes for borders, icons and large text (24px and up).'],['no','Fails','Under 3:1','Don\'t use this pair.']].map(([c,n,r,d])=>`<div class="cl-i"><span class="atag ${c}">${n}</span><b>${r}</b><span>${d}</span></div>`).join('');
+const tot=cnt.aaa+cnt.aa+cnt.lg+cnt.no;
+$('csum').innerHTML=`<b>${tot} checks:</b> ${cnt.aaa} AAA, ${cnt.aa} AA, ${cnt.lg} UI 3:1 (borders and icons), ${cnt.no} fails.`;
 
 // reference: category filter, then one card per color role with its states
 const names=Object.keys(L);

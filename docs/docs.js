@@ -41,7 +41,7 @@ const SUBS={
  'typography.html':[['responsive','Responsive and mobile','How the three large styles shrink on small screens, with rules for mobile, web and native apps.',['responsive']]],
  'color.html':[['palette','Palette','Every primitive ramp, and which roles use each step.',['palette']],
    ['states','States and status','Hover, pressed and focus colors, plus success, warning, error and info.',['interactive-states','status']],
-   ['a11y','Contrast and accessibility','Which pairs pass 4.5:1, and how to say things without color alone.',['contrast','a11y']],
+   ['a11y','Contrast and accessibility','How we measure contrast, what the tokens guarantee, keyboard focus and a color-blindness check.',['contrast','a11y','focus','cvd','ship']],
    ['reference','Token reference','All 94 semantic tokens with their light and dark values.',['reference']]],
  'iconography.html':[['set','Icon set','The library, its license, and every icon we ship, with search.',['library','gallery']]],
  'spacing.html':[['practice','In practice','Where components use each step, and a padding and gap playground.',['components','try']]],
@@ -161,6 +161,21 @@ export function shell(current){
 
   // sections
   const heads=[...main.querySelectorAll(':scope > h2[id]')];
+
+  // every plain <select> in the docs becomes the system's cm-select, so demos use the real component
+  main.querySelectorAll('select:not(.cm-select__control)').forEach(sel=>{
+    sel.classList.remove('sel');sel.classList.add('cm-select__control');
+    const w=el('div',{class:'cm-select'});sel.replaceWith(w);w.append(sel);
+    w.insertAdjacentHTML('beforeend','<svg class="cm-select__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>')});
+
+  // demo controls: plain checkboxes and text inputs also become system components (cm-check, cm-field__input)
+  main.querySelectorAll('label.chk > input[type=checkbox]').forEach(inp=>{
+    const lab=inp.parentElement,txt=lab.textContent.trim();
+    lab.className='cm-check';inp.classList.add('cm-check__input');
+    lab.replaceChildren(inp);
+    lab.insertAdjacentHTML('beforeend','<span class="cm-check__box"><svg class="cm-check__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span class="cm-check__dash"></span></span><span class="cm-check__label"></span>');
+    lab.querySelector('.cm-check__label').textContent=txt});
+  main.querySelectorAll('.ctl input:not([type=checkbox]):not([type=radio]):not([type=range]):not(.cm-field__input):not(.cm-check__input)').forEach(i=>i.classList.add('cm-field__input'));
 
   // group each h2 and what follows it into a panel, so sections read as separate blocks
   {let cur=null;[...main.children].forEach(k=>{if(k.tagName==='H2'&&k.id){cur=el('section',{class:'pn'});main.insertBefore(cur,k);cur.append(k)}else if(cur)cur.append(k)})}

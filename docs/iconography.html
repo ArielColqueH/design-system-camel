@@ -1,9 +1,24 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Iconography · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../dist/tokens.css"><link rel="stylesheet" href="../dist/typography.css"><link rel="stylesheet" href="../dist/components.css"><link rel="stylesheet" href="docs.css">
 <style>
+.exg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--space-4);margin:var(--space-4) 0}
+.ex{display:grid;grid-template-rows:auto 1fr auto;gap:var(--space-4);padding:var(--space-5);border:1px solid var(--border-light);border-radius:var(--radius-lg);background:var(--surface-tint)}
+.ex h4{margin:0;font-size:1rem}.ex h4+p{margin:var(--space-1) 0 0;font-size:.875rem;color:var(--text-base-neutral);line-height:1.45}
+.ex-d{display:flex;align-content:center;justify-content:flex-start;flex-wrap:wrap;align-items:center;gap:var(--space-4);padding:var(--space-5);border-radius:var(--radius-md);background:var(--surface-page);border:1px solid var(--border-light)}
+.ex-d.col{flex-direction:column;align-items:stretch;justify-content:center;gap:var(--space-3)}
+.ex-c{margin:0;font-size:.8125rem;color:var(--text-base-neutral);line-height:1.5}
+.ex-s{display:grid;justify-items:center;gap:var(--space-2);font-size:.8125rem;color:var(--text-base-neutral)}
+.ex-m{list-style:none;margin:0;padding:var(--space-2);display:grid;gap:2px;width:100%;border:1px solid var(--border-light);border-radius:var(--radius-md);background:var(--surface-component)}
+.ex-m a.mi{display:flex;align-items:center;gap:var(--space-3);min-height:var(--control-min-height);padding:0 var(--space-3);border-radius:var(--radius-sm);color:var(--text-base-default);text-decoration:none;font-size:.9375rem}
+.ex-m a.mi:hover{background:var(--surface-tint)}.ex-m a.mi[aria-current]{background:var(--surface-wash);font-weight:600}
+.ex-m a.mi:focus-visible{outline:var(--focus-ring-width) solid var(--focus-primary);outline-offset:calc(var(--focus-ring-offset) * -1)}
+.ex-tb{display:inline-flex;gap:var(--space-2);padding:var(--space-2);border:1px solid var(--border-light);border-radius:var(--radius-md);background:var(--surface-component)}
+.ex-tb .cm-iconbtn{border-color:transparent}
+.ex-tb .sep{width:1px;background:var(--border-light);margin:var(--space-2) var(--space-1)}
+.cm-btn .ic{flex:none}
 .ic{display:inline-block;flex:none;line-height:0}.ic svg{display:block;width:100%;height:100%;stroke-width:var(--sw,1.5);fill:none;stroke:currentColor}
 .ctl{display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:end;margin:var(--space-4) 0}
-.ctl label{display:grid;gap:4px;font-size:.875rem;color:var(--text-base-neutral)}.ctl select,.ctl input{padding:8px;font:inherit;border-radius:var(--radius-sm);border:1px solid var(--border-strong);background:var(--surface-component);color:var(--text-base-default)}
+.ctl label{display:grid;gap:4px;font-size:.875rem;color:var(--text-base-neutral)}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:var(--space-2)}
 .gal button{display:grid;gap:8px;justify-items:center;padding:var(--space-4) var(--space-2);border:1px solid var(--border-light);border-radius:var(--radius-md);background:var(--surface-component);color:var(--text-base-default);cursor:pointer;font:inherit}
 .gal button:hover{border-color:var(--border-strong);background:var(--surface-tint)}
@@ -59,8 +74,17 @@
         stroke: currentColor; stroke-width: var(--stroke-1-5); fill: none; }
 .cm-btn--primary .icon { color: var(--icon-primary-invert); }</pre>
 <h3>Icon buttons</h3>
-<p>An icon alone is a button with no label, so it needs an accessible name and a 44px target.</p>
-<div class="row"><button class="cm-iconbtn" aria-label="Close" id="ib1"></button><button class="cm-iconbtn" aria-label="Search" id="ib2"></button><button class="cm-btn cm-btn--primary" id="ib3"><span class="cm-btn__label">Send</span></button></div>
+<p>An icon alone is a button with no label, so it needs an accessible name and a 44px target. Keep at least 8px between neighbouring targets.</p>
+<div class="exg" id="ex-ib"></div>
+
+<h3>Icons with a label</h3>
+<p>Next to text, an icon is decoration. It sits before the label to name the action, or after it to show direction. The gap between icon and label is <code>space-2</code>.</p>
+<div class="exg" id="ex-lb"></div>
+
+<h3>Icons in context</h3>
+<p>The same three sizes and one stroke weight carry across messages, cards and menus.</p>
+<div class="exg" id="ex-cx"></div>
+
 
 <h2 id="a11y">Accessibility</h2>
 <ul class="checks">
@@ -121,6 +145,48 @@ const groups=[['Brand and action',['icon-primary-default','icon-primary-invert',
 const sample={'icon-primary-invert':'on'};
 $('colors').innerHTML=`<div class="sl-cols"><span>Token</span><span>Light / dark</span><span>Preview</span><span>Used for</span></div>`+(await Promise.all(groups.map(async([g,l])=>`<div class="sl-h">${g}</div>`+(await Promise.all(l.map(async n=>`<div class="sl-r"><div class="sl-n"><b>${n}</b><code>--${n}</code></div><div class="sl-v"><span class="chip2" style="display:inline-block;width:14px;height:14px;border-radius:4px;background:${f.themes.light[n]};border:1px solid rgba(128,128,128,.4)"></span> <span class="chip2" style="display:inline-block;width:14px;height:14px;border-radius:4px;background:${f.themes.dark[n]};border:1px solid rgba(128,128,128,.4)"></span></div><div class="sl-p" style="${n==='icon-primary-invert'?'background:var(--surface-primary-default);border-radius:8px;justify-content:center':''}">${await icon(n.includes('error')?'circle-x':n.includes('success')?'circle-check':n.includes('warning')?'alert-triangle':n.includes('information')?'info-circle':n.includes('invert')?'check':'star',24,1.5,n)}</div><div class="sl-u">${clean((f.usage[n]||'').split(' Camel')[0])}</div></div>`))).join('')))).join('');
 document.querySelectorAll('[data-i]').forEach(async e=>e.innerHTML=await load(e.dataset.i));
-$('ib1').innerHTML=await icon('x',20,1.5,'icon-neutral');$('ib2').innerHTML=await icon('search',20,1.5,'icon-neutral');
-$('ib3').innerHTML=`<span class="cm-btn__label">Send</span>`+await icon('send',16,2,'icon-primary-invert');
+// examples: real components, real icons, real gaps
+const ibtn=async(n,label,o={})=>`<button class="cm-iconbtn ${o.cls||''}" type="button" aria-label="${label}"${o.dis?' disabled':''}>${await icon(n,20,1.5,o.dis?'icon-disabled':'icon-neutral')}</button>`;
+const ex=(t,p,d,c,col)=>`<div class="ex"><div><h4>${t}</h4><p>${p}</p></div><div class="ex-d${col?' col':''}">${d}</div><p class="ex-c">${c}</p></div>`;
+const lab=(h,t)=>`<div class="ex-s">${h}<span>${t}</span></div>`;
+$('ex-ib').innerHTML=
+ ex('Four states','Every icon button reacts the same way.',
+  lab(await ibtn('x','Close'),'Default')+lab(await ibtn('x','Close',{cls:'sim-hover'}),'Hover')+lab(await ibtn('x','Close',{cls:'sim-focus'}),'Focus')+lab(await ibtn('x','Close',{dis:1}),'Disabled'),
+  '<code>icon-size-md</code> (20px), <code>stroke-1.5</code>, <code>icon-neutral</code>, inside a 44px target.')+
+ ex('A toolbar','Group related actions with a small gap and a divider between groups.',
+  `<div class="ex-tb" role="toolbar" aria-label="Text actions">${await ibtn('copy','Copy')}${await ibtn('link','Copy link')}${await ibtn('pencil','Edit')}<span class="sep" aria-hidden="true"></span>${await ibtn('trash','Delete')}</div>`,
+  'Targets stay 44px with <code>space-2</code> (8px) between them.')+
+ ex('Always with a name','The icon is hidden from screen readers, the button carries the name.',
+  `<div class="ex-d" style="padding:0;border:0;background:none">${await ibtn('search','Search')}${await ibtn('menu-2','Open menu')}${await ibtn('settings','Settings')}</div>`,
+  '<code>aria-label</code> on the button, <code>aria-hidden="true"</code> on the icon.')+
+ ex('On a colored fill','The icon follows the label color, so it keeps contrast.',
+  `<button class="cm-btn cm-btn--primary" type="button">${await icon('plus',16,2,'icon-primary-invert')}<span class="cm-btn__label">New booking</span></button><button class="cm-btn cm-btn--secondary" type="button">${await icon('calendar',16,2,'icon-primary-invert')}<span class="cm-btn__label">Reschedule</span></button>`,
+  '<code>icon-size-sm</code> (16px) at <code>stroke-2</code>, <code>icon-primary-invert</code>.');
+$('ex-lb').innerHTML=
+ ex('Leading icon','Names the action before the label is read.',
+  `<button class="cm-btn cm-btn--primary" type="button">${await icon('download',16,2,'icon-primary-invert')}<span class="cm-btn__label">Download</span></button><button class="cm-btn cm-btn--secondary" type="button">${await icon('mail',16,2,'icon-primary-invert')}<span class="cm-btn__label">Email us</span></button><button class="cm-btn cm-btn--quiet" type="button">${await icon('copy',16,2,'icon-secondary-default')}<span class="cm-btn__label">Copy</span></button>`,
+  'Icon, then <code>space-2</code>, then the label.')+
+ ex('Trailing icon','Shows direction or that the link leaves the page.',
+  `<button class="cm-btn cm-btn--primary" type="button"><span class="cm-btn__label">Continue</span>${await icon('arrow-right',16,2,'icon-primary-invert')}</button><a class="cm-link" href="#">Read the case study ${await icon('arrow-up-right',16,2,'icon-secondary-default')}</a><a class="cm-link" href="#iconography">Open on tabler.io ${await icon('external-link',16,2,'icon-secondary-default')}</a>`,
+  'Arrows for direction. <code>external-link</code> for links that leave the site.')+
+ ex('Chips','Small toggles with an optional remove icon.',
+  `<button class="cm-chip" type="button" aria-pressed="true">Branding</button><button class="cm-chip" type="button" aria-pressed="true">Filter <span class="cm-chip__icon" style="display:block">${await icon('x',14,2)}</span></button><button class="cm-chip" type="button" aria-pressed="false">${await icon('map-pin',14,2)} Nearby</button>`,
+  'Chip icons are 14 to 16px. The remove icon sits at the end.')+
+ ex('Never alone, never loud','One icon per control, from the same set and stroke.',
+  `<span class="cm-tag">${await icon('clock',14,2)} 45 minutes</span><span class="cm-tag">${await icon('map-pin',14,2)} Riverside park</span><span class="cm-badge cm-badge--live"><span class="cm-dot" aria-hidden="true"></span>Live</span>`,
+  'Tags and badges use 14px icons or a dot, never both.');
+const msg=async(v,n,tok,t,x)=>`<div class="cm-alert cm-alert--${v}" role="${v==='error'?'alert':'status'}"><span class="cm-alert__icon">${await icon(n,20,1.5,tok)}</span><div class="cm-alert__body"><p class="cm-alert__title">${t}</p><p class="cm-alert__text">${x}</p></div></div>`;
+$('ex-cx').innerHTML=
+ ex('Status messages','Status is an icon, a color and a word, never one alone.',
+  (await msg('success','circle-check','icon-success','Booking confirmed','A confirmation was sent to your email.'))+(await msg('warning','alert-triangle','icon-warning','Almost full','Only 2 spots left for this date.'))+(await msg('error','alert-circle','icon-error','Payment failed','Check your card number and try again.')),
+  '<code>icon-success</code>, <code>icon-warning</code>, <code>icon-error</code> at 20px.',true)+
+ ex('Navigation cards','A leading icon in a tinted tile, a chevron to show it goes somewhere.',
+  `<a class="cm-navcard" href="#iconography"><span class="cm-navcard__icon">${await icon('file-text',24,1.5,'icon-primary-default')}</span><span class="cm-navcard__body"><span class="cm-navcard__title">Case study</span><span class="cm-navcard__meta">6 min read</span></span><span class="cm-navcard__chevron" style="display:block">${await icon('chevron-right',16,2)}</span></a><a class="cm-navcard" href="#iconography"><span class="cm-navcard__icon">${await icon('calendar',24,1.5,'icon-primary-default')}</span><span class="cm-navcard__body"><span class="cm-navcard__title">Book a walk</span><span class="cm-navcard__meta">Pick a day and time</span></span><span class="cm-navcard__chevron" style="display:block">${await icon('chevron-right',16,2)}</span></a>`,
+  '<code>icon-size-lg</code> (24px) in the tile, a 16px chevron at the end.',true)+
+ ex('A menu','An icon and a label on every row, so the list scans quickly.',
+  `<ul class="ex-m" aria-label="Account menu"><li><a class="mi" href="#iconography" aria-current="page">${await icon('home',20,1.5,'icon-primary-default')}Home</a></li><li><a class="mi" href="#iconography">${await icon('user',20,1.5,'icon-neutral')}Profile</a></li><li><a class="mi" href="#iconography">${await icon('bell',20,1.5,'icon-neutral')}Notifications</a></li><li><a class="mi" href="#iconography">${await icon('settings',20,1.5,'icon-neutral')}Settings</a></li></ul>`,
+  '20px icons in <code>icon-neutral</code>. The current row uses <code>icon-primary-default</code>.',true)+
+ ex('Do and don\'t, together','The same icon at the wrong size or color reads as a different system.',
+  `<div class="ex-s">${await icon('heart',24,1.5,'icon-primary-default')}<span>24px, token color</span></div><div class="ex-s"><span style="display:block;width:19px;height:19px;color:#2a8;line-height:0">${(await load('heart')).replace('<svg','<svg style="width:100%;height:100%;stroke-width:3;fill:none;stroke:currentColor"')}</span><span>19px, hex, heavy</span></div>`,
+  'Left is the system. Right has an odd size, a hard-coded color and a heavy stroke.');
 </script></body></html>
