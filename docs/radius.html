@@ -43,7 +43,7 @@
 <p class="sm">If the result isn't on the scale, use the nearest smaller token. If the padding is larger than the outer radius, the inner element can use <code>radius-xs</code> or none.</p>
 
 <h2 id="live-examples">Live examples</h2>
-<div class="spec" id="live"></div>
+<div class="live-w" id="live"></div>
 
 <h2 id="rules">Rules</h2>
 <table>
@@ -73,7 +73,6 @@ $('scale').innerHTML=`<div class="sl-cols"><span>Token</span><span>Value</span><
  return g+`<div class="sl-r"><div class="sl-n"><b>${n}</b><code>--${n}</code></div><div class="sl-v">${v}</div><div class="sl-p"><span class="shape" style="border-radius:var(--${n})"></span></div><div class="sl-u">${clean(f.usage[n])||'Large surfaces.'}</div></div>`}).join('');
 $('comp').innerHTML=`<tr><th>Token</th><th>Value</th><th>Used by</th></tr>`+rs.map(([n,v])=>{const c=[...(use.radius[n]||[])];return`<tr><td><code>${n}</code></td><td>${v}</td><td>${c.length?`<div class="tags">${c.sort().map(x=>`<span>${x.replace('cm-','')}</span>`).join('')}</div>`:'<span class="muted">not used by a component yet</span>'}</td></tr>`}).join('');
 $('live').innerHTML=`
-<div class="row"><button class="cm-btn cm-btn--primary"><span class="cm-btn__label">Button · md</span></button><input class="cm-field__input" placeholder="Field · md" aria-label="Example field"><span class="cm-tag">Tag · pill</span><span class="cm-chip">Chip · pill</span><span class="cm-badge cm-badge--live"><span class="cm-dot"></span>Badge · pill</span></div>
-<div class="row" style="align-items:stretch"><div class="cm-panel" style="max-width:260px"><p class="cm-panel__count">Panel · xl</p><div class="cm-progress"><div class="cm-progress__bar" style="width:60%"></div></div></div>
-<div class="cm-dialog" style="max-width:300px"><h3 class="cm-dialog__title" style="font-size:1.25rem">Dialog · xl</h3><p class="cm-dialog__text">Large surfaces use xl.</p></div></div>`;
+<div class="foc-g foc-5"><div class="foc-c"><div class="foc-x"><button class="cm-btn cm-btn--primary"><span class="cm-btn__label">Book a walk</span></button></div><p class="foc-t"><b>Button</b><span>radius-md · 8px</span></p></div><div class="foc-c"><div class="foc-x"><input class="cm-field__input" placeholder="Your name" aria-label="Example field"></div><p class="foc-t"><b>Field</b><span>radius-md · 8px</span></p></div><div class="foc-c"><div class="foc-x"><span class="cm-tag">Branding</span></div><p class="foc-t"><b>Tag</b><span>radius-pill</span></p></div><div class="foc-c"><div class="foc-x"><button class="cm-chip" type="button" aria-pressed="true">Web</button></div><p class="foc-t"><b>Chip</b><span>radius-pill</span></p></div><div class="foc-c"><div class="foc-x"><span class="cm-badge cm-badge--live"><span class="cm-dot"></span>Live</span></div><p class="foc-t"><b>Badge</b><span>radius-pill</span></p></div></div>
+<div class="foc-g foc-2"><div class="foc-c"><div class="foc-x"><div class="cm-panel" style="width:100%;max-width:280px"><p class="cm-panel__count">12 of 20 spots</p><div class="cm-progress"><div class="cm-progress__bar" style="width:60%"></div></div></div></div><p class="foc-t"><b>Panel</b><span>radius-xl · 16px</span></p></div><div class="foc-c"><div class="foc-x"><div class="cm-dialog" style="width:100%;max-width:320px;position:static"><h3 class="cm-dialog__title" style="font-size:1.25rem">Cancel this booking?</h3><p class="cm-dialog__text">You can rebook any time.</p></div></div><p class="foc-t"><b>Dialog</b><span>radius-xl · 16px</span></p></div></div>`;
 </script></body></html>

@@ -546,3 +546,23 @@ main input[type=range]{accent-color:var(--surface-secondary-default)}
 
 /* Rows of demo controls always keep a gap */
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+
+/* Demo surfaces: every group of components sits on one, with room between items */
+.stage.mid{align-items:center}
+.stage-b{display:block}
+.labeled{display:grid;grid-template-rows:minmax(var(--control-min-height),auto) auto;gap:var(--space-2);justify-items:start;align-items:center;align-content:start}
+.labeled>small{font-size:.8125rem;line-height:1.4;color:var(--text-base-neutral)}
+
+/* Demo cells: one component per cell, centered, with a caption strip */
+.foc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--space-4);margin:var(--space-4) 0 var(--space-2)}
+.foc-c{display:grid;grid-template-rows:1fr auto;border:1px solid var(--border-light);border-radius:var(--radius-lg);background:var(--surface-component);overflow:hidden}
+.foc-x{display:grid;place-items:center;min-height:120px;padding:var(--space-6) var(--space-5);background:var(--surface-page)}
+.foc-x .cm-field__input{width:100%;max-width:200px}
+.foc-t{display:grid;gap:2px;margin:0;padding:var(--space-3) var(--space-4);border-top:1px solid var(--border-light);background:var(--surface-tint);text-align:center}
+.foc-t b{font-size:.875rem}.foc-t span{font-size:.8125rem;color:var(--text-base-neutral)}
+.fr-on{outline:var(--focus-ring-width) solid var(--focus-primary);outline-offset:var(--focus-ring-offset)}
+.fr-box .cm-check__box{outline:var(--focus-ring-width) solid var(--focus-primary);outline-offset:var(--focus-ring-offset)}
+.cm-focusable.fr-on{border-radius:var(--radius-xs)}
+.live-w{display:grid;gap:var(--space-4)}
+.foc-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.foc-5{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
