@@ -101,7 +101,7 @@
   --surface-error-focused: var(--red-400);
   --text-base-default: var(--black-900);
   --text-base-neutral: var(--grey-700);
-  --text-base-on-disabled: var(--grey-700);
+  --text-base-on-disabled: var(--grey-800);
   --text-primary-default: var(--brown-500);
   --text-secondary-default: var(--moss-500);
   --text-state-error: var(--red-500);
@@ -268,7 +268,7 @@
   --surface-error-focused: var(--red-400);
   --text-base-default: var(--white-100);
   --text-base-neutral: var(--grey-500);
-  --text-base-on-disabled: var(--grey-400);
+  --text-base-on-disabled: var(--grey-300);
   --text-primary-default: var(--brown-400);
   --text-secondary-default: var(--moss-200);
   --text-state-error: var(--red-300);

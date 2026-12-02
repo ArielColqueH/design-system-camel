@@ -65,8 +65,9 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; line-heig
 .cm-field__hint { font-size: 0.875rem; line-height: 1.6; color: var(--text-base-neutral); margin: 0; }
 .cm-field__input::placeholder { color: var(--text-components-placeholder); opacity: 1; }
 .cm-field__input:hover { border-color: var(--border-primary-hover); }
-.cm-field__input:disabled { background: var(--surface-disabled); border-color: var(--surface-disabled); color: var(--text-base-on-disabled); cursor: not-allowed; }
-.cm-field__input:disabled::placeholder { color: var(--text-base-on-disabled); }
+/* Disabled controls still show their value: browsers dim disabled text by default (opacity and -webkit-text-fill-color), so both are reset here. */
+.cm-field__input:disabled { background: var(--surface-disabled); border-color: var(--surface-disabled); color: var(--text-base-on-disabled); -webkit-text-fill-color: var(--text-base-on-disabled); opacity: 1; cursor: not-allowed; }
+.cm-field__input:disabled::placeholder { color: var(--text-base-on-disabled); -webkit-text-fill-color: var(--text-base-on-disabled); opacity: 1; }
 .cm-field--error .cm-field__input { border-color: var(--border-error-default); border-width: var(--stroke-2); }
 /* Group of related controls (radio group, checkbox group): use <fieldset class="cm-fieldset"><legend class="cm-field__label"> */
 .cm-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--space-2); }
@@ -84,20 +85,29 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; line-heig
   background: var(--surface-header); border-bottom: var(--border-width) solid var(--border-light); backdrop-filter: blur(8px); }
 .cm-nav__brand { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; color: var(--text-primary-default); text-decoration: none; margin-right: auto; white-space: nowrap; }
 .cm-nav__links { display: flex; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
+/* Links are quiet. The current page sits on a warm tinted pill in darker, heavier text. No olive, no underline. */
 .cm-nav__links a, .cm-nav__menu { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--control-min-height); padding: 0 var(--space-3);
-  border-radius: var(--radius-md); color: var(--text-base-default); text-decoration: none; font-size: 0.875rem; font-weight: 600; white-space: nowrap; background: none; border: 0; font-family: inherit; cursor: pointer; }
-.cm-nav__links a:hover, .cm-nav__menu:hover { color: var(--text-secondary-default); }
-.cm-nav__links a[aria-current="page"] { color: var(--text-primary-default); box-shadow: inset 0 -2px 0 var(--surface-primary-default); border-radius: 0; }
+  border-radius: var(--radius-md); color: var(--text-base-neutral); text-decoration: none; font-size: 0.875rem; font-weight: 400; white-space: nowrap; background: none; border: 0; font-family: inherit; cursor: pointer;
+  transition: background-color var(--duration-fast) var(--easing-standard), color var(--duration-fast) var(--easing-standard); }
+.cm-nav__links a:hover, .cm-nav__menu:hover { color: var(--text-base-default); background: var(--surface-tint); }
+.cm-nav__links a:active, .cm-nav__menu:active { background: var(--surface-wash); }
+.cm-nav__links a[aria-current="page"] { color: var(--text-base-default); background: var(--surface-wash); font-weight: 600; }
 .cm-nav__tools { display: flex; gap: var(--space-2); }
 .cm-nav__toggle { display: none; }
 @media (max-width: 767px) {
-  .cm-nav { flex-wrap: wrap; align-content: center; gap: 0 var(--space-4); padding: 0 var(--space-4); min-height: 56px; }
-  .cm-nav__toggle { display: inline-flex; align-items: center; min-height: var(--control-min-height); padding: 0 var(--space-4); border: var(--border-width) solid var(--border-strong);
-    border-radius: var(--radius-md); background: var(--surface-component); color: var(--text-base-default); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+  .cm-nav { flex-wrap: wrap; align-content: center; gap: var(--space-1) var(--space-4); padding: var(--space-1-5) var(--space-4); min-height: 56px; box-sizing: border-box; }
+  /* Hamburger: an icon only. The three lines turn into an X while the menu is open. Its name comes from aria-label. */
+  .cm-nav__toggle { display: inline-grid; place-items: center; width: var(--control-min-height); height: var(--control-min-height); padding: 0; border: 0;
+    border-radius: var(--radius-md); background: transparent; color: var(--text-base-default); cursor: pointer; transition: background-color var(--duration-fast) var(--easing-standard); }
+  .cm-nav__toggle:hover { background: var(--surface-tint); }
+  .cm-nav__toggle:active, .cm-nav__toggle[aria-expanded="true"] { background: var(--surface-wash); }
   .cm-nav__toggle:focus-visible { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: var(--focus-ring-offset); }
+  .cm-nav__icon { grid-area: 1 / 1; width: var(--icon-size-lg); height: var(--icon-size-lg); transition: opacity var(--duration-fast) var(--easing-standard), transform var(--duration-base) var(--easing-standard); }
+  .cm-nav__icon--close, .cm-nav__toggle[aria-expanded="true"] .cm-nav__icon--open { opacity: 0; transform: rotate(90deg); }
+  .cm-nav__toggle[aria-expanded="true"] .cm-nav__icon--close { opacity: 1; transform: none; }
   .cm-nav__links { display: none; flex: 0 0 100%; flex-direction: column; gap: 0; padding-bottom: var(--space-3); }
   .cm-nav[data-open] .cm-nav__links { display: flex; }
-  .cm-nav__links a { width: 100%; }
+  .cm-nav__links a { width: 100%; box-sizing: border-box; }
   .cm-nav__tools { display: none; }
 }
 .cm-iconbtn { width: var(--control-min-height); height: var(--control-min-height); display: inline-grid; place-items: center; border: var(--border-width) solid var(--border-light);
@@ -106,6 +116,14 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; line-heig
 .cm-iconbtn:hover { background: var(--surface-tint); border-color: var(--border-strong); }
 .cm-iconbtn:active { background: var(--surface-wash); }
 .cm-iconbtn:focus-visible { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: var(--focus-ring-offset); }
+/* Bare variant: no fill and no border. For icon buttons that sit on a colored surface, such as an alert or a banner.
+   It takes the text color, and its hover and pressed tints are made from that same color, so it works on any status color. */
+.cm-iconbtn--bare { position: relative; background: transparent; border-color: transparent; color: inherit; }
+.cm-iconbtn--bare:hover { background: color-mix(in srgb, currentColor 12%, transparent); border-color: transparent; }
+.cm-iconbtn--bare:active { background: color-mix(in srgb, currentColor 20%, transparent); border-color: transparent; }
+/* Inside an alert it is 32px so the alert stays compact; the hit area is still 44px. */
+.cm-alert > .cm-iconbtn--bare { flex: none; width: var(--space-8); height: var(--space-8); margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-2)) calc(-1 * var(--space-1)) 0; }
+.cm-alert > .cm-iconbtn--bare::after { content: ""; position: absolute; inset: calc((var(--space-8) - var(--control-min-height)) / 2); }
 .cm-iconbtn:disabled { background: var(--surface-disabled); border-color: var(--surface-disabled); color: var(--text-base-on-disabled); cursor: not-allowed; }
 
 /* Project feature */
@@ -147,9 +165,9 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; line-heig
 .cm-hero-card__place { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 2.25rem; line-height: 1; }
 
 /* Dialog */
-.cm-dialog { position: static; display: grid; gap: var(--space-4); max-width: 420px; margin: 0; padding: var(--space-8); border: var(--border-width) solid var(--border-light);
+.cm-dialog { position: static; display: grid; gap: var(--space-4); max-width: 400px; margin: 0; padding: var(--space-6); border: var(--border-width) solid var(--border-light);
   border-radius: var(--radius-xl); background: var(--surface-component); color: var(--text-base-default); box-shadow: var(--shadow-large); }
-.cm-dialog__title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.875rem; line-height: 1.2; }
+.cm-dialog__title { margin: 0; padding-right: var(--space-10); font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; line-height: 1.25; }
 .cm-dialog__text { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--text-base-neutral); }
 .cm-dialog__actions { display: flex; justify-content: flex-end; gap: var(--space-4); }
 
@@ -182,7 +200,7 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; line-heig
   border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface-component); color: var(--text-base-default); font: inherit; font-size: 1rem; cursor: pointer; }
 .cm-select__control:hover { border-color: var(--border-primary-hover); }
 .cm-select__control:focus-visible { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: var(--focus-ring-offset); }
-.cm-select__control:disabled { background: var(--surface-disabled); border-color: var(--surface-disabled); color: var(--text-base-on-disabled); cursor: not-allowed; }
+.cm-select__control:disabled { background: var(--surface-disabled); border-color: var(--surface-disabled); color: var(--text-base-on-disabled); -webkit-text-fill-color: var(--text-base-on-disabled); opacity: 1; cursor: not-allowed; }
 .cm-select__chevron { position: absolute; right: var(--space-4); top: 50%; width: var(--icon-size-sm); height: var(--icon-size-sm); transform: translateY(-50%); pointer-events: none; color: var(--icon-neutral); }
 .cm-select--error .cm-select__control { border-color: var(--border-error-default); border-width: var(--stroke-2); }
 
@@ -315,7 +333,10 @@ textarea.cm-field__input { min-height: calc(var(--control-min-height) * 2.5); pa
 /* Dialog: modal use. Put the class cm-dialog--modal on a native <dialog> and open it with showModal(). */
 .cm-dialog { position: relative; }
 .cm-dialog__close { position: absolute; top: var(--space-3); right: var(--space-3); }
-.cm-dialog--modal { position: fixed; inset: 0; margin: auto; width: calc(100% - var(--space-8)); max-height: calc(100dvh - var(--space-8)); overflow: auto; }
+/* A modal is a small focused panel: 400px on tablets and desktops, the full screen width (minus a 16px gutter) on phones.
+   Two classes, so a surrounding layout rule can't stretch it. */
+.cm-dialog.cm-dialog--modal { position: fixed; inset: 0; margin: auto; width: min(400px, calc(100% - var(--space-8))); max-width: none; height: fit-content; max-height: calc(100dvh - var(--space-8)); overflow: auto; }
+@media (max-width: 767px) { .cm-dialog.cm-dialog--modal { width: calc(100% - var(--space-8)); } }
 .cm-dialog--modal:not([open]) { display: none; }
 @media (max-width: 767px) { .cm-dialog__actions { flex-direction: column-reverse; align-items: stretch; } .cm-dialog__actions .cm-btn { justify-content: center; } }
 .cm-dialog--modal::backdrop { background: color-mix(in srgb, var(--black-900) 60%, transparent); }
@@ -328,3 +349,5 @@ textarea.cm-field__input { min-height: calc(var(--control-min-height) * 2.5); pa
   .cm-btn:hover .cm-btn__arrow { transform: none; }
   .cm-dot--live { animation: none; }
 }
+
+@media (prefers-reduced-motion: reduce) { .cm-nav__toggle, .cm-nav__icon { transition: none; } }

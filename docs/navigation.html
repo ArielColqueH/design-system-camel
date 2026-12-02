@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Navigation · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/typography.css?v=mx4lep2n"><link rel="stylesheet" href="../dist/components.css?v=mx4lep2n"><link rel="stylesheet" href="docs.css?v=mx4lep2n"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=mx6cj4or"><link rel="stylesheet" href="../dist/typography.css?v=mx6cj4or"><link rel="stylesheet" href="../dist/components.css?v=mx6cj4or"><link rel="stylesheet" href="docs.css?v=mx6cj4or"></head>
 <body><main>
 <p class="crumb">Patterns</p>
 <h1>Navigation</h1>
@@ -20,13 +20,13 @@
 
 <h2 id="orientation">Keeping people oriented</h2>
 <table><tr><th>Question</th><th>Answer</th></tr>
-<tr><td>Where am I?</td><td>The current link is underlined and marked <code>aria-current="page"</code>. Tabs show the selected tab.</td></tr>
+<tr><td>Where am I?</td><td>The current link sits on a tinted pill and is marked <code>aria-current="page"</code>. Tabs show the selected tab.</td></tr>
 <tr><td>Where can I go?</td><td>The nav bar lists the main sections, and nav cards offer the next steps on a page.</td></tr>
 <tr><td>What will this do?</td><td>Links go somewhere, buttons do something, tabs change the view. They never swap roles.</td></tr></table>
 
 <h2 id="behavior">Web and mobile</h2>
 <table><tr><th>Topic</th><th>Web</th><th>Mobile</th></tr>
-<tr><td>Main navigation</td><td>Links in a row at the top.</td><td>Collapsed behind a Menu button below 768px.</td></tr>
+<tr><td>Main navigation</td><td>Links in a row at the top.</td><td>Collapsed behind a hamburger icon below 768px. It turns into an X while open.</td></tr>
 <tr><td>Hover</td><td>Used for extra feedback only.</td><td>None. Never hide navigation behind hover.</td></tr>
 <tr><td>Targets</td><td>44px tall.</td><td>44px tall.</td></tr>
 <tr><td>Tabs</td><td>All tabs in a row.</td><td>Scroll sideways if they do not fit. Keep to three or four.</td></tr>
@@ -50,8 +50,8 @@
 
 </main>
 <script type="module">
-import {shell} from './docs.js?v=mx4lep2n';
-import * as K from './kit.js?v=mx4lep2n';
+import {shell} from './docs.js?v=mx6cj4or';
+import * as K from './kit.js?v=mx6cj4or';
 document.getElementById('demoNav').innerHTML=K.navbar();
 shell('navigation.html');
 K.wireAll(document);

@@ -1,6 +1,6 @@
 // Playgrounds for every component page. Each one: controls + a render function that returns the component's HTML.
 // The code panel is generated from that same HTML, so the code shown always matches the preview.
-import * as K from './kit.js?v=mx4lep2n';
+import * as K from './kit.js?v=mx6cj4or';
 
 const opt=(id,label,options,value)=>({id,label,type:'select',options,value});
 const chk=(id,label,value=false)=>({id,label,type:'check',value});
@@ -25,13 +25,13 @@ export const PG={
   render:v=>K.check({checked:v.state==='checked',ind:v.state==='indeterminate',err:v.err,dis:v.dis,label:v.label||'Label'})},
  'chip.html':{controls:[txt('label','Label','Branding'),chk('on','Selected',true),opt('icon','Icon',['none','x','check']),chk('dis','Disabled')],
   render:v=>K.chip({on:v.on,dis:v.dis,label:v.label||'Label',icon:v.icon==='none'?'':v.icon})},
- 'dialog.html':{controls:[txt('title','Title','Cancel this booking?'),txt('text','Message','You can rebook any time. We will send a confirmation to your email.')],
-  render:v=>w(440,K.dialogStatic({title:v.title||'Title',text:v.text||''}))},
- 'icon-button.html':{controls:[opt('k','Icon',['x','search','menu','copy','sun','info','check']),txt('label','Accessible name','Close'),chk('dis','Disabled')],
-  render:v=>K.iconbtn({k:v.k,label:v.label||'Name this action',dis:v.dis})},
+ 'dialog.html':{viewports:true,controls:[txt('title','Title','Cancel this booking?'),txt('text','Message','You can rebook any time. We will send a confirmation to your email.')],
+  render:v=>w(400,K.dialogStatic({title:v.title||'Title',text:v.text||''}))},
+ 'icon-button.html':{controls:[opt('k','Icon',['x','search','menu','copy','sun','info','check']),txt('label','Accessible name','Close'),opt('style','Style',['default','bare (on colored surfaces)']),chk('dis','Disabled')],
+  render:v=>v.style==='default'?K.iconbtn({k:v.k,label:v.label||'Name this action',dis:v.dis}):`<div style="padding:var(--space-4);border-radius:var(--radius-md);background:var(--surface-information-invert);border:1px solid var(--border-information);color:var(--text-base-default)">${K.iconbtn({k:v.k,label:v.label||'Name this action',dis:v.dis,cls:'cm-iconbtn--bare'})}</div>`},
  'link.html':{controls:[txt('label','Label','Read the case study'),chk('ext','Opens another site'),chk('inline','Inside a sentence',true),chk('dis','Disabled')],
   render:v=>{const l=K.link({label:v.label||'Link',ext:v.ext,dis:v.dis});return v.inline?`<p style="margin:0">Want the details? ${l} before booking.</p>`:l}},
- 'nav-bar.html':{controls:[opt('cur','Current page',['Work','About','Writing','Contact']),chk('tools','Show tools',true)],
+ 'nav-bar.html':{viewports:true,edge:true,controls:[opt('cur','Current page',['Work','About','Writing','Contact']),chk('tools','Show tools',true)],
   render:v=>{const links=['Work','About','Writing','Contact'];return w(720,K.navbar({links,cur:links.indexOf(v.cur),tools:v.tools}))}},
  'nav-card.html':{controls:[txt('t','Title','Case study'),txt('m','Meta','6 min read'),opt('ic','Icon',['doc','img','code','info'])],
   render:v=>w(380,K.card({t:v.t||'Title',m:v.m||'',ic:v.ic}))},
@@ -48,7 +48,7 @@ export const PG={
  'tag.html':{controls:[txt('label','Label','Open source'),chk('dot','Show dot',true)],
   render:v=>K.tag({label:v.label||'Label',dot:v.dot})},
  'textarea.html':{controls:[txt('label','Label','Message'),txt('hint','Hint','Tell us a little about your project'),opt('state','State',['default','error','disabled']),chk('count','Show a character count',true)],
-  render:v=>w(380,K.textarea({label:v.label||'Label',hint:v.state==='error'?'Write at least a few words':v.hint,err:v.state==='error',dis:v.state==='disabled',count:v.count?'0 / 500':''}))},
+  render:v=>w(380,K.textarea({label:v.label||'Label',hint:v.state==='error'?'Write at least a few words':v.hint,value:v.state==='disabled'?'We are planning a new identity for the studio.':'',err:v.state==='error',dis:v.state==='disabled',count:v.count?'0 / 500':''}))},
 };
 
 
@@ -86,7 +86,7 @@ export function playgroundMarkup(pg){
    :`<label>${x.label}<input type="text" data-p="${x.id}" value="${escA(x.value)}"></label>`;
   return `<div class="pgw"><p>Change the options and the preview and its code update together. Switch the preview to dark to check both themes, then copy the code.</p>
 <div class="ctl">${pg.controls.map(ctl).join('')}</div>
-<div class="pg-box"><div class="pg-bar"><span>Preview</span><div class="pg-tools"><button type="button" class="pg-reset" data-preset>Reset</button><div class="seg2" role="group" aria-label="Preview theme"><button type="button" data-pt="light" aria-pressed="true">Light</button><button type="button" data-pt="dark" aria-pressed="false">Dark</button></div></div></div><div class="stage pg-stage" data-pstage data-theme="light"></div></div>
+<div class="pg-box"><div class="pg-bar"><span>Preview</span><div class="pg-tools"><button type="button" class="pg-reset" data-preset>Reset</button>${pg.viewports?`<div class="seg2" role="group" aria-label="Preview size"><button type="button" data-pv="web" aria-pressed="true">Web</button><button type="button" data-pv="mobile" aria-pressed="false">Mobile</button></div>`:''}<div class="seg2" role="group" aria-label="Preview theme"><button type="button" data-pt="light" aria-pressed="true">Light</button><button type="button" data-pt="dark" aria-pressed="false">Dark</button></div></div></div><div class="stage pg-stage" data-pstage data-theme="light"></div></div>
 <pre class="card mono" data-pcode></pre>
 <div class="pg-cls"><span>Classes used</span><div data-pcls></div></div></div>`;
 }
@@ -94,13 +94,19 @@ export function wirePlayground(root,pg){
   const box=root.querySelector('.pgw');if(!box)return;
   const stage=box.querySelector('[data-pstage]'),code=box.querySelector('[data-pcode]'),cls=box.querySelector('[data-pcls]');
   const inputs=[...box.querySelectorAll('[data-p]')],defaults=inputs.map(e=>e.type==='checkbox'?e.checked:e.value);
+  let vp='web';
+  const KIT=new URL('./kit.js'+new URL(import.meta.url).search,import.meta.url).href;
+  const css=()=>[...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.href).filter(h=>/\/dist\//.test(h));
+  const phone=html=>{const doc=`<!doctype html><html data-theme="${stage.dataset.theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${css().map(h=>`<link rel="stylesheet" href="${h}">`).join('')}<style>body{margin:0;padding:${pg.edge?'0':'var(--space-4)'};min-height:100vh;box-sizing:border-box;background:var(--surface-page);color:var(--text-base-default);font-family:var(--font-sans)}</style></head><body>${html}<script type="module">import * as K from '${KIT}';K.wireAll(document.body)<\/script></body></html>`;
+    return `<div class="pg-phone"><iframe class="pg-frame" title="Mobile preview, 375px wide" srcdoc="${doc.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"></iframe><span class="pg-cap">375px · phone</span></div>`};
   const draw=()=>{const v={};inputs.forEach(e=>{v[e.dataset.p]=e.type==='checkbox'?e.checked:e.value;const o=box.querySelector(`[data-po="${e.dataset.p}"]`);if(o)o.textContent=e.value});
-    const r=pg.render(v),html=typeof r==='string'?r:r.html;stage.innerHTML=html;const c=(typeof r==='object'&&r.code)||codeOf(html);code.textContent=c;K.wireAll(stage);
+    const r=pg.render(v),html=typeof r==='string'?r:r.html;stage.innerHTML=vp==='mobile'?phone(html):html;stage.classList.toggle('is-mobile',vp==='mobile');const c=(typeof r==='object'&&r.code)||codeOf(html);code.textContent=c;K.wireAll(stage);
     const used=[...new Set([...c.matchAll(/class="([^"]+)"/g)].flatMap(m=>m[1].split(/\s+/)).filter(x=>x.startsWith('cm-')))];
     cls.innerHTML=used.map(x=>`<button type="button" class="cpy" data-c=".${x}" aria-label="Copy .${x}"><code>.${x}</code>${COPYI}</button>`).join('')};
   inputs.forEach(e=>e.addEventListener('input',draw));
   box.querySelector('[data-preset]').onclick=()=>{inputs.forEach((e,i)=>{if(e.type==='checkbox')e.checked=defaults[i];else e.value=defaults[i]});draw()};
-  box.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{stage.dataset.theme=b.dataset.pt;box.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  box.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{stage.dataset.theme=b.dataset.pt;box.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(vp==='mobile')draw()});
+  box.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{vp=b.dataset.pv;box.querySelectorAll('[data-pv]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
   cls.addEventListener('click',async e=>{const b=e.target.closest('.cpy');if(!b)return;const c=b.querySelector('code'),t=c.textContent;try{await navigator.clipboard.writeText(b.dataset.c)}catch{}c.textContent='Copied';setTimeout(()=>c.textContent=t,1100)});
   draw();
 }
