@@ -7,8 +7,10 @@ Docs: https://workbench-ds.web.app/docs/
 ## Install
 
 ```sh
-npm install github:ArielColqueH/design-system-camel
+npm install github:ArielColqueH/design-system-camel --allow-git=root
 ```
+
+npm 12 and later refuses Git dependencies unless you pass `--allow-git=root`. Older versions don't need it.
 
 ```js
 import "camel-design-system/styles.css";

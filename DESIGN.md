@@ -11,8 +11,10 @@ Everything needed to design and build an interface with the Camel Design System:
 ### Install
 
 ```bash
-npm install github:ArielColqueH/design-system-camel
+npm install github:ArielColqueH/design-system-camel --allow-git=root
 ```
+
+npm 12 and later refuses Git dependencies unless you pass `--allow-git=root`. Older versions don't need it.
 
 With a bundler (Astro, Vite, Next.js):
 
