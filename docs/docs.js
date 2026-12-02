@@ -284,7 +284,7 @@ function search(trigger,current){
   });
 }
 
-export const flat=()=>fetch('../dist/tokens.flat.json?v=mx6cpe2q').then(r=>r.json());
+export const flat=()=>fetch('../dist/tokens.flat.json?v=mx6edy5a').then(r=>r.json());
 
 // Reads components.css and returns which spacing / radius tokens each component rule uses.
 export async function componentUse(){

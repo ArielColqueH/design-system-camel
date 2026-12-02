@@ -7,6 +7,9 @@
       "**/.*",
       "**/node_modules/**",
       "build.mjs",
+      "scripts/**",
+      "design/**",
+      "src/**",
       "package.json",
       "tokens.json",
       "preview.html"

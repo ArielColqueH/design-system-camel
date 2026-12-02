@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Forms · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css?v=mx6cpe2q"><link rel="stylesheet" href="../dist/typography.css?v=mx6cpe2q"><link rel="stylesheet" href="../dist/components.css?v=mx6cpe2q"><link rel="stylesheet" href="docs.css?v=mx6cpe2q"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=mx6edy5a"><link rel="stylesheet" href="../dist/typography.css?v=mx6edy5a"><link rel="stylesheet" href="../dist/components.css?v=mx6edy5a"><link rel="stylesheet" href="docs.css?v=mx6edy5a"></head>
 <body><main>
 <p class="crumb">Patterns</p>
 <h1>Forms</h1>
@@ -52,8 +52,8 @@
 
 </main>
 <script type="module">
-import {shell} from './docs.js?v=mx6cpe2q';
-import * as K from './kit.js?v=mx6cpe2q';
+import {shell} from './docs.js?v=mx6edy5a';
+import * as K from './kit.js?v=mx6edy5a';
 const $=document.getElementById.bind(document);
 $('demoForm').innerHTML=`<form class="fgrid" style="max-width:420px;display:grid;gap:var(--space-6)" onsubmit="return false">${K.field({label:'Name',hint:'As on your booking',ph:'Your name'})}${K.field({label:'Email address',type:'email',hint:'We only use it to confirm your booking'})}${K.select({label:'Walk length'})}<fieldset class="cm-fieldset"><legend class="cm-field__label">Time of day</legend>${K.radio({checked:true,name:'td',label:'Morning'})}${K.radio({name:'td',label:'Afternoon'})}</fieldset>${K.check({label:'Send me a reminder'})}<div><button class="cm-btn cm-btn--primary" type="submit"><span class="cm-btn__label">Book a walk</span></button></div></form>`;
 shell('form-fields.html');

@@ -1,6 +1,46 @@
-# Camel Design System tokens
+# Camel Design System
 
-One set of design tokens for the portfolio landing page. `tokens.json` is the source of truth. `node build.mjs` turns it into everything in `dist/`. Nothing here depends on Figma.
+Design tokens, CSS components and small behavior scripts, in light and dark. The palette is coffee brown and olive green.
+
+Docs: https://workbench-ds.web.app/docs/
+
+## Install
+
+```sh
+npm install github:ArielColqueH/design-system-camel
+```
+
+```js
+import "camel-design-system/styles.css";
+import { initAll } from "camel-design-system/behavior";
+initAll(); // nav bar, tabs, dialog, chips
+```
+
+```html
+<html data-theme="light">
+...
+<button class="cm-btn cm-btn--primary" type="button"><span class="cm-btn__label">Book a walk</span></button>
+```
+
+| Import | What you get |
+|---|---|
+| `camel-design-system/styles.css` | Everything in one file |
+| `camel-design-system/tokens.css` | Only the CSS custom properties |
+| `camel-design-system/behavior` | `initAll`, `initNav`, `initTabs`, `initDialogs`, `initChips` |
+| `camel-design-system/tokens.json` | Resolved values, for anything that is not CSS |
+| `camel-design-system/tailwind` | Tailwind preset |
+| `camel-design-system/icons/<name>.svg` | The icons the system uses |
+| `camel-design-system/DESIGN.md` | All the rules, for people and AI tools |
+
+## Using it with an AI tool
+
+Add this to your project's instruction file (for example `CLAUDE.md`):
+
+> Use the camel-design-system package. Read `node_modules/camel-design-system/DESIGN.md` before building UI. Don't invent colors or copy component CSS. If something is missing, say so instead of making it up.
+
+## Develop
+
+`tokens.json` is the source of truth. `npm run build` (Node 18+ and Python 3) writes `dist/` and `DESIGN.md`. Commit them with your change.
 
 ## Files
 
@@ -10,6 +50,9 @@ One set of design tokens for the portfolio landing page. `tokens.json` is the so
 | `build.mjs` | Build script, Node 18+, no dependencies. |
 | `dist/tokens.css` | CSS custom properties for every token, with a block per theme. |
 | `dist/typography.css` | One `.type-*` class per type style. |
+| `dist/styles.css` | Everything in one file. |
+| `dist/behavior.js` | Component behavior (source in `src/`). |
+| `scripts/gen-design.py` | Writes `DESIGN.md` from the tokens and `design/components.json`. |
 | `dist/components.css` | The `cm-` components (Button, Tag, TextField, Checkbox…). Optional. |
 | `dist/tokens.flat.json` | Every theme resolved to plain values, for anything that is not CSS. |
 | `dist/tailwind.preset.cjs` | Tailwind preset whose values point at the CSS variables. |
@@ -20,7 +63,7 @@ One set of design tokens for the portfolio landing page. `tokens.json` is the so
 
 ## Themes
 
-Set `data-theme` on `<html>` (or any wrapper). With no attribute you get Portfolio light.
+Set `data-theme` on `<html>` (or any wrapper). With no attribute you get light.
 
 | `data-theme` | Use |
 |---|---|
@@ -34,25 +77,13 @@ const dark = matchMedia("(prefers-color-scheme: dark)").matches;
 document.documentElement.dataset.theme = dark ? "dark" : "light";
 ```
 
-## Use it
-
-Plain CSS (landing page):
-
-```html
-<link rel="stylesheet" href="dist/tokens.css">
-<link rel="stylesheet" href="dist/typography.css">
-<link rel="stylesheet" href="dist/components.css"> <!-- optional -->
-```
-
-```css
-.card { background: var(--surface-component); color: var(--text-base-default); border-radius: var(--radius-lg); padding: var(--space-6); }
-```
+## Use with Tailwind or other stacks
 
 Tailwind:
 
 ```js
 // tailwind.config.js
-module.exports = { presets: [require("./camel-design-system/dist/tailwind.preset.cjs")], content: ["./src/**/*.{html,js,ts,jsx,tsx}"] };
+module.exports = { presets: [require("camel-design-system/tailwind")], content: ["./src/**/*.{html,js,ts,jsx,tsx}"] };
 ```
 
 ```html
@@ -64,7 +95,7 @@ Any other stack: read `dist/tokens.flat.json` and map `themes[<id>]` to your own
 ## Naming
 
 - Primitives are `<ramp>-<step>` (`brown-500`). Reach them through a semantic token; don't use them in components.
-- Semantic tokens are `<role>-<part>-<state>` (`surface-primary-hover`). They match the Camel names with `/` turned into `-` (`Colors/surface/primary/hover` → `surface-primary-hover`).
+- Semantic tokens are `<role>-<part>-<state>` (`surface-primary-hover`). 
 - CSS variables cannot contain a dot, so `space-2.5` is `--space-2-5` and `stroke-0.5` is `--stroke-0-5`. In Tailwind the dot stays: `p-2.5`.
 
 ## Rules that keep it working
@@ -83,3 +114,11 @@ python3 -m http.server 8080  # any static server works
 ```
 
 The docs read `dist/tokens.flat.json` and `dist/components.css`, so rebuild after editing `tokens.json`.
+
+## Versions
+
+See [CHANGELOG.md](CHANGELOG.md). Renaming or removing a token, class or export is a major version.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Icons are [Tabler Icons](https://tabler.io/icons), MIT. Fonts (Zilla Slab, Hanken Grotesk) are served by Google Fonts under the SIL Open Font License.

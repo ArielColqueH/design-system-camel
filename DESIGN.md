@@ -8,18 +8,47 @@ Everything needed to design and build an interface with the Camel Design System:
 
 ## Quick start
 
+### Install
+
+```bash
+npm install github:ArielColqueH/design-system-camel
+```
+
+With a bundler (Astro, Vite, Next.js):
+
+```js
+import "camel-design-system/styles.css";               // tokens, text styles, components and fonts
+import { initAll } from "camel-design-system/behavior"; // nav bar, tabs, dialog, chips
+initAll();
+```
+
+Plain HTML, with the files copied from `dist/`:
+
 ```html
 <html lang="en" data-theme="light">  <!-- or "dark" -->
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="dist/tokens.css">      <!-- every token as a CSS custom property, per theme -->
-  <link rel="stylesheet" href="dist/typography.css">  <!-- .type-* text styles -->
-  <link rel="stylesheet" href="dist/components.css">  <!-- the cm- components; also loads the two fonts -->
+  <link rel="stylesheet" href="dist/styles.css">
 </head>
+<body>
+  <!-- your markup -->
+  <script type="module">import { initAll } from "./dist/behavior.js"; initAll();</script>
+</body>
 ```
 
+### Behavior
+
+| Component | What `initAll()` does | Markup it needs |
+|---|---|---|
+| Nav bar | Hamburger opens and closes the links, Escape closes | `.cm-nav` with a `.cm-nav__toggle` button |
+| Tabs | Click, arrow keys, Home and End | `.cm-tabs[role="tablist"]`, tabs with `aria-controls` |
+| Dialog | Opens as a modal and closes | `data-cm-open="dialog-id"` on the opener, `data-cm-close` on buttons inside |
+| Chip | Toggles `aria-pressed` | `data-cm-toggle` on the chip |
+
+Calling `initAll(root)` again is safe, so call it after adding markup (in Astro with view transitions, on `astro:page-load`). In React, manage open and selected state yourself instead of calling it on React-rendered markup.
+
 - Components use the `cm-` prefix (`.cm-btn`, `.cm-field`, …). Parts use `__` (`.cm-btn__label`), variants use `--` (`.cm-btn--primary`).
-- Fonts: **Zilla Slab** 600 (display) and **Hanken Grotesk** 400 and 600 (text), loaded from Google Fonts by `components.css`.
+- Fonts: **Zilla Slab** 600 (display) and **Hanken Grotesk** 400 and 600 (text), loaded from Google Fonts by `styles.css` (and `components.css`).
 - Theme: set `data-theme="light"` or `"dark"` on `<html>` (or on any wrapper to preview one theme inside another). To follow the system setting:
 
 ```js
@@ -2577,6 +2606,8 @@ Use a native `<dialog class="cm-dialog cm-dialog--modal">` opened with `showModa
 | File | What it is |
 |---|---|
 | `tokens.json` | Source of every token. Edit it, then run `npm run build`. |
+| `dist/styles.css` | Everything in one file: tokens, text styles, components and fonts. |
+| `dist/behavior.js` | The component behavior. |
 | `dist/tokens.css` | Every token as a CSS custom property, with a block per theme. |
 | `dist/typography.css` | The `.type-*` text styles. |
 | `dist/components.css` | The `cm-` components. |

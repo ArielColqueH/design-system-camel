@@ -1,15 +1,52 @@
 {
   "name": "camel-design-system",
-  "version": "2.0.0",
-  "description": "Design tokens and components for the portfolio landing page.",
-  "private": true,
+  "version": "2.1.0",
+  "description": "Camel Design System: design tokens, CSS components and behavior in light and dark.",
+  "license": "MIT",
+  "author": "Ariel Colque",
   "type": "module",
-  "scripts": {
-    "build": "node build.mjs && node stamp-docs.mjs"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ArielColqueH/design-system-camel.git"
   },
+  "homepage": "https://workbench-ds.web.app/docs/",
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "css",
+    "components"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/behavior.d.ts",
+      "default": "./dist/behavior.js"
+    },
+    "./behavior": {
+      "types": "./dist/behavior.d.ts",
+      "default": "./dist/behavior.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./typography.css": "./dist/typography.css",
+    "./components.css": "./dist/components.css",
+    "./tokens.json": "./dist/tokens.flat.json",
+    "./tailwind": "./dist/tailwind.preset.cjs",
+    "./icons/*": "./icons/*",
+    "./DESIGN.md": "./DESIGN.md",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
   "files": [
+    "dist",
+    "icons/*.svg",
+    "icons/LICENSE-tabler.txt",
     "tokens.json",
-    "build.mjs",
-    "dist"
-  ]
+    "DESIGN.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node build.mjs && python3 scripts/gen-design.py && node stamp-docs.mjs"
+  }
 }

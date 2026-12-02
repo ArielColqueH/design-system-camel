@@ -1,0 +1,3697 @@
+{
+ "button": {
+  "name": "Button",
+  "lead": "Starts an action or moves to the next step. Four variants, one size, and a clear order of importance.",
+  "level": "Atom",
+  "Built from": "A label, an optional icon",
+  "Used in": "Forms, dialogs, banners, nav bar",
+  "css": [
+   ".cm-btn",
+   ".cm-btn--primary",
+   ".cm-btn--secondary",
+   ".cm-btn--quiet",
+   ".cm-btn--ghost"
+  ],
+  "specs": [
+   [
+    "Height",
+    "44px",
+    "control-min-height",
+    "min-height, never a fixed height"
+   ],
+   [
+    "Padding",
+    "24px",
+    "space-6",
+    "Left and right (primary, secondary)"
+   ],
+   [
+    "Gap",
+    "8px",
+    "space-2",
+    "Between label and icon"
+   ],
+   [
+    "Radius",
+    "8px",
+    "radius-md",
+    "Controls"
+   ],
+   [
+    "Icon",
+    "16px",
+    "icon-size-sm",
+    "Optional trailing icon"
+   ],
+   [
+    "Focus ring",
+    "2px + 2px offset",
+    "focus-ring-width",
+    "Color focus-primary"
+   ],
+   [
+    "Hover shadow",
+    "—",
+    "shadow-interaction",
+    "Primary and secondary only"
+   ],
+   [
+    "Motion",
+    "150ms",
+    "duration-fast",
+    "Hover and press feedback. Shine sweep uses duration-slow"
+   ]
+  ],
+  "tokens": [
+   [
+    "Primary",
+    "Default",
+    "surface-primary-default",
+    "static-white"
+   ],
+   [
+    "Primary",
+    "Hover",
+    "surface-primary-hover",
+    "static-white"
+   ],
+   [
+    "Primary",
+    "Pressed",
+    "surface-primary-pressed",
+    "static-white"
+   ],
+   [
+    "Secondary",
+    "Default",
+    "surface-secondary-default",
+    "static-white"
+   ],
+   [
+    "Secondary",
+    "Hover",
+    "surface-secondary-hover",
+    "static-white"
+   ],
+   [
+    "Secondary",
+    "Pressed",
+    "surface-secondary-pressed",
+    "static-white"
+   ],
+   [
+    "Quiet",
+    "Default",
+    "(none)",
+    "text-secondary-default"
+   ],
+   [
+    "Quiet",
+    "Hover",
+    "(none)",
+    "text-secondary-hover"
+   ],
+   [
+    "Quiet",
+    "Pressed",
+    "(none)",
+    "text-secondary-pressed"
+   ],
+   [
+    "Ghost",
+    "Default",
+    "(none)",
+    "text-base-neutral"
+   ],
+   [
+    "Ghost",
+    "Hover",
+    "(none)",
+    "text-base-default"
+   ],
+   [
+    "All",
+    "Disabled",
+    "surface-disabled",
+    "text-base-on-disabled"
+   ],
+   [
+    "All",
+    "Focus ring",
+    "—",
+    "focus-primary"
+   ]
+  ],
+  "rules": [
+   [
+    "One primary button per view.",
+    "One clear next step."
+   ],
+   [
+    "Don't change size, radius or colors by hand. Use a variant.",
+    "All buttons stay recognizable and keep their contrast."
+   ],
+   [
+    "Don't put two primary buttons side by side.",
+    "Equal weight makes people hesitate."
+   ],
+   [
+    "Don't use color alone for meaning: a destructive action says \"Delete\" in its label.",
+    "Color-blind users and screen readers."
+   ],
+   [
+    "Keep min-height, not a fixed height.",
+    "The button grows with text zoom."
+   ]
+  ],
+  "a11y": [
+   "Right element: <button> for actions, <a href> for navigation. Both take the same classes.",
+   "Keyboard: reachable with Tab, activated with Enter and Space. The focus ring (2px, offset 2px) shows on every variant.",
+   "Target size: at least 44px tall, even for quiet and ghost buttons that have no visible box.",
+   "Contrast: white labels pass 4.5:1 on the primary and secondary fills in both themes (table above).",
+   "Disabled: prefer to keep the button enabled and explain why on submit. If you disable, use disabled on a button or aria-disabled=\"true\" on a link. Disabled text is exempt from contrast, so never put essential information only in a disabled button.",
+   "Reduced motion: the lift, scale and shine are removed; only a color change remains."
+  ],
+  "behavior": [],
+  "use": [
+   [
+    "Use a button to",
+    [
+     "Submit a form or confirm a choice",
+     "Start something (\"Book a walk\")",
+     "Move to a next step or open a dialog"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Link inside a paragraph. Use a text link.",
+     "Pick one of many options. Use tabs, chips or radios.",
+     "Show status. Use a badge or tag."
+    ]
+   ]
+  ],
+  "variants": [
+   [
+    "Primary",
+    "The main action of a view."
+   ],
+   [
+    "Secondary",
+    "A supporting action beside a primary."
+   ],
+   [
+    "Quiet",
+    "Low-key, still easy to find. Looks like a link with an arrow."
+   ],
+   [
+    "Ghost",
+    "The least important action, like Cancel."
+   ]
+  ],
+  "anatomy": [
+   "Container · Fill from the variant, radius-md, min-height 44px.",
+   "Label · Sentence case, type-label (14px, semibold), truncates with an ellipsis.",
+   "Gap · space-2 (8px) between label and icon.",
+   "Icon (optional) · icon-size-sm (16px) at the end, slides 3px on hover.",
+   "Padding · space-6 (24px) left and right. Quiet and ghost have none, so they read as text."
+  ],
+  "code": "<button class=\"cm-btn cm-btn--primary\" type=\"button\">\n  <span class=\"cm-btn__label\">Book a walk</span>\n  <svg class=\"cm-btn__arrow\" aria-hidden=\"true\">…</svg>\n</button>"
+ },
+ "icon-button": {
+  "name": "Icon button",
+  "lead": "A square button that shows only an icon. For universal actions: close, search, switch theme.",
+  "level": "Atom",
+  "Built from": "An icon (Tabler, 20px) in a 44px square",
+  "Used in": "Nav bar tools, dialogs, toolbars",
+  "css": [
+   ".cm-iconbtn"
+  ],
+  "specs": [
+   [
+    "Size",
+    "44px square",
+    "control-min-height",
+    "Width and height. The target is always 44px."
+   ],
+   [
+    "Icon",
+    "20px",
+    "icon-size-md",
+    "Centered. 2px stroke."
+   ],
+   [
+    "Radius",
+    "8px",
+    "radius-md",
+    "Same as Button and fields."
+   ],
+   [
+    "Border",
+    "1px",
+    "border-width",
+    "border-light at rest, border-strong on hover."
+   ],
+   [
+    "Gap between buttons",
+    "8px",
+    "space-2",
+    "Minimum space between two icon buttons."
+   ],
+   [
+    "Focus ring",
+    "2px + 2px offset",
+    "focus-ring-width",
+    "Color focus-primary."
+   ],
+   [
+    "Motion",
+    "150ms",
+    "duration-fast",
+    "Fill and border change."
+   ]
+  ],
+  "tokens": [
+   [
+    "Container",
+    "Default fill",
+    "surface-page"
+   ],
+   [
+    "Container",
+    "Default border",
+    "border-light"
+   ],
+   [
+    "Icon",
+    "Default",
+    "text-base-default"
+   ],
+   [
+    "Container",
+    "Hover fill",
+    "surface-tint"
+   ],
+   [
+    "Container",
+    "Hover border",
+    "border-strong"
+   ],
+   [
+    "Container",
+    "Pressed fill",
+    "surface-wash"
+   ],
+   [
+    "Container",
+    "Disabled fill",
+    "surface-disabled"
+   ],
+   [
+    "Icon",
+    "Disabled",
+    "text-base-on-disabled"
+   ],
+   [
+    "Focus ring",
+    "Focus",
+    "focus-primary"
+   ]
+  ],
+  "rules": [
+   [
+    "On a colored surface (an alert, a banner), use the bare style: cm-iconbtn--bare.",
+    "A bordered button on a tinted fill looks heavy. The bare one takes the text color and tints itself on hover."
+   ],
+   [
+    "Always set an aria-label.",
+    "Without it the control has no name."
+   ],
+   [
+    "Use only universal icons: close, search, menu, theme, copy. Otherwise use a Button with a label.",
+    "Most icons are ambiguous."
+   ],
+   [
+    "Stay at 44px. Don't shrink to fit a toolbar.",
+    "Small targets are hard to hit."
+   ],
+   [
+    "One icon per button. Don't add a label inside.",
+    "That is a Button with an icon."
+   ],
+   [
+    "Don't mix icon sets or stroke weights.",
+    "They look uneven. See Iconography."
+   ]
+  ],
+  "a11y": [
+   "It needs a name. Set aria-label (\"Close\", \"Search\"). An icon alone is invisible to screen readers.",
+   "It is a button. Use <button type=\"button\">, which gives Enter and Space for free.",
+   "Toggles (like a theme switch) add aria-pressed so the state is announced.",
+   "Target size: 44px, even though the icon is 20px.",
+   "Focus: the same 2px ring as every control.",
+   "The icon is decorative: mark the svg aria-hidden=\"true\"."
+  ],
+  "behavior": [
+   [
+    "Hover",
+    "A subtle tint fill and a stronger border. A tooltip (title) can add the name, but never replaces aria-label.",
+    "No hover. The pressed fill is the feedback."
+   ],
+   [
+    "Target",
+    "44px square. Leave at least space-2 (8px) between neighbours.",
+    "44px square. Leave space-2 or more so thumbs do not hit the wrong one."
+   ],
+   [
+    "Placement",
+    "Grouped at the end of a bar or at a corner of a panel (close at top right).",
+    "Same, within reach of the thumb. Never in the middle of a block of text."
+   ]
+  ],
+  "use": [
+   [
+    "Use icon button to",
+    [
+     "Close a dialog, panel or banner",
+     "Open search or switch the theme",
+     "Repeat a well-known action in a tight space (copy, menu)"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Anything where the icon alone could be misread. Use a Button with a label.",
+     "Go to another page. Use a link or a nav card.",
+     "Show status. Use a badge or a tag."
+    ]
+   ]
+  ],
+  "variants": [],
+  "anatomy": [
+   "Container · 44 × 44px, radius-md, hairline border, page fill. Hover shows the tint fill.",
+   "Icon · 20px (icon-size-md), 2px stroke, takes the text color through currentColor.",
+   "Accessible name · Set with aria-label. It is never shown, but it is what a screen reader says."
+  ],
+  "code": "<button class=\"cm-iconbtn \" type=\"button\" aria-label=\"Close\">\n  <span style=\"width:var(--icon-size-md);height:var(--icon-size-md);display:block\">\n    <svg aria-hidden=\"true\">…</svg>\n  </span>\n</button>"
+ },
+ "link": {
+  "name": "Link",
+  "lead": "Takes the reader to another page or place, from inside a sentence or a list.",
+  "level": "Atom",
+  "Built from": "Anchor text, with an optional external-link icon",
+  "Used in": "Paragraphs, lists, footers, cards",
+  "css": [
+   ".cm-link"
+  ],
+  "specs": [
+   [
+    "Text",
+    "Body size",
+    "inherits",
+    "A link takes the size of the text around it."
+   ],
+   [
+    "Underline",
+    "1px, offset 3px",
+    "border-width",
+    "Always underlined."
+   ],
+   [
+    "Icon",
+    "16px",
+    "icon-size-sm",
+    "Optional, after the text, with a space-1 gap."
+   ],
+   [
+    "Focus ring",
+    "2px + 2px offset",
+    "focus-ring-width",
+    "Color focus-primary."
+   ],
+   [
+    "Motion",
+    "150ms",
+    "duration-fast",
+    "Color change."
+   ]
+  ],
+  "tokens": [
+   [
+    "Link",
+    "Default",
+    "text-secondary-default"
+   ],
+   [
+    "Link",
+    "Hover",
+    "text-secondary-hover"
+   ],
+   [
+    "Link",
+    "Pressed",
+    "text-secondary-pressed"
+   ],
+   [
+    "Link",
+    "Disabled",
+    "text-base-on-disabled"
+   ],
+   [
+    "Focus ring",
+    "Focus",
+    "focus-primary"
+   ]
+  ],
+  "rules": [
+   [
+    "Underline every link in text.",
+    "Color alone is not enough."
+   ],
+   [
+    "Describe where it goes, in two to six words.",
+    "Scannable and meaningful out of context."
+   ],
+   [
+    "Don't use a link to run an action, or a button to navigate.",
+    "Different keyboard and browser behavior."
+   ],
+   [
+    "Don't style plain text to look like a link.",
+    "People will click it."
+   ],
+   [
+    "Keep link text short, not a whole sentence.",
+    "Long links are hard to scan and tap."
+   ]
+  ],
+  "a11y": [
+   "Describe the destination: \"Read the walking guide\", never \"click here\" or \"more\". Screen reader users often list all links out of context.",
+   "Not color alone: the underline marks a link, so it works for color-blind readers and in greyscale.",
+   "It is an anchor (<a href>), which gives Enter, middle click and \"open in new tab\" for free.",
+   "Disabled links: use aria-disabled=\"true\", and consider whether the link should be removed instead.",
+   "New tab: warn people in the link text (\"opens in a new tab\").",
+   "Focus: the standard 2px ring."
+  ],
+  "behavior": [
+   [
+    "Hover",
+    "Darkens. The underline stays.",
+    "No hover. The pressed color is the feedback."
+   ],
+   [
+    "Target size",
+    "Inside a sentence the text itself is the target, which is allowed.",
+    "Links in a list or on their own line get 44px of height (padding), so they are easy to tap."
+   ],
+   [
+    "External links",
+    "Same tab by default. If it opens a new tab, say so and add rel=\"noopener\".",
+    "Same."
+   ],
+   [
+    "Visited",
+    "Not styled. Keeps the page calm.",
+    "Same."
+   ]
+  ],
+  "use": [
+   [
+    "Use link to",
+    [
+     "Go to another page, or to a place on this page",
+     "Point to a source, a document or related reading",
+     "Any navigation inside running text"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Run an action such as save or send. Use a Button.",
+     "Main site navigation. Use the Nav bar.",
+     "A large, described destination. Use a Nav card."
+    ]
+   ]
+  ],
+  "variants": [
+   [
+    "Default",
+    "Olive text, underlined. The underline means it is never color alone."
+   ],
+   [
+    "External",
+    "Adds an arrow icon for links that leave the site."
+   ]
+  ],
+  "anatomy": [
+   "Text · Describes the destination in a few words. Never \"click here\".",
+   "Underline · 1px, offset 3px below the text. Always present.",
+   "Icon (optional) · 16px arrow after the text for links that leave the site."
+  ],
+  "code": "<p style=\"margin:0\">\n  Want the details?\n  <a class=\"cm-link \" href=\"#\">Read the case study</a>\n  before booking.\n</p>"
+ },
+ "checkbox": {
+  "name": "Checkbox",
+  "lead": "Turns one choice on or off, or lets people pick any number from a list.",
+  "level": "Atom",
+  "Built from": "A native checkbox, a drawn box and a label",
+  "Used in": "Forms, filters, settings, terms",
+  "css": [
+   ".cm-check"
+  ],
+  "specs": [
+   [
+    "Row height",
+    "44px",
+    "control-min-height",
+    "The clickable row."
+   ],
+   [
+    "Box",
+    "24px square",
+    "hit-target-floor",
+    "Radius sm. 2px border (stroke-2)."
+   ],
+   [
+    "Gap",
+    "12px",
+    "space-3",
+    "Between box and label."
+   ],
+   [
+    "Mark",
+    "16px",
+    "icon-size-sm",
+    "The check, 3px stroke. Indeterminate shows a dash."
+   ],
+   [
+    "Label",
+    "16px",
+    "1rem",
+    "Regular weight, sentence case."
+   ],
+   [
+    "Focus ring",
+    "2px + 2px offset",
+    "focus-ring-width",
+    "Drawn around the box."
+   ],
+   [
+    "Motion",
+    "150ms",
+    "duration-fast",
+    "Fill and border."
+   ]
+  ],
+  "tokens": [
+   [
+    "Box",
+    "Border",
+    "border-strong"
+   ],
+   [
+    "Box",
+    "Hover border",
+    "border-primary-hover"
+   ],
+   [
+    "Box",
+    "Fill",
+    "surface-component"
+   ],
+   [
+    "Box",
+    "Selected fill and border",
+    "surface-primary-default"
+   ],
+   [
+    "Mark",
+    "Check",
+    "static-white"
+   ],
+   [
+    "Box",
+    "Error border",
+    "border-error-default"
+   ],
+   [
+    "Box",
+    "Disabled fill",
+    "surface-disabled"
+   ],
+   [
+    "Label",
+    "Text",
+    "text-base-default"
+   ],
+   [
+    "Label",
+    "Disabled",
+    "text-base-on-disabled"
+   ],
+   [
+    "Focus ring",
+    "Focus",
+    "focus-primary"
+   ]
+  ],
+  "rules": [
+   [
+    "Use it for independent choices. For one-of-many use radios.",
+    "The shape sets the expectation."
+   ],
+   [
+    "Phrase the label as the thing being turned on (\"Send me a reminder\").",
+    "Checked means yes. Avoid negatives."
+   ],
+   [
+    "Don't pre-check consent boxes.",
+    "Consent must be an active choice."
+   ],
+   [
+    "Don't restyle the box or shrink the row.",
+    "The 3:1 outline and 44px row are accessibility guarantees."
+   ],
+   [
+    "Keep labels sentence case with no trailing punctuation.",
+    "Consistent with buttons and fields."
+   ]
+  ],
+  "a11y": [
+   "It is a real checkbox with custom drawing, so keyboard, autofill and screen readers work. Space toggles it.",
+   "Every box has a visible label, connected by wrapping the input in the label.",
+   "Groups have a name: wrap related boxes in a <fieldset> with a <legend>.",
+   "Indeterminate is set with JavaScript (input.indeterminate = true), not an attribute.",
+   "Errors: link the message with aria-describedby and show it with an icon and text, not red alone.",
+   "Target size: the row is 44px even though the box is 24px."
+  ],
+  "behavior": [
+   [
+    "Group layout",
+    "Stack vertically, one per row. Two short options may sit side by side.",
+    "Always stacked, full width rows."
+   ],
+   [
+    "Labels",
+    "Short, but may wrap to two lines.",
+    "May wrap. Keep them clear when wrapped."
+   ],
+   [
+    "Select all",
+    "Use an indeterminate parent box when some children are selected.",
+    "Same."
+   ],
+   [
+    "Hit area",
+    "Row is 44px, label included.",
+    "Same. A tap anywhere on the row toggles."
+   ]
+  ],
+  "use": [
+   [
+    "Use checkbox to",
+    [
+     "Pick any number of options from a list",
+     "Turn one option on, then confirm with a Submit button",
+     "Agree to terms"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Pick exactly one option. Use radios.",
+     "Apply a setting instantly. A switch is better (not in the system yet).",
+     "Run an action. Use a Button."
+    ]
+   ]
+  ],
+  "variants": [],
+  "anatomy": [
+   "Row · The whole row is clickable and at least 44px tall.",
+   "Box · 24px (hit-target-floor), radius-sm, 2px border. Selected: brand fill with a white check.",
+   "Label · 16px, always visible, to the right. Clicking it toggles the box."
+  ],
+  "code": "<label class=\"cm-check \">\n  <input class=\"cm-check__input\" type=\"checkbox\" checked>\n  <span class=\"cm-check__box\">\n    <svg class=\"cm-check__mark\" aria-hidden=\"true\">…</svg>\n    <span class=\"cm-check__dash\"></span>\n  </span>\n  <span class=\"cm-check__label\">Send me a reminder</span>\n</label>"
+ },
+ "radio": {
+  "name": "Radio",
+  "lead": "Picks exactly one option from a short list. Every option stays visible.",
+  "level": "Atom",
+  "Built from": "A native radio input, a drawn circle and a label",
+  "Used in": "Forms, settings, option groups",
+  "css": [
+   ".cm-radio"
+  ],
+  "specs": [
+   [
+    "Row height",
+    "44px",
+    "control-min-height",
+    "The clickable row."
+   ],
+   [
+    "Circle",
+    "24px diameter",
+    "hit-target-floor",
+    "2px border (stroke-2), radius-pill."
+   ],
+   [
+    "Dot",
+    "10px",
+    "0.625rem",
+    "White, centered."
+   ],
+   [
+    "Gap",
+    "12px",
+    "space-3",
+    "Between circle and label."
+   ],
+   [
+    "Label",
+    "16px",
+    "1rem",
+    "Regular weight, sentence case."
+   ],
+   [
+    "Focus ring",
+    "2px + 2px offset",
+    "focus-ring-width",
+    "Around the circle."
+   ],
+   [
+    "Motion",
+    "150ms",
+    "duration-fast",
+    "Fill and border."
+   ]
+  ],
+  "tokens": [
+   [
+    "Circle",
+    "Border",
+    "border-strong"
+   ],
+   [
+    "Circle",
+    "Hover border",
+    "border-primary-hover"
+   ],
+   [
+    "Circle",
+    "Fill",
+    "surface-component"
+   ],
+   [
+    "Circle",
+    "Selected fill and border",
+    "surface-primary-default"
+   ],
+   [
+    "Dot",
+    "Selected",
+    "static-white"
+   ],
+   [
+    "Circle",
+    "Disabled fill",
+    "surface-disabled"
+   ],
+   [
+    "Label",
+    "Text",
+    "text-base-default"
+   ],
+   [
+    "Label",
+    "Disabled",
+    "text-base-on-disabled"
+   ],
+   [
+    "Focus ring",
+    "Focus",
+    "focus-primary"
+   ]
+  ],
+  "rules": [
+   [
+    "Use two to four options. Five or more: use a select.",
+    "Long lists of radios are hard to scan."
+   ],
+   [
+    "Pre-select one option unless \"no answer\" is valid.",
+    "A required group should never start empty."
+   ],
+   [
+    "Keep labels short and parallel (\"30 minutes\", \"45 minutes\").",
+    "Easy to compare."
+   ],
+   [
+    "Don't use a radio for a single yes/no. Use a checkbox.",
+    "One radio can't be turned off again."
+   ],
+   [
+    "Don't restyle the circle or shrink the row.",
+    "The 3:1 outline and 44px row are accessibility guarantees."
+   ]
+  ],
+  "a11y": [
+   "It is a real radio input. Arrow keys move between options, as users expect.",
+   "Always a group: use a <fieldset> and <legend> so the question is announced with each option.",
+   "Same name on every radio in a group. Only one can be selected.",
+   "Visible labels, connected by wrapping the input in the label.",
+   "Target size: the row is 44px even though the circle is 24px.",
+   "Disabled: text is exempt from contrast, so don't put essential information only in a disabled option."
+  ],
+  "behavior": [
+   [
+    "Group layout",
+    "Stack vertically. Two or three short options may sit in a row.",
+    "Always stacked, full width rows."
+   ],
+   [
+    "Default choice",
+    "Pre-select the safest or most common option so the group is never empty.",
+    "Same."
+   ],
+   [
+    "Keyboard",
+    "Arrow keys move and select within the group; Tab leaves it.",
+    "External keyboard works the same. Touch: tap the row."
+   ]
+  ],
+  "use": [
+   [
+    "Use radio to",
+    [
+     "Choose one option from two to four",
+     "Compare options at a glance",
+     "Make a required choice (one is always selected)"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Pick several options. Use checkboxes.",
+     "Choose from five or more options. Use a select.",
+     "Run an action. Use a Button."
+    ]
+   ]
+  ],
+  "variants": [],
+  "anatomy": [
+   "Row · The whole row is clickable and at least 44px tall.",
+   "Circle · 24px, 2px border. Selected: brand fill with a white dot.",
+   "Label · 16px, to the right. Clicking it selects the option."
+  ],
+  "code": "<fieldset class=\"cm-fieldset\" style=\"border:0;margin:0;padding:0\">\n  <legend class=\"cm-field__label\">Walk length</legend>\n  <div style=\"display:grid;gap:var(--space-1)\">\n    <label class=\"cm-radio \">\n      <input class=\"cm-radio__input\" type=\"radio\" name=\"pgr\">\n      <span class=\"cm-radio__box\">\n        <span class=\"cm-radio__dot\"></span>\n      </span>\n      <span class=\"cm-radio__label\">30 minutes</span>\n    </label>\n    <label class=\"cm-radio \">\n      <input class=\"cm-radio__input\" type=\"radio\" name=\"pgr\" checked>\n      <span class=\"cm-radio__box\">\n        <span class=\"cm-radio__dot\"></span>\n      </span>\n      <span class=\"cm-radio__label\">45 minutes</span>\n    </label>\n    <label class=\"cm-radio \">\n      <input class=\"cm-radio__input\" type=\"radio\" name=\"pgr\">\n      <span class=\"cm-radio__box\">\n        <span class=\"cm-radio__dot\"></span>\n      </span>\n      <span class=\"cm-radio__label\">60 minutes</span>\n    </label>\n  </div>\n</fieldset>"
+ },
+ "switch": {
+  "name": "Switch",
+  "lead": "Turns one setting on or off, and the change takes effect straight away.",
+  "level": "Atom",
+  "Built from": "A native checkbox with role=\"switch\", a track, a thumb and a label",
+  "Used in": "Settings, preferences",
+  "css": [
+   ".cm-switch"
+  ],
+  "specs": [
+   [
+    "Row height",
+    "44px",
+    "control-min-height",
+    "The clickable row."
+   ],
+   [
+    "Track",
+    "24px tall · 44px wide",
+    "hit-target-floor",
+    "2px border (stroke-2), radius-pill."
+   ],
+   [
+    "Thumb",
+    "16px circle",
+    "space-4",
+    "Slides by space-5 (20px)."
+   ],
+   [
+    "Gap",
+    "12px",
+    "space-3",
+    "Between track and label."
+   ],
+   [
+    "Focus ring",
+    "2px + 2px offset",
+    "focus-ring-width",
+    "Around the track."
+   ],
+   [
+    "Motion",
+    "150ms",
+    "duration-fast",
+    "Fill and slide. Removed for reduced motion."
+   ]
+  ],
+  "tokens": [
+   [
+    "Track",
+    "Off border",
+    "border-strong"
+   ],
+   [
+    "Track",
+    "Hover border",
+    "border-primary-hover"
+   ],
+   [
+    "Track",
+    "On fill and border",
+    "surface-primary-default"
+   ],
+   [
+    "Thumb",
+    "Off",
+    "border-strong"
+   ],
+   [
+    "Thumb",
+    "On",
+    "static-white"
+   ],
+   [
+    "Track",
+    "Disabled",
+    "surface-disabled"
+   ],
+   [
+    "Label",
+    "Text",
+    "text-base-default"
+   ],
+   [
+    "Focus ring",
+    "Focus",
+    "focus-primary"
+   ]
+  ],
+  "rules": [
+   [
+    "Use only when the change applies immediately.",
+    "Otherwise a checkbox plus a Save button is clearer."
+   ],
+   [
+    "Label the setting, not the action (\"Email notifications\", not \"Turn on\").",
+    "The state shows whether it is on."
+   ],
+   [
+    "Never use for consent or agreements.",
+    "Consent must be an active choice with a checkbox."
+   ],
+   [
+    "Don't restyle the track or shrink the row.",
+    "The 44px row and the 3:1 outline are guarantees."
+   ],
+   [
+    "Don't use a switch for a single action. Use a Button.",
+    "A switch holds a state."
+   ]
+  ],
+  "a11y": [
+   "It is a native checkbox with role=\"switch\". Screen readers say \"on\" and \"off\", and Space toggles it.",
+   "The state is not color alone: the thumb moves from left to right and the track fills.",
+   "A visible label, connected by wrapping the input in the label.",
+   "Group related switches with a <fieldset> and <legend>.",
+   "Target size: the row is 44px, though the track is 24px.",
+   "Motion: the slide is removed when reduced motion is on."
+  ],
+  "behavior": [
+   [
+    "Effect",
+    "Immediate. No Save button for this setting.",
+    "Immediate. Confirm with a short message if it is important."
+   ],
+   [
+    "Label",
+    "Short, names the setting (\"Email notifications\").",
+    "Same."
+   ],
+   [
+    "Layout",
+    "Switch on the left, label on the right, stacked in a list.",
+    "Same. In a settings list the switch may sit at the right edge."
+   ],
+   [
+    "Hit area",
+    "The whole 44px row.",
+    "The whole row."
+   ]
+  ],
+  "use": [
+   [
+    "Use switch to",
+    [
+     "Turn a setting on or off with immediate effect (notifications, dark mode)",
+     "A preference with two clear states",
+     "Settings screens"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "A choice that is submitted later with a button. Use a Checkbox.",
+     "Pick one of several options. Use Radio.",
+     "Agree to terms. Use a Checkbox."
+    ]
+   ]
+  ],
+  "variants": [],
+  "anatomy": [
+   "Row · The whole row is clickable and at least 44px tall.",
+   "Track · 44 × 24px pill. On: brand fill. Off: outlined.",
+   "Thumb · 16px circle that slides. White on, grey off.",
+   "Label · Names the setting, not the action."
+  ],
+  "code": "<label class=\"cm-switch \">\n  <input class=\"cm-switch__input\" type=\"checkbox\" role=\"switch\" checked>\n  <span class=\"cm-switch__track\">\n    <span class=\"cm-switch__thumb\"></span>\n  </span>\n  <span class=\"cm-switch__label\">Email notifications</span>\n</label>"
+ },
+ "chip": {
+  "name": "Chip",
+  "lead": "A small toggle for filtering a list or a gallery. Pressed means the filter is on.",
+  "level": "Atom",
+  "Built from": "A button with a pill shape and an optional icon",
+  "Used in": "Filters, tag pickers",
+  "css": [
+   ".cm-chip"
+  ],
+  "specs": [
+   [
+    "Height",
+    "44px",
+    "control-min-height",
+    "min-height, like every control."
+   ],
+   [
+    "Padding",
+    "16px",
+    "space-4",
+    "Left and right."
+   ],
+   [
+    "Radius",
+    "9999px",
+    "radius-pill",
+    "Fully round."
+   ],
+   [
+    "Border",
+    "1px",
+    "border-width",
+    "border-strong at rest, brand when selected."
+   ],
+   [
+    "Gap",
+    "8px",
+    "space-2",
+    "Between label and icon. Between chips: space-2."
+   ],
+   [
+    "Text",
+    "14px semibold",
+    "0.875rem · 600",
+    "Same as Button labels."
+   ],
+   [
+    "Focus ring",
+    "2px + 2px offset",
+    "focus-ring-width",
+    "Color focus-primary."
+   ],
+   [
+    "Motion",
+    "150ms",
+    "duration-fast",
+    "Fill and border."
+   ]
+  ],
+  "tokens": [
+   [
+    "Container",
+    "Border",
+    "border-strong"
+   ],
+   [
+    "Container",
+    "Fill",
+    "surface-component"
+   ],
+   [
+    "Container",
+    "Hover border",
+    "border-primary-hover"
+   ],
+   [
+    "Container",
+    "Selected fill",
+    "surface-tint"
+   ],
+   [
+    "Container",
+    "Selected border",
+    "border-primary-default"
+   ],
+   [
+    "Label",
+    "Default",
+    "text-base-default"
+   ],
+   [
+    "Label",
+    "Selected",
+    "text-primary-default"
+   ],
+   [
+    "Container",
+    "Disabled fill",
+    "surface-disabled"
+   ],
+   [
+    "Label",
+    "Disabled",
+    "text-base-on-disabled"
+   ],
+   [
+    "Focus ring",
+    "Focus",
+    "focus-primary"
+   ]
+  ],
+  "rules": [
+   [
+    "Use for filtering only, not for form answers.",
+    "Different jobs should look different."
+   ],
+   [
+    "Short labels, one or two words.",
+    "They sit in a row and must stay scannable."
+   ],
+   [
+    "Show the active filters clearly, and offer a way to clear them all.",
+    "People must be able to undo."
+   ],
+   [
+    "Don't use as a button that runs an action.",
+    "It reads as a filter."
+   ],
+   [
+    "Don't restyle the pill.",
+    "The 44px target and the contrast are guarantees."
+   ]
+  ],
+  "a11y": [
+   "It is a toggle button: use <button type=\"button\" aria-pressed=\"true|false\">. Screen readers announce \"pressed\".",
+   "Selection is not color alone: pressed adds a tint and a brand outline, and the state is announced.",
+   "Announce the result: when the list changes, say how many items remain, for example in a polite live region.",
+   "Target size: 44px tall.",
+   "Focus: the standard 2px ring."
+  ],
+  "behavior": [
+   [
+    "Layout",
+    "Chips wrap onto the next line. Gap space-2.",
+    "Wrap too, or scroll in one row when there are many. Never shrink below 44px height."
+   ],
+   [
+    "Selection",
+    "One tap toggles. Several can be on.",
+    "Same."
+   ],
+   [
+    "Feedback",
+    "The list updates immediately, and the chip shows pressed.",
+    "Same, with the pressed tint as the tap feedback."
+   ]
+  ],
+  "use": [
+   [
+    "Use chip to",
+    [
+     "Narrow a list or gallery (by type, by year)",
+     "Switch a filter on and off instantly",
+     "Show which filters are active"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Submit or confirm. Use a Button.",
+     "Go to another page. Use a link or a nav card.",
+     "Choose an answer in a form. Use radios, checkboxes or a select."
+    ]
+   ]
+  ],
+  "variants": [
+   [
+    "Filter",
+    "A plain toggle. Pressed is filled with the warm tint and a brand outline."
+   ],
+   [
+    "With icon",
+    "An icon after the label, for example a close mark on an active filter."
+   ]
+  ],
+  "anatomy": [
+   "Container · 44px tall, pill radius, 1px outline. Selected adds the warm tint and brand outline.",
+   "Label · 14px, semibold, sentence case.",
+   "Icon (optional) · 16px, after the label."
+  ],
+  "code": "<button class=\"cm-chip \" type=\"button\" aria-pressed=\"true\">Branding</button>"
+ },
+ "tag": {
+  "name": "Tag",
+  "lead": "A small label that names a category or an attribute. It is information, not a control.",
+  "level": "Atom",
+  "Built from": "A pill with a short label and an optional dot",
+  "Used in": "Projects, articles, skills, metadata",
+  "css": [
+   ".cm-tag",
+   ".cm-dot"
+  ],
+  "specs": [
+   [
+    "Padding",
+    "8px · 12px",
+    "space-2 · space-3",
+    "Top and bottom · left and right."
+   ],
+   [
+    "Radius",
+    "9999px",
+    "radius-pill",
+    "Fully round."
+   ],
+   [
+    "Border",
+    "1px",
+    "border-width",
+    "border-light."
+   ],
+   [
+    "Text",
+    "14px semibold",
+    "0.875rem · 600",
+    "Same as labels."
+   ],
+   [
+    "Gap",
+    "8px",
+    "space-2",
+    "Between dot and label. Between tags: space-2."
+   ]
+  ],
+  "tokens": [
+   [
+    "Container",
+    "Fill",
+    "surface-page"
+   ],
+   [
+    "Container",
+    "Border",
+    "border-light"
+   ],
+   [
+    "Label",
+    "Text",
+    "text-base-neutral"
+   ],
+   [
+    "Dot",
+    "Fill",
+    "surface-secondary-default"
+   ]
+  ],
+  "rules": [
+   [
+    "Use for categories and attributes only.",
+    "Status and filters have their own components."
+   ],
+   [
+    "Short labels, sentence case.",
+    "They sit in a row and must stay scannable."
+   ],
+   [
+    "Don't make a tag clickable.",
+    "It would look like a label but act like a button."
+   ],
+   [
+    "Don't use color to mean different kinds of tag.",
+    "Color alone is not accessible, and the palette stays calm."
+   ],
+   [
+    "Five or fewer tags in a group.",
+    "More becomes noise."
+   ]
+  ],
+  "a11y": [
+   "It is plain text in a span. Screen readers just read it.",
+   "Groups are lists: wrap several tags in a <ul> so the count is announced.",
+   "Color never carries meaning: the dot is decoration, the label says it all.",
+   "Contrast: neutral text on the page reaches 4.5:1 in both themes.",
+   "Not a control: if it can be clicked, use a Chip or a Link, which have focus and keyboard support."
+  ],
+  "behavior": [
+   [
+    "Groups",
+    "Sit in a row and wrap. Gap space-2.",
+    "Same. Wrap onto several lines."
+   ],
+   [
+    "Length",
+    "One to three words. Longer labels belong in text.",
+    "Same."
+   ],
+   [
+    "Interaction",
+    "None.",
+    "None. It is not a tap target."
+   ]
+  ],
+  "use": [
+   [
+    "Use tag to",
+    [
+     "Name the category or type of something (Branding, Web)",
+     "List skills or technologies on a project",
+     "Show a short attribute next to a title"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Show a status (live, closed, error). Use a Badge.",
+     "Filter a list. Use a Chip.",
+     "Go somewhere. Use a Link."
+    ]
+   ]
+  ],
+  "variants": [
+   [
+    "Default",
+    "Outlined pill, neutral text."
+   ],
+   [
+    "With dot",
+    "A small dot before the label, for a quiet emphasis."
+   ]
+  ],
+  "anatomy": [
+   "Container · Pill (radius-pill), hairline border, page fill.",
+   "Dot (optional) · 8px dot in the secondary color.",
+   "Label · 14px semibold, sentence case, neutral color."
+  ],
+  "code": "<span class=\"cm-tag\">\n  <span class=\"cm-dot\" style=\"background:var(--surface-secondary-default)\"></span>\n  Open source\n</span>"
+ },
+ "badge": {
+  "name": "Badge",
+  "lead": "A small label that shows the status of something: live, new, closed, failed.",
+  "level": "Atom",
+  "Built from": "A pill with a dot and a status word",
+  "Used in": "Lists, cards, headers, tables",
+  "css": [
+   ".cm-badge",
+   ".cm-badge--success",
+   ".cm-badge--warning",
+   ".cm-badge--error",
+   ".cm-badge--info"
+  ],
+  "specs": [
+   [
+    "Padding",
+    "4px · 12px",
+    "space-1 · space-3",
+    "Top and bottom · left and right."
+   ],
+   [
+    "Radius",
+    "9999px",
+    "radius-pill",
+    "Fully round."
+   ],
+   [
+    "Border",
+    "1px",
+    "border-width",
+    "Status border color."
+   ],
+   [
+    "Dot",
+    "8px",
+    "8px",
+    "Gap to label: space-2."
+   ],
+   [
+    "Text",
+    "14px semibold",
+    "0.875rem · 600",
+    "Text color is the normal text color on status badges."
+   ]
+  ],
+  "tokens": [
+   [
+    "Success",
+    "Fill · border",
+    "surface-success-invert"
+   ],
+   [
+    "Success",
+    "Border",
+    "border-success"
+   ],
+   [
+    "Warning",
+    "Fill",
+    "surface-warning-invert"
+   ],
+   [
+    "Warning",
+    "Border",
+    "border-warning"
+   ],
+   [
+    "Error",
+    "Fill",
+    "surface-error-invert"
+   ],
+   [
+    "Error",
+    "Border",
+    "border-error-default"
+   ],
+   [
+    "Info",
+    "Fill",
+    "surface-information-invert"
+   ],
+   [
+    "Info",
+    "Border",
+    "border-information"
+   ],
+   [
+    "All status",
+    "Text",
+    "text-base-default"
+   ],
+   [
+    "Dot status",
+    "Live text",
+    "text-secondary-default"
+   ]
+  ],
+  "rules": [
+   [
+    "One word where possible: Published, Failed, Live.",
+    "Scannable at a glance."
+   ],
+   [
+    "Use the status colors only for status.",
+    "They keep their meaning across the system."
+   ],
+   [
+    "Always include the word.",
+    "Color alone fails for color-blind users."
+   ],
+   [
+    "Don't use a badge as a button.",
+    "It looks like a label."
+   ],
+   [
+    "Don't put several badges on one item.",
+    "Too many statuses hide the real one."
+   ]
+  ],
+  "a11y": [
+   "The word carries the meaning, never the color or the dot. The dot is marked aria-hidden.",
+   "Contrast: every label reaches 4.5:1 on its tinted fill in both themes, because it uses the normal text color rather than the status color.",
+   "Live updates: if a badge changes without a reload, put it in a role=\"status\" region so the change is announced.",
+   "Not interactive: no focus stop. Use a Chip or Button if it must be clicked."
+  ],
+  "behavior": [
+   [
+    "Placement",
+    "Right after the title or at the end of a row. Never alone without context.",
+    "Same. Wraps under the title if needed."
+   ],
+   [
+    "Length",
+    "One or two words.",
+    "Same."
+   ],
+   [
+    "Updates",
+    "When status changes in place, the new badge is announced politely.",
+    "Same."
+   ]
+  ],
+  "use": [
+   [
+    "Use badge to",
+    [
+     "Show the state of an item (Published, Failed, Draft)",
+     "Mark something as new or live",
+     "Add status next to a title in a list or card"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Name a category. Use a Tag.",
+     "Show a message that needs a sentence. Use an Alert.",
+     "Make it clickable. Use a Chip or a Button."
+    ]
+   ]
+  ],
+  "variants": [
+   [
+    "Status",
+    "Success, warning, error and info use the same status colors as Alert."
+   ],
+   [
+    "Dot status",
+    "Live, soon and closed: a quieter pill whose text color carries the status."
+   ],
+   [
+    "Neutral",
+    "No status color, for a plain count or note."
+   ]
+  ],
+  "anatomy": [
+   "Container · Pill, tinted with the status color, with a matching border.",
+   "Dot · 8px, in the status icon color. Decorative.",
+   "Label · 14px semibold, always the main carrier of meaning."
+  ],
+  "code": "<span class=\"cm-badge cm-badge--live\">\n  <span class=\"cm-dot\" aria-hidden=\"true\"></span>\n  Live\n</span>"
+ },
+ "progress": {
+  "name": "Progress",
+  "lead": "A bar that shows how far along something is: a goal, a quota, an upload.",
+  "level": "Atom",
+  "Built from": "A track and a filled bar, with a text value beside it",
+  "Used in": "Participation counts, uploads, multi-step flows",
+  "css": [
+   ".cm-progress",
+   ".cm-progress__bar"
+  ],
+  "specs": [
+   [
+    "Height",
+    "8px",
+    "8px",
+    "Slim, since the text carries the detail."
+   ],
+   [
+    "Radius",
+    "9999px",
+    "radius-pill",
+    "Track and bar."
+   ],
+   [
+    "Width",
+    "100%",
+    "fills its container",
+    "Set the width of the container, not the bar."
+   ],
+   [
+    "Text",
+    "14px",
+    "0.875rem",
+    "Semibold value above or beside the bar."
+   ]
+  ],
+  "tokens": [
+   [
+    "Track",
+    "Fill",
+    "surface-wash"
+   ],
+   [
+    "Bar",
+    "Fill",
+    "surface-secondary-default"
+   ],
+   [
+    "Value text",
+    "Text",
+    "text-base-default"
+   ]
+  ],
+  "rules": [
+   [
+    "Always show the value as text.",
+    "Exact, and works without sight of the bar."
+   ],
+   [
+    "Only for a known total.",
+    "A bar that does not reflect real progress misleads."
+   ],
+   [
+    "Don't use color changes to mean \"good\" or \"bad\".",
+    "Status has its own component."
+   ],
+   [
+    "Don't shrink it below 8px.",
+    "Too thin to see."
+   ],
+   [
+    "Keep the label and value close to the bar.",
+    "They belong together."
+   ]
+  ],
+  "a11y": [
+   "Use role=\"progressbar\" with aria-valuenow, aria-valuemin, aria-valuemax and an aria-label naming what is measured.",
+   "Always state the value in text (\"12 of 20\"). The bar alone is not enough for low vision users.",
+   "Not color alone: the bar length carries the information.",
+   "Announce meaningful changes politely, not every percent.",
+   "Contrast: the bar is 3:1 or more against its track in both themes."
+  ],
+  "behavior": [
+   [
+    "Width",
+    "Fills the width of its container.",
+    "Full width."
+   ],
+   [
+    "Value text",
+    "Above or beside the bar.",
+    "Above the bar."
+   ],
+   [
+    "Updates",
+    "Animate smoothly in about 150ms. No animation with reduced motion.",
+    "Same."
+   ]
+  ],
+  "use": [
+   [
+    "Use progress to",
+    [
+     "Show how much of a known total is done or used",
+     "A goal or quota (\"12 of 20 spots\")",
+     "A task with a known length"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Show an unknown wait. A spinner is the right tool (not in the system yet).",
+     "Show status. Use a Badge.",
+     "Step through a form. Use a step indicator (not in the system yet)."
+    ]
+   ]
+  ],
+  "variants": [],
+  "anatomy": [
+   "Text value · States the amount in words: \"12 of 20 spots filled\". This is the exact answer.",
+   "Track · 8px tall pill in the warm wash color.",
+   "Bar · Fills from the left in the secondary color."
+  ],
+  "code": "<div style=\"display:grid;gap:var(--space-2)\">\n  <p class=\"mb0 sm\">\n    <b>12 of 20 spots filled</b>\n  </p>\n  <div class=\"cm-progress\" role=\"progressbar\" aria-label=\"Spots filled\" aria-valuenow=\"60\" aria-valuemin=\"0\" aria-valuemax=\"100\">\n    <div class=\"cm-progress__bar\" style=\"width:60%\"></div>\n  </div>\n</div>"
+ },
+ "text-field": {
+  "name": "Text field",
+  "lead": "Lets people type an answer: a name, an email, a message. A label, an input and a hint or error, as one unit.",
+  "level": "Molecule",
+  "Built from": "Label + Input + Hint (or error with an icon)",
+  "Used in": "Forms, search, contact and booking flows",
+  "css": [
+   ".cm-field",
+   ".cm-field__label",
+   ".cm-field__input",
+   ".cm-field__hint"
+  ],
+  "specs": [
+   [
+    "Height",
+    "44px",
+    "control-min-height",
+    "The input. min-height, never a fixed height."
+   ],
+   [
+    "Padding",
+    "16px",
+    "space-4",
+    "Left and right inside the input."
+   ],
+   [
+    "Border",
+    "1px",
+    "border-width + border-strong",
+    "Outline. Error raises it to stroke-2 (2px)."
+   ],
+   [
+    "Radius",
+    "8px",
+    "radius-md",
+    "Same as Button and Select."
+   ],
+   [
+    "Gap",
+    "8px",
+    "space-2",
+    "Between label, input and hint."
+   ],
+   [
+    "Text",
+    "16px · 14px",
+    "1rem · 0.875rem",
+    "Input text · label and hint."
+   ],
+   [
+    "Focus ring",
+    "2px + 2px offset",
+    "focus-ring-width",
+    "Color focus-primary."
+   ],
+   [
+    "Spacing between fields",
+    "24px",
+    "space-6",
+    "In a form."
+   ]
+  ],
+  "tokens": [
+   [
+    "Input",
+    "Outline",
+    "border-strong"
+   ],
+   [
+    "Input",
+    "Hover outline",
+    "border-primary-hover"
+   ],
+   [
+    "Input",
+    "Fill",
+    "surface-component"
+   ],
+   [
+    "Input",
+    "Text",
+    "text-base-default"
+   ],
+   [
+    "Placeholder",
+    "Text",
+    "text-components-placeholder"
+   ],
+   [
+    "Hint",
+    "Text",
+    "text-components-hint"
+   ],
+   [
+    "Input",
+    "Error outline",
+    "border-error-default"
+   ],
+   [
+    "Error message",
+    "Text",
+    "text-state-error"
+   ],
+   [
+    "Input",
+    "Disabled fill",
+    "surface-disabled"
+   ],
+   [
+    "Input",
+    "Disabled text",
+    "text-base-on-disabled"
+   ],
+   [
+    "Focus ring",
+    "Focus",
+    "focus-primary"
+   ]
+  ],
+  "rules": [
+   [
+    "One visible label per field, above it.",
+    "People scan labels to know what to type."
+   ],
+   [
+    "Don't use a placeholder as the label.",
+    "It vanishes on input and is hard to read."
+   ],
+   [
+    "Show errors with an icon, a word and a fix, next to the field.",
+    "Not color alone, not far away."
+   ],
+   [
+    "Don't restyle height, border or radius.",
+    "The 44px height and 3:1 outline are guarantees."
+   ],
+   [
+    "Use min-height, not a fixed height.",
+    "The field grows with text zoom."
+   ],
+   [
+    "Sentence-case labels, short, no trailing colon.",
+    "Consistent with buttons."
+   ]
+  ],
+  "a11y": [
+   "A visible label on every field, connected with for and id. A placeholder is a hint, never the label: it disappears while typing and has lower contrast.",
+   "Errors are announced: link the message to the input with aria-describedby and set aria-invalid=\"true\".",
+   "Not color alone: an error has the red outline, an icon and text.",
+   "Autocomplete: set autocomplete (email, name, tel) so password managers and browsers can help.",
+   "Target size: 44px minimum height.",
+   "Disabled: text is exempt from contrast, so explain nearby why it is disabled."
+  ],
+  "behavior": [
+   [
+    "Field width",
+    "Match the answer: a postcode is short, an email wider. Max about 480px in a single column.",
+    "Full width, one column."
+   ],
+   [
+    "Text size",
+    "16px in the input.",
+    "Keep 16px or larger: below it, iOS Safari zooms the page when the field is focused."
+   ],
+   [
+    "Keyboard",
+    "Use the right type (email, tel, number, search).",
+    "Add inputmode and autocomplete so the phone shows the right keyboard and can autofill."
+   ],
+   [
+    "When to validate",
+    "On blur or submit, not on every keystroke. Clear the error once it is fixed.",
+    "Same."
+   ],
+   [
+    "Error on submit",
+    "Move focus to the first invalid field and name the problem next to it.",
+    "Same. Scroll the field into view above the keyboard."
+   ],
+   [
+    "Required",
+    "Say \"(optional)\" on the few optional fields instead of marking required ones.",
+    "Same."
+   ]
+  ],
+  "use": [
+   [
+    "Use text field to",
+    [
+     "Collect free text, a number, an email or a password",
+     "Search within a page",
+     "Any answer that cannot be a short list"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Pick from a short list. Use radios or a select.",
+     "Choose several options. Use checkboxes.",
+     "Write long text. A multi-line textarea is not in the system yet."
+    ]
+   ]
+  ],
+  "variants": [],
+  "anatomy": [
+   "Label · Always visible, above the field. Sentence case, label type (14px, semibold).",
+   "Input · 44px minimum height, border-strong outline (3:1), radius-md, 16px text. The placeholder is only an example.",
+   "Hint or error · Below the field, 14px. The error replaces the hint, with an icon and a fix. Gap between parts: space-2."
+  ]
+ },
+ "textarea": {
+  "name": "Textarea",
+  "lead": "Lets people write more than a line: a message, a description, feedback.",
+  "level": "Molecule",
+  "Built from": "Label + multi-line input + Hint (+ optional character counter)",
+  "Used in": "Contact forms, feedback, notes",
+  "css": [
+   ".cm-field",
+   "textarea.cm-field__input",
+   ".cm-field__meta",
+   ".cm-field__count"
+  ],
+  "specs": [
+   [
+    "Min height",
+    "44px × 2.5",
+    "control-min-height × 2.5",
+    "About five lines of text. Users can resize vertically."
+   ],
+   [
+    "Padding",
+    "12px · 16px",
+    "space-3 · space-4",
+    "Top and bottom · left and right."
+   ],
+   [
+    "Border",
+    "1px",
+    "border-width + border-strong",
+    "Error raises it to stroke-2."
+   ],
+   [
+    "Radius",
+    "8px",
+    "radius-md",
+    "Same as the text field."
+   ],
+   [
+    "Text",
+    "16px",
+    "1rem · line-height 1.5",
+    "Prevents iOS zoom."
+   ],
+   [
+    "Counter",
+    "14px",
+    "0.875rem",
+    "Right-aligned, tabular numbers."
+   ],
+   [
+    "Focus ring",
+    "2px + 2px offset",
+    "focus-ring-width",
+    "Color focus-primary."
+   ]
+  ],
+  "tokens": [
+   [
+    "Input",
+    "Outline",
+    "border-strong"
+   ],
+   [
+    "Input",
+    "Hover outline",
+    "border-primary-hover"
+   ],
+   [
+    "Input",
+    "Fill",
+    "surface-component"
+   ],
+   [
+    "Input",
+    "Text",
+    "text-base-default"
+   ],
+   [
+    "Input",
+    "Error outline",
+    "border-error-default"
+   ],
+   [
+    "Hint, counter",
+    "Text",
+    "text-base-neutral"
+   ],
+   [
+    "Error message",
+    "Text",
+    "text-state-error"
+   ],
+   [
+    "Input",
+    "Disabled fill",
+    "surface-disabled"
+   ],
+   [
+    "Focus ring",
+    "Focus",
+    "focus-primary"
+   ]
+  ],
+  "rules": [
+   [
+    "Use for text longer than a line.",
+    "A single line is a Text field."
+   ],
+   [
+    "Show a counter only when a limit exists.",
+    "Otherwise it adds noise."
+   ],
+   [
+    "Allow vertical resize only.",
+    "Horizontal resize can break the layout."
+   ],
+   [
+    "Never disable pasting.",
+    "It frustrates people and does not improve security."
+   ],
+   [
+    "Don't restyle border or height.",
+    "The 3:1 outline and sizes are guarantees."
+   ]
+  ],
+  "a11y": [
+   "A visible label, connected with for and id.",
+   "Link the hint and counter with aria-describedby.",
+   "Do not announce every keystroke: announce the counter politely only when nearing the limit.",
+   "Errors: aria-invalid=\"true\" and a message with an icon, not color alone.",
+   "A limit is a courtesy: prefer maxlength with a clear counter over silently cutting text.",
+   "Target size: well over 44px tall."
+  ],
+  "behavior": [
+   [
+    "Size",
+    "Starts at about five lines. The user can drag the corner to resize vertically.",
+    "Same. Resizing by touch is limited, so give enough height up front."
+   ],
+   [
+    "Counter",
+    "Show only when there is a limit. Turn the message red near the limit.",
+    "Same."
+   ],
+   [
+    "Keyboard",
+    "Enter adds a new line; it never submits the form.",
+    "Same. The Return key adds a line."
+   ],
+   [
+    "Width",
+    "Same as the other fields, up to about 480px.",
+    "Full width."
+   ]
+  ],
+  "use": [
+   [
+    "Use textarea to",
+    [
+     "Collect a message or a description of more than one line",
+     "Free text where length varies",
+     "Feedback or notes"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "A short answer such as a name or email. Use a Text field.",
+     "Choose from known options. Use Radio, Checkbox or Select.",
+     "Rich formatting. A textarea is plain text only."
+    ]
+   ]
+  ],
+  "variants": [],
+  "anatomy": [
+   "Label · Always visible, above. Label type.",
+   "Input · At least 110px tall (two and a half controls), vertical resize, 16px text, same border as a text field.",
+   "Hint and counter · The hint on the left, an optional character count on the right."
+  ],
+  "code": "<div class=\"cm-field\">\n  <label class=\"cm-field__label\" for=\"id\">Message</label>\n  <textarea class=\"cm-field__input \" id=\"id\" aria-describedby=\"id-hint\"></textarea>\n  <div class=\"cm-field__meta\">\n    <p class=\"cm-field__hint\" id=\"id-hint\">Tell us a little about your project</p>\n    <p class=\"cm-field__count\">0 / 500</p>\n  </div>\n</div>"
+ },
+ "select": {
+  "name": "Select",
+  "lead": "Lets people pick one option from a longer list, opened from a single field.",
+  "level": "Molecule",
+  "Built from": "Label + native select + chevron icon + Hint",
+  "Used in": "Forms, filters with many values",
+  "css": [
+   ".cm-select",
+   ".cm-select__control",
+   ".cm-select__chevron"
+  ],
+  "specs": [
+   [
+    "Height",
+    "44px",
+    "control-min-height",
+    "min-height."
+   ],
+   [
+    "Padding",
+    "16px · 44px",
+    "space-4 · space-11",
+    "Left · right, leaving room for the chevron."
+   ],
+   [
+    "Border",
+    "1px",
+    "border-width + border-strong",
+    "Error raises it to stroke-2."
+   ],
+   [
+    "Radius",
+    "8px",
+    "radius-md",
+    "Same as text field."
+   ],
+   [
+    "Chevron",
+    "16px",
+    "icon-size-sm",
+    "Color icon-neutral, 16px from the right edge."
+   ],
+   [
+    "Text",
+    "16px",
+    "1rem",
+    "Keeps iOS from zooming."
+   ],
+   [
+    "Focus ring",
+    "2px + 2px offset",
+    "focus-ring-width",
+    "Color focus-primary."
+   ]
+  ],
+  "tokens": [
+   [
+    "Control",
+    "Outline",
+    "border-strong"
+   ],
+   [
+    "Control",
+    "Hover outline",
+    "border-primary-hover"
+   ],
+   [
+    "Control",
+    "Fill",
+    "surface-component"
+   ],
+   [
+    "Control",
+    "Text",
+    "text-base-default"
+   ],
+   [
+    "Chevron",
+    "Icon",
+    "icon-neutral"
+   ],
+   [
+    "Control",
+    "Error outline",
+    "border-error-default"
+   ],
+   [
+    "Control",
+    "Disabled fill",
+    "surface-disabled"
+   ],
+   [
+    "Control",
+    "Disabled text",
+    "text-base-on-disabled"
+   ],
+   [
+    "Focus ring",
+    "Focus",
+    "focus-primary"
+   ]
+  ],
+  "rules": [
+   [
+    "Use for five or more options. For two to four use radios.",
+    "Short lists should be visible."
+   ],
+   [
+    "Order options logically (alphabetical, numeric, or by popularity).",
+    "People scan for what they expect."
+   ],
+   [
+    "Start with a clear prompt, not an option that looks like an answer.",
+    "A default that looks chosen gets submitted by mistake."
+   ],
+   [
+    "Don't build a custom dropdown.",
+    "Native selects are accessible and work on phones."
+   ],
+   [
+    "Don't restyle the control height or border.",
+    "The 44px height and 3:1 outline are guarantees."
+   ]
+  ],
+  "a11y": [
+   "It is a native select, so keyboard, screen readers, autofill and mobile pickers work with no extra code.",
+   "A visible label, connected with for and id.",
+   "Errors: aria-invalid=\"true\" and aria-describedby pointing to the message, with an icon and text.",
+   "Not color alone: an error adds the thicker outline, an icon and words.",
+   "Group long lists with <optgroup>.",
+   "Target size: 44px minimum height."
+  ],
+  "behavior": [
+   [
+    "Opening",
+    "Opens the browser list. Arrow keys and typing jump to an option.",
+    "Opens the phone's native picker, which is large and easy to use."
+   ],
+   [
+    "Width",
+    "Match the longest option, up to about 480px.",
+    "Full width."
+   ],
+   [
+    "First option",
+    "If no answer is chosen yet, start with a clear prompt (\"Choose a length\").",
+    "Same."
+   ],
+   [
+    "Number of options",
+    "Up to about 15. Beyond that, add search or a different pattern.",
+    "Same."
+   ]
+  ],
+  "use": [
+   [
+    "Use select to",
+    [
+     "Choose one option from five or more",
+     "Save space in a dense form",
+     "Values people already know how to scan (countries, years)"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Choose from two to four options. Radios show them all at once.",
+     "Pick several options. Use checkboxes.",
+     "Navigate to another page. Use links or tabs."
+    ]
+   ]
+  ],
+  "variants": [],
+  "anatomy": [
+   "Label · Above the control, label type. Always visible.",
+   "Control · A native select with the same 44px height, border and radius as a text field.",
+   "Chevron · A 16px icon on the right says \"opens a list\". It does not capture clicks.",
+   "Hint or error · Below, 14px. The error uses an icon and a fix."
+  ],
+  "code": "<div class=\"cm-field\">\n  <label class=\"cm-field__label\" for=\"id\">Walk length</label>\n  <div class=\"cm-select \">\n    <select class=\"cm-select__control\" id=\"id\" aria-describedby=\"id-hint\">\n      <option>30 minutes</option>\n      <option>45 minutes</option>\n      <option>60 minutes</option>\n    </select>\n    <svg class=\"cm-select__chevron\" aria-hidden=\"true\">…</svg>\n  </div>\n  <p class=\"cm-field__hint\" id=\"id-hint\">You can change it later</p>\n</div>"
+ },
+ "tabs": {
+  "name": "Tabs",
+  "lead": "Switches between related views of the same content on one page, without leaving it.",
+  "level": "Molecule",
+  "Built from": "A tab list of Tab buttons + a tab panel for each",
+  "Used in": "Case studies, settings, content with several views",
+  "css": [
+   ".cm-tabs",
+   ".cm-tab"
+  ],
+  "specs": [
+   [
+    "Tab height",
+    "44px",
+    "control-min-height",
+    "44px."
+   ],
+   [
+    "Tab padding",
+    "16px",
+    "space-4",
+    "Left and right. Gap between tabs: space-2."
+   ],
+   [
+    "Selected marker",
+    "2px",
+    "stroke-2",
+    "Underline in the brand color."
+   ],
+   [
+    "Text",
+    "14px semibold",
+    "0.875rem · 600",
+    "Label type, sentence case."
+   ],
+   [
+    "Focus ring",
+    "2px + 2px offset",
+    "focus-ring-width",
+    "Drawn inside the tab so it is not clipped."
+   ],
+   [
+    "Overflow",
+    "auto",
+    "overflow-x",
+    "The list scrolls sideways when tabs do not fit."
+   ]
+  ],
+  "tokens": [
+   [
+    "Tab",
+    "Default text",
+    "text-base-neutral"
+   ],
+   [
+    "Tab",
+    "Hover text",
+    "text-primary-hover"
+   ],
+   [
+    "Tab",
+    "Selected text",
+    "text-primary-default"
+   ],
+   [
+    "Tab",
+    "Selected underline",
+    "surface-primary-default"
+   ],
+   [
+    "Tab list",
+    "Bottom border",
+    "border-light"
+   ],
+   [
+    "Tab",
+    "Disabled text",
+    "text-base-on-disabled"
+   ],
+   [
+    "Focus ring",
+    "Focus",
+    "focus-primary"
+   ]
+  ],
+  "rules": [
+   [
+    "Three to five tabs. More than that, rethink the content.",
+    "Many tabs hide content."
+   ],
+   [
+    "Labels are one or two words.",
+    "They sit in a row and must be scannable."
+   ],
+   [
+    "The first tab is selected by default.",
+    "Never show a tab list with no panel."
+   ],
+   [
+    "Tabs are for views, links are for pages.",
+    "Different keyboard and browser behavior."
+   ],
+   [
+    "Don't nest tabs inside tabs.",
+    "Hard to understand and to use."
+   ]
+  ],
+  "a11y": [
+   "Use the ARIA tabs pattern: role=\"tablist\", role=\"tab\" with aria-selected and aria-controls, and role=\"tabpanel\" with aria-labelledby.",
+   "Only the selected tab is in the tab order (tabindex=\"0\"); the others are -1 and reached with arrow keys.",
+   "Not color alone: the selected tab is underlined as well as colored.",
+   "The panel is focusable (tabindex=\"0\") so keyboard users can scroll it.",
+   "Target size: 44px tall.",
+   "Don't use for navigation. If tabs change the address, they are links."
+  ],
+  "behavior": [
+   [
+    "Keyboard",
+    "Tab enters the tab list on the selected tab. ← → move and select. Home End jump to the first and last.",
+    "Same with an external keyboard."
+   ],
+   [
+    "Overflow",
+    "The list scrolls sideways when tabs do not fit.",
+    "Same. Keep to three or four tabs so none are hidden."
+   ],
+   [
+    "Content",
+    "Keep panel content similar in length so the page does not jump.",
+    "Same."
+   ],
+   [
+    "Labels",
+    "One or two words, nouns.",
+    "Same."
+   ]
+  ],
+  "use": [
+   [
+    "Use tabs to",
+    [
+     "Show different views of the same thing (Overview, Process, Results)",
+     "Reduce a long page into parts that belong together",
+     "Keep the context while switching"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Move between pages. Use the nav bar or links.",
+     "Show steps in order. Use a stepper (not in the system yet).",
+     "Filter a list. Use chips."
+    ]
+   ]
+  ],
+  "variants": [],
+  "anatomy": [
+   "Tab list · A row of tabs with a hairline under it. Scrolls sideways if it is too wide.",
+   "Selected tab · Brand-colored text with a 2px underline.",
+   "Panel · The content for the selected tab, directly below."
+  ],
+  "code": "<div class=\"cm-tabs\" role=\"tablist\" aria-label=\"Project views\" id=\"tabs\">\n  <button class=\"cm-tab\" role=\"tab\" id=\"tabs-t0\" aria-controls=\"tabs-p0\" aria-selected=\"true\">Overview</button>\n  <button class=\"cm-tab\" role=\"tab\" id=\"tabs-t1\" aria-controls=\"tabs-p1\" aria-selected=\"false\" tabindex=\"-1\">Process</button>\n  <button class=\"cm-tab\" role=\"tab\" id=\"tabs-t2\" aria-controls=\"tabs-p2\" aria-selected=\"false\" tabindex=\"-1\">Results</button>\n</div>\n<div class=\"panel\" role=\"tabpanel\" id=\"tabs-p0\" aria-labelledby=\"tabs-t0\" tabindex=\"0\">\n  <b>Overview</b>\n  <p style=\"margin:4px 0 0\">\n    Content for the overview view. Use the arrow keys to change tabs.\n  </p>\n</div>\n<div class=\"panel\" role=\"tabpanel\" id=\"tabs-p1\" aria-labelledby=\"tabs-t1\" hidden tabindex=\"0\">\n  <b>Process</b>\n  <p style=\"margin:4px 0 0\">\n    Content for the process view. Use the arrow keys to change tabs.\n  </p>\n</div>\n<div class=\"panel\" role=\"tabpanel\" id=\"tabs-p2\" aria-labelledby=\"tabs-t2\" hidden tabindex=\"0\">\n  <b>Results</b>\n  <p style=\"margin:4px 0 0\">\n    Content for the results view. Use the arrow keys to change tabs.\n  </p>\n</div>"
+ },
+ "nav-card": {
+  "name": "Nav card",
+  "lead": "A whole card that is one link: an icon, a title, a short description and a chevron.",
+  "level": "Molecule",
+  "Built from": "Icon block + Title + Meta text + Chevron icon",
+  "Used in": "Section hubs, project lists, related content",
+  "css": [
+   ".cm-navcard"
+  ],
+  "specs": [
+   [
+    "Padding",
+    "16px",
+    "space-4",
+    "All sides. Gap between parts: space-4."
+   ],
+   [
+    "Radius",
+    "12px",
+    "radius-lg",
+    "Cards."
+   ],
+   [
+    "Border",
+    "1px",
+    "border-width",
+    "border-light. Brand outline on hover."
+   ],
+   [
+    "Icon block",
+    "44px square",
+    "control-min-height",
+    "Radius md. Icon: icon-size-lg."
+   ],
+   [
+    "Chevron",
+    "16px",
+    "icon-size-sm",
+    "Right edge."
+   ],
+   [
+    "Hover shadow",
+    "—",
+    "shadow-interaction",
+    "Pressed uses shadow-pressed."
+   ],
+   [
+    "Focus ring",
+    "2px + 2px offset",
+    "focus-ring-width",
+    "Color focus-primary."
+   ]
+  ],
+  "tokens": [
+   [
+    "Card",
+    "Fill",
+    "surface-component"
+   ],
+   [
+    "Card",
+    "Border",
+    "border-light"
+   ],
+   [
+    "Card",
+    "Hover border",
+    "border-primary-default"
+   ],
+   [
+    "Icon block",
+    "Fill",
+    "surface-tint"
+   ],
+   [
+    "Icon",
+    "Icon",
+    "icon-primary-default"
+   ],
+   [
+    "Title",
+    "Text",
+    "text-base-default"
+   ],
+   [
+    "Meta",
+    "Text",
+    "text-base-neutral"
+   ],
+   [
+    "Chevron",
+    "Icon",
+    "icon-neutral"
+   ],
+   [
+    "Focus ring",
+    "Focus",
+    "focus-primary"
+   ]
+  ],
+  "rules": [
+   [
+    "One card, one destination.",
+    "Cards with several links inside are confusing."
+   ],
+   [
+    "Title first, then one short meta line.",
+    "Scannable in a grid."
+   ],
+   [
+    "Same icon style and size in a group.",
+    "Consistent rhythm."
+   ],
+   [
+    "Don't put buttons or other links inside a card.",
+    "Nested interactive elements fail for keyboard and screen readers."
+   ],
+   [
+    "Don't use it for decoration only.",
+    "It signals \"this is a link\"."
+   ]
+  ],
+  "a11y": [
+   "One link for the whole card: a single <a href>, so keyboard and screen readers get one stop, not three.",
+   "The title is the link name, and the meta line is extra information read after it.",
+   "Icons are decorative: aria-hidden=\"true\".",
+   "Not color alone: the hover adds a shadow as well as the outline.",
+   "Target size: the whole card, at least 44px tall.",
+   "Focus: the standard ring around the card."
+  ],
+  "behavior": [
+   [
+    "Layout",
+    "Place in a grid, two or three across (space-4 gap).",
+    "One column, full width, stacked with space-3 between."
+   ],
+   [
+    "Hover",
+    "Brand outline and a soft shadow.",
+    "No hover. The pressed shadow is the feedback."
+   ],
+   [
+    "Long titles",
+    "Truncate with an ellipsis on one line.",
+    "Same. Keep the title short so it is not cut."
+   ]
+  ],
+  "use": [
+   [
+    "Use nav card to",
+    [
+     "Link to a larger destination with a title and a short description",
+     "Offer a few clear next steps on a hub page",
+     "Related content at the end of an article"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "A link inside a sentence. Use a text link.",
+     "Switch views on a page. Use tabs.",
+     "Run an action. Use a Button."
+    ]
+   ]
+  ],
+  "variants": [],
+  "anatomy": [
+   "Icon block · 44px square, radius-md, warm tint fill, a 24px brand icon.",
+   "Title · Semibold, one line, truncates with an ellipsis.",
+   "Meta · 14px, neutral color. One short line.",
+   "Chevron · 16px, says \"opens another page\"."
+  ],
+  "code": "<a class=\"cm-navcard \" href=\"#\">\n  <span class=\"cm-navcard__icon\">\n    <svg aria-hidden=\"true\">…</svg>\n  </span>\n  <span class=\"cm-navcard__body\">\n    <span class=\"cm-navcard__title\">Case study</span>\n    <span class=\"cm-navcard__meta\">6 min read</span>\n  </span>\n  <span class=\"cm-navcard__chevron\" style=\"display:block\">\n    <svg aria-hidden=\"true\">…</svg>\n  </span>\n</a>"
+ },
+ "card": {
+  "name": "Card",
+  "lead": "A plain container that groups related content: a title, some text and an action.",
+  "level": "Molecule",
+  "Built from": "Optional media + Title + Text + Actions (Buttons or Links)",
+  "Used in": "Feature lists, case studies, pricing, summaries",
+  "css": [
+   ".cm-card",
+   ".cm-card--tint",
+   ".cm-card__media"
+  ],
+  "specs": [
+   [
+    "Padding",
+    "24px",
+    "space-6",
+    "All sides. Gap between parts: space-4."
+   ],
+   [
+    "Radius",
+    "12px",
+    "radius-lg",
+    "Cards."
+   ],
+   [
+    "Border",
+    "1px",
+    "border-width",
+    "border-light. No shadow at rest."
+   ],
+   [
+    "Media",
+    "aspect ratio",
+    "16 / 9",
+    "radius-md inside the card."
+   ],
+   [
+    "Title",
+    "20px",
+    "1.25rem · 600",
+    "Display font."
+   ],
+   [
+    "Text",
+    "16px",
+    "1rem",
+    "Neutral color, line height 1.6."
+   ]
+  ],
+  "tokens": [
+   [
+    "Card",
+    "Fill",
+    "surface-component"
+   ],
+   [
+    "Card (tint)",
+    "Fill",
+    "surface-tint"
+   ],
+   [
+    "Card",
+    "Border",
+    "border-light"
+   ],
+   [
+    "Title",
+    "Text",
+    "text-base-default"
+   ],
+   [
+    "Text",
+    "Body",
+    "text-base-neutral"
+   ],
+   [
+    "Media",
+    "Placeholder fill",
+    "surface-wash"
+   ]
+  ],
+  "rules": [
+   [
+    "One idea per card.",
+    "If you need a second heading, it is two cards."
+   ],
+   [
+    "Never nest cards.",
+    "The hierarchy becomes muddy."
+   ],
+   [
+    "One action at the end, or none.",
+    "Several actions compete."
+   ],
+   [
+    "Don't add shadow.",
+    "Flat at rest, shadow only on interaction."
+   ],
+   [
+    "Keep to two or three across on web.",
+    "Wider and each card loses its weight."
+   ]
+  ],
+  "a11y": [
+   "A card is a group, not a control: it has no role and no focus stop. The controls inside it do.",
+   "Use a real heading for the title (h2 or h3 to fit the page outline), not just styled text.",
+   "If the whole card must be clickable, use the Nav card, which is one link, instead of nesting links and buttons.",
+   "Contrast: the text passes AA on white and on the tint, in both themes.",
+   "Lists of cards should be a <ul> so the count is announced."
+  ],
+  "behavior": [
+   [
+    "Layout",
+    "Place in a grid, two or three across, gap space-6.",
+    "One column, full width, gap space-4."
+   ],
+   [
+    "Equal height",
+    "Cards in a row may stretch to equal height. Align actions to the bottom.",
+    "Natural height."
+   ],
+   [
+    "Padding",
+    "space-6 (24px).",
+    "space-4 (16px) is fine on very narrow screens."
+   ]
+  ],
+  "use": [
+   [
+    "Use card to",
+    [
+     "Group a title, text and an action that belong together",
+     "Show several similar items in a grid",
+     "Set a block of content apart from its surroundings"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Link the whole block to a page. Use a Nav card.",
+     "Wrap everything on the page. Too many cards flatten the hierarchy.",
+     "Nest a card inside a card."
+    ]
+   ]
+  ],
+  "variants": [
+   [
+    "Default",
+    "White fill with a hairline border."
+   ],
+   [
+    "Tint",
+    "The warm tint fill, to set a card apart on a white page."
+   ],
+   [
+    "With media",
+    "A 16:9 image area at the top."
+   ]
+  ],
+  "anatomy": [
+   "Media (optional) · 16:9, radius-md, warm wash while loading.",
+   "Title · Zilla Slab, 20px. One or two lines.",
+   "Text · 16px, neutral color, up to three lines.",
+   "Actions · One Button or Link, at the end."
+  ],
+  "code": "<div class=\"cm-card\">\n  <div class=\"cm-card__media\"></div>\n  <p class=\"cm-card__title\">Walking in the park</p>\n  <p class=\"cm-card__text\">A short guide to the routes we use and what to bring.</p>\n  <div class=\"cm-card__actions\">\n    <button class=\"cm-btn cm-btn--secondary\" type=\"button\">\n      <span class=\"cm-btn__label\">Read more</span>\n    </button>\n  </div>\n</div>"
+ },
+ "alert": {
+  "name": "Alert",
+  "lead": "A message about the state of something, shown in the page: success, a warning, an error or information.",
+  "level": "Molecule",
+  "Built from": "Status icon + Title + Text (+ Icon button to dismiss)",
+  "Used in": "Forms, settings, dashboards, page tops",
+  "css": [
+   ".cm-alert",
+   ".cm-alert--error",
+   ".cm-alert--success",
+   ".cm-alert--warning",
+   ".cm-alert--info"
+  ],
+  "specs": [
+   [
+    "Padding",
+    "16px",
+    "space-4",
+    "All sides. Gap between icon and text: space-3."
+   ],
+   [
+    "Radius",
+    "8px",
+    "radius-md",
+    "Containers like fields."
+   ],
+   [
+    "Border",
+    "1px",
+    "border-width",
+    "Status border color."
+   ],
+   [
+    "Icon",
+    "20px",
+    "icon-size-md",
+    "Status color, aligned with the first line."
+   ],
+   [
+    "Dismiss",
+    "32px · 44px hit area",
+    "cm-iconbtn--bare",
+    "Compact in the alert, with the full 44px target."
+   ],
+   [
+    "Title",
+    "16px semibold",
+    "1rem · 600",
+    "Sentence case."
+   ],
+   [
+    "Text",
+    "14px",
+    "0.875rem",
+    "Normal text color."
+   ]
+  ],
+  "tokens": [
+   [
+    "Success",
+    "Fill",
+    "surface-success-invert"
+   ],
+   [
+    "Success",
+    "Border",
+    "border-success"
+   ],
+   [
+    "Success",
+    "Icon",
+    "icon-success"
+   ],
+   [
+    "Warning",
+    "Fill",
+    "surface-warning-invert"
+   ],
+   [
+    "Warning",
+    "Border",
+    "border-warning"
+   ],
+   [
+    "Warning",
+    "Icon",
+    "icon-warning"
+   ],
+   [
+    "Error",
+    "Fill",
+    "surface-error-invert"
+   ],
+   [
+    "Error",
+    "Border",
+    "border-error-default"
+   ],
+   [
+    "Error",
+    "Icon",
+    "icon-error"
+   ],
+   [
+    "Info",
+    "Fill",
+    "surface-information-invert"
+   ],
+   [
+    "Info",
+    "Border",
+    "border-information"
+   ],
+   [
+    "Info",
+    "Icon",
+    "icon-information"
+   ],
+   [
+    "All",
+    "Text",
+    "text-base-default"
+   ]
+  ],
+  "rules": [
+   [
+    "A title that says what happened, text that says what to do.",
+    "An alert without a next step is just noise."
+   ],
+   [
+    "Use the status that matches the meaning.",
+    "Colors keep their meaning across the system."
+   ],
+   [
+    "One alert at a time per area.",
+    "Several alerts compete."
+   ],
+   [
+    "Never auto-dismiss errors.",
+    "People need time to read and act."
+   ],
+   [
+    "Don't put buttons inside, other than a dismiss.",
+    "Actions belong in a Dialog or the page."
+   ]
+  ],
+  "a11y": [
+   "Announce it: errors use role=\"alert\" (read immediately). Success, warning and info use role=\"status\" (read politely).",
+   "Not color alone: every alert has an icon with a distinct shape, a title and text.",
+   "Contrast: text is the normal text color on the tint, so it passes AA in both themes.",
+   "Dismiss button: an icon button with aria-label=\"Dismiss\", 44px target.",
+   "Do not move focus to a status alert. For a form error summary, move focus to the first invalid field.",
+   "Do not auto-dismiss: timed messages disappear before some people can read them."
+  ],
+  "behavior": [
+   [
+    "Placement",
+    "At the top of the content it relates to, or directly above the form.",
+    "Same, full width of the content column."
+   ],
+   [
+    "Dismiss",
+    "Optional. Never auto-dismiss: people may not have read it yet.",
+    "Same."
+   ],
+   [
+    "Stacking",
+    "One at a time. If there are several, show the most important and link to the rest.",
+    "Same."
+   ],
+   [
+    "Length",
+    "A title and one or two lines of text.",
+    "Same. Wraps naturally."
+   ]
+  ],
+  "use": [
+   [
+    "Use alert to",
+    [
+     "Tell people the result of something they did",
+     "Warn about a problem that needs attention",
+     "Share information that matters on this page"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Interrupt for a decision. Use a Dialog.",
+     "Label an item. Use a Badge.",
+     "Show a validation error on one field. Use the field error."
+    ]
+   ]
+  ],
+  "variants": [
+   [
+    "Success",
+    "Something worked."
+   ],
+   [
+    "Info",
+    "Neutral news or context."
+   ],
+   [
+    "Warning",
+    "Something needs attention soon."
+   ],
+   [
+    "Error",
+    "Something failed or is blocked."
+   ]
+  ],
+  "anatomy": [
+   "Icon · 20px, in the status color. A different shape for each status.",
+   "Title · One short phrase, 16px semibold. Says what happened.",
+   "Text · One or two lines, 14px. Says what to do.",
+   "Dismiss (optional) · A bare icon button: no fill or border, so it works on any status color. It takes the text color and tints itself on hover."
+  ],
+  "code": "<div class=\"cm-alert cm-alert--info\" role=\"status\">\n  <span class=\"cm-alert__icon\">\n    <svg aria-hidden=\"true\">…</svg>\n  </span>\n  <div class=\"cm-alert__body\">\n    <p class=\"cm-alert__title\">New schedule</p>\n    <p class=\"cm-alert__text\">Walk times change on Monday.</p>\n  </div>\n</div>"
+ },
+ "accordion": {
+  "name": "Accordion",
+  "lead": "A list of headings that each open to reveal more. Good for FAQs and long, optional detail.",
+  "level": "Molecule",
+  "Built from": "A list of items, each a summary + a panel (native details)",
+  "Used in": "FAQs, help, long reference content",
+  "css": [
+   ".cm-accordion",
+   ".cm-accordion__item",
+   ".cm-accordion__summary",
+   ".cm-accordion__panel"
+  ],
+  "specs": [
+   [
+    "Summary height",
+    "44px",
+    "control-min-height",
+    "min-height. The whole row is the target."
+   ],
+   [
+    "Panel padding",
+    "16px",
+    "space-4",
+    "Bottom of the panel."
+   ],
+   [
+    "Divider",
+    "1px",
+    "border-width",
+    "border-light between items and at the top."
+   ],
+   [
+    "Chevron",
+    "8px square, 2px stroke",
+    "space-2",
+    "Rotates 180 degrees on open."
+   ],
+   [
+    "Text",
+    "16px",
+    "1rem",
+    "Summary semibold, panel regular."
+   ],
+   [
+    "Focus ring",
+    "2px + 2px offset",
+    "focus-ring-width",
+    "Color focus-primary."
+   ],
+   [
+    "Motion",
+    "150ms",
+    "duration-fast",
+    "Chevron rotation."
+   ]
+  ],
+  "tokens": [
+   [
+    "Summary",
+    "Text",
+    "text-base-default"
+   ],
+   [
+    "Summary",
+    "Hover text",
+    "text-primary-hover"
+   ],
+   [
+    "Panel",
+    "Text",
+    "text-base-neutral"
+   ],
+   [
+    "Divider",
+    "Line",
+    "border-light"
+   ],
+   [
+    "Focus ring",
+    "Focus",
+    "focus-primary"
+   ]
+  ],
+  "rules": [
+   [
+    "Summaries are short and parallel (all questions, or all topics).",
+    "Easy to scan."
+   ],
+   [
+    "Don't hide essential information.",
+    "Closed content is easy to miss."
+   ],
+   [
+    "Keep panels short. Link out for long answers.",
+    "Long panels make the page jump."
+   ],
+   [
+    "Don't nest accordions.",
+    "Hard to use and to understand."
+   ],
+   [
+    "Don't use for steps in a process.",
+    "Steps need to be seen in order."
+   ]
+  ],
+  "a11y": [
+   "It is native <details> and <summary>, so keyboard (Enter, Space) and screen reader support is built in, with no ARIA needed.",
+   "Not color alone: the chevron rotates and the content appears.",
+   "Do not put buttons or links in the summary: the whole row already toggles.",
+   "Use clear questions or headings in summaries, so the list can be scanned.",
+   "Target size: the summary is at least 44px tall.",
+   "Motion: the chevron turn is removed with reduced motion."
+  ],
+  "behavior": [
+   [
+    "Opening",
+    "Click or press Enter or Space on the summary. Several can be open at once.",
+    "Tap the row. Content below moves down."
+   ],
+   [
+    "One at a time",
+    "Add the same name attribute to every <details> to make opening one close the others.",
+    "Same."
+   ],
+   [
+    "Default",
+    "Keep all closed, except possibly the first.",
+    "Same."
+   ],
+   [
+    "Search",
+    "The browser can find text inside closed panels and open them.",
+    "Same."
+   ]
+  ],
+  "use": [
+   [
+    "Use accordion to",
+    [
+     "A list of questions and answers (FAQ)",
+     "Optional detail that most people can skip",
+     "Long content split into scannable headings"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Content everyone must read. Show it.",
+     "Switch between views. Use Tabs.",
+     "Hide the main action or key information."
+    ]
+   ]
+  ],
+  "variants": [],
+  "anatomy": [
+   "Summary · The heading you click. 44px tall, semibold, with a chevron on the right.",
+   "Chevron · Points down when closed, up when open.",
+   "Panel · The revealed content, neutral color, with space-4 below.",
+   "Divider · A hairline between items."
+  ],
+  "code": "<div class=\"cm-accordion\">\n  <details class=\"cm-accordion__item\">\n    <summary class=\"cm-accordion__summary \">How long is a walk?</summary>\n    <div class=\"cm-accordion__panel\">\n      <p>Walks are 30, 45 or 60 minutes, door to door.</p>\n    </div>\n  </details>\n  <details class=\"cm-accordion__item\">\n    <summary class=\"cm-accordion__summary \">Can I change my booking?</summary>\n    <div class=\"cm-accordion__panel\">\n      <p>Yes, up to 24 hours before the walk, free of charge.</p>\n    </div>\n  </details>\n  <details class=\"cm-accordion__item\">\n    <summary class=\"cm-accordion__summary \">What if it rains?</summary>\n    <div class=\"cm-accordion__panel\">\n      <p>\n        We still go out unless conditions are unsafe, and we tell you first.\n      </p>\n    </div>\n  </details>\n</div>"
+ },
+ "breadcrumb": {
+  "name": "Breadcrumb",
+  "lead": "Shows where the current page sits in the site, and lets people step back up.",
+  "level": "Molecule",
+  "Built from": "A list of Links separated by slashes, ending with the current page",
+  "Used in": "Case studies, articles, documentation",
+  "css": [
+   ".cm-breadcrumb"
+  ],
+  "specs": [
+   [
+    "Row height",
+    "44px",
+    "control-min-height",
+    "Each item. Links are easy to tap."
+   ],
+   [
+    "Gap",
+    "8px",
+    "space-2",
+    "Between items and separators."
+   ],
+   [
+    "Text",
+    "14px",
+    "0.875rem",
+    "Links regular, current page semibold."
+   ],
+   [
+    "Separator",
+    "neutral color",
+    "/",
+    "Generated with CSS."
+   ],
+   [
+    "Focus ring",
+    "2px + 2px offset",
+    "focus-ring-width",
+    "Around each link."
+   ]
+  ],
+  "tokens": [
+   [
+    "Link",
+    "Default",
+    "text-secondary-default"
+   ],
+   [
+    "Link",
+    "Hover",
+    "text-secondary-hover"
+   ],
+   [
+    "Current page",
+    "Text",
+    "text-base-default"
+   ],
+   [
+    "Separator",
+    "Text",
+    "text-base-neutral"
+   ],
+   [
+    "Focus ring",
+    "Focus",
+    "focus-primary"
+   ]
+  ],
+  "rules": [
+   [
+    "Mirror the real structure of the site.",
+    "Breadcrumbs that do not match the hierarchy mislead."
+   ],
+   [
+    "End with the current page, not a link.",
+    "A link to the same page is confusing."
+   ],
+   [
+    "Short labels that match the page titles.",
+    "Recognition."
+   ],
+   [
+    "Don't use on top-level pages.",
+    "There is nothing above to go to."
+   ],
+   [
+    "Don't replace the nav bar.",
+    "It shows the path, not the whole site."
+   ]
+  ],
+  "a11y": [
+   "A landmark: wrap in <nav aria-label=\"Breadcrumb\">, so it is listed separately from the main navigation.",
+   "An ordered list: <ol>, so the order and the count are announced.",
+   "Current page: aria-current=\"page\" on a plain element, not a link to itself.",
+   "Separators are decoration: added with CSS, so screen readers do not read \"slash\".",
+   "Underlined links: not color alone.",
+   "Target size: 44px rows."
+  ],
+  "behavior": [
+   [
+    "Placement",
+    "Above the page title, below the nav bar.",
+    "Same. Wraps onto a second line if it is long."
+   ],
+   [
+    "Long trails",
+    "Keep to four levels or fewer.",
+    "Same. Consider showing only the parent level."
+   ],
+   [
+    "Current page",
+    "Last item, not a link.",
+    "Same."
+   ]
+  ],
+  "use": [
+   [
+    "Use breadcrumb to",
+    [
+     "Pages that are two or more levels deep",
+     "Content with a clear hierarchy (Work > Case study)",
+     "Help people go back up without the back button"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Main navigation. Use the Nav bar.",
+     "Switch views. Use Tabs.",
+     "Show steps in a process."
+    ]
+   ]
+  ],
+  "variants": [],
+  "anatomy": [
+   "Links · Every level above the current page, in the link style. 44px rows.",
+   "Separator · A slash, in neutral color, added by CSS so screen readers do not read it.",
+   "Current page · Plain semibold text, not a link, marked aria-current=\"page\"."
+  ],
+  "code": "<nav class=\"cm-breadcrumb\" aria-label=\"Breadcrumb\">\n  <ol>\n    <li>\n      <a href=\"#\">Home</a>\n    </li>\n    <li>\n      <a href=\"#\">Work</a>\n    </li>\n    <li>\n      <span aria-current=\"page\">Case study</span>\n    </li>\n  </ol>\n</nav>"
+ },
+ "nav-bar": {
+  "name": "Nav bar",
+  "lead": "The bar at the top of every page: the brand, the main sections and a few tools. On a phone, it collapses behind a hamburger icon.",
+  "level": "Organism",
+  "Built from": "Brand link + Nav links + Icon buttons (+ Hamburger icon on mobile)",
+  "Used in": "Every page of the site",
+  "css": [
+   ".cm-nav",
+   ".cm-nav__links",
+   ".cm-nav__tools",
+   ".cm-nav__toggle"
+  ],
+  "specs": [
+   [
+    "Height",
+    "72px web · 56px mobile",
+    "72px · 56px",
+    "Sticky at the top."
+   ],
+   [
+    "Link height",
+    "44px",
+    "control-min-height",
+    "Links, the hamburger and icon buttons."
+   ],
+   [
+    "Link padding",
+    "12px",
+    "space-3",
+    "Left and right. Gap between links: space-1."
+   ],
+   [
+    "Page padding",
+    "24px · 16px",
+    "space-6 · space-4",
+    "Web · mobile."
+   ],
+   [
+    "Current marker",
+    "warm tinted pill",
+    "surface-wash",
+    "Darker, semibold text on a tinted fill with radius-md. No underline, no olive."
+   ],
+   [
+    "Mobile breakpoint",
+    "768px",
+    "breakpoint-tablet",
+    "Below this, links collapse behind the hamburger icon."
+   ],
+   [
+    "Focus ring",
+    "2px + 2px offset",
+    "focus-ring-width",
+    "Color focus-primary."
+   ]
+  ],
+  "tokens": [
+   [
+    "Bar",
+    "Surface",
+    "surface-header"
+   ],
+   [
+    "Bar",
+    "Bottom border",
+    "border-light"
+   ],
+   [
+    "Brand",
+    "Text",
+    "text-primary-default"
+   ],
+   [
+    "Link",
+    "Default text",
+    "text-base-neutral"
+   ],
+   [
+    "Link",
+    "Hover text",
+    "text-base-default"
+   ],
+   [
+    "Link",
+    "Hover fill",
+    "surface-tint"
+   ],
+   [
+    "Link",
+    "Current text",
+    "text-base-default"
+   ],
+   [
+    "Link",
+    "Current fill",
+    "surface-wash"
+   ],
+   [
+    "Hamburger",
+    "Icon",
+    "text-base-default"
+   ],
+   [
+    "Hamburger",
+    "Hover fill",
+    "surface-tint"
+   ],
+   [
+    "Hamburger",
+    "Open fill",
+    "surface-wash"
+   ],
+   [
+    "Focus ring",
+    "Focus",
+    "focus-primary"
+   ]
+  ],
+  "rules": [
+   [
+    "Five or fewer links in the bar.",
+    "More than five and people stop reading them."
+   ],
+   [
+    "Labels are one or two words, sentence case, nouns (\"Work\", \"About\").",
+    "Scannable and predictable."
+   ],
+   [
+    "Always mark the current page.",
+    "Orientation."
+   ],
+   [
+    "Don't hide the links behind hover.",
+    "There is no hover on a phone."
+   ],
+   [
+    "Don't use a button for navigation or a link for an action.",
+    "Right element, right keyboard behavior."
+   ],
+   [
+    "Don't nest menus inside menus.",
+    "Hard to use on touch and with a keyboard."
+   ]
+  ],
+  "a11y": [
+   "Landmark: wrap the bar in <nav aria-label=\"Main\">. If a page has two navs, give each a different label.",
+   "Current page: mark it with aria-current=\"page\". The tinted pill and the heavier weight follow that attribute, so the visual and the announcement always agree.",
+   "Hamburger: an icon-only button with aria-label, aria-expanded and aria-controls. Escape closes the menu and focus returns to the button.",
+   "Skip link: put \"Skip to content\" before the bar so keyboard users can jump past it.",
+   "Not color alone: the current page has a tinted pill and a heavier weight, not only a darker color.",
+   "Target size: every link and button is at least 44px tall."
+  ],
+  "behavior": [
+   [
+    "Layout",
+    "Brand on the left, links in a row, tools on the right.",
+    "Brand and a hamburger icon. Links stack full width when it is open."
+   ],
+   [
+    "Menu",
+    "Not needed.",
+    "The hamburger has aria-expanded and a label that says Open menu or Close menu. Escape closes the menu and returns focus to it."
+   ],
+   [
+    "Tools",
+    "Search and theme on the right.",
+    "Hidden to save space. Move them into the menu if needed."
+   ],
+   [
+    "Scrolling",
+    "Sticky. Content scrolls behind a blurred bar.",
+    "Same, at 56px."
+   ]
+  ],
+  "use": [
+   [
+    "Use nav bar to",
+    [
+     "Move between the main sections of the site",
+     "Always show where you are",
+     "Give quick access to a few tools (search, theme)"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Switch views on one page. Use tabs.",
+     "Hold more than five links. Move the rest into a page.",
+     "Open a menu of menus. Keep it one level."
+    ]
+   ]
+  ],
+  "variants": [],
+  "anatomy": [
+   "Brand · Zilla Slab, 20px, brand color. Links home.",
+   "Links · 14px, 44px tall, in the neutral text color. The current page sits on a warm tinted pill (surface-wash) in darker, semibold text, and is marked aria-current=\"page\".",
+   "Tools · Icon buttons on the right (search, theme). Hidden on a phone.",
+   "Surface · surface-header (80% opaque) with a blur and a hairline bottom border. 72px tall on web, 56px on mobile."
+  ],
+  "code": "<nav class=\"cm-nav\" aria-label=\"Main\" style=\"position:static\">\n  <a class=\"cm-nav__brand\" href=\"#\">Camel</a>\n  <button class=\"cm-nav__toggle\" type=\"button\" aria-expanded=\"false\" aria-label=\"Open menu\">\n    <svg class=\"cm-nav__icon cm-nav__icon--open\" aria-hidden=\"true\">…</svg>\n    <svg class=\"cm-nav__icon cm-nav__icon--close\" aria-hidden=\"true\">…</svg>\n  </button>\n  <ul class=\"cm-nav__links\">\n    <li>\n      <a class=\"cm-nav__link\" href=\"#\" aria-current=\"page\">Work</a>\n    </li>\n    <li>\n      <a class=\"cm-nav__link\" href=\"#\">About</a>\n    </li>\n    <li>\n      <a class=\"cm-nav__link\" href=\"#\">Writing</a>\n    </li>\n    <li>\n      <a class=\"cm-nav__link\" href=\"#\">Contact</a>\n    </li>\n  </ul>\n  <div class=\"cm-nav__tools\">\n    <button class=\"cm-iconbtn \" type=\"button\" aria-label=\"Search\">\n      <span style=\"width:var(--icon-size-md);height:var(--icon-size-md);display:block\">\n        <svg aria-hidden=\"true\">…</svg>\n      </span>\n    </button>\n    <button class=\"cm-iconbtn \" type=\"button\" aria-label=\"Switch theme\">\n      <span style=\"width:var(--icon-size-md);height:var(--icon-size-md);display:block\">\n        <svg aria-hidden=\"true\">…</svg>\n      </span>\n    </button>\n  </div>\n</nav>"
+ },
+ "dialog": {
+  "name": "Dialog",
+  "lead": "A window that interrupts the page to ask for a decision or a short answer. Use it sparingly.",
+  "level": "Organism",
+  "Built from": "Close icon button + Title + Text + Actions (Buttons), on a backdrop",
+  "Used in": "Confirmations, short forms, warnings before a destructive action",
+  "css": [
+   ".cm-dialog",
+   ".cm-dialog--modal",
+   ".cm-dialog__title",
+   ".cm-dialog__text",
+   ".cm-dialog__actions"
+  ],
+  "specs": [
+   [
+    "Width",
+    "400px",
+    "400px",
+    "Tablets and desktops. On a phone it takes the screen width with a 16px gutter on each side."
+   ],
+   [
+    "Padding",
+    "24px",
+    "space-6",
+    "All sides. Gap between parts: space-4."
+   ],
+   [
+    "Radius",
+    "16px",
+    "radius-xl",
+    "Large surfaces."
+   ],
+   [
+    "Shadow",
+    "—",
+    "shadow-large",
+    "Overlays are the only place for the large shadow."
+   ],
+   [
+    "Border",
+    "1px",
+    "border-width",
+    "border-light."
+   ],
+   [
+    "Backdrop",
+    "60% black",
+    "black-900 · 60%",
+    "Darkens the page behind."
+   ],
+   [
+    "Close button",
+    "44px",
+    "control-min-height",
+    "Icon button, space-3 from the corner."
+   ]
+  ],
+  "tokens": [
+   [
+    "Dialog",
+    "Fill",
+    "surface-component"
+   ],
+   [
+    "Dialog",
+    "Border",
+    "border-light"
+   ],
+   [
+    "Title",
+    "Text",
+    "text-base-default"
+   ],
+   [
+    "Text",
+    "Body",
+    "text-base-neutral"
+   ],
+   [
+    "Backdrop",
+    "Overlay",
+    "black-900"
+   ],
+   [
+    "Focus ring",
+    "Focus",
+    "focus-primary"
+   ]
+  ],
+  "rules": [
+   [
+    "Use only for decisions or short input that blocks the next step.",
+    "Every dialog interrupts."
+   ],
+   [
+    "A question or statement as the title, with a specific action label.",
+    "\"Cancel booking\" beats \"OK\"."
+   ],
+   [
+    "The safest action is the easiest to reach.",
+    "Prevents mistakes."
+   ],
+   [
+    "Never stack dialogs.",
+    "Confusing and hard to escape."
+   ],
+   [
+    "Don't put long content or forms in a dialog.",
+    "Use a page."
+   ],
+   [
+    "Never open one automatically on load.",
+    "It blocks people before they have done anything."
+   ]
+  ],
+  "a11y": [
+   "Use the native <dialog> and showModal(): it traps focus, makes the page behind inert and closes on Esc.",
+   "Name it: aria-labelledby points to the title, aria-describedby to the text.",
+   "Focus goes in, then back: move focus to the first control (or the safest action) on open, and return it to the opener on close.",
+   "Always a close button, plus a clear cancel action.",
+   "The main action is clear: a primary Button with a specific label (\"Cancel booking\"), not \"OK\".",
+   "No dialog from nowhere: only open one in response to something the user did."
+  ],
+  "behavior": [
+   [
+    "Opening",
+    "Opens centered over a darkened backdrop. Focus moves into the dialog.",
+    "Same, with a margin of space-4 on each side."
+   ],
+   [
+    "Actions",
+    "Right aligned. Main action last.",
+    "Stacked, full width. The main action on top."
+   ],
+   [
+    "Closing",
+    "Esc, the close button, or either action. Focus returns to the button that opened it.",
+    "Same. Swipe-to-close is not provided."
+   ],
+   [
+    "Page behind",
+    "Inert and not scrollable while open (handled by the native dialog).",
+    "Same."
+   ],
+   [
+    "Height",
+    "Scrolls inside if the content is taller than the screen.",
+    "Same."
+   ]
+  ],
+  "use": [
+   [
+    "Use dialog to",
+    [
+     "Confirm an action that is hard to undo",
+     "Ask for one short piece of input that blocks what comes next",
+     "Warn about something before the user continues"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Show information. Use an Alert in the page.",
+     "Show long content or a whole form. Use a page.",
+     "Ask for something the user did not expect or trigger."
+    ]
+   ]
+  ],
+  "variants": [],
+  "anatomy": [
+   "Close button · An icon button in the top right corner. Always present.",
+   "Title · Zilla Slab, 24px. A question or a short statement of what is being decided.",
+   "Text · One or two sentences, neutral color. The consequence.",
+   "Actions · Right aligned on web, stacked on a phone. The main action is last."
+  ],
+  "code": "<div class=\"cm-dialog\" role=\"dialog\" aria-labelledby=\"id-title\" aria-describedby=\"id-text\">\n  <button class=\"cm-iconbtn cm-dialog__close\" type=\"button\" aria-label=\"Close\">\n    <span style=\"width:var(--icon-size-md);height:var(--icon-size-md);display:block\">\n      <svg aria-hidden=\"true\">…</svg>\n    </span>\n  </button>\n  <h3 class=\"cm-dialog__title\" id=\"id-title\">Cancel this booking?</h3>\n  <p class=\"cm-dialog__text\" id=\"id-text\">\n    You can rebook any time. We will send a confirmation to your email.\n  </p>\n  <div class=\"cm-dialog__actions\">\n    <button class=\"cm-btn cm-btn--ghost\" type=\"button\">\n      <span class=\"cm-btn__label\">Keep booking</span>\n    </button>\n    <button class=\"cm-btn cm-btn--primary\" type=\"button\">\n      <span class=\"cm-btn__label\">Cancel booking</span>\n    </button>\n  </div>\n</div>"
+ }
+}
