@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Navigation · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css?v=mx6cj4or"><link rel="stylesheet" href="../dist/typography.css?v=mx6cj4or"><link rel="stylesheet" href="../dist/components.css?v=mx6cj4or"><link rel="stylesheet" href="docs.css?v=mx6cj4or"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=mx6cpe2q"><link rel="stylesheet" href="../dist/typography.css?v=mx6cpe2q"><link rel="stylesheet" href="../dist/components.css?v=mx6cpe2q"><link rel="stylesheet" href="docs.css?v=mx6cpe2q"></head>
 <body><main>
 <p class="crumb">Patterns</p>
 <h1>Navigation</h1>
@@ -12,7 +12,7 @@
 <tr><td>Open a larger destination with a title and a description</td><td><a href="nav-card.html">Nav card</a></td><td>The whole card is the link, a big target.</td></tr>
 <tr><td>Do a small action or open a tool (close, search, theme)</td><td><a href="icon-button.html">Icon button</a></td><td>Compact, for universal icons only.</td></tr>
 <tr><td>Go somewhere from inside a sentence</td><td>Text link</td><td>Not a component: underlined olive text.</td></tr></table>
-<div class="why"><b>Why</b><p>People need to answer three questions at any moment: where am I, where can I go, and what does this control do. Navigation controls always show the current place (underline, selected state) and always look different from actions (buttons), so you never wonder whether something moves you or changes something.</p></div>
+<div class="why"><b>Why</b><p>People need to answer three questions at any moment: where am I, where can I go, and what does this control do. Navigation controls always show the current place (a tinted pill, a selected tab) and always look different from actions (buttons), so you never wonder whether something moves you or changes something.</p></div>
 
 <h2 id="build">How it is built</h2>
 <div class="atomic"><div><b>Atoms</b>Icon button, Tab</div><div><b>Molecules</b>Tabs, Nav card</div><div><b>Organism</b>Nav bar (brand + links + icon buttons)</div></div>
@@ -50,8 +50,8 @@
 
 </main>
 <script type="module">
-import {shell} from './docs.js?v=mx6cj4or';
-import * as K from './kit.js?v=mx6cj4or';
+import {shell} from './docs.js?v=mx6cpe2q';
+import * as K from './kit.js?v=mx6cpe2q';
 document.getElementById('demoNav').innerHTML=K.navbar();
 shell('navigation.html');
 K.wireAll(document);

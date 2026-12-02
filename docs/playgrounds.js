@@ -1,6 +1,6 @@
 // Playgrounds for every component page. Each one: controls + a render function that returns the component's HTML.
 // The code panel is generated from that same HTML, so the code shown always matches the preview.
-import * as K from './kit.js?v=mx6cj4or';
+import * as K from './kit.js?v=mx6cpe2q';
 
 const opt=(id,label,options,value)=>({id,label,type:'select',options,value});
 const chk=(id,label,value=false)=>({id,label,type:'check',value});
