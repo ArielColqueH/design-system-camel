@@ -454,7 +454,7 @@ main>.lead{max-width:90ch}
 @media(max-width:700px){.dd:has(.dd-sw)>div>b{padding-right:0;margin-bottom:var(--space-2)}.dd-sw{position:static;margin-bottom:var(--space-2)}.dd:has(.dd-sw)>div{display:flex;flex-direction:column}.dd-sw{order:-1;align-self:flex-end}}
 
 /* Slider: olive, not the browser's blue */
-main input[type=range]{accent-color:var(--surface-secondary-default)}
+main input[type=range]{accent-color:var(--surface-secondary-default);min-height:var(--control-min-height);margin-block:0;cursor:pointer}
 
 /* Breadcrumb */
 .bc ol{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-2);margin:0 0 var(--space-2);padding:0;list-style:none;font-size:.875rem;line-height:1.4;color:var(--text-base-neutral)}

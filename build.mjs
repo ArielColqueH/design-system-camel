@@ -100,4 +100,13 @@ fs.writeFileSync(path.join(dist, "styles.css"), [...imports, read("tokens.css"),
 // ---- behavior.js (copied) ----
 for (const f of ["behavior.js", "behavior.d.ts"]) fs.copyFileSync(path.join(root, "src", f), path.join(dist, f));
 
+// ---- icons/sprite.svg (the curated icons as one file of <symbol>s) ----
+const iconDir = path.join(root, "icons");
+const symbols = fs.readdirSync(iconDir).filter((f) => f.endsWith(".svg") && f !== "sprite.svg").sort().map((f) => {
+  const body = fs.readFileSync(path.join(iconDir, f), "utf8").replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "")
+    .replace(/<path stroke="none"[^>]*\/>/, "").replace(/\s*\n\s*/g, "").trim();
+  return `<symbol id="${f.slice(0, -4)}" viewBox="0 0 24 24">${body}</symbol>`;
+});
+fs.writeFileSync(path.join(iconDir, "sprite.svg"), `<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${symbols.join("")}</svg>\n`);
+
 console.log("built:", fs.readdirSync(dist).join(", "), "|", semantic.length, "semantic,", primitives.length, "primitives,", themes.length, "themes");

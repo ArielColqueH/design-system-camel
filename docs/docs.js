@@ -187,6 +187,8 @@ export function shell(current){
   const grp=(sec.groups.find(([,l])=>l.some(([,h])=>h===current))||[''])[0];
   const parts=[LANDING[sec.id]&&LANDING[sec.id]!==current?`<a href="${LANDING[sec.id]}">${sec.label}</a>`:sec.label];
   if(grp)parts.push(grp);
+  // a page outside the tree (the 404) points home instead of claiming a section
+  if(!pageName)parts.splice(0,parts.length,'<a href="index.html">Overview</a>');
   const bc=el('nav',{class:'bc','aria-label':'Breadcrumb'},`<ol>${parts.map(x=>`<li>${x}</li>`).join('')}</ol>`);
   if(crumbEl)crumbEl.replaceWith(bc);else main.prepend(bc);
   if(subs.length){
@@ -287,7 +289,7 @@ function search(trigger,current){
   });
 }
 
-export const flat=()=>fetch('../dist/tokens.flat.json?v=mx7hzw4u').then(r=>r.json());
+export const flat=()=>fetch('../dist/tokens.flat.json?v=mx7idzlp').then(r=>r.json());
 
 // Reads components.css and returns which spacing / radius tokens each component rule uses.
 export async function componentUse(){

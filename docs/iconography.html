@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Iconography · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=mx7hzw4u"><link rel="stylesheet" href="../dist/typography.css?v=mx7hzw4u"><link rel="stylesheet" href="../dist/components.css?v=mx7hzw4u"><link rel="stylesheet" href="docs.css?v=mx7hzw4u">
+<link rel="stylesheet" href="../dist/tokens.css?v=mx7idzlp"><link rel="stylesheet" href="../dist/typography.css?v=mx7idzlp"><link rel="stylesheet" href="../dist/components.css?v=mx7idzlp"><link rel="stylesheet" href="docs.css?v=mx7idzlp">
 <style>
 .exg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--space-4);margin:var(--space-4) 0}
 .ex{display:grid;grid-template-rows:auto 1fr auto;gap:var(--space-4);padding:var(--space-5);border:1px solid var(--border-light);border-radius:var(--radius-lg);background:var(--surface-tint)}
@@ -131,12 +131,12 @@
 </main>
 <div class="toast" id="toast"></div>
 <script type="module">
-import {shell,flat,componentUse} from './docs.js?v=mx7hzw4u';shell('iconography.html');
+import {shell,flat,componentUse} from './docs.js?v=mx7idzlp';shell('iconography.html');
 const f=await flat();const use=await componentUse();
 const $=id=>document.getElementById(id);
 const NAMES="arrow-right arrow-left arrow-up-right chevron-down chevron-right x menu-2 check plus minus search mail phone brand-github brand-linkedin external-link download copy calendar clock map-pin user home settings info-circle alert-triangle circle-check circle-x alert-circle eye eye-off sun moon star heart link photo file-text code send bell trash pencil filter dots refresh".split(' ');
 const cache={};
-const get=async n=>{for(let i=0;i<3;i++){try{const r=await fetch(`../icons/${n}.svg`);if(r.ok)return await r.text()}catch{}await new Promise(r=>setTimeout(r,150))}return '<svg viewBox="0 0 24 24"></svg>'};
+let curated;const get=async n=>{curated??=fetch('../icons/sprite.svg').then(r=>r.ok?r.text():'').catch(()=>'');const m=(await curated).match(new RegExp('<symbol id="'+n+'"[^>]*>([\\s\\S]*?)</symbol>'));if(m)return '<svg viewBox="0 0 24 24">'+m[1]+'</svg>';for(let i=0;i<3;i++){try{const r=await fetch(`../icons/${n}.svg`);if(r.ok)return await r.text()}catch{}await new Promise(r=>setTimeout(r,150))}return '<svg viewBox="0 0 24 24"></svg>'};
 const load=async n=>cache[n]??=(await get(n)).replace(/<svg[^>]*>/,'<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">').replace(/<path stroke="none"[^>]*\/>/,'');
 const icon=async(n,size,sw,color)=>`<span class="ic" style="width:${size}px;height:${size}px;--sw:${sw};${color?`color:var(--${color})`:''}">${await load(n)}</span>`;
 for(let i=0;i<NAMES.length;i+=8)await Promise.all(NAMES.slice(i,i+8).map(load));
@@ -171,10 +171,11 @@ new IntersectionObserver(es=>{if(es[0].isIntersecting&&shown<list.length)paint(t
 $('gsrc').onclick=e=>{const b=e.target.closest('button');if(!b)return;src=b.dataset.s;[...$('gsrc').children].forEach(x=>x.setAttribute('aria-pressed',x===b));redraw()};
 let qt;['sz','st','co'].forEach(i=>$(i).oninput=()=>paint(false));$('q').oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{compute();paint(false)},120)};
 $('cu').textContent=NAMES.length;
-fetch('../icons/tabler/index.json').then(r=>r.json()).then(j=>{ALL=j.icons;$('ca').textContent=ALL.length.toLocaleString();if($('libn'))$('libn').textContent=ALL.length.toLocaleString();if(src==='all'){compute();paint(false)}}).catch(()=>{});
+const ON_SET=new URLSearchParams(location.search).get('view')==='set';
+if(ON_SET)fetch('../icons/tabler/index.json').then(r=>r.json()).then(j=>{ALL=j.icons;$('ca').textContent=ALL.length.toLocaleString();if($('libn'))$('libn').textContent=ALL.length.toLocaleString();if(src==='all'){compute();paint(false)}}).catch(()=>{});
 // shareable state: ?src=all&q=arrow&pick=arrow-right
 {const p=new URLSearchParams(location.search);if(p.get('src')==='all'){src='all';[...$('gsrc').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.s==='all'))}if(p.get('q'))$('q').value=p.get('q');if(p.get('pick'))pick=p.get('pick')}
-compute();paint(false);
+if(ON_SET){compute();paint(false)}
 const toast=$('toast');const say=t=>{toast.textContent=t;toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1400)};
 const svgOf=async n=>{spriteText??=await (await fetch(SPRITE)).text();const m=spriteText.match(new RegExp('<symbol id="'+n+'"[^>]*>([\\s\\S]*?)</symbol>'));const o=opts();
   return`<svg xmlns="http://www.w3.org/2000/svg" width="${o.s}" height="${o.s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${o.sw}" stroke-linecap="round" stroke-linejoin="round">${m?m[1]:''}</svg>`};
@@ -185,7 +186,7 @@ const detail=()=>{if(!pick){$('gdet').hidden=true;return}const row=(ALL||[]).fin
 $('gal').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick=b.dataset.n;$('gal').querySelectorAll('button[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');detail()};
 $('gdet').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.a==='name'?pick:await svgOf(pick));say(b.dataset.a==='name'?`Copied "${pick}"`:`Copied the SVG for "${pick}"`)}catch{say('Could not copy')}};
 ['sz','st','co'].forEach(i=>$(i).addEventListener('input',detail));
-if(pick)detail();
+if(pick&&ON_SET)detail();
 const groups=[['Brand and action',['icon-primary-default','icon-primary-invert','icon-secondary-default']],['Neutral',['icon-neutral','icon-disabled']],['Status',['icon-error','icon-success','icon-warning','icon-information']]];
 const sample={'icon-primary-invert':'on'};
 $('colors').innerHTML=`<div class="sl-cols"><span>Token</span><span>Light / dark</span><span>Preview</span><span>Used for</span></div>`+(await Promise.all(groups.map(async([g,l])=>`<div class="sl-h">${g}</div>`+(await Promise.all(l.map(async n=>`<div class="sl-r"><div class="sl-n"><b>${n}</b><code>--${n}</code></div><div class="sl-v"><span class="chip2" style="display:inline-block;width:14px;height:14px;border-radius:4px;background:${f.themes.light[n]};border:1px solid rgba(128,128,128,.4)"></span> <span class="chip2" style="display:inline-block;width:14px;height:14px;border-radius:4px;background:${f.themes.dark[n]};border:1px solid rgba(128,128,128,.4)"></span></div><div class="sl-p" style="${n==='icon-primary-invert'?'background:var(--surface-primary-default);border-radius:8px;justify-content:center':''}">${await icon(n.includes('error')?'circle-x':n.includes('success')?'circle-check':n.includes('warning')?'alert-triangle':n.includes('information')?'info-circle':n.includes('invert')?'check':'star',24,1.5,n)}</div><div class="sl-u">${clean((f.usage[n]||'').split(' Camel')[0])}</div></div>`))).join('')))).join('');
