@@ -1,6 +1,6 @@
 {
   "name": "camel-design-system",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Camel Design System: design tokens, CSS components and behavior in light and dark.",
   "license": "MIT",
   "author": "Ariel Colque",
@@ -47,6 +47,7 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "node build.mjs && python3 scripts/gen-design.py && node stamp-docs.mjs"
+    "build": "node build.mjs && python3 scripts/gen-design.py && node stamp-docs.mjs",
+    "extract": "node scripts/extract-components.mjs && npm run build"
   }
 }

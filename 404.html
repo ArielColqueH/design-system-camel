@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Page not found · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<base href="/docs/">
+<link rel="stylesheet" href="../dist/tokens.css?v=mx7hzw4u"><link rel="stylesheet" href="../dist/typography.css?v=mx7hzw4u"><link rel="stylesheet" href="../dist/components.css?v=mx7hzw4u"><link rel="stylesheet" href="docs.css?v=mx7hzw4u"></head>
+<body><main>
+<h1>Page not found</h1>
+<p class="lead">Nothing lives at <code id="nf-path">this address</code>. The page may have moved when the docs were reorganized, or the link has a typo.</p>
+<div class="pn nf">
+<p><button class="cm-btn cm-btn--primary" type="button" id="nf-search"><span class="cm-btn__label">Search the docs</span></button></p>
+<p>Or start from one of these:</p>
+<ul class="nf-links">
+<li><a class="cm-link" href="index.html">Overview</a>: what the system is and how the pages are built</li>
+<li><a class="cm-link" href="foundations.html">Foundations</a>: color, type, spacing and the other tokens</li>
+<li><a class="cm-link" href="button.html">Components</a>: every <code>cm-</code> component, starting with Button</li>
+<li><a class="cm-link" href="../DESIGN.md" download="DESIGN.md">DESIGN.md</a>: all the rules in one file</li>
+</ul>
+</div>
+</main>
+<script type="module">
+import {shell} from './docs.js?v=mx7hzw4u';
+shell('404.html');
+document.getElementById('nf-path').textContent=location.pathname;
+document.getElementById('nf-search').onclick=()=>document.querySelector('.sbtn').click();
+</script></body></html>

@@ -240,7 +240,7 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; line-heig
 /* ---- Core components added for the docs: Link, Switch, Textarea, Alert, Card, Accordion, Breadcrumb, generic Badge statuses, modal Dialog ---- */
 
 /* Link: text link inside prose. Underlined so it never relies on color alone. */
-.cm-link { color: var(--text-secondary-default); text-decoration: underline; text-decoration-thickness: var(--border-width); text-underline-offset: 3px;
+.cm-link { padding-block: var(--space-0-5); color: var(--text-secondary-default); text-decoration: underline; text-decoration-thickness: var(--border-width); text-underline-offset: 3px;
   transition: color var(--duration-fast) var(--easing-standard); }
 .cm-link:hover { color: var(--text-secondary-hover); }
 .cm-link:active { color: var(--text-secondary-pressed); }

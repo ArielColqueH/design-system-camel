@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Iconography · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css?v=mx7hauhj"><link rel="stylesheet" href="../dist/typography.css?v=mx7hauhj"><link rel="stylesheet" href="../dist/components.css?v=mx7hauhj"><link rel="stylesheet" href="docs.css?v=mx7hauhj">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=mx7hzw4u"><link rel="stylesheet" href="../dist/typography.css?v=mx7hzw4u"><link rel="stylesheet" href="../dist/components.css?v=mx7hzw4u"><link rel="stylesheet" href="docs.css?v=mx7hzw4u">
 <style>
 .exg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--space-4);margin:var(--space-4) 0}
 .ex{display:grid;grid-template-rows:auto 1fr auto;gap:var(--space-4);padding:var(--space-5);border:1px solid var(--border-light);border-radius:var(--radius-lg);background:var(--surface-tint)}
@@ -130,7 +131,7 @@
 </main>
 <div class="toast" id="toast"></div>
 <script type="module">
-import {shell,flat,componentUse} from './docs.js?v=mx7hauhj';shell('iconography.html');
+import {shell,flat,componentUse} from './docs.js?v=mx7hzw4u';shell('iconography.html');
 const f=await flat();const use=await componentUse();
 const $=id=>document.getElementById(id);
 const NAMES="arrow-right arrow-left arrow-up-right chevron-down chevron-right x menu-2 check plus minus search mail phone brand-github brand-linkedin external-link download copy calendar clock map-pin user home settings info-circle alert-triangle circle-check circle-x alert-circle eye eye-off sun moon star heart link photo file-text code send bell trash pencil filter dots refresh".split(' ');
@@ -158,7 +159,9 @@ const tile=(n,s,sw,col)=>`<button type="button" data-n="${n}" aria-pressed="${pi
 const opts=()=>({s:+$('sz').value,sw:+$('st').value,col:$('co').value});
 const compute=()=>{const terms=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const base=src==='all'&&ALL?ALL:NAMES.map(n=>[n,'','']);
-  list=base.filter(([n,c,t])=>terms.every(q=>n.includes(q)||t.includes(q)||c.toLowerCase().includes(q)))};
+  const score=([n])=>{const q=terms.join('-');return n===q?0:n.startsWith(q)?1:terms.every(t=>n.split('-').includes(t))?2:terms.every(t=>n.includes(t))?3:4};
+  list=base.filter(([n,c,t])=>terms.every(q=>n.includes(q)||t.includes(q)||c.toLowerCase().includes(q)));
+  if(terms.length)list=list.map((r,i)=>[r,score(r),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0])};
 const paint=(append)=>{const o=opts();const from=append?shown:0;const to=Math.min(list.length,from+PAGE);
   const html=list.slice(from,to).map(([n])=>tile(n,o.s,o.sw,o.col)).join('');
   if(append)$('gal').insertAdjacentHTML('beforeend',html);else $('gal').innerHTML=html||'<p class="gempty">No icons match. Try a more general word, like arrow or user.</p>';

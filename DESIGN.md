@@ -30,6 +30,9 @@ Plain HTML, with the files copied from `dist/`:
 <html lang="en" data-theme="light">  <!-- or "dark" -->
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">  <!-- optional: loads the fonts sooner than the @import inside styles.css -->
   <link rel="stylesheet" href="dist/styles.css">
 </head>
 <body>
@@ -1189,7 +1192,7 @@ A small toggle for filtering a list or a gallery. Pressed means the filter is on
 **HTML**
 
 ```html
-<button class="cm-chip " type="button" aria-pressed="true">Branding</button>
+<button class="cm-chip " type="button" aria-pressed="true" data-cm-toggle>Branding</button>
 ```
 
 #### Tag

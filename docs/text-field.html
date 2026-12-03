@@ -1,13 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Text field · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css?v=mx7hauhj"><link rel="stylesheet" href="../dist/typography.css?v=mx7hauhj"><link rel="stylesheet" href="../dist/components.css?v=mx7hauhj"><link rel="stylesheet" href="docs.css?v=mx7hauhj"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=mx7hzw4u"><link rel="stylesheet" href="../dist/typography.css?v=mx7hzw4u"><link rel="stylesheet" href="../dist/components.css?v=mx7hzw4u"><link rel="stylesheet" href="docs.css?v=mx7hzw4u"></head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js?v=mx7hauhj';
+import {renderComponent} from './component.js?v=mx7hzw4u';
 renderComponent((f,K)=>({
  current:'text-field.html',level:'Molecule',name:'Text field',
  lead:'Lets people type an answer: a name, an email, a message. A label, an input and a hint or error, as one unit.',
  builtFrom:'Label + Input + Hint (or error with an icon)',usedIn:'Forms, search, contact and booking flows',css:['.cm-field','.cm-field__label','.cm-field__input','.cm-field__hint'],
- hero:'<div style="width:300px;max-width:100%">'+K.field({label:'Name',hint:'As on your booking',ph:'Your name'})+'</div><div style="width:300px;max-width:100%">'+K.field({label:'Email address',value:'mia@',hint:'Enter an email like name@example.com',err:true})+'</div>',
+ hero:'<div class="stack-fields" style="width:300px;max-width:100%">'+K.field({label:'Name',hint:'As on your booking',ph:'Your name'})+K.field({label:'Email address',value:'mia@',hint:'Enter an email like name@example.com',err:true})+'</div>',
  when:{use:['Collect free text, a number, an email or a password','Search within a page','Any answer that cannot be a short list'],dont:['Pick from a short list. Use radios or a select.','Choose several options. Use checkboxes.','Write long text. A multi-line textarea is not in the system yet.']},
  why:'A box with a label above it invites typing and tells people exactly what to type. Keeping the label, the hint and the error attached to the input makes every form on the site behave the same.',
  anatomy:{html:K.field({label:'Email address',hint:'We only use it to confirm your booking',ph:'name@example.com'}),map:[{"s":".cm-field__label","a":"l","side":"l"},{"s":".cm-field__input","a":"l","side":"l","m":"h"},{"s":".cm-field__hint","a":"l","side":"l"}],mx:[{"between":[".cm-field__label",".cm-field__input"]},{"between":[".cm-field__input",".cm-field__hint"]}],callouts:[['Label','Always visible, above the field. Sentence case, label type (14px, semibold).'],['Input','44px minimum height, border-strong outline (3:1), radius-md, 16px text. The placeholder is only an example.'],['Hint or error','Below the field, 14px. The error replaces the hint, with an icon and a fix. Gap between parts: space-2.']]},

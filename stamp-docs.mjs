@@ -4,7 +4,7 @@ import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 const v=Date.now().toString(36);
 const dir='docs';
-const files=[...readdirSync(dir).filter(f=>/\.(html|js)$/.test(f)).map(f=>join(dir,f)),...readdirSync(join(dir,'demos')).filter(f=>f.endsWith('.html')).map(f=>join(dir,'demos',f))];
+const files=['404.html',...readdirSync(dir).filter(f=>/\.(html|js)$/.test(f)).map(f=>join(dir,f)),...readdirSync(join(dir,'demos')).filter(f=>f.endsWith('.html')).map(f=>join(dir,'demos',f))];
 let n=0;
 for(const f of files){
   const s=readFileSync(f,'utf8');

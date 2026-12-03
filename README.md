@@ -44,6 +44,8 @@ Add this to your project's instruction file (for example `CLAUDE.md`):
 
 `tokens.json` is the source of truth. `npm run build` (Node 18+ and Python 3) writes `dist/` and `DESIGN.md`. Commit them with your change.
 
+After changing a component page in `docs/`, run `npm run extract` (needs Google Chrome; set `CHROME` to its path if it is not in the default macOS location). It reads the rendered pages into `design/components.json` and rebuilds, so `DESIGN.md` matches the docs.
+
 ## Files
 
 | File | What it is |

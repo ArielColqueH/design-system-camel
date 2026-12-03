@@ -1264,7 +1264,7 @@
    "Label · 14px, semibold, sentence case.",
    "Icon (optional) · 16px, after the label."
   ],
-  "code": "<button class=\"cm-chip \" type=\"button\" aria-pressed=\"true\">Branding</button>"
+  "code": "<button class=\"cm-chip \" type=\"button\" aria-pressed=\"true\" data-cm-toggle>Branding</button>"
  },
  "tag": {
   "name": "Tag",

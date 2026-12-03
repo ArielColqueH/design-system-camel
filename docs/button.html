@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Button · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css?v=mx7hauhj"><link rel="stylesheet" href="../dist/typography.css?v=mx7hauhj"><link rel="stylesheet" href="../dist/components.css?v=mx7hauhj"><link rel="stylesheet" href="docs.css?v=mx7hauhj">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=mx7hzw4u"><link rel="stylesheet" href="../dist/typography.css?v=mx7hzw4u"><link rel="stylesheet" href="../dist/components.css?v=mx7hzw4u"><link rel="stylesheet" href="docs.css?v=mx7hzw4u">
 <style>
 /* Display-only: force a state so it can be shown without hovering */
 .sim-hover.cm-btn--primary{background:var(--surface-primary-hover)}.sim-hover.cm-btn--secondary{background:var(--surface-secondary-hover)}
@@ -137,7 +138,7 @@
 &lt;button class="cm-btn cm-btn--primary" disabled&gt;...&lt;/button&gt;</pre>
 </main>
 <script type="module">
-import {shell,flat} from './docs.js?v=mx7hauhj';import {anatomyMarkup,wireAnatomy} from './anatomy.js?v=mx7hauhj';import {PG,playgroundMarkup,wirePlayground} from './playgrounds.js?v=mx7hauhj';import {summaryMarkup,wireSummary} from './component.js?v=mx7hauhj';
+import {shell,flat} from './docs.js?v=mx7hzw4u';import {anatomyMarkup,wireAnatomy} from './anatomy.js?v=mx7hzw4u';import {PG,playgroundMarkup,wirePlayground} from './playgrounds.js?v=mx7hzw4u';import {summaryMarkup,wireSummary} from './component.js?v=mx7hzw4u';
 document.getElementById('csum').outerHTML=summaryMarkup({name:'Button',level:'Atom',builtFrom:'A label, an optional icon',usedIn:'Forms, dialogs, banners, nav bar',css:['.cm-btn','.cm-btn--primary','.cm-btn--secondary','.cm-btn--quiet','.cm-btn--ghost'],current:'button.html'},'<div id="hero" style="display:contents"></div>');
 document.getElementById('pgx').outerHTML=playgroundMarkup(PG['button.html']);
 shell('button.html');wireSummary(document);wirePlayground(document.querySelector('main'),PG['button.html']);

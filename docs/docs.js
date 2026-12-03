@@ -194,7 +194,7 @@ export function shell(current){
     const tabs=el('nav',{class:'ptabs','aria-label':pageName+' pages'},`<a href="${current}"${view?'':' aria-current="page"'}>Overview</a>`+subs.map(x=>`<a href="${subHref(x)}"${x===view?' aria-current="page"':''}>${x.name}</a>`).join(''));
     const anchor=main.querySelector(':scope > .lead')||main.querySelector(':scope > h1');
     anchor.after(tabs);
-    const on=tabs.querySelector('[aria-current]');if(on&&on.offsetLeft+on.offsetWidth>tabs.clientWidth)tabs.scrollLeft=on.offsetLeft-16;
+    const on=tabs.querySelector('[aria-current]');if(on){const t=tabs.getBoundingClientRect(),o=on.getBoundingClientRect();if(o.right>t.right)tabs.scrollLeft+=o.left-t.left-16}
     if(view){
       // sub-page: same title, its own lead; the overview's summary and demos stay on the overview
       let past=false;[...main.children].forEach(k=>{if(k===bc||k===tabs)return;if(k.matches('.pn,.pager'))past=true;if(past)return;
@@ -220,6 +220,9 @@ const COMP_H=[['when','When to use it'],['anatomy','Anatomy'],['variants','Varia
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const mark=(t,terms)=>{let h=esc(t);for(const q of terms){if(!q)continue;const i=norm(h).indexOf(q);if(i>-1)h=h.slice(0,i)+'<mark>'+h.slice(i,i+q.length)+'</mark>'+h.slice(i+q.length)}return h};
+// typo tolerance: one wrong letter in short words, two in long ones ("spcing" finds Spacing)
+const lev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]};
+const near=(q,text)=>q.length>=4&&text.split(/[^a-z0-9]+/).some(w=>w.length>=3&&lev(q,w.slice(0,q.length+1))<=(q.length>=7?2:1)||lev(q,w)<=(q.length>=7?2:1));
 function search(trigger,current){
   const entries=SECTIONS.flatMap(s=>s.groups.flatMap(([g,l])=>l.map(([name,href])=>({name,href,sec:s.label,grp:g,alias:ALIAS[href]||'',lead:'',heads:[]}))));
   // sub-pages are searchable too (playground only where a page declares it, since not every component has one)
@@ -240,7 +243,7 @@ function search(trigger,current){
   let opts=[],act=0;
 
   const score=(e,terms)=>{let total=0;const n=norm(e.name),a=norm(e.alias),c=norm(e.sec+' '+e.grp),l=norm(e.lead);
-    for(const q of terms){const s=n.startsWith(q)?100:n.includes(q)?80:a.split(' ').some(w=>w.startsWith(q))?60:c.includes(q)?40:l.includes(q)?25:0;if(!s)return 0;total+=s}return total};
+    for(const q of terms){const s=n.startsWith(q)?100:n.includes(q)?80:a.split(' ').some(w=>w.startsWith(q))?60:c.includes(q)?40:l.includes(q)?25:near(q,n+' '+a)?30:0;if(!s)return 0;total+=s}return total};
   const row=(href,title,meta,snip,i)=>`<a class="sopt" role="option" id="so-${i}" href="${href}" aria-selected="false"><span class="so-t">${title}</span><span class="so-m">${meta}</span>${snip?`<span class="so-s">${snip}</span>`:''}${I.enter}</a>`;
 
   function render(){
@@ -284,7 +287,7 @@ function search(trigger,current){
   });
 }
 
-export const flat=()=>fetch('../dist/tokens.flat.json?v=mx7hauhj').then(r=>r.json());
+export const flat=()=>fetch('../dist/tokens.flat.json?v=mx7hzw4u').then(r=>r.json());
 
 // Reads components.css and returns which spacing / radius tokens each component rule uses.
 export async function componentUse(){

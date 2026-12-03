@@ -1,13 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Select · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../dist/tokens.css?v=mx7hauhj"><link rel="stylesheet" href="../dist/typography.css?v=mx7hauhj"><link rel="stylesheet" href="../dist/components.css?v=mx7hauhj"><link rel="stylesheet" href="docs.css?v=mx7hauhj"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=mx7hzw4u"><link rel="stylesheet" href="../dist/typography.css?v=mx7hzw4u"><link rel="stylesheet" href="../dist/components.css?v=mx7hzw4u"><link rel="stylesheet" href="docs.css?v=mx7hzw4u"></head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js?v=mx7hauhj';
+import {renderComponent} from './component.js?v=mx7hzw4u';
 renderComponent((f,K)=>({
  current:'select.html',level:'Molecule',name:'Select',
  lead:'Lets people pick one option from a longer list, opened from a single field.',
  builtFrom:'Label + native select + chevron icon + Hint',usedIn:'Forms, filters with many values',css:['.cm-select','.cm-select__control','.cm-select__chevron'],
- hero:'<div style="width:260px;max-width:100%">'+K.select({label:'Walk length',hint:'You can change it later'})+'</div><div style="width:260px;max-width:100%">'+K.select({label:'Country',options:['Chile','Peru','Argentina','Uruguay','Colombia']})+'</div>',
+ hero:'<div class="stack-fields" style="width:260px;max-width:100%">'+K.select({label:'Walk length',hint:'You can change it later'})+K.select({label:'Country',options:['Chile','Peru','Argentina','Uruguay','Colombia']})+'</div>',
  when:{use:['Choose one option from five or more','Save space in a dense form','Values people already know how to scan (countries, years)'],dont:['Choose from two to four options. Radios show them all at once.','Pick several options. Use checkboxes.','Navigate to another page. Use links or tabs.']},
  why:'A select keeps a long list out of the way until it is needed. It is a native control, so phones show their own picker, which is faster and more accessible than any custom list.',
  anatomy:{html:K.select({label:'Walk length',hint:'You can change it later'}),map:[{"s":".cm-field__label","a":"l","side":"l"},{"s":".cm-select__control","a":"l","side":"l","m":"h"},{"s":".cm-select__chevron","a":"c","side":"r"},{"s":".cm-field__hint","a":"l","side":"l"}],mx:[{"between":[".cm-field__label",".cm-select__control"]},{"between":[".cm-select__control",".cm-field__hint"]}],callouts:[['Label','Above the control, label type. Always visible.'],['Control','A native select with the same 44px height, border and radius as a text field.'],['Chevron','A 16px icon on the right says "opens a list". It does not capture clicks.'],['Hint or error','Below, 14px. The error uses an icon and a fix.']]},
