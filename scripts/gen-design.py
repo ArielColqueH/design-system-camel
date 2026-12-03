@@ -114,7 +114,7 @@ for p in [
 w('')
 
 # ---------------------------------------------------------------- color
-w('## Color')
+w('## Colors')
 w('')
 w('Coffee brown is the brand and the one main action. Olive green supports it (secondary actions, calm links). Warm neutrals carry the page. Red, yellow, green and blue exist only to report status.')
 w('')

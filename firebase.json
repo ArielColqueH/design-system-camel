@@ -16,7 +16,8 @@
     ],
     "cleanUrls": true,
     "redirects": [
-      { "source": "/", "destination": "/docs/", "type": 302 }
+      { "source": "/", "destination": "/docs/", "type": 302 },
+      { "regex": "^/docs$", "destination": "/docs/", "type": 301 }
     ],
     "headers": [
       { "source": "/DESIGN.md", "headers": [

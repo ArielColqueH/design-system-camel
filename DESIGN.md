@@ -69,7 +69,7 @@ document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark
 - **Readable when disabled.** Disabled controls are dimmed by their fill, but their text stays readable (6.7:1 light, 5.6:1 dark).
 - **Quiet motion.** Short transitions from tokens, used as feedback. Every animation has a reduced-motion version.
 
-## Color
+## Colors
 
 Coffee brown is the brand and the one main action. Olive green supports it (secondary actions, calm links). Warm neutrals carry the page. Red, yellow, green and blue exist only to report status.
 
