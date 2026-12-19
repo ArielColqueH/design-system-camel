@@ -81,6 +81,25 @@ w('  <script type="module">import { initAll } from "./dist/behavior.js"; initAll
 w('</body>')
 w('```')
 w('')
+w('### Surfaces')
+w('')
+w('`components.css` paints `<html>` and `<body>` with `surface-page` and `text-base-default`, and sets `color-scheme`, so the whole window, scrollbars and native controls follow the theme. For regions, use the surface classes; each works in light and dark:')
+w('')
+table(['Class', 'Ground', 'Use'], [
+ ['`.cm-surface`', '`surface-page`', 'Resets a region to the page ground and its text color'],
+ ['`.cm-surface--component`', '`surface-component`', 'Cards, panels and menus above the page'],
+ ['`.cm-surface--tint`', '`surface-tint`', 'A warm section without a shadow'],
+ ['`.cm-surface--wash`', '`surface-wash`', 'A stronger tint: selected areas, image frames'],
+ ['`.cm-surface--secondary`', '`surface-secondary-tint`', 'Banners in the secondary hue'],
+])
+w('Combine them: `<section class="cm-surface cm-surface--tint">`. Put `data-theme="dark"` on a wrapper to show one region in the other theme.')
+w('')
+w('### Page container')
+w('')
+w('```html')
+w('<main class="cm-page">…</main>  <!-- 16px gutters on phones, 32px on tablets, 48px on desktop; capped at 1280px -->')
+w('```')
+w('')
 w('### Behavior')
 w('')
 table(['Component', 'What `initAll()` does', 'Markup it needs'], [
@@ -106,7 +125,7 @@ w('')
 for p in [
  '**Tokens only.** Every color, space, size, radius, shadow and timing comes from a token. Never type a hex, a px gap, a radius or a duration in a component.',
  '**Roles, not values.** Components use semantic tokens (`surface-primary-default`), never primitives (`brown-500`) and never hex. That is what makes dark mode and rebrands free.',
- '**One primary action per view.** One brown primary button. Supporting actions use the secondary (olive), quiet or ghost style.',
+ '**One primary action per view.** One brown primary button. Supporting actions use the secondary (blue), quiet or ghost style.',
  '**Flat at rest, tonal depth.** Separate areas with warm tints (`surface-tint`, `surface-wash`) and hairline borders. Shadows only appear on hover, press and overlays.',
  '**Sentence case everywhere.** A capital on the first letter only. Never all capitals (no `text-transform: uppercase`), never a capital on every word. Acronyms such as CSS keep their capitals.',
  '**Accessible by default.** Controls are at least 44px tall, focus is always visible (2px ring, 2px offset), text meets 4.5:1, status never relies on color alone (icon + word + color).',
@@ -119,7 +138,7 @@ w('')
 # ---------------------------------------------------------------- color
 w('## Colors')
 w('')
-w('Coffee brown is the brand and the one main action. Olive green supports it (secondary actions, calm links). Warm neutrals carry the page. Red, yellow, green and blue exist only to report status.')
+w('Coffee brown is the brand and the one main action. Blue supports it (secondary actions, calm links). Warm neutrals carry the page. Red, yellow, green and blue exist only to report status.')
 w('')
 w('### How color is structured: three layers')
 w('')
@@ -164,7 +183,7 @@ for k, v in F['primitives'].items():
     h, s = k.rsplit('-', 1); ramps.setdefault(h, []).append((int(s), v))
 order = ['brown', 'moss', 'grey', 'red', 'yellow', 'green', 'blue', 'black', 'white']
 table(['Ramp', 'Steps (light to dark)'], [[f'**{r}**', ', '.join(f'{s} `{v}`' for s, v in sorted(ramps[r]))] for r in order if r in ramps])
-w('Brown is the primary hue, moss (olive) the secondary. Grey, red, yellow, green and blue serve text, borders and status. Pick colors by role, never by matching step numbers across ramps (`moss-500` is about as dark as `brown-600`).')
+w('Brown is the primary hue, blue the secondary (moss, the olive ramp, is kept in the palette but no role uses it). Grey, red, yellow, green and blue serve text, borders and status. Pick colors by role, never by matching step numbers across ramps (`moss-500` is about as dark as `brown-600`).')
 w('')
 w('### Contrast')
 w('')
@@ -237,13 +256,13 @@ w('Write the phone layout first, then add rules with `min-width`:')
 w('')
 w('```css')
 w('.grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(4, 1fr); padding-inline: var(--gutter-mobile); }')
-w('@media (min-width: 768px)  { .grid { grid-template-columns: repeat(8, 1fr);  padding-inline: var(--gutter-desktop); } }')
-w('@media (min-width: 1024px) { .grid { grid-template-columns: repeat(12, 1fr); } }')
-w('.page { max-width: var(--content-wide); margin-inline: auto; }  /* 1280px */')
+w('@media (min-width: 768px)  { .grid { grid-template-columns: repeat(8, 1fr);  padding-inline: var(--gutter-tablet); } }')
+w('@media (min-width: 1024px) { .grid { grid-template-columns: repeat(12, 1fr); padding-inline: var(--gutter-desktop); } }')
+w('/* or use the built-in container: <main class="cm-page"> (16 / 32 / 48px gutters, content capped at 1280px) */')
 w('```')
 w('')
 table(['Topic', 'Phone (below 768px)', 'Tablet and desktop'], [
- ['Page gutter', '`gutter-mobile` (16px)', '`gutter-desktop` (24px); content capped at `content-wide` (1280px)'],
+ ['Page gutter', '`gutter-mobile` (16px)', '`gutter-tablet` (32px) from 768px, `gutter-desktop` (48px) from 1024px; content capped at `content-wide` (1280px). `.cm-page` applies all three'],
  ['Grid', '4 columns', '8 columns from 768px, 12 from 1024px'],
  ['Nav bar', 'Brand plus a hamburger icon; links stack full width when open; the icon turns into an X', 'Brand left, links in a row, tools (icon buttons) right'],
  ['Dialog', 'Screen width minus 16px each side; action buttons stack full width, primary on top', '400px wide, centered; actions in a row, aligned right'],
@@ -260,7 +279,7 @@ w('')
 # ---------------------------------------------------------------- page layout
 w('## Page layout')
 w('')
-for r in ['A sticky top bar (the Nav bar) at 72px on web and 56px on phones, on `surface-header` (translucent page color with a blur) and a `border-light` bottom border.', 'Content inside a centered container capped at `content-wide`, with the page gutter on the sides.', 'Sections separated by `space-12` to `space-24`; related blocks by `space-8`. Group a section on a `surface-tint` panel or a `surface-component` card with `border-light` and `radius-lg` or `radius-xl` instead of a shadow.', 'A page has one `h1`, a short lead paragraph under it, then sections with `h2`. Reading text is capped at about 65 characters per line; containers, tables and demos use the full width.', 'A "Skip to content" link is the first Tab stop.']: w('- ' + r)
+for r in ['A sticky top bar (the Nav bar) at 72px on web and 56px on phones, on `surface-header` (translucent page color with a blur) and a `border-light` bottom border.', 'Content inside `.cm-page`: centered, capped at `content-wide`, with the page gutter on the sides (16px phones, 32px tablets, 48px desktop).', 'Sections separated by `space-12` to `space-24`; related blocks by `space-8`. Group a section on a `surface-tint` panel or a `surface-component` card with `border-light` and `radius-lg` or `radius-xl` instead of a shadow.', 'A page has one `h1`, a short lead paragraph under it, then sections with `h2`. Reading text is capped at about 65 characters per line; containers, tables and demos use the full width.', 'A "Skip to content" link is the first Tab stop.']: w('- ' + r)
 w('')
 
 # ---------------------------------------------------------------- iconography
@@ -290,7 +309,7 @@ for r in ['Fields stacked with `space-6` between them; `space-2` between label, 
 w('')
 w('### Navigation')
 w('')
-table(['The user needs to…', 'Use'], [['Move between the main sections of the site', 'Nav bar'], ['Switch between views of the same content', 'Tabs'], ['Open a larger destination with a title and a description', 'Nav card'], ['Do a small action or open a tool (close, search, theme)', 'Icon button'], ['Go somewhere from inside a sentence', 'Text link (olive, underlined)'], ['Show where a page sits in a hierarchy', 'Breadcrumb']])
+table(['The user needs to…', 'Use'], [['Move between the main sections of the site', 'Nav bar'], ['Switch between views of the same content', 'Tabs'], ['Open a larger destination with a title and a description', 'Nav card'], ['Do a small action or open a tool (close, search, theme)', 'Icon button'], ['Go somewhere from inside a sentence', 'Text link (secondary blue, underlined)'], ['Show where a page sits in a hierarchy', 'Breadcrumb']])
 for r in ['Always show where the person is: the current nav link sits on a tinted pill and has `aria-current="page"`; tabs show the selected tab.', 'Five or fewer links in the main bar, short noun labels, sentence case.', 'Links go somewhere, buttons do something, tabs change the view. Never swap them.', 'Each `<nav>` has its own `aria-label`. Every link, tab and button is reachable by keyboard and 44px tall.']: w('- ' + r)
 w('')
 
@@ -315,7 +334,7 @@ TF_CODE = '''<div class="cm-field">
   <p class="cm-field__hint hint-i" id="email2-hint"><svg aria-hidden="true">…</svg><span>Enter an email like name@example.com</span></p>
 </div>'''
 EXTRA = {
- 'nav-bar': ['On phones the links hide behind a **hamburger icon** (`.cm-nav__toggle`, icon only, 44px, `aria-label="Open menu"`). It toggles `data-open` on `.cm-nav` and `aria-expanded`; while open, the icon turns into an X and the label becomes "Close menu". Escape closes the menu and returns focus to the icon.', 'Links are quiet (`text-base-neutral`, regular weight). Hover: `text-base-default` on `surface-tint`. The current page: `text-base-default`, semibold, on a `surface-wash` pill with `radius-md`. No underline, no olive.'],
+ 'nav-bar': ['On phones the links hide behind a **hamburger icon** (`.cm-nav__toggle`, icon only, 44px, `aria-label="Open menu"`). It toggles `data-open` on `.cm-nav` and `aria-expanded`; while open, the icon turns into an X and the label becomes "Close menu". Escape closes the menu and returns focus to the icon.', 'Links are quiet (`text-base-neutral`, regular weight). Hover: `text-base-default` on `surface-tint`. The current page: `text-base-default`, semibold, on a `surface-wash` pill with `radius-md`. No underline, no secondary color.'],
  'dialog': ['Use a native `<dialog class="cm-dialog cm-dialog--modal">` opened with `showModal()`, so focus is trapped and Escape closes it. Width: 400px on tablet and desktop; on phones the screen width minus 16px each side, with the action buttons stacked full width (primary on top). Padding `space-6`, title 24px, `radius-xl`, `shadow-large`, a 60% black backdrop.'],
  'alert': ['The dismiss control is the bare icon button (`cm-iconbtn cm-iconbtn--bare`): no fill or border, the text color, a tint of that color on hover; 32px inside the alert with a 44px hit area.'],
  'icon-button': ['Variant `cm-iconbtn--bare` for colored surfaces: transparent, takes the text color, tints itself with that color on hover and press.'],

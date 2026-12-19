@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.0
+
+- Secondary color is blue (`blue-600` fills and links in light, `blue-300` text in dark) instead of olive, for testing. The moss ramp stays in the palette.
+- Wider web gutters: new `gutter-tablet` (32px, from 768px); `gutter-desktop` is now 48px (from 1024px). Phones keep 16px.
+- New `.cm-page` container that applies the gutters and caps content at `content-wide`. The nav bar uses the same gutters.
+- Surface layer: `html` gets `surface-page`, the text color and `color-scheme`, so the whole window, scrollbars and native controls follow the theme. New `.cm-surface` classes (`--component`, `--tint`, `--wash`, `--secondary`).
+
 ## 2.1.1
 
 - Docs run on `dist/behavior.js`, the same code the package ships. Chips toggle with `data-cm-toggle`; dialogs open with `data-cm-open` and close with `data-cm-close`.
