@@ -763,3 +763,44 @@ textarea.cm-field__input { min-height: calc(var(--control-min-height) * 2.5); pa
 
 /* Nav bar gutter on desktop: 48px, and on wide screens it lines up with the .cm-page content edge */
 @media (min-width: 1024px) { .cm-nav { padding-inline: max(var(--gutter-desktop), (100% - var(--content-wide)) / 2); } }
+
+/* Menu (dropdown): a button that opens a short list of links or actions over the page.
+   Built as a disclosure: the trigger has aria-expanded, the list is a plain list of links or buttons. */
+/* height: fit-content keeps a stretching flex or grid parent from making the menu taller than its trigger, so the list always opens right below the trigger */
+.cm-menu { position: relative; display: inline-block; height: fit-content; }
+.cm-menu__trigger { display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--control-min-height); box-sizing: border-box;
+  padding: 0 var(--space-4); border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface-component); color: var(--text-base-default);
+  font: inherit; font-size: 1rem; line-height: 1.4; cursor: pointer; transition: border-color var(--duration-fast) var(--easing-standard), background-color var(--duration-fast) var(--easing-standard); }
+.cm-menu__trigger:hover { border-color: var(--border-primary-hover); }
+.cm-menu__trigger:focus-visible { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: var(--focus-ring-offset); }
+.cm-menu__trigger:disabled { background: var(--surface-disabled); border-color: var(--surface-disabled); color: var(--text-base-on-disabled); cursor: not-allowed; }
+.cm-menu__chevron { width: var(--icon-size-sm); height: var(--icon-size-sm); flex: none; color: var(--icon-neutral); transition: transform var(--duration-fast) var(--easing-standard); }
+.cm-menu__trigger[aria-expanded="true"] .cm-menu__chevron { transform: rotate(180deg); }
+.cm-menu__list { position: absolute; z-index: 20; top: calc(100% + var(--space-1)); left: 0; box-sizing: border-box; min-width: max(100%, 200px); max-width: min(320px, calc(100vw - 2 * var(--gutter-mobile)));
+  margin: 0; padding: var(--space-2); list-style: none; display: grid; gap: var(--space-0-5);
+  background: var(--surface-component); border: var(--border-width) solid var(--border-light); border-radius: var(--radius-lg); box-shadow: var(--shadow-large); }
+.cm-menu__list:not([hidden]) { animation: cm-menu-in var(--duration-fast) var(--easing-standard); }
+@keyframes cm-menu-in { from { opacity: 0; transform: translateY(calc(var(--space-1) * -1)); } }
+.cm-menu--end .cm-menu__list { left: auto; right: 0; }
+.cm-menu--block { display: block; }
+.cm-menu--block .cm-menu__trigger { width: 100%; }
+.cm-menu--block .cm-menu__list { width: 100%; max-width: none; }
+.cm-menu__item { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--control-min-height); box-sizing: border-box; padding: 0 var(--space-3);
+  border: 0; border-radius: var(--radius-md); background: none; color: var(--text-base-default); font: inherit; font-size: 1rem; line-height: 1.4; text-align: left; text-decoration: none; cursor: pointer;
+  transition: background-color var(--duration-fast) var(--easing-standard); }
+.cm-menu__item:hover { background: var(--surface-tint); }
+.cm-menu__item:active { background: var(--surface-wash); }
+.cm-menu__item:focus-visible { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: calc(var(--focus-ring-width) * -1); background: var(--surface-tint); }
+.cm-menu__item[aria-current="page"], .cm-menu__item[aria-current="true"] { background: var(--surface-wash); font-weight: 600; }
+.cm-menu__item:disabled, .cm-menu__item[aria-disabled="true"] { background: none; color: var(--text-base-on-disabled); cursor: not-allowed; }
+.cm-menu__item--danger { color: var(--text-state-error); }
+.cm-menu__icon { width: var(--icon-size-md); height: var(--icon-size-md); flex: none; color: var(--icon-neutral); }
+.cm-menu__item--danger .cm-menu__icon { color: var(--icon-error); }
+.cm-menu__sep { height: var(--border-width); margin: var(--space-1) calc(var(--space-2) * -1); background: var(--border-light); }
+@media (prefers-reduced-motion: reduce) {
+  .cm-menu__list:not([hidden]) { animation: none; }
+  .cm-menu__trigger, .cm-menu__chevron, .cm-menu__item { transition: none; }
+}
+/* An icon button can be the trigger, for a "more actions" menu */
+.cm-iconbtn.cm-menu__trigger { padding: 0; justify-content: center; border-color: var(--border-light); }
+.cm-iconbtn.cm-menu__trigger:hover { border-color: var(--border-strong); }

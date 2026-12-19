@@ -20,7 +20,7 @@ With a bundler (Astro, Vite, Next.js):
 
 ```js
 import "camel-design-system/styles.css";               // tokens, text styles, components and fonts
-import { initAll } from "camel-design-system/behavior"; // nav bar, tabs, dialog, chips
+import { initAll } from "camel-design-system/behavior"; // nav bar, tabs, dialog, chips, menus
 initAll();
 ```
 
@@ -69,6 +69,7 @@ Combine them: `<section class="cm-surface cm-surface--tint">`. Put `data-theme="
 | Tabs | Click, arrow keys, Home and End | `.cm-tabs[role="tablist"]`, tabs with `aria-controls` |
 | Dialog | Opens as a modal and closes | `data-cm-open="dialog-id"` on the opener, `data-cm-close` on buttons inside |
 | Chip | Toggles `aria-pressed` | `data-cm-toggle` on the chip |
+| Menu | Opens and closes the list; arrows, Home, End and Escape; closes on a click outside | `.cm-menu` with a `.cm-menu__trigger` button and a `.cm-menu__list`. `data-cm-static` draws one open and unwired (for documentation) |
 
 Calling `initAll(root)` again is safe, so call it after adding markup (in Astro with view transitions, on `astro:page-load`). In React, manage open and selected state yourself instead of calling it on React-rendered markup.
 
@@ -526,6 +527,7 @@ Write the phone layout first, then add rules with `min-width`:
 | Do a small action or open a tool (close, search, theme) | Icon button |
 | Go somewhere from inside a sentence | Text link (secondary blue, underlined) |
 | Show where a page sits in a hierarchy | Breadcrumb |
+| Reach more links or actions than fit in view | Menu (dropdown) |
 
 - Always show where the person is: the current nav link sits on a tinted pill and has `aria-current="page"`; tabs show the selected tab.
 - Five or fewer links in the main bar, short noun labels, sentence case.
@@ -551,6 +553,7 @@ Atomic levels: **atoms** work alone, **molecules** combine atoms into one unit, 
 | Text field | Molecule | `.cm-field` `.cm-field__label` `.cm-field__input` `.cm-field__hint` |
 | Textarea | Molecule | `.cm-field` `textarea.cm-field__input` `.cm-field__meta` `.cm-field__count` |
 | Select | Molecule | `.cm-select` `.cm-select__control` `.cm-select__chevron` |
+| Menu | Molecule | `.cm-menu` `.cm-menu__trigger` `.cm-menu__chevron` `.cm-menu__list` `.cm-menu__item` `.cm-menu__icon` `.cm-menu__sep` `.cm-menu--end` `.cm-menu--block` `.cm-menu__item--danger` |
 | Tabs | Molecule | `.cm-tabs` `.cm-tab` |
 | Nav card | Molecule | `.cm-navcard` |
 | Card | Molecule | `.cm-card` `.cm-card--tint` `.cm-card__media` |
@@ -1763,6 +1766,131 @@ Lets people pick one option from a longer list, opened from a single field.
     <svg class="cm-select__chevron" aria-hidden="true">…</svg>
   </div>
   <p class="cm-field__hint" id="id-hint">You can change it later</p>
+</div>
+```
+
+#### Menu
+
+A button that opens a short list of links or actions over the page. Also called a dropdown.
+
+- **Level:** Molecule
+- **Built from:** A trigger (button or icon button) + a list of items, with optional icons and a separator
+- **Used in:** Section pickers, "more actions" buttons, account menus, the nav bar on small screens
+- **CSS:** `.cm-menu` `.cm-menu__trigger` `.cm-menu__chevron` `.cm-menu__list` `.cm-menu__item` `.cm-menu__icon` `.cm-menu__sep` `.cm-menu--end` `.cm-menu--block` `.cm-menu__item--danger`
+
+**Use menu to:**
+
+- Jump to a section or page when there are more choices than fit in view.
+- Group secondary actions behind one "more" button.
+- Offer a short list (two to seven items) that people open only sometimes.
+
+**Don't use it to:**
+
+- Pick a value in a form. Use a Select.
+- Show the main navigation of a site with five links or fewer. Use the Nav bar.
+- Hide the one or two actions people need most. Show them as buttons.
+
+**Anatomy**
+
+1. Trigger · A button with a visible label, 44px tall, border-strong outline. It says what the list holds.
+2. Chevron · Points down when closed and turns up when open.
+3. List · surface-component with a hairline border, radius-lg and the large overlay shadow. space-2 padding, space-1 below the trigger.
+4. Item · 44px tall, radius-md. The current one sits on a surface-wash pill and is semibold.
+5. Icon (optional) · 20px, stroke 1.5, icon-neutral. Use icons on every item or on none.
+
+**Variants**
+
+- **Links:** Go to a section or page. The current one is marked.
+- **Actions:** Run a command. A separator sets a destructive action apart.
+- **Icon trigger:** A "more" button for actions on a card or row. It needs aria-label.
+- **Full width:** Trigger and list take the width of their container. Good for section pickers on phones.
+
+**Specs**
+
+| Property | Value | Token | Note |
+|---|---|---|---|
+| Trigger height | 44px | `control-min-height` | min-height, never a fixed height. |
+| Trigger padding | 16px | `space-4` | Left and right. Gap to the chevron: space-3. |
+| List offset | 4px | `space-1` | Between the trigger and the list. |
+| List padding | 8px | `space-2` | Around the items. Gap between items: space-0.5. |
+| List width | 200 to 320px | — | At least the trigger width. Never wider than the screen minus the phone gutters. |
+| List radius | 12px | `radius-lg` | Items use radius-md. |
+| List shadow | overlay | `shadow-large` | The list floats over the page. |
+| Item height | 44px | `control-min-height` | The whole row is the target. |
+| Item padding | 12px | `space-3` | Left and right. Gap to the icon: space-3. |
+| Icon | 20px, stroke 1.5 | `icon-size-md` | Optional. |
+| Focus ring | 2px | `focus-ring-width` | Inset on items, so it stays inside the list. |
+| Motion | 150ms | `duration-fast` | The list fades in and drops 4px. Removed with reduced motion. |
+
+**Tokens**
+
+| Part | Property | Token |
+|---|---|---|
+| Trigger | Fill | `surface-component` |
+| Trigger | Outline | `border-strong` |
+| Trigger | Hover outline | `border-primary-hover` |
+| Trigger | Label | `text-base-default` |
+| Chevron | Icon | `icon-neutral` |
+| List | Fill | `surface-component` |
+| List | Border | `border-light` |
+| Item | Text | `text-base-default` |
+| Item | Hover and focus fill | `surface-tint` |
+| Item | Current fill | `surface-wash` |
+| Item | Disabled text | `text-base-on-disabled` |
+| Danger item | Text | `text-state-error` |
+| Icon | Icon | `icon-neutral` |
+| Separator | Line | `border-light` |
+| Focus ring | Focus | `focus-primary` |
+
+**Web and mobile**
+
+| Topic | Web | Mobile |
+|---|---|---|
+| Opening | Click the trigger, or press Enter, Space or the down arrow. The down arrow also moves focus to the first item, the up arrow to the last. | Tap the trigger. |
+| Moving | Up and down arrows move between items and wrap around. Home and End jump to the first and last. Tab leaves the menu and closes it. | Tap an item. The list scrolls with the page. |
+| Closing | Escape closes and returns focus to the trigger. So does choosing an action. A click outside closes it. | Tap an item, the trigger, or anywhere outside. |
+| Placement | Opens below the trigger, aligned to its start. Use cm-menu--end near the right edge. | Same. Use cm-menu--block to span the full width. |
+| Links | Following a link closes the menu and loads the page or section. | Same. |
+
+**Accessibility**
+
+- It is a disclosure, not an ARIA menu: the trigger is a <button> with aria-expanded and aria-controls, and the list is a plain <ul> of links or buttons. Links keep working as links for screen readers.
+- Name the trigger: a visible label that says what the list holds ("Sections", "Booking options"). An icon-only trigger needs aria-label.
+- Mark the current item with aria-current="page" for pages or aria-current="true" for sections. It is shown by a fill and a heavier weight, not by color alone.
+- Keyboard: Enter, Space and the arrows open it; arrows, Home and End move; Escape closes it and focus goes back to the trigger. Focus is always visible.
+- Target size: the trigger and every item are at least 44px tall.
+- Motion: the list fades in over 150ms; with reduced motion it appears at once.
+
+**Rules**
+
+- Two to seven items. *(Longer lists are hard to scan in a small panel. Use a page or search instead.)*
+- Keep a menu all links or all actions. *(People should know whether a choice moves them or does something.)*
+- Put a destructive action last, after a separator, with the danger style. *(It is hard to hit by accident and its color and word both warn.)*
+- Don't nest menus inside menus. *(Submenus are hard to reach on touch and with a keyboard.)*
+- Don't hide the main action in a menu. *(The most important action should be visible as a button.)*
+
+**HTML**
+
+```html
+<div class="cm-menu ">
+  <button class="cm-menu__trigger " type="button" aria-expanded="true" aria-controls="id">
+    Sections
+    <svg class="cm-menu__chevron" aria-hidden="true">…</svg>
+  </button>
+  <ul class="cm-menu__list" id="id">
+    <li>
+      <a class="cm-menu__item" href="#">Summary</a>
+    </li>
+    <li>
+      <a class="cm-menu__item" href="#">Experience</a>
+    </li>
+    <li>
+      <a class="cm-menu__item" href="#">Projects</a>
+    </li>
+    <li>
+      <a class="cm-menu__item" href="#">Contact</a>
+    </li>
+  </ul>
 </div>
 ```
 

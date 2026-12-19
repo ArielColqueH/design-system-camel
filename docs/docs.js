@@ -10,7 +10,7 @@ const SECTIONS=[
    ['Depth and motion',[['Shadow','shadow.html'],['Motion','motion.html']]]]},
  {id:'components',label:'Components',groups:[
    ['Atoms',[['Button','button.html'],['Icon button','icon-button.html'],['Link','link.html'],['Checkbox','checkbox.html'],['Radio','radio.html'],['Switch','switch.html'],['Chip','chip.html'],['Tag','tag.html'],['Badge','badge.html'],['Progress','progress.html']]],
-   ['Molecules',[['Text field','text-field.html'],['Textarea','textarea.html'],['Select','select.html'],['Tabs','tabs.html'],['Nav card','nav-card.html'],['Card','card.html'],['Alert','alert.html'],['Accordion','accordion.html'],['Breadcrumb','breadcrumb.html']]],
+   ['Molecules',[['Text field','text-field.html'],['Textarea','textarea.html'],['Select','select.html'],['Menu','menu.html'],['Tabs','tabs.html'],['Nav card','nav-card.html'],['Card','card.html'],['Alert','alert.html'],['Accordion','accordion.html'],['Breadcrumb','breadcrumb.html']]],
    ['Organisms',[['Nav bar','nav-bar.html'],['Dialog','dialog.html']]]]},
  {id:'patterns',label:'Patterns',groups:[
    ['',[['Forms','form-fields.html'],['Navigation','navigation.html']]]]},
@@ -68,7 +68,7 @@ const SHOW_COUNT=false;
 // Words people type that are not the page name.
 const ALIAS={'foundations.html':'basics tokens layers primitives semantic base start','typography.html':'font type text heading','color.html':'colour palette theme brand dark light','iconography.html':'icons svg tabler','spacing.html':'gap margin padding space','sizing.html':'size width height touch target','radius.html':'corner rounded border-radius','breakpoints.html':'responsive grid columns mobile tablet desktop','shadow.html':'elevation depth','motion.html':'animation duration easing transition',
  'button.html':'cta action submit','icon-button.html':'icon action','link.html':'anchor href','checkbox.html':'check tick','radio.html':'option choice','switch.html':'toggle on off','chip.html':'filter pill','tag.html':'label category','badge.html':'status count pill','progress.html':'loading bar meter',
- 'text-field.html':'input form field','textarea.html':'multiline input','select.html':'dropdown picker menu','tabs.html':'tab segmented','nav-card.html':'link card','card.html':'container tile','alert.html':'banner message notice error warning success','accordion.html':'collapse expand disclosure','breadcrumb.html':'path trail',
+ 'text-field.html':'input form field','textarea.html':'multiline input','select.html':'dropdown picker option form','menu.html':'dropdown menu popover more overflow actions list','tabs.html':'tab segmented','nav-card.html':'link card','card.html':'container tile','alert.html':'banner message notice error warning success','accordion.html':'collapse expand disclosure','breadcrumb.html':'path trail',
  'nav-bar.html':'header navbar menu','dialog.html':'modal popup overlay','form-fields.html':'forms validation','navigation.html':'nav menu wayfinding','index.html':'overview start home'};
 
 export function shell(current){
@@ -289,7 +289,7 @@ function search(trigger,current){
   });
 }
 
-export const flat=()=>fetch('../dist/tokens.flat.json?v=mxttjkdc').then(r=>r.json());
+export const flat=()=>fetch('../dist/tokens.flat.json?v=mxtv2f24').then(r=>r.json());
 
 // Reads components.css and returns which spacing / radius tokens each component rule uses.
 export async function componentUse(){

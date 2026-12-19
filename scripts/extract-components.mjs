@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const chrome = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const pages = ["button", "icon-button", "link", "checkbox", "radio", "switch", "chip", "tag", "badge", "progress",
-  "text-field", "textarea", "select", "tabs", "nav-card", "card", "alert", "accordion", "breadcrumb", "nav-bar", "dialog"];
+  "text-field", "textarea", "select", "menu", "tabs", "nav-card", "card", "alert", "accordion", "breadcrumb", "nav-bar", "dialog"];
 
 // The scraper runs inside the docs origin so it can read each page's rendered DOM through an iframe.
 const scraper = `<!doctype html><meta charset="utf-8"><iframe id="f" style="width:1440px;height:900px;border:0"></iframe><pre id="o"></pre>

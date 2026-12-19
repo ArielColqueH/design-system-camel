@@ -60,7 +60,7 @@ w('With a bundler (Astro, Vite, Next.js):')
 w('')
 w('```js')
 w('import "camel-design-system/styles.css";               // tokens, text styles, components and fonts')
-w('import { initAll } from "camel-design-system/behavior"; // nav bar, tabs, dialog, chips')
+w('import { initAll } from "camel-design-system/behavior"; // nav bar, tabs, dialog, chips, menus')
 w('initAll();')
 w('```')
 w('')
@@ -107,6 +107,7 @@ table(['Component', 'What `initAll()` does', 'Markup it needs'], [
  ['Tabs', 'Click, arrow keys, Home and End', '`.cm-tabs[role="tablist"]`, tabs with `aria-controls`'],
  ['Dialog', 'Opens as a modal and closes', '`data-cm-open="dialog-id"` on the opener, `data-cm-close` on buttons inside'],
  ['Chip', 'Toggles `aria-pressed`', '`data-cm-toggle` on the chip'],
+ ['Menu', 'Opens and closes the list; arrows, Home, End and Escape; closes on a click outside', '`.cm-menu` with a `.cm-menu__trigger` button and a `.cm-menu__list`. `data-cm-static` draws one open and unwired (for documentation)'],
 ])
 w('Calling `initAll(root)` again is safe, so call it after adding markup (in Astro with view transitions, on `astro:page-load`). In React, manage open and selected state yourself instead of calling it on React-rendered markup.')
 w('')
@@ -309,7 +310,7 @@ for r in ['Fields stacked with `space-6` between them; `space-2` between label, 
 w('')
 w('### Navigation')
 w('')
-table(['The user needs to…', 'Use'], [['Move between the main sections of the site', 'Nav bar'], ['Switch between views of the same content', 'Tabs'], ['Open a larger destination with a title and a description', 'Nav card'], ['Do a small action or open a tool (close, search, theme)', 'Icon button'], ['Go somewhere from inside a sentence', 'Text link (secondary blue, underlined)'], ['Show where a page sits in a hierarchy', 'Breadcrumb']])
+table(['The user needs to…', 'Use'], [['Move between the main sections of the site', 'Nav bar'], ['Switch between views of the same content', 'Tabs'], ['Open a larger destination with a title and a description', 'Nav card'], ['Do a small action or open a tool (close, search, theme)', 'Icon button'], ['Go somewhere from inside a sentence', 'Text link (secondary blue, underlined)'], ['Show where a page sits in a hierarchy', 'Breadcrumb'], ['Reach more links or actions than fit in view', 'Menu (dropdown)']])
 for r in ['Always show where the person is: the current nav link sits on a tinted pill and has `aria-current="page"`; tabs show the selected tab.', 'Five or fewer links in the main bar, short noun labels, sentence case.', 'Links go somewhere, buttons do something, tabs change the view. Never swap them.', 'Each `<nav>` has its own `aria-label`. Every link, tab and button is reachable by keyboard and 44px tall.']: w('- ' + r)
 w('')
 
@@ -319,7 +320,7 @@ w('')
 w('Atomic levels: **atoms** work alone, **molecules** combine atoms into one unit, **organisms** form a section of a page. Every component reads only semantic tokens, so it works in both themes.')
 w('')
 LV = {'Atom': 'Atoms', 'Molecule': 'Molecules', 'Organism': 'Organisms'}
-order = [('Atom', ['button', 'icon-button', 'link', 'checkbox', 'radio', 'switch', 'chip', 'tag', 'badge', 'progress']), ('Molecule', ['text-field', 'textarea', 'select', 'tabs', 'nav-card', 'card', 'alert', 'accordion', 'breadcrumb']), ('Organism', ['nav-bar', 'dialog'])]
+order = [('Atom', ['button', 'icon-button', 'link', 'checkbox', 'radio', 'switch', 'chip', 'tag', 'badge', 'progress']), ('Molecule', ['text-field', 'textarea', 'select', 'menu', 'tabs', 'nav-card', 'card', 'alert', 'accordion', 'breadcrumb']), ('Organism', ['nav-bar', 'dialog'])]
 table(['Component', 'Level', 'Classes'], [[C[k]['name'], lv, ' '.join(code(x) for x in C[k].get('css', []))] for lv, ks in order for k in ks])
 TF_CODE = '''<div class="cm-field">
   <label class="cm-field__label" for="email">Email address</label>

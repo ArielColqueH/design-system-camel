@@ -655,3 +655,11 @@ main input[type=range]{accent-color:var(--surface-secondary-default);min-height:
 .nf-links{margin:0;padding-left:var(--space-5);display:grid;gap:var(--space-3)}
 /* stacked fields in a demo follow the form rule: space-6 between fields */
 .stack-fields{display:grid;gap:var(--space-6)}
+/* Menu examples drawn open in the page flow (anatomy, states, themes) */
+.menu-static .cm-menu{display:block}
+.menu-static .cm-menu__list{position:static;animation:none;margin-top:var(--space-1);max-width:none}
+.menu-live{width:260px;max-width:100%;min-height:300px}
+.sim-hover.cm-menu__trigger{border-color:var(--border-primary-hover)}
+.sim-focus.cm-menu__trigger,.sim-focus.cm-menu__item{outline:var(--focus-ring-width) solid var(--focus-primary);outline-offset:var(--focus-ring-offset)}
+.sim-focus.cm-menu__item{outline-offset:calc(var(--focus-ring-width) * -1);background:var(--surface-tint)}
+.sim-hover.cm-menu__item{background:var(--surface-tint)}

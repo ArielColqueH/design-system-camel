@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.0
+
+- New component: Menu (dropdown). `.cm-menu` with a `.cm-menu__trigger` button (or an icon button) and a `.cm-menu__list` of links or actions. Modifiers `--end` and `--block`, `__item--danger`, `__icon` and `__sep`.
+- New `initMenus()` in `behavior` (also run by `initAll()`): opens and closes, arrow keys, Home, End, Escape, and closes on a click outside or when focus leaves.
+
 ## 2.2.0
 
 - Secondary color is blue (`blue-600` fills and links in light, `blue-300` text in dark) instead of olive, for testing. The moss ramp stays in the palette.

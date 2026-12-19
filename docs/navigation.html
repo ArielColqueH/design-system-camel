@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Navigation · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=mxttjkdc"><link rel="stylesheet" href="../dist/typography.css?v=mxttjkdc"><link rel="stylesheet" href="../dist/components.css?v=mxttjkdc"><link rel="stylesheet" href="docs.css?v=mxttjkdc"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=mxtv2f24"><link rel="stylesheet" href="../dist/typography.css?v=mxtv2f24"><link rel="stylesheet" href="../dist/components.css?v=mxtv2f24"><link rel="stylesheet" href="docs.css?v=mxtv2f24"></head>
 <body><main>
 <p class="crumb">Patterns</p>
 <h1>Navigation</h1>
@@ -12,7 +12,8 @@
 <tr><td>Switch between views of the same content on one page</td><td><a href="tabs.html">Tabs</a></td><td>The page does not change, only what is shown.</td></tr>
 <tr><td>Open a larger destination with a title and a description</td><td><a href="nav-card.html">Nav card</a></td><td>The whole card is the link, a big target.</td></tr>
 <tr><td>Do a small action or open a tool (close, search, theme)</td><td><a href="icon-button.html">Icon button</a></td><td>Compact, for universal icons only.</td></tr>
-<tr><td>Go somewhere from inside a sentence</td><td>Text link</td><td>Not a component: underlined olive text.</td></tr></table>
+<tr><td>Reach more links or actions than fit in view</td><td><a href="menu.html">Menu</a></td><td>A button opens a short list; the rest of the page stays calm.</td></tr>
+<tr><td>Go somewhere from inside a sentence</td><td>Text link</td><td>Not a component: underlined text in the secondary color.</td></tr></table>
 <div class="why"><b>Why</b><p>People need to answer three questions at any moment: where am I, where can I go, and what does this control do. Navigation controls always show the current place (a tinted pill, a selected tab) and always look different from actions (buttons), so you never wonder whether something moves you or changes something.</p></div>
 
 <h2 id="build">How it is built</h2>
@@ -51,8 +52,8 @@
 
 </main>
 <script type="module">
-import {shell} from './docs.js?v=mxttjkdc';
-import * as K from './kit.js?v=mxttjkdc';
+import {shell} from './docs.js?v=mxtv2f24';
+import * as K from './kit.js?v=mxtv2f24';
 document.getElementById('demoNav').innerHTML=K.navbar();
 shell('navigation.html');
 K.wireAll(document);

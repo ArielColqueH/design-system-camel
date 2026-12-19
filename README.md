@@ -15,7 +15,7 @@ npm 12 and later refuses Git dependencies unless you pass `--allow-git=root`. Ol
 ```js
 import "camel-design-system/styles.css";
 import { initAll } from "camel-design-system/behavior";
-initAll(); // nav bar, tabs, dialog, chips
+initAll(); // nav bar, tabs, dialog, chips, menus
 ```
 
 ```html
@@ -28,7 +28,7 @@ initAll(); // nav bar, tabs, dialog, chips
 |---|---|
 | `camel-design-system/styles.css` | Everything in one file |
 | `camel-design-system/tokens.css` | Only the CSS custom properties |
-| `camel-design-system/behavior` | `initAll`, `initNav`, `initTabs`, `initDialogs`, `initChips` |
+| `camel-design-system/behavior` | `initAll`, `initNav`, `initTabs`, `initDialogs`, `initChips`, `initMenus` |
 | `camel-design-system/tokens.json` | Resolved values, for anything that is not CSS |
 | `camel-design-system/tailwind` | Tailwind preset |
 | `camel-design-system/icons/<name>.svg` | The icons the system uses |

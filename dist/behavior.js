@@ -82,9 +82,60 @@ export function initChips(root = document) {
   }
 }
 
+/** Menu: the trigger opens and closes the list. Arrow keys, Home and End move between items;
+    Escape closes and returns focus to the trigger; a click outside or Tab away closes it. */
+let menuOutside = false;
+const closeMenu = (menu, focus = false) => {
+  const trigger = menu.querySelector(".cm-menu__trigger"), list = menu.querySelector(".cm-menu__list");
+  if (!trigger || !list || list.hidden || menu.closest("[data-cm-static]")) return;
+  list.hidden = true;
+  trigger.setAttribute("aria-expanded", "false");
+  if (focus) trigger.focus();
+};
+export function initMenus(root = document) {
+  if (!menuOutside && typeof document !== "undefined") {
+    menuOutside = true;
+    document.addEventListener("pointerdown", (e) => {
+      for (const m of document.querySelectorAll(".cm-menu")) if (!m.contains(e.target)) closeMenu(m);
+    });
+  }
+  for (const menu of all(root, ".cm-menu")) {
+    const trigger = menu.querySelector(".cm-menu__trigger"), list = menu.querySelector(".cm-menu__list");
+    // data-cm-static (on the menu or a wrapper) draws it open for documentation and leaves it unwired
+    if (!trigger || !list || menu.closest("[data-cm-static]") || !once(menu, "Menu")) continue;
+    if (list.id) trigger.setAttribute("aria-controls", list.id);
+    trigger.setAttribute("aria-expanded", String(!list.hidden));
+    const items = () => [...list.querySelectorAll(".cm-menu__item")].filter((i) => !i.disabled && i.getAttribute("aria-disabled") !== "true");
+    const open = (focusAt) => {
+      list.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      const it = items();
+      if (focusAt === "first") it[0]?.focus();
+      if (focusAt === "last") it[it.length - 1]?.focus();
+    };
+    trigger.addEventListener("click", () => (list.hidden ? open() : closeMenu(menu)));
+    trigger.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(e.key === "ArrowDown" ? "first" : "last"); }
+    });
+    list.addEventListener("keydown", (e) => {
+      const it = items(), i = it.indexOf(document.activeElement);
+      const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: it.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); it[(to + it.length) % it.length]?.focus(); }
+      else if (e.key === "Escape") { e.preventDefault(); closeMenu(menu, true); }
+    });
+    menu.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.activeElement === trigger) closeMenu(menu); });
+    menu.addEventListener("focusout", (e) => { if (!menu.contains(e.relatedTarget) && e.relatedTarget) closeMenu(menu); });
+    list.addEventListener("click", (e) => {
+      const item = e.target.closest(".cm-menu__item");
+      if (item && !item.disabled && item.getAttribute("aria-disabled") !== "true") closeMenu(menu, item.tagName === "BUTTON");
+    });
+  }
+}
+
 export function initAll(root = document) {
   initNav(root);
   initTabs(root);
   initDialogs(root);
   initChips(root);
+  initMenus(root);
 }

@@ -1,5 +1,5 @@
 // Builders for live component examples, shared by every component page.
-import * as B from "../dist/behavior.js?v=mxttjkdc";
+import * as B from "../dist/behavior.js?v=mxtv2f24";
 export const sv=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 export const I={
   x:'<path d="M18 6L6 18M6 6l12 12"/>',search:'<circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/>',
@@ -7,7 +7,7 @@ export const I={
   chev:'<path d="M9 6l6 6-6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',doc:'<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6M9 17h6"/>',
   img:'<rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="M20 15l-5-5L5 20"/>',code:'<path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 4l-4 16"/>',
   ext:'<path d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6M11 13l9-9M15 4h5v5"/>',tri:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',ok:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
-  alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>',check:'<path d="M5 12l5 5L20 7"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>'};
+  alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>',check:'<path d="M5 12l5 5L20 7"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',dots:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',edit:'<path d="M4 20h4L18.5 9.5a2.8 2.8 0 0 0-4-4L4 16v4M13.5 6.5l4 4"/>',share:'<path d="M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/>'};
 let n=0;export const uid=()=>'k'+(++n);
 
 export const iconbtn=({k='x',label='Close',cls='',dis=false}={})=>`<button class="cm-iconbtn ${cls}" type="button" aria-label="${label}"${dis?' disabled':''}><span style="width:var(--icon-size-md);height:var(--icon-size-md);display:block">${sv(I[k])}</span></button>`;
@@ -22,6 +22,20 @@ export const card=({cls='',t='Case study',m='6 min read',ic='doc'}={})=>`<a clas
 export const navbar=({links=['Work','About','Writing','Contact'],cur=0,tools=true}={})=>`<nav class="cm-nav" aria-label="Main" style="position:static"><a class="cm-nav__brand" href="#">Camel</a><button class="cm-nav__toggle" type="button" aria-expanded="false" aria-label="Open menu"><svg class="cm-nav__icon cm-nav__icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="cm-nav__icon cm-nav__icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button><ul class="cm-nav__links">${links.map((l,i)=>`<li><a class="cm-nav__link" href="#"${i===cur?' aria-current="page"':''}>${l}</a></li>`).join('')}</ul><div class="cm-nav__tools"${tools?'':' style="display:none"'}>${iconbtn({k:'search',label:'Search'})}${iconbtn({k:'sun',label:'Switch theme'})}</div></nav>`;
 export const navLink=({cls='',cur=false}={})=>`<nav class="cm-nav" style="position:static;min-height:56px;padding:0 var(--space-4);border:0;background:transparent;backdrop-filter:none" aria-label="State"><ul class="cm-nav__links" style="margin:0"><li><a class="cm-nav__link ${cls}" href="#"${cur?' aria-current="page"':''}>Work</a></li></ul></nav>`;
 
+const svc=(cls,d,w=2)=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+// Menu: links (sections, pages) or actions (buttons). cur = index of the current link, -1 for none.
+export const menu=({label='Sections',items,cur=-1,open=false,end=false,block=false,icons=false,trigger='button',kind='links',danger=false,dis=-1,cls='',tcls='',icls='',ici=-1}={})=>{const i=uid();
+  const list=items||(kind==='actions'?['Edit','Duplicate','Share']:['Summary','Experience','Projects','Contact']);
+  const ic=kind==='actions'?[I.edit,I.copy,I.share]:[I.doc,I.img,I.code,I.ext,I.info];
+  const t=trigger==='icon'
+    ?`<button class="cm-iconbtn cm-menu__trigger ${tcls}" type="button" aria-expanded="${open}" aria-controls="${i}" aria-label="${label}"><span style="width:var(--icon-size-md);height:var(--icon-size-md);display:block">${sv(I.dots)}</span></button>`
+    :`<button class="cm-menu__trigger ${tcls}" type="button" aria-expanded="${open}" aria-controls="${i}">${label}${svc('cm-menu__chevron',I.down)}</button>`;
+  const item=(l,k)=>{const a=k===ici?' '+icls:'',ico=icons?svc('cm-menu__icon',ic[k%ic.length],1.5):'';
+    return kind==='actions'
+      ?`<li><button class="cm-menu__item${a}" type="button"${k===dis?' disabled':''}>${ico}${l}</button></li>`
+      :`<li><a class="cm-menu__item${a}" href="#"${k===cur?' aria-current="page"':''}${k===dis?' aria-disabled="true"':''}>${ico}${l}</a></li>`};
+  const extra=danger?`<li class="cm-menu__sep" role="separator"></li><li><button class="cm-menu__item cm-menu__item--danger" type="button">${icons?svc('cm-menu__icon',I.trash,1.5):''}Delete</button></li>`:'';
+  return `<div class="cm-menu${end?' cm-menu--end':''}${block?' cm-menu--block':''} ${cls}">${t}<ul class="cm-menu__list" id="${i}"${open?'':' hidden'}>${list.map(item).join('')}${extra}</ul></div>`};
 export const link=({label='Read the case study',cls='',dis=false,ext=false}={})=>`<a class="cm-link ${cls}" href="#"${dis?' aria-disabled="true"':''}>${label}${ext?`<span class="cm-link__icon">${sv(I.ext)}</span>`:''}</a>`;
 export const tag=({label='Branding',dot=false}={})=>`<span class="cm-tag">${dot?'<span class="cm-dot" style="background:var(--surface-secondary-default)"></span>':''}${label}</span>`;
 export const badge=({label='Live',v='live',dot=true}={})=>`<span class="cm-badge cm-badge--${v}">${dot?'<span class="cm-dot" aria-hidden="true"></span>':''}${label}</span>`;

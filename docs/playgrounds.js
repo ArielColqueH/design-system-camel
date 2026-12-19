@@ -1,6 +1,6 @@
 // Playgrounds for every component page. Each one: controls + a render function that returns the component's HTML.
 // The code panel is generated from that same HTML, so the code shown always matches the preview.
-import * as K from './kit.js?v=mxttjkdc';
+import * as K from './kit.js?v=mxtv2f24';
 
 const opt=(id,label,options,value)=>({id,label,type:'select',options,value});
 const chk=(id,label,value=false)=>({id,label,type:'check',value});
@@ -13,6 +13,9 @@ export const PG={
  'accordion.html':{controls:[opt('items','Items',['2','3','4'],'3'),opt('open','Open on load',['None','First','Second']),txt('q','First question','How long is a walk?')],
   render:v=>{const all=[[v.q||'Question','Walks are 30, 45 or 60 minutes, door to door.'],['Can I change my booking?','Yes, up to 24 hours before the walk, free of charge.'],['What if it rains?','We still go out unless conditions are unsafe, and we tell you first.'],['Do you walk more than one dog?','Only dogs from the same home, so every walk stays calm.']];
    return w(520,K.accordion({items:all.slice(0,+v.items),open:{None:-1,First:0,Second:1}[v.open]}))}},
+ 'menu.html':{controls:[opt('kind','Items',['Links','Actions']),opt('n','Number of items',['2','3','4','5'],'4'),opt('cur','Current link',['None','First','Second']),opt('trigger','Trigger',['Button with label','Icon button']),txt('label','Trigger label','Sections'),opt('align','Opens from',['Start','End']),chk('block','Full width'),chk('icons','Icons'),chk('danger','Destructive action (actions only)'),chk('open','Open',true)],
+  render:v=>{const links=['Summary','Experience','Projects','Contact','Talks'],acts=['Edit','Duplicate','Share','Move','Archive'];const a=v.kind==='Actions';
+   return `<div data-pw style="width:${v.block?'320px':'auto'};max-width:100%;min-height:${v.open?(a&&v.danger?340:300):60}px;display:flex;justify-content:${v.align==='End'&&!v.block?'flex-end':'flex-start'};align-items:flex-start">${K.menu({kind:a?'actions':'links',items:(a?acts:links).slice(0,+v.n),cur:a?-1:{None:-1,First:0,Second:1}[v.cur],trigger:v.trigger==='Icon button'?'icon':'button',label:v.label||'Sections',end:v.align==='End',block:v.block,icons:v.icons,danger:a&&v.danger,open:v.open})}</div>`}},
  'alert.html':{controls:[opt('v','Status',['info','success','warning','error']),txt('title','Title','New schedule'),txt('text','Message','Walk times change on Monday.'),chk('close','Can be dismissed')],
   render:v=>w(480,K.alertBox({v:v.v,title:v.title||'Title',text:v.text||'Message',close:v.close}))},
  'badge.html':{controls:[opt('v','Status',['live','soon','success','warning','error','info','closed']),txt('label','Label','Live'),chk('dot','Show dot',true)],
