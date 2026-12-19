@@ -221,6 +221,33 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; line-heig
 .cm-select__control:disabled { background: var(--surface-disabled); border-color: var(--surface-disabled); color: var(--text-base-on-disabled); -webkit-text-fill-color: var(--text-base-on-disabled); opacity: 1; cursor: not-allowed; }
 .cm-select__chevron { position: absolute; right: var(--space-4); top: 50%; width: var(--icon-size-sm); height: var(--icon-size-sm); transform: translateY(-50%); pointer-events: none; color: var(--icon-neutral); }
 .cm-select--error .cm-select__control { border-color: var(--border-error-default); border-width: var(--stroke-2); }
+.cm-select__chevron { transition: transform var(--duration-fast) var(--easing-standard); }
+/* The open list looks like the Menu list. It is still the native select: keyboard, screen readers,
+   autofill and forms behave as before. Browsers without customizable select (Safari, Firefox
+   for now) keep their native list. */
+@supports (appearance: base-select) {
+  .cm-select__control, .cm-select__control::picker(select) { appearance: base-select; }
+  .cm-select__control { display: flex; align-items: center; }
+  .cm-select__control::picker-icon { display: none; }
+  .cm-select:has(.cm-select__control:open) .cm-select__chevron { transform: translateY(-50%) rotate(180deg); }
+  .cm-select__control::picker(select) { box-sizing: border-box; min-width: anchor-size(width); max-height: min(360px, 60vh); overflow-y: auto;
+    margin-block: var(--space-1); padding: var(--space-2); border: var(--border-width) solid var(--border-light); border-radius: var(--radius-lg);
+    background: var(--surface-component); color: var(--text-base-default); box-shadow: var(--shadow-large); }
+  .cm-select__control:open::picker(select) { animation: cm-menu-in var(--duration-fast) var(--easing-standard); }
+  .cm-select__control option { display: flex; align-items: center; min-height: var(--control-min-height); box-sizing: border-box; padding: 0 var(--space-3);
+    border-radius: var(--radius-md); color: var(--text-base-default); font-size: 1rem; line-height: 1.4; cursor: pointer; transition: background-color var(--duration-fast) var(--easing-standard); }
+  .cm-select__control option + option { margin-top: var(--space-0-5); }
+  .cm-select__control option::checkmark { display: none; }
+  .cm-select__control option:hover { background: var(--surface-tint); }
+  .cm-select__control option:focus-visible { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: calc(var(--focus-ring-width) * -1); background: var(--surface-tint); }
+  .cm-select__control option:checked { background: var(--surface-wash); font-weight: 600; }
+  .cm-select__control option:disabled { background: none; color: var(--text-base-on-disabled); cursor: not-allowed; }
+  .cm-select__control optgroup { font-size: .875rem; font-weight: 600; color: var(--text-base-neutral); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cm-select__chevron, .cm-select__control option { transition: none; }
+  .cm-select__control:open::picker(select) { animation: none; }
+}
 
 /* Chip: a filter you can switch on, optionally removable */
 .cm-chip { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-min-height); box-sizing: border-box; padding: 0 var(--space-4);

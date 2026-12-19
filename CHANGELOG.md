@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.0
+
+- Select: the open list looks like the Menu list (panel, 44px options, the chosen option on a `surface-wash` pill, chevron turns while open). Uses customizable select (`appearance: base-select`), so it stays a native select. Chrome and Edge 135+; Safari and Firefox keep their native list.
+
 ## 2.3.0
 
 - New component: Menu (dropdown). `.cm-menu` with a `.cm-menu__trigger` button (or an icon button) and a `.cm-menu__list` of links or actions. Modifiers `--end` and `--block`, `__item--danger`, `__icon` and `__sep`.

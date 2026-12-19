@@ -503,7 +503,7 @@ Write the phone layout first, then add rules with `min-width`:
 | The user needs to… | Use | Why |
 |---|---|---|
 | Type free text, a number, an email | Text field | The only control for open answers. |
-| Pick one of five or more options | Select | Saves space; a native picker on phones. |
+| Pick one of five or more options | Select | Saves space. A native control; its open list looks like the Menu list where supported. |
 | Pick one of two to four options | Radio group | All options visible at a glance. |
 | Turn one thing on or off, or pick several | Checkbox | Independent choices. |
 | Turn a setting on or off immediately | Switch | Takes effect without submitting. |
@@ -1677,7 +1677,7 @@ Lets people write more than a line: a message, a description, feedback.
 Lets people pick one option from a longer list, opened from a single field.
 
 - **Level:** Molecule
-- **Built from:** Label + native select + chevron icon + Hint
+- **Built from:** Label + native select + chevron icon + Hint. The open list uses the Menu list style
 - **Used in:** Forms, filters with many values
 - **CSS:** `.cm-select` `.cm-select__control` `.cm-select__chevron`
 
@@ -1697,7 +1697,7 @@ Lets people pick one option from a longer list, opened from a single field.
 
 1. Label · Above the control, label type. Always visible.
 2. Control · A native select with the same 44px height, border and radius as a text field.
-3. Chevron · A 16px icon on the right says "opens a list". It does not capture clicks.
+3. Chevron · A 16px icon on the right says "opens a list". It turns up while the list is open and does not capture clicks.
 4. Hint or error · Below, 14px. The error uses an icon and a fix.
 
 **Specs**
@@ -1711,6 +1711,8 @@ Lets people pick one option from a longer list, opened from a single field.
 | Chevron | 16px | `icon-size-sm` | Color icon-neutral, 16px from the right edge. |
 | Text | 16px | `1rem` | Keeps iOS from zooming. |
 | Focus ring | 2px + 2px offset | `focus-ring-width` | Color focus-primary. |
+| List | 12px · 8px | `radius-lg · space-2` | Same as the Menu list: hairline border, large shadow, space-1 from the field, at least the field width, up to 360px tall, then it scrolls. |
+| Option | 44px · 12px | `control-min-height · space-3` | Row height · side padding, radius-md. No checkmark: the chosen option sits on a surface-wash pill. |
 
 **Tokens**
 
@@ -1725,19 +1727,26 @@ Lets people pick one option from a longer list, opened from a single field.
 | Control | Disabled fill | `surface-disabled` |
 | Control | Disabled text | `text-base-on-disabled` |
 | Focus ring | Focus | `focus-primary` |
+| List | Fill | `surface-component` |
+| List | Border | `border-light` |
+| Option | Hover and focus fill | `surface-tint` |
+| Option | Chosen fill | `surface-wash` |
+| Option | Disabled text | `text-base-on-disabled` |
 
 **Web and mobile**
 
 | Topic | Web | Mobile |
 |---|---|---|
-| Opening | Opens the browser list. Arrow keys and typing jump to an option. | Opens the phone's native picker, which is large and easy to use. |
+| Opening | Click, or Space and the arrow keys. The list opens below the field (above it when there is no room). Arrow keys and typing jump to an option, Enter picks it, Escape closes without changing the value. | Tap. Chrome on Android shows the same styled list; Safari on iPhone shows its native picker. |
+| Browsers | Chrome and Edge 135+ use the Menu-style list. Safari and Firefox show their own list until they support customizable select. Nothing else changes. | Same. |
 | Width | Match the longest option, up to about 480px. | Full width. |
 | First option | If no answer is chosen yet, start with a clear prompt ("Choose a length"). | Same. |
 | Number of options | Up to about 15. Beyond that, add search or a different pattern. | Same. |
 
 **Accessibility**
 
-- It is a native select, so keyboard, screen readers, autofill and mobile pickers work with no extra code.
+- It is a native select, so keyboard, screen readers, autofill and forms work with no extra code, also with the Menu-style list.
+- The chosen option is shown by a fill and a heavier weight, not by color alone.
 - A visible label, connected with for and id.
 - Errors: aria-invalid="true" and aria-describedby pointing to the message, with an icon and text.
 - Not color alone: an error adds the thicker outline, an icon and words.

@@ -2112,7 +2112,7 @@
   "name": "Select",
   "lead": "Lets people pick one option from a longer list, opened from a single field.",
   "level": "Molecule",
-  "Built from": "Label + native select + chevron icon + Hint",
+  "Built from": "Label + native select + chevron icon + Hint. The open list uses the Menu list style",
   "Used in": "Forms, filters with many values",
   "css": [
    ".cm-select",
@@ -2161,6 +2161,18 @@
     "2px + 2px offset",
     "focus-ring-width",
     "Color focus-primary."
+   ],
+   [
+    "List",
+    "12px · 8px",
+    "radius-lg · space-2",
+    "Same as the Menu list: hairline border, large shadow, space-1 from the field, at least the field width, up to 360px tall, then it scrolls."
+   ],
+   [
+    "Option",
+    "44px · 12px",
+    "control-min-height · space-3",
+    "Row height · side padding, radius-md. No checkmark: the chosen option sits on a surface-wash pill."
    ]
   ],
   "tokens": [
@@ -2208,6 +2220,31 @@
     "Focus ring",
     "Focus",
     "focus-primary"
+   ],
+   [
+    "List",
+    "Fill",
+    "surface-component"
+   ],
+   [
+    "List",
+    "Border",
+    "border-light"
+   ],
+   [
+    "Option",
+    "Hover and focus fill",
+    "surface-tint"
+   ],
+   [
+    "Option",
+    "Chosen fill",
+    "surface-wash"
+   ],
+   [
+    "Option",
+    "Disabled text",
+    "text-base-on-disabled"
    ]
   ],
   "rules": [
@@ -2233,7 +2270,8 @@
    ]
   ],
   "a11y": [
-   "It is a native select, so keyboard, screen readers, autofill and mobile pickers work with no extra code.",
+   "It is a native select, so keyboard, screen readers, autofill and forms work with no extra code, also with the Menu-style list.",
+   "The chosen option is shown by a fill and a heavier weight, not by color alone.",
    "A visible label, connected with for and id.",
    "Errors: aria-invalid=\"true\" and aria-describedby pointing to the message, with an icon and text.",
    "Not color alone: an error adds the thicker outline, an icon and words.",
@@ -2243,8 +2281,13 @@
   "behavior": [
    [
     "Opening",
-    "Opens the browser list. Arrow keys and typing jump to an option.",
-    "Opens the phone's native picker, which is large and easy to use."
+    "Click, or Space and the arrow keys. The list opens below the field (above it when there is no room). Arrow keys and typing jump to an option, Enter picks it, Escape closes without changing the value.",
+    "Tap. Chrome on Android shows the same styled list; Safari on iPhone shows its native picker."
+   ],
+   [
+    "Browsers",
+    "Chrome and Edge 135+ use the Menu-style list. Safari and Firefox show their own list until they support customizable select. Nothing else changes.",
+    "Same."
    ],
    [
     "Width",
@@ -2284,7 +2327,7 @@
   "anatomy": [
    "Label · Above the control, label type. Always visible.",
    "Control · A native select with the same 44px height, border and radius as a text field.",
-   "Chevron · A 16px icon on the right says \"opens a list\". It does not capture clicks.",
+   "Chevron · A 16px icon on the right says \"opens a list\". It turns up while the list is open and does not capture clicks.",
    "Hint or error · Below, 14px. The error uses an icon and a fix."
   ],
   "code": "<div class=\"cm-field\">\n  <label class=\"cm-field__label\" for=\"id\">Walk length</label>\n  <div class=\"cm-select \">\n    <select class=\"cm-select__control\" id=\"id\" aria-describedby=\"id-hint\">\n      <option>30 minutes</option>\n      <option>45 minutes</option>\n      <option>60 minutes</option>\n    </select>\n    <svg class=\"cm-select__chevron\" aria-hidden=\"true\">…</svg>\n  </div>\n  <p class=\"cm-field__hint\" id=\"id-hint\">You can change it later</p>\n</div>"
