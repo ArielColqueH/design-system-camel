@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Promo card · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=myas3da9"><link rel="stylesheet" href="../dist/typography.css?v=myas3da9"><link rel="stylesheet" href="../dist/components.css?v=myas3da9"><link rel="stylesheet" href="docs.css?v=myas3da9"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js?v=myas3da9';
+renderComponent((f,K)=>{
+const W=(h,m)=>`<div style="width:100%${m?';max-width:'+m+'px':''}">${h}</div>`;
+return {
+ current:'promo-card.html',name:'Promo card',
+level:'Molecule',lead:'One short message on the brand color, with a large figure that carries it.',
+ builtFrom:'Mark + Badge + free area + text + large value + Link',usedIn:'Landing pages, next to a Page header, once per page',css:['.cm-promo','.cm-promo__top','.cm-promo__mark','.cm-promo__slot','.cm-promo__text','.cm-promo__value'],
+ hero:W(K.promo(),340),
+ when:{use:['Promote one offer, event or release','Add one strong brand moment to a page','Lead with a figure: a price, a date, a discount'],dont:['Repeat it in a grid. Use Cards.','Close the page. Use a Banner.','Show results. Use a Stat.']},
+ why:'The brand color at full strength is the loudest thing in the system. Used once, on one message with one figure, it is remembered. Used everywhere, it is wallpaper.',
+ anatomy:{html:W(K.promo(),340),map:[{"s":".cm-promo__mark","a":"l","side":"l"},{"s":".cm-badge","a":"r","side":"r"},{"s":".cm-promo__text","a":"l","side":"l"},{"s":".cm-promo__value","a":"r","side":"r"},{"s":".cm-promo .cm-link","a":"b","side":"b"}],mx:[{"between":[".cm-promo__text",".cm-promo__value"]}],callouts:[['Mark (optional)','Initials or a logo in an outlined square.'],['State (optional)','A Badge.'],['Text','One sentence.'],['Value','The figure to remember, in the stat style.'],['Link (optional)','Where to go next.']]},
+ states:[{cols:['Promo card'],rows:[['Complete',[W(K.promo(),320)]],['With an image in the free area',[W(K.promo({slot:'<img src="img/sample-1.svg" alt="" width="800" height="600" style="display:block;width:100%;height:auto;border-radius:var(--radius-md)">'}),320)]],['Text and value',[W(K.promo({mark:'',status:'',link:''}),320)]]]}],
+ statesNote:'The card does not change. The free area, <code>cm-promo__slot</code>, takes an image, an icon or a small chart of the project.',
+ specs:[['Padding','space-6',f.spacing['space-6'],'All sides.'],['Gap','space-4',f.spacing['space-4'],'Between parts.'],['Radius','radius-xl',f.radius['radius-xl'],'Large surfaces.'],['Mark','control-min-height',f.size['control-min-height'],'A square with radius-md.'],['Text','type-body-compact','16px',''],['Value','type-stat','32 to 48px','Lining, tabular figures.']],
+ tokens:[['Card','Fill','surface-primary-default'],['Card','Text and link','static-white'],['Badge','Fill','surface-primary-pressed'],['Focus ring','Focus on the card','static-white']],
+ contrast:[['static-white','surface-primary-default',0,'All the text'],['static-white','surface-primary-pressed',0,'Badge'],['static-white','surface-primary-default',1,'Focus ring']],
+ js:[],
+ behavior:[['Size','Fills its column.','Full width.'],['Long values','Wrap inside the card.','Same.']],
+ pane:t=>W(K.promo(),320),
+ a11y:['<b>Name it:</b> a <code>&lt;section&gt;</code> with an <code>aria-label</code>, or a <code>&lt;div&gt;</code> if it only decorates a page header.','<b>Reading order:</b> the text comes before the value, so the figure has context: "Walk with a local guide this spring. 20% off".','<b>Mark:</b> <code>aria-hidden="true"</code> if it repeats the name of the site.','<b>Keyboard:</b> only the link takes focus, with a white ring that shows on the brand color.','<b>Free area:</b> give images an <code>alt</code>, or <code>alt=""</code> if they decorate.'],
+ rules:[['One per page.','Its strength comes from being the only one.'],['No primary button inside.','Brown on brown disappears. Use a link.'],['Keep the value short.','It should be read from across the room.'],['Don\'t tilt or animate it.','The color is enough.']],
+ dd:{do:[W(K.promo(),300),'One sentence, one figure, one link.'],dont:[W(K.promo({text:'We have many offers, dates, routes and guides, and you can combine them in different ways depending on the season.',value:'Many options'}),300),'A long text and no figure.']},
+ code:`<section class="cm-promo" aria-label="Spring offer">
+  <div class="cm-promo__top">
+    <span class="cm-promo__mark" aria-hidden="true">NW</span>
+    <span class="cm-badge cm-badge--live"><span class="cm-dot" aria-hidden="true"></span>Open</span>
+  </div>
+  <p class="cm-promo__text">Walk with a local guide this spring.</p>
+  <p class="cm-promo__value">20% off</p>
+  <a class="cm-link" href="/dates">See the dates</a>
+</section>
+
+<!-- with something of your own in the free area -->
+<section class="cm-promo" aria-label="New route">
+  <div class="cm-promo__slot"><img src="photo.jpg" alt="" width="800" height="600" style="display:block;width:100%;height:auto"></div>
+  <p class="cm-promo__text">A new route by the lake.</p>
+  <p class="cm-promo__value">6 km</p>
+</section>`,
+ related:[['Banner','banner.html','The end of the page'],['Stat','stat.html','A figure without the color'],['Status panel','status-panel.html','Open, soon or closed']]
+}});
+</script></body></html>

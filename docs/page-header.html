@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Page header · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=myas3da9"><link rel="stylesheet" href="../dist/typography.css?v=myas3da9"><link rel="stylesheet" href="../dist/components.css?v=myas3da9"><link rel="stylesheet" href="docs.css?v=myas3da9"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js?v=myas3da9';
+renderComponent((f,K)=>{
+const W=(h,m)=>`<div style="width:100%${m?';max-width:'+m+'px':''}">${h}</div>`;
+return {
+ current:'page-header.html',name:'Page header',
+level:'Organism',lead:'The opening of a page: its title, one supporting line and the first action.',
+ builtFrom:'Optional eyebrow + h1 + text + Buttons + optional media',usedIn:'The top of every page, once',css:['.cm-pagehead','.cm-pagehead--start','.cm-pagehead--compact','.cm-pagehead__copy','.cm-pagehead__eyebrow','.cm-pagehead__title','.cm-pagehead__accent','.cm-pagehead__text','.cm-pagehead__actions','.cm-pagehead__media'],
+ hero:W(K.pagehead({h:'p',img:false,title:'See the <span class="cm-pagehead__accent">mountains</span>',text:'Small groups and clear routes.'})),
+ when:{use:['Open a page and say what it is about','Offer the first action of a landing page','Give inner pages a consistent title, with the compact variant'],dont:['Title a section inside a page. Use a heading.','Close a page with a call to action. Use a Banner.','Appear twice. A page has one h1.']},
+ why:'People decide in a few seconds whether a page is for them. One clear title, one supporting line and one main action answer "what is this?" and "what can I do?" before they scroll.',
+ anatomy:{html:W(K.pagehead({h:'p'})),w:'wide',map:[{"s":".cm-pagehead__eyebrow","a":"t","side":"t"},{"s":".cm-pagehead__title","a":"l","side":"l"},{"s":".cm-pagehead__text","a":"l","side":"l"},{"s":".cm-pagehead__actions","a":"b","side":"b"},{"s":".cm-pagehead__media","a":"r","side":"r"}],mx:[{"between":[".cm-pagehead__title",".cm-pagehead__text"]},{"between":[".cm-pagehead__text",".cm-pagehead__actions"]}],callouts:[['Eyebrow (optional)','A short brand line and a few words of context.'],['Title','The h1, in the display style. One word may use the brand color.'],['Text','One or two sentences in text-base-neutral.'],['Actions','One primary button and at most one quiet button.'],['Media (optional)','A Media card or an image.']]},
+ variants:[{name:'With media (default)',desc:'Two columns from 1024px, text first.',html:K.pagehead({h:'p',text:'',quiet:''}),code:'cm-pagehead'},{name:'Without media',desc:'Leave out the media. The text runs up to 65 characters.',html:K.pagehead({h:'p',img:false,text:'',quiet:''}),code:'cm-pagehead'},{name:'Media on the left',desc:'The same HTML. On phones the text still comes first.',html:K.pagehead({h:'p',start:true,text:'',quiet:''}),code:'cm-pagehead cm-pagehead--start'},{name:'Compact',desc:'The headline style and less space, for inner pages.',html:K.pagehead({h:'p',compact:true,img:false,title:'Routes',text:'',quiet:'',action:''}),code:'cm-pagehead cm-pagehead--compact'}],
+ statesNote:'The header does not change. Its buttons bring their own states.',
+ states:[{cols:['Page header'],rows:[['Title only',[K.pagehead({h:'p',compact:true,img:false,eyebrow:'',text:'',action:'',quiet:'',title:'Routes'})]],['With an eyebrow',[K.pagehead({h:'p',compact:true,img:false,text:'',action:'',quiet:'',title:'Routes'})]],['Complete',[K.pagehead({h:'p',compact:true,title:'Routes'})]]]}],
+ specs:[['Title','type-display','40 to 64px','Compact uses type-headline, 34 to 52px.'],['Eyebrow','type-label','14px, semibold','space-4 above the title.'],['Eyebrow line','space-8 · stroke-2',f.spacing['space-8']+' · '+f.size['stroke-2'],'Decorative, in surface-primary-default.'],['Text','type-body','17px','space-5 below the title.'],['Text width','measure-text',f.size['measure-text'],'Longest line.'],['Actions','space-8',f.spacing['space-8'],'Above them. space-6 between them.'],['Columns','1.1fr · 0.9fr','from '+f.breakpoint['breakpoint-desktop'],'Text and media, centered on each other, with space-12 between them.'],['Padding','space-12 · space-16',f.spacing['space-12']+' · '+f.spacing['space-16'],'Above and below: phone · from 768px. Compact: space-8.']],
+ tokens:[['Eyebrow','Text','text-base-neutral'],['Eyebrow','Line','surface-primary-default'],['Title','Text','text-base-default'],['Accent word','Text','text-primary-default'],['Text','Text','text-base-neutral']],
+ contrast:[['text-base-default','surface-page',0,'Title'],['text-primary-default','surface-page',0,'Accent word'],['text-base-neutral','surface-page',0,'Eyebrow and text']],
+ js:[],
+ behavior:[['Layout','Two columns from 1024px, one below.','One column: text first, media after it.'],['Title','Up to 64px, with balanced lines.','40px. Very long words break.'],['Actions','In a row.','In a row that wraps.']],
+ pane:t=>W(K.pagehead({h:'p',compact:true,img:false,title:'See the <span class="cm-pagehead__accent">mountains</span>'})),
+ a11y:['<b>One <code>&lt;h1&gt;</code> per page,</b> and it is this one. Use <code>&lt;header&gt;</code> inside <code>&lt;main&gt;</code>.','<b>The eyebrow is a <code>&lt;p&gt;</code>,</b> not a heading.','<b>The accent is only color.</b> The sentence must mean the same without it.','<b>Reading order:</b> text, then media, also when the media is drawn on the left.','<b>Keyboard:</b> only the buttons take focus, in the order they are read.','<b>Image:</b> describe it in <code>alt</code>, or leave <code>alt=""</code> if it only decorates.'],
+ rules:[['One page header per page.','Two openings compete, and a page needs a single h1.'],['One primary action.','It is the first thing people should do.'],['A title of up to eight words.','At this size a long title fills the screen.'],['Color one word at most.','A brand accent works because it is rare.'],['Use compact on inner pages.','People already know where they are; the content matters more.']],
+ dd:{do:[K.pagehead({h:'p',compact:true,img:false,title:'Guided walks in the mountains',text:'',quiet:''}),'A concrete title and one action.'],dont:[K.pagehead({h:'p',compact:true,img:false,eyebrow:'WELCOME',title:'Welcome to our website',text:'',action:'Click here',quiet:'More'}),'All capitals, a title that says nothing and vague buttons.']},
+ code:`<header class="cm-pagehead">
+  <div class="cm-pagehead__copy">
+    <p class="cm-pagehead__eyebrow">Guided walks</p>
+    <h1 class="cm-pagehead__title">See the <span class="cm-pagehead__accent">mountains</span> with a local guide</h1>
+    <p class="cm-pagehead__text">Small groups, clear routes and a guide who knows every path.</p>
+    <div class="cm-pagehead__actions">
+      <a class="cm-btn cm-btn--primary" href="/dates"><span class="cm-btn__label">See the dates</span></a>
+      <a class="cm-btn cm-btn--quiet" href="/how"><span class="cm-btn__label">How it works</span></a>
+    </div>
+  </div>
+  <div class="cm-pagehead__media">
+    <figure class="cm-media">
+      <img class="cm-media__img" src="photo.jpg" alt="Walkers on a ridge at sunrise" width="800" height="600">
+    </figure>
+  </div>
+</header>
+
+<!-- inner page: compact, without media -->
+<header class="cm-pagehead cm-pagehead--compact">
+  <div class="cm-pagehead__copy">
+    <h1 class="cm-pagehead__title">Routes</h1>
+    <p class="cm-pagehead__text">Every walk, from the easiest to the hardest.</p>
+  </div>
+</header>`,
+ related:[['Media card','media-card.html','The image beside the text'],['Section nav','section-nav.html','The sections of a long page'],['Banner','banner.html','The end of the page']]
+}});
+</script></body></html>

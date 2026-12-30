@@ -25,7 +25,7 @@ lines.push("  /* primitives */");
 for (const t of primitives) lines.push(`  --${css(t.name)}: ${t.value};`);
 lines.push("  /* semantic, first theme */");
 for (const t of semantic) lines.push(`  --${css(t.name)}: ${ref(t.value[themes[0]])};`);
-for (const fam of ["spacing", "radius", "shadow", "size", "motion", "breakpoint", "icon"]) {
+for (const fam of ["spacing", "radius", "shadow", "size", "motion", "breakpoint", "icon", "layer"]) {
   lines.push(`  /* ${fam} */`);
   for (const t of src[fam].tokens) lines.push(`  --${css(t.name)}: ${t.value};`);
 }
@@ -66,10 +66,10 @@ for (const th of themes) {
   flat.themes[th] = {};
   for (const t of semantic) flat.themes[th][t.name] = resolve(t.value[th] !== undefined ? t.value[th] : t.value[themes[0]]);
 }
-for (const fam of ["spacing", "radius", "shadow", "size", "motion", "breakpoint", "icon"]) flat[fam] = Object.fromEntries(src[fam].tokens.map((t) => [t.name, t.value]));
+for (const fam of ["spacing", "radius", "shadow", "size", "motion", "breakpoint", "icon", "layer"]) flat[fam] = Object.fromEntries(src[fam].tokens.map((t) => [t.name, t.value]));
 // Which primitive each semantic token points at, and what it is for (used by the docs).
 flat.refs = Object.fromEntries(semantic.map((t) => [t.name, Object.fromEntries(themes.map((th) => [th, (t.value[th] !== undefined ? t.value[th] : t.value[themes[0]]).replace(/[{}]/g, "")]))]));
-flat.usage = Object.fromEntries([...semantic, ...["spacing", "radius", "shadow", "size", "motion", "breakpoint", "icon"].flatMap((fam) => src[fam].tokens)].map((t) => [t.name, t.usage]));
+flat.usage = Object.fromEntries([...semantic, ...["spacing", "radius", "shadow", "size", "motion", "breakpoint", "icon", "layer"].flatMap((fam) => src[fam].tokens)].map((t) => [t.name, t.usage]));
 flat.fontFamilies = src.type.families;
 flat.typeStyles = Object.fromEntries(src.type.groups.flatMap((g) => g.styles.map((s) => [s.name, { family: g.family, fontSize: s.fontSize, lineHeight: s.lineHeight, fontWeight: s.fontWeight, ...(s.fluid ? { fluid: s.fluid } : {}), ...(s.letterSpacing ? { letterSpacing: s.letterSpacing } : {}), ...(s.numeric ? { numeric: s.numeric } : {}) }])));
 fs.writeFileSync(path.join(dist, "tokens.flat.json"), JSON.stringify(flat, null, 2) + "\n");

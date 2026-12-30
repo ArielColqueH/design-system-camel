@@ -87,6 +87,7 @@
   --surface-wash: var(--brown-100);
   --surface-secondary-tint: var(--blue-50);
   --surface-header: rgba(255, 255, 255, 0.8);
+  --scrim-media: rgba(11, 11, 11, 0.7);
   --surface-primary-default: var(--brown-500);
   --surface-primary-hover: var(--brown-600);
   --surface-primary-pressed: var(--brown-700);
@@ -228,6 +229,11 @@
   --stroke-1: 1px;
   --stroke-1-5: 1.5px;
   --stroke-2: 2px;
+  --nav-height: 72px;
+  --nav-height-mobile: 56px;
+  --measure-text: 65ch;
+  --ratio-media: 4 / 3;
+  --chip-column-min: 5rem;
   /* motion */
   --duration-fast: 150ms;
   --duration-base: 300ms;
@@ -247,6 +253,10 @@
   --icon-size-sm: 16px;
   --icon-size-md: 20px;
   --icon-size-lg: 24px;
+  /* layer */
+  --z-sticky: 10;
+  --z-header: 20;
+  --z-dropdown: 30;
   /* font families */
   --font-display: "Zilla Slab", Georgia, "Times New Roman", serif;
   --font-sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -281,6 +291,7 @@
   --surface-wash: var(--brown-900);
   --surface-secondary-tint: var(--blue-800);
   --surface-header: rgba(11, 11, 11, 0.8);
+  --scrim-media: rgba(11, 11, 11, 0.7);
   --surface-primary-default: var(--brown-500);
   --surface-primary-hover: var(--brown-600);
   --surface-primary-pressed: var(--brown-700);

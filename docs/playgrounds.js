@@ -1,6 +1,6 @@
 // Playgrounds for every component page. Each one: controls + a render function that returns the component's HTML.
 // The code panel is generated from that same HTML, so the code shown always matches the preview.
-import * as K from './kit.js?v=myaqbxt5';
+import * as K from './kit.js?v=myas3da9';
 
 const opt=(id,label,options,value)=>({id,label,type:'select',options,value});
 const chk=(id,label,value=false)=>({id,label,type:'check',value});
@@ -28,8 +28,8 @@ export const PG={
   render:v=>w(340,K.cardBox({title:v.title||'Title',text:v.text||'',media:v.media,tint:v.tint,actions:v.actions}))},
  'checkbox.html':{controls:[opt('state','State',['checked','unchecked','indeterminate']),txt('label','Label','Send me a reminder'),chk('err','Error'),chk('dis','Disabled')],
   render:v=>K.check({checked:v.state==='checked',ind:v.state==='indeterminate',err:v.err,dis:v.dis,label:v.label||'Label'})},
- 'chip.html':{controls:[txt('label','Label','Branding'),chk('on','Selected',true),opt('icon','Icon',['none','x','check']),chk('dis','Disabled')],
-  render:v=>K.chip({on:v.on,dis:v.dis,label:v.label||'Label',icon:v.icon==='none'?'':v.icon})},
+ 'chip.html':{controls:[opt('kind','Kind',['Filter','Choose one','Choose several']),chk('two','Two lines (choice)'),chk('grid','Grid (choice)'),txt('label','Label','Branding'),chk('on','Selected',true),opt('icon','Icon',['none','x','check']),chk('dis','Disabled')],
+  render:v=>v.kind==='Filter'?K.chip({on:v.on,dis:v.dis,label:v.label||'Label',icon:v.icon==='none'?'':v.icon}):w(420,K.chips({legend:'Choose an option',type:v.kind==='Choose one'?'radio':'checkbox',grid:v.grid,cur:v.on?0:-1,dis:v.dis?1:-1,items:[[v.label||'Label','First'],['Option two','Second'],['Option three','Third']].map(([a,b])=>v.two?[a,b]:[a])}))},
  'description-list.html':{viewports:true,controls:[opt('v','Layout',['Stacked','Rows','Columns']),opt('n','Pairs',['2','3','4','5','6'],'4'),txt('label','First label','Price'),txt('value','First value','$40 per hour')],
   render:v=>{const all=[[v.label||'Label',v.value||'Value'],['Length','60 minutes'],['Language','English or Spanish'],['Starts','Monday, 9:00'],['Place','Online'],['Contact','<a class="cm-link" href="#">hello@example.com</a>']];
    return `<div data-pw style="width:100%">${K.dl(all.slice(0,+v.n),v.v==='Stacked'?'':v.v.toLowerCase())}</div>`}},
@@ -45,6 +45,17 @@ export const PG={
   render:v=>{const links=['Work','About','Writing','Contact'];return w(720,K.navbar({links,cur:links.indexOf(v.cur),tools:v.tools}))}},
  'nav-card.html':{controls:[txt('t','Title','Case study'),txt('m','Meta','6 min read'),opt('ic','Icon',['doc','img','code','info'])],
   render:v=>w(380,K.card({t:v.t||'Title',m:v.m||'',ic:v.ic}))},
+ 'page-header.html':{viewports:true,controls:[txt('eyebrow','Eyebrow','Guided walks'),txt('title','Title','See the mountains with a local guide'),chk('img','Media',true),chk('start','Media on the left'),chk('compact','Compact')],
+  render:v=>K.pagehead({eyebrow:v.eyebrow,title:v.title||'Title',img:v.img,start:v.start,compact:v.compact})},
+ 'media-card.html':{controls:[opt('pos','Caption',['On the image','Below']),txt('meta','Small text','Morning light'),txt('title','Title','The north trail'),txt('tag','Tag',''),chk('href','Title is a link'),chk('zoom','Zoom on hover')],
+  render:v=>w(420,K.media({below:v.pos==='Below',meta:v.meta,title:v.title||'Title',tag:v.tag,href:v.href,zoom:v.zoom}))},
+ 'section-nav.html':{viewports:true,edge:true,controls:[txt('label','Label','On this page'),opt('cur','Current section',['Overview','Routes','What to bring','Prices','Questions'])],
+  render:v=>K.sectionnav({label:v.label||'On this page',cur:['Overview','Routes','What to bring','Prices','Questions'].indexOf(v.cur)})},
+ 'steps.html':{viewports:true,controls:[opt('n','Steps',['2','3','4','5'],'3'),chk('vertical','Vertical')],render:v=>`<div data-pw style="width:100%">${K.steps({n:+v.n,vertical:v.vertical})}</div>`},
+ 'stepper.html':{viewports:true,controls:[opt('cur','Current step',['1','2','3','4'],'2'),txt('name','Second step','Details')],render:v=>K.stepper({cur:+v.cur-1,names:['Date',v.name||'Step','Payment','Review']})},
+ 'feature.html':{viewports:true,controls:[opt('n','Images',['1','2','3'],'3'),chk('end','Images on the right'),txt('title','Title','The north trail'),txt('meta','Short fact','6 km · 3 hours')],render:v=>K.feature({n:+v.n,end:v.end,title:v.title||'Title',meta:v.meta})},
+ 'status-panel.html':{controls:[opt('state','State',['live','soon','closed']),txt('title','Title','Spring walk'),txt('value','Dates or fact','March 5 to April 2'),chk('bar','Show progress',true),chk('act','Show action',true)],render:v=>w(360,K.statusPanel({state:v.state,title:v.title||'Title',value:v.value,progress:v.bar?60:null,action:v.act?'Reserve a place':''}))},
+ 'promo-card.html':{controls:[txt('mark','Mark','NW'),txt('status','Status','Open'),txt('text','Text','Walk with a local guide this spring.'),txt('value','Big value','20% off'),chk('link','Link',true)],render:v=>w(360,K.promo({mark:v.mark,status:v.status,text:v.text,value:v.value||'0',link:v.link?'See the dates':''}))},
  'progress.html':{controls:[rng('value','Value',60),txt('label','Label','Spots filled'),chk('text','Show the value as text',true)],
   render:v=>w(360,`<div style="display:grid;gap:var(--space-2)">${v.text?`<p class="mb0 sm"><b>${Math.round(v.value/5)} of 20 spots filled</b></p>`:''}${K.progress({value:+v.value,label:v.label||'Progress'})}</div>`)},
  'radio.html':{controls:[opt('sel','Selected',['30 minutes','45 minutes','60 minutes'],'45 minutes'),chk('dis','Disable the last option')],

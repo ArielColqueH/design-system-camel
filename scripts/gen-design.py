@@ -107,6 +107,7 @@ table(['Component', 'What `initAll()` does', 'Markup it needs'], [
  ['Tabs', 'Click, arrow keys, Home and End', '`.cm-tabs[role="tablist"]`, tabs with `aria-controls`'],
  ['Dialog', 'Opens as a modal and closes', '`data-cm-open="dialog-id"` on the opener, `data-cm-close` on buttons inside'],
  ['Chip', 'Toggles `aria-pressed`', '`data-cm-toggle` on the chip'],
+ ['Section nav', 'Marks the section in view with `aria-current="true"` and keeps its link visible', '`.cm-sectionnav` with links to `#ids` of the page'],
  ['Menu', 'Opens and closes the list; arrows, Home, End and Escape; closes on a click outside', '`.cm-menu` with a `.cm-menu__trigger` button and a `.cm-menu__list`. `data-cm-static` draws one open and unwired (for documentation)'],
 ])
 w('Calling `initAll(root)` again is safe, so call it after adding markup (in Astro with view transitions, on `astro:page-load`). In React, manage open and selected state yourself instead of calling it on React-rendered markup.')
@@ -242,6 +243,10 @@ table(['Token', 'Value', 'Use'], [['none', '`box-shadow: none`', 'Every surface 
 for r in ['No shadow at rest on cards, panels or fields.', 'Shadows are black at low opacity and the same in both themes; in dark mode depth mostly comes from `surface-component` against `surface-page` plus `border-light`.', 'Never a custom or tinted `box-shadow`. A shadow is never the only cue.']: w('- ' + r)
 w('')
 
+w('### Layers')
+w('')
+table(['Token', 'Value', 'Use'], [[code(k), v, clean(U.get(k, ''))] for k, v in F['layer'].items()])
+
 # ---------------------------------------------------------------- motion
 w('## Motion')
 w('')
@@ -320,7 +325,7 @@ w('')
 w('Atomic levels: **atoms** work alone, **molecules** combine atoms into one unit, **organisms** form a section of a page. Every component reads only semantic tokens, so it works in both themes.')
 w('')
 LV = {'Atom': 'Atoms', 'Molecule': 'Molecules', 'Organism': 'Organisms'}
-order = [('Atom', ['button', 'icon-button', 'link', 'checkbox', 'radio', 'switch', 'chip', 'tag', 'badge', 'progress']), ('Molecule', ['text-field', 'textarea', 'select', 'menu', 'tabs', 'nav-card', 'card', 'alert', 'banner', 'stat', 'description-list', 'accordion', 'breadcrumb']), ('Organism', ['nav-bar', 'footer', 'dialog'])]
+order = [('Atom', ['button', 'icon-button', 'link', 'checkbox', 'radio', 'switch', 'chip', 'tag', 'badge', 'progress']), ('Molecule', ['text-field', 'textarea', 'select', 'menu', 'tabs', 'nav-card', 'card', 'media-card', 'alert', 'banner', 'stat', 'description-list', 'steps', 'stepper', 'status-panel', 'promo-card', 'accordion', 'breadcrumb']), ('Organism', ['page-header', 'nav-bar', 'section-nav', 'footer', 'feature', 'dialog'])]
 table(['Component', 'Level', 'Classes'], [[C[k]['name'], lv, ' '.join(code(x) for x in C[k].get('css', []))] for lv, ks in order for k in ks])
 TF_CODE = '''<div class="cm-field">
   <label class="cm-field__label" for="email">Email address</label>
@@ -379,6 +384,9 @@ for lv, ks in order:
                 table(['Variant', 'State', 'Fill', 'Label'], [[r[0], r[1], code(r[2]), code(r[3])] for r in c['tokens']])
             else:
                 table(['Part', 'Property', 'Token'], [[r[0], r[1], ' '.join(code(x) for x in r[2].replace(',', ' ').split() if x not in ('·', '/', '+'))] for r in c['tokens']])
+        if c.get('js'):
+            w('**Behavior**'); w('')
+            table(['Topic', 'How it works'], c['js'])
         if c.get('behavior'):
             w('**Web and mobile**'); w('')
             table(['Topic', 'Web', 'Mobile'], [r + [''] * (3 - len(r)) for r in c['behavior'] if len(r) >= 2])
@@ -390,7 +398,7 @@ for lv, ks in order:
             w('**Rules**'); w('')
             for r in c['rules']: w(f'- {r[0]}' + (f' *({r[1]})*' if len(r) > 1 and r[1] else ''))
             w('')
-        snippet = TF_CODE if k == 'text-field' else c.get('code')
+        snippet = TF_CODE if k == 'text-field' else c.get('html') or c.get('code')
         if snippet:
             w('**HTML**'); w('')
             w('```html'); w(snippet); w('```'); w('')

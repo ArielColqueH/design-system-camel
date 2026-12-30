@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Steps · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=myas3da9"><link rel="stylesheet" href="../dist/typography.css?v=myas3da9"><link rel="stylesheet" href="../dist/components.css?v=myas3da9"><link rel="stylesheet" href="docs.css?v=myas3da9"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js?v=myas3da9';
+renderComponent((f,K)=>{
+const W=(h,m)=>`<div style="width:100%${m?';max-width:'+m+'px':''}">${h}</div>`;
+return {
+ current:'steps.html',name:'Steps',
+level:'Molecule',lead:'A process explained in order, one short step at a time. Read only.',
+ builtFrom:'An ordered list of number + title + text',usedIn:'Landing pages, guides, help',css:['.cm-steps','.cm-steps--vertical','.cm-steps__item','.cm-steps__num','.cm-steps__title','.cm-steps__text'],
+ hero:W(K.steps({h:'p'})),
+ when:{use:['Explain how something works','Show what happens after signing up','Give short instructions in order'],dont:['Show where someone is in a form. Use a Stepper.','List things without an order. Use Cards or a list.','Explain more than five steps. Split the process.']},
+ why:'A process feels easier when its size is visible. Numbers show how many steps there are and in what order, and one line per step keeps it a glance, not a manual.',
+ anatomy:{html:W(K.steps({n:2,h:'p'}),560),map:[{"s":".cm-steps__item","a":"t","side":"t"},{"s":".cm-steps__num","a":"l","side":"l"},{"s":".cm-steps__title","a":"l","side":"l"},{"s":".cm-steps__text","a":"b","side":"b"}],mx:[{"between":[".cm-steps__num",".cm-steps__title"]},{"between":[".cm-steps__title",".cm-steps__text"]}],callouts:[['Step','A list item with a hairline above it.'],['Number','Zilla Slab, in the brand color. Decorative: the list already has the order.'],['Title','A verb and what it acts on.'],['Text','One sentence.']]},
+ variants:[{name:'Columns (default)',desc:'One column on phones, two from 768px, up to five from 1024px.',html:K.steps({n:2,h:'p'}),code:'cm-steps'},{name:'Vertical',desc:'One column at any size, with the number beside the text. For longer texts or narrow places.',html:K.steps({n:2,vertical:true,h:'p'}),code:'cm-steps cm-steps--vertical'}],
+ statesNote:'Steps have no states: they explain, they do not track. These are the usual counts.',
+ states:[{cols:['Steps'],rows:[['Three',[W(K.steps({h:'p'}))]],['Five',[W(K.steps({n:5,h:'p'}))]]]}],
+ specs:[['Gap','space-6',f.spacing['space-6'],'Between steps.'],['Top padding','space-4',f.spacing['space-4'],'Below the line.'],['Line','border-width',f.size['border-width'],'border-light, above each step.'],['Number','type-stat-small','24px','Vertical: in a column of space-10.'],['Title','type-body','17px, semibold',''],['Text','type-body-compact','16px',''],['Column','item-column-min',f.size['item-column-min'],'The narrowest column from 1024px, with five at most.']],
+ tokens:[['Line','Border','border-light'],['Number','Text','text-primary-default'],['Title','Text','text-base-default'],['Text','Text','text-base-neutral']],
+ contrast:[['text-primary-default','surface-page',0,'Number'],['text-base-default','surface-page',0,'Title'],['text-base-neutral','surface-page',0,'Text'],['text-primary-default','surface-tint',0,'Number on a tint']],
+ js:[],
+ behavior:[['Columns','Two from 768px, up to five from 1024px.','One.'],['Vertical','One column.','Same.']],
+ pane:t=>W(K.steps({n:2,vertical:true,h:'p'})),
+ a11y:['<b>Element:</b> an <code>&lt;ol&gt;</code>, because the order matters. Keep <code>role="list"</code>, because Safari drops the list when numbers are hidden.','<b>The drawn number has <code>aria-hidden="true"</code>,</b> so it is not read twice.','<b>Titles are headings</b> of the level that follows the page, usually <code>&lt;h3&gt;</code>.','<b>Keyboard:</b> nothing takes focus.'],
+ rules:[['Three to five steps.','A longer list makes the process look hard.'],['Start each title with a verb.','A step is something to do.'],['Keep the texts of a similar length.','Uneven columns look unfinished.'],['Don\'t mark a step as done.','That is the job of a Stepper.']],
+ dd:{do:[W(K.steps({n:2,h:'p'})),'Verbs first, one line each.'],dont:[W(K.steps({n:2,h:'p',list:[['Information','There are many things to know before you begin, and it is a good idea to read all of them slowly.'],['Other','More.']]})),'Titles without an action and uneven texts.']},
+ code:`<ol class="cm-steps" role="list">
+  <li class="cm-steps__item">
+    <span class="cm-steps__num" aria-hidden="true">1</span>
+    <h3 class="cm-steps__title">Choose a date</h3>
+    <p class="cm-steps__text">Pick a day and a group size.</p>
+  </li>
+  <li class="cm-steps__item">
+    <span class="cm-steps__num" aria-hidden="true">2</span>
+    <h3 class="cm-steps__title">Confirm</h3>
+    <p class="cm-steps__text">You get an email with the meeting point.</p>
+  </li>
+</ol>
+
+<!-- vertical -->
+<ol class="cm-steps cm-steps--vertical" role="list">
+  <li class="cm-steps__item">
+    <span class="cm-steps__num" aria-hidden="true">1</span>
+    <h3 class="cm-steps__title">Choose a date</h3>
+    <p class="cm-steps__text">Pick a day and a group size.</p>
+  </li>
+</ol>`,
+ related:[['Stepper','stepper.html','Where you are in a form'],['Card','card.html','Items without an order'],['Accordion','accordion.html','Optional detail']]
+}});
+</script></body></html>

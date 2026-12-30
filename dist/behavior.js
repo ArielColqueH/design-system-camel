@@ -142,10 +142,66 @@ export function initMenus(root = document) {
   }
 }
 
+/** Section nav: marks the link of the section in view with aria-current="true" and keeps that link visible in the bar.
+    Works on the plain links and on a Menu inside .cm-sectionnav__menu; an element with data-cm-section-label
+    in the menu trigger shows the name of the current section. Without this script the links still jump. */
+export function initSectionNav(root = document) {
+  for (const nav of all(root, ".cm-sectionnav")) {
+    const links = [...nav.querySelectorAll('a[href^="#"]')];
+    const target = (a) => document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!links.some(target) || !once(nav, "SectionNav")) continue;
+    const bar = nav.querySelector(".cm-sectionnav__links");
+    const label = nav.querySelector("[data-cm-section-label]");
+    let current, picked = null, frame = 0;
+    const mark = (section) => {
+      if (section === current) return;
+      current = section;
+      for (const a of links) {
+        const on = !!section && target(a) === section;
+        if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        if (!on) continue;
+        if (label) label.textContent = a.textContent.trim();
+        if (bar?.contains(a) && bar.scrollWidth > bar.clientWidth) {
+          const b = bar.getBoundingClientRect(), r = a.getBoundingClientRect();
+          const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          bar.scrollTo({ left: bar.scrollLeft + r.left - b.left - (b.width - r.width) / 2, behavior: still ? "auto" : "smooth" });
+        }
+      }
+    };
+    const update = () => {
+      frame = 0;
+      const sections = links.map(target).filter(Boolean);
+      const page = document.documentElement;
+      const line = Math.max(nav.getBoundingClientRect().bottom, parseFloat(getComputedStyle(page).scrollPaddingTop) || 0) + 2;
+      let found = null;
+      for (const s of sections) if (s.getBoundingClientRect().top <= line) found = s;
+      // At the end of the page the last sections cannot reach the line: use the one just chosen, or the last one
+      if (page.scrollHeight > innerHeight && Math.ceil(scrollY + innerHeight) >= page.scrollHeight - 1) {
+        const top = picked ? picked.getBoundingClientRect().top : -1;
+        found = top > line && top < innerHeight ? picked : sections[sections.length - 1];
+      }
+      mark(found);
+    };
+    const queue = () => {
+      if (!nav.isConnected) { removeEventListener("scroll", queue); removeEventListener("resize", queue); return; }
+      frame ||= requestAnimationFrame(update);
+    };
+    nav.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (a) { picked = target(a); queue(); }
+    });
+    for (const type of ["wheel", "touchmove", "keydown"]) document.addEventListener(type, () => { picked = null; }, { passive: true });
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    update();
+  }
+}
+
 export function initAll(root = document) {
   initNav(root);
   initTabs(root);
   initDialogs(root);
   initChips(root);
   initMenus(root);
+  initSectionNav(root);
 }

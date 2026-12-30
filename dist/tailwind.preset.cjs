@@ -10,6 +10,7 @@ module.exports = {
         "surface-wash": "var(--surface-wash)",
         "surface-secondary-tint": "var(--surface-secondary-tint)",
         "surface-header": "var(--surface-header)",
+        "scrim-media": "var(--scrim-media)",
         "surface-primary-default": "var(--surface-primary-default)",
         "surface-primary-hover": "var(--surface-primary-hover)",
         "surface-primary-pressed": "var(--surface-primary-pressed)",

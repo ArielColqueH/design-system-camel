@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Feature · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=myas3da9"><link rel="stylesheet" href="../dist/typography.css?v=myas3da9"><link rel="stylesheet" href="../dist/components.css?v=myas3da9"><link rel="stylesheet" href="docs.css?v=myas3da9"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js?v=myas3da9';
+renderComponent((f,K)=>{
+const W=(h,m)=>`<div style="width:100%${m?';max-width:'+m+'px':''}">${h}</div>`;
+return {
+ current:'feature.html',name:'Feature',
+level:'Organism',lead:'One item told with images and words: a project, a product or a place.',
+ builtFrom:'One to three images + short fact + title + text + Tags + Button',usedIn:'Portfolios, product pages, lists of a few highlights',css:['.cm-feature','.cm-feature--end','.cm-feature__gallery','.cm-feature__img','.cm-feature__copy','.cm-feature__meta','.cm-feature__title','.cm-feature__text','.cm-feature__tags','.cm-feature__actions'],
+ hero:W(K.feature()),
+ when:{use:['Present a few items that deserve space','Show a project with its images and tags','Alternate items down a page, image left and right'],dont:['List many items. Use Cards or Nav cards.','Show one image with a caption. Use a Media card.','Open the page. Use a Page header.']},
+ why:'A few strong examples convince more than a long list. A feature gives one item room: images to see it, one fact, a short text and a single way to go further.',
+ anatomy:{html:W(K.feature()),w:'wide',map:[{"s":".cm-feature__gallery","a":"l","side":"l"},{"s":".cm-feature__meta","a":"t","side":"t"},{"s":".cm-feature__title","a":"r","side":"r"},{"s":".cm-feature__text","a":"r","side":"r"},{"s":".cm-feature__tags","a":"r","side":"r"},{"s":".cm-feature__actions","a":"b","side":"b"}],mx:[{"between":[".cm-feature__meta",".cm-feature__title"]},{"between":[".cm-feature__title",".cm-feature__text"]}],callouts:[['Images','One large and up to two small ones.'],['Short fact (optional)','A date, a size, a category.'],['Title','A heading with the link.'],['Text','One or two sentences.'],['Tags (optional)','Up to four.'],['Action','One button.']]},
+ variants:[{name:'Images first (default)',desc:'Images on the left.',html:K.feature({n:1,tags:[],action:''}),code:'cm-feature'},{name:'Images on the right',desc:'The same HTML. Alternate it down a page.',html:K.feature({n:1,tags:[],action:'',end:true}),code:'cm-feature cm-feature--end'}],
+ variantsNote:'The gallery adapts to one, two or three images. On phones the images always come first.',
+ statesNote:'The title and the button bring their own hover and focus. These are the galleries.',
+ states:[{cols:['Feature'],rows:[['One image',[W(K.feature({n:1,tags:[],action:''}))]],['Two images',[W(K.feature({n:2,tags:[],action:''}))]],['Three images',[W(K.feature({n:3,tags:[],action:''}))]]]}],
+ specs:[['Columns','1.1fr · 0.9fr','from '+f.breakpoint['breakpoint-desktop'],'Images and text, centered on each other.'],['Gap','space-6 · space-12',f.spacing['space-6']+' · '+f.spacing['space-12'],'Stacked · side by side.'],['Gallery shape','ratio-media',f.size['ratio-media'],'Change it with --cm-media-ratio.'],['Gallery gap','space-3',f.spacing['space-3'],'Between images.'],['Image radius','radius-lg',f.radius['radius-lg'],''],['Title','type-title','22 to 30px','Zilla Slab semibold.'],['Text','type-body-compact','16px','At most measure-text wide.'],['Action','space-6',f.spacing['space-6'],'Above the button.']],
+ tokens:[['Short fact','Text','text-base-neutral'],['Title','Text','text-base-default'],['Title','Hover','text-primary-default'],['Text','Text','text-base-neutral'],['Image','Border','border-light'],['Image','Fill while it loads','surface-wash'],['Focus ring','Focus','focus-primary']],
+ contrast:[['text-base-neutral','surface-page',0,'Short fact and text'],['text-base-default','surface-page',0,'Title'],['text-primary-default','surface-page',0,'Title on hover'],['focus-primary','surface-page',1,'Focus ring']],
+ js:[],
+ behavior:[['Layout','Two columns from 1024px.','One column, images first.'],['Images','Cropped to fill their frame.','Same.']],
+ pane:t=>W(K.feature({n:1,tags:['Forest']})),
+ a11y:['<b>Element:</b> an <code>&lt;article&gt;</code>, because each item stands on its own.','<b>Title:</b> a heading of the level that follows the page, with the link inside.','<b>Images:</b> an <code>alt</code> for each one, or <code>alt=""</code> for those that add nothing new.','<b>Button text</b> says what opens ("See the route"), so it makes sense out of context.','<b>Reading order:</b> images, then text, in both variants.','<b>Keyboard:</b> two stops, the title and the button.'],
+ rules:[['Three or four features per page.','They work because they are few.'],['One action.','A second button splits the attention.'],['The large image is the one that explains the item.','It is the only one people surely see.'],['Up to four tags.','More tags are noise.'],['Alternate sides only when there are several.','A single one reads best with the image first.']],
+ dd:{do:[W(K.feature({n:1})),'One image, one fact, one action.'],dont:[W(K.feature({n:1,meta:'',title:'Project 1',text:'Lorem ipsum.',tags:['One','Two','Three','Four','Five','Six','Seven','Eight'],action:'More'})),'A title without meaning, too many tags and a vague button.']},
+ code:`<article class="cm-feature">
+  <div class="cm-feature__gallery">
+    <img class="cm-feature__img" src="photo.jpg" alt="The trail at sunrise" width="800" height="600">
+    <img class="cm-feature__img" src="photo.jpg" alt="The lake below the summit" width="800" height="600">
+    <img class="cm-feature__img" src="photo.jpg" alt="The forest path" width="800" height="600">
+  </div>
+  <div class="cm-feature__copy">
+    <p class="cm-feature__meta">6 km · 3 hours</p>
+    <h3 class="cm-feature__title"><a href="/north-trail">The north trail</a></h3>
+    <p class="cm-feature__text">A steady climb through the forest, with a wide view at the top.</p>
+    <ul class="cm-feature__tags" role="list">
+      <li class="cm-tag">Forest</li>
+      <li class="cm-tag">Views</li>
+    </ul>
+    <div class="cm-feature__actions">
+      <a class="cm-btn cm-btn--secondary" href="/north-trail"><span class="cm-btn__label">See the route</span></a>
+    </div>
+  </div>
+</article>
+
+<!-- images on the right: the same HTML with cm-feature--end -->
+<article class="cm-feature cm-feature--end">
+  <div class="cm-feature__gallery">
+    <img class="cm-feature__img" src="photo.jpg" alt="A lake between two hills" width="800" height="600">
+  </div>
+  <div class="cm-feature__copy">
+    <h3 class="cm-feature__title"><a href="/lake">The lake walk</a></h3>
+    <p class="cm-feature__text">Flat, short and good for a first walk.</p>
+  </div>
+</article>`,
+ related:[['Media card','media-card.html','One image with a caption'],['Card','card.html','Smaller items'],['Page header','page-header.html','The opening of the page']]
+}});
+</script></body></html>

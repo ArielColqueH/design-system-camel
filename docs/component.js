@@ -1,8 +1,8 @@
 // One template for every component page: same sections, same order, so the docs teach a pattern.
-import {shell,flat} from './docs.js?v=myaqbxt5';
-import * as K from './kit.js?v=myaqbxt5';
-import {anatomyMarkup,wireAnatomy} from './anatomy.js?v=myaqbxt5';
-import {PG,codeOf,playgroundMarkup,wirePlayground} from './playgrounds.js?v=myaqbxt5';
+import {shell,flat} from './docs.js?v=myas3da9';
+import * as K from './kit.js?v=myas3da9';
+import {anatomyMarkup,wireAnatomy} from './anatomy.js?v=myas3da9';
+import {PG,codeOf,playgroundMarkup,wirePlayground} from './playgrounds.js?v=myas3da9';
 export {K};
 
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -34,7 +34,8 @@ export async function renderComponent(build){
   h+=`<h2 id="specs">Specs</h2><div class="sl"><div class="sl-cols"><span>Property</span><span>Value</span><span>Token</span><span>Note</span></div>${c.specs.map(([p,t,v,n])=>`<div class="sl-r"><div class="sl-n"><b>${p}</b></div><div class="sl-v">${v}</div><div class="sl-p"><code>${t}</code></div><div class="sl-u">${n}</div></div>`).join('')}</div>`;
   h+=`<h2 id="tokens">Tokens</h2><p>Swatches show light then dark.</p><table><tr><th>Part</th><th>State</th><th>Token</th></tr>${c.tokens.map(([a,b,t])=>`<tr><td>${a}</td><td>${b}</td><td>${sw(t)}</td></tr>`).join('')}</table>`;
   h+=`<h2 id="contrast">Contrast</h2><p>${c.contrastNote||'Text must reach 4.5:1. Parts that show where a control is must reach 3:1.'}</p><table><tr><th>Pair</th><th>Used for</th><th>Light</th><th>Dark</th></tr>${c.contrast.map(([a,b,ui,u])=>`<tr><td><code>${a}</code> on <code>${b}</code></td><td>${u}</td><td>${K.rate(K.cr(L[a],L[b]),!!ui)}</td><td>${K.rate(K.cr(D[a],D[b]),!!ui)}</td></tr>`).join('')}</table>`;
-  h+=`<h2 id="behavior">Behavior on web and mobile</h2><table><tr><th>Topic</th><th>Web</th><th>Mobile</th></tr>${c.behavior.map(([t,w,m])=>`<tr><td>${t}</td><td>${w}</td><td>${m===undefined?w:m}</td></tr>`).join('')}</table>${c.behaviorExtra||''}`;
+  if(c.js)h+=`<h2 id="js">Behavior</h2>${c.js.length?`<table><tr><th>Topic</th><th>How it works</th></tr>${c.js.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`:'<p>No JavaScript.</p>'}`;
+  h+=`<h2 id="behavior">${c.js?'Web and mobile':'Behavior on web and mobile'}</h2><table><tr><th>Topic</th><th>Web</th><th>Mobile</th></tr>${c.behavior.map(([t,w,m])=>`<tr><td>${t}</td><td>${w}</td><td>${m===undefined?w:m}</td></tr>`).join('')}</table>${c.behaviorExtra||''}`;
   h+=`<h2 id="themes">Light and dark</h2><div class="pair">${['light','dark'].map(t=>`<div class="pane" data-theme="${t}"><b class="t">${t}</b>${c.pane(t)}</div>`).join('')}</div>`;
   const pg=c.playground||PG[c.current];
   if(pg)h+=`<h2 id="playground">Playground</h2>${playgroundMarkup(pg)}`;

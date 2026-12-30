@@ -8,6 +8,7 @@
       "surface-wash": "#eddfd4",
       "surface-secondary-tint": "#e3f2fa",
       "surface-header": "rgba(255, 255, 255, 0.8)",
+      "scrim-media": "rgba(11, 11, 11, 0.7)",
       "surface-primary-default": "#a75e2a",
       "surface-primary-hover": "#864b22",
       "surface-primary-pressed": "#643819",
@@ -104,6 +105,7 @@
       "surface-wash": "#2a1e15",
       "surface-secondary-tint": "#013654",
       "surface-header": "rgba(11, 11, 11, 0.8)",
+      "scrim-media": "rgba(11, 11, 11, 0.7)",
       "surface-primary-default": "#a75e2a",
       "surface-primary-hover": "#864b22",
       "surface-primary-pressed": "#643819",
@@ -328,7 +330,12 @@
     "stroke-0.5": "0.5px",
     "stroke-1": "1px",
     "stroke-1.5": "1.5px",
-    "stroke-2": "2px"
+    "stroke-2": "2px",
+    "nav-height": "72px",
+    "nav-height-mobile": "56px",
+    "measure-text": "65ch",
+    "ratio-media": "4 / 3",
+    "chip-column-min": "5rem"
   },
   "motion": {
     "duration-fast": "150ms",
@@ -351,6 +358,11 @@
     "icon-size-sm": "16px",
     "icon-size-md": "20px",
     "icon-size-lg": "24px"
+  },
+  "layer": {
+    "z-sticky": "10",
+    "z-header": "20",
+    "z-dropdown": "30"
   },
   "refs": {
     "surface-page": {
@@ -380,6 +392,10 @@
     "surface-header": {
       "light": "rgba(255, 255, 255, 0.8)",
       "dark": "rgba(11, 11, 11, 0.8)"
+    },
+    "scrim-media": {
+      "light": "rgba(11, 11, 11, 0.7)",
+      "dark": "rgba(11, 11, 11, 0.7)"
     },
     "surface-primary-default": {
       "light": "brown-500",
@@ -738,6 +754,7 @@
     "surface-wash": "Stronger warm wash: image frames, progress track. In light, text-primary-default on it is 3.77:1, so only at 24px+; focus-primary is 2.96:1, so keep a page-ground gap around focusable items.",
     "surface-secondary-tint": "Banner ground, in the theme's secondary hue.",
     "surface-header": "Translucent sticky-header ground over the page.",
+    "scrim-media": "Dark veil between a photo and the text on it, the same in both themes. static-white on it is at least 7.5:1, also over a white photo.",
     "surface-primary-default": "Primary button fill: the one call to action. Label is static-white.",
     "surface-primary-hover": "Primary hover.",
     "surface-primary-pressed": "Primary pressed.",
@@ -875,6 +892,11 @@
     "stroke-1": "Default stroke.",
     "stroke-1.5": "Icon stroke.",
     "stroke-2": "Emphasis stroke, focus outline.",
+    "nav-height": "Height of the nav bar from 768px.",
+    "nav-height-mobile": "Height of the nav bar below 768px.",
+    "measure-text": "Longest line of reading text.",
+    "ratio-media": "Default shape of an image frame, as width / height.",
+    "chip-column-min": "Narrowest column of a grid of chips.",
     "duration-fast": "Hover, press and focus feedback on controls: color, shadow and small movements.",
     "duration-base": "Elements entering or leaving: menus, dialogs, panels. Proposed; no component uses it yet.",
     "duration-slow": "Decorative one-off sweeps, such as the shine across a button on hover.",
@@ -890,7 +912,10 @@
     "columns-desktop": "Grid columns from 1024px.",
     "icon-size-sm": "Inline with body text and inside buttons, chips, tags and fields.",
     "icon-size-md": "Icon buttons, list rows, alerts. Proposed; no component uses it yet.",
-    "icon-size-lg": "Navigation, nav cards and standalone icons. The native size of the set."
+    "icon-size-lg": "Navigation, nav cards and standalone icons. The native size of the set.",
+    "z-sticky": "Bars that stick under the nav bar, such as a section nav.",
+    "z-header": "The nav bar.",
+    "z-dropdown": "Lists that open over the page, such as a menu."
   },
   "fontFamilies": {
     "display": "\"Zilla Slab\", Georgia, \"Times New Roman\", serif",

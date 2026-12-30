@@ -666,3 +666,4 @@ main input[type=range]{accent-color:var(--surface-secondary-default);min-height:
 /* Sidebar marks: New and Updated */
 .sm-mark{flex:none;margin-left:auto;padding:0 var(--space-2);border:var(--border-width) solid var(--border-light);border-radius:var(--radius-pill);background:var(--surface-component);color:var(--text-base-neutral);font-size:.75rem;font-weight:600;line-height:1.6}
 .sm-mark.is-new{border-color:var(--border-secondary);background:var(--surface-secondary-tint);color:var(--text-secondary-default)}
+.sim-hover.cm-chip--choice{border-color:var(--border-primary-hover)}

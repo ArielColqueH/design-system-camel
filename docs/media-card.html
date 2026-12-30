@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Media card · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=myas3da9"><link rel="stylesheet" href="../dist/typography.css?v=myas3da9"><link rel="stylesheet" href="../dist/components.css?v=myas3da9"><link rel="stylesheet" href="docs.css?v=myas3da9"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js?v=myas3da9';
+renderComponent((f,K)=>{
+const W=(h,m)=>`<div style="width:100%${m?';max-width:'+m+'px':''}">${h}</div>`;
+return {
+ current:'media-card.html',name:'Media card',
+level:'Molecule',lead:'An image with its caption, on its own or as the media of a Page header.',
+ builtFrom:'Image + optional caption + optional Tag',usedIn:'Page headers, galleries, articles',css:['.cm-media','.cm-media--below','.cm-media--zoom','.cm-media__img','.cm-media__caption','.cm-media__meta','.cm-media__title','.cm-media__tag'],
+ hero:W(K.media({tag:'New'}),440),
+ when:{use:['Show a photo that needs a few words','Give a Page header its image','Build a gallery where each image opens a page'],dont:['Hold a paragraph or several actions. Use a Card.','Tell a project with several images. Use a Feature.','Decorate without meaning. Use a plain image.']},
+ why:'Text on a photo is easy to get wrong: it reads on one image and vanishes on the next. Here the text sits only where the dark veil is solid, so it stays above 7:1 even over a white photo.',
+ anatomy:{html:W(K.media({tag:'New'}),380),map:[{"s":".cm-media","a":"l","side":"l"},{"s":".cm-media__tag","a":"t","side":"t"},{"s":".cm-media__meta","a":"r","side":"r"},{"s":".cm-media__title","a":"b","side":"b"}],mx:[{"between":[".cm-media__meta",".cm-media__title"]}],callouts:[['Image','Fills a fixed shape, 4:3 by default. Cropped, never stretched.'],['Tag (optional)','A Tag in the top corner.'],['Small text (optional)','A date, a place or a category.'],['Title','The name of what is shown. It can be a link that covers the whole card.']]},
+ variants:[{name:'Caption on the image (default)',desc:'White text on a dark veil.',html:K.media(),code:'cm-media'},{name:'Caption below',desc:'For long captions, or images that must be seen whole.',html:K.media({below:true,n:2}),code:'cm-media cm-media--below'},{name:'Zoom',desc:'The image grows a little on hover. Only when the card is a link.',html:K.media({zoom:true,href:true,n:3}),code:'cm-media cm-media--zoom'}],
+ variantsNote:'Change the shape of one card with <code>style="--cm-media-ratio: 16 / 9"</code>. Keep the same shape across a gallery.',
+ statesNote:'A card without a link has no states. With a link in its title, the whole card is clickable and shows the focus ring.',
+ states:[{cols:['Media card'],rows:[['Image only',[W(K.media({caption:false}),260)]],['With a link',[W(K.media({href:true}),260)]],['With a tag',[W(K.media({tag:'New',n:2}),260)]]]}],
+ specs:[['Shape','ratio-media',f.size['ratio-media'],'Change it with --cm-media-ratio.'],['Radius','radius-lg',f.radius['radius-lg'],'Image frames.'],['Veil','scrim-media','black at 70%','Solid behind the text; it fades out above it, over space-12.'],['Caption padding','space-5',f.spacing['space-5'],'Sides and bottom.'],['Small text','type-body-small','14px',''],['Title','type-brand','20px','Zilla Slab semibold.'],['Tag margin','space-4',f.spacing['space-4'],'From the top corner.'],['Zoom','duration-slow',f.motion['duration-slow'],'Up to 1.04. Off with reduced motion.']],
+ tokens:[['Caption','Text on the image','static-white'],['Caption','Veil','scrim-media'],['Caption below','Fill','surface-component'],['Caption below','Border','border-light'],['Caption below','Small text','text-base-neutral'],['Image','Fill while it loads','surface-wash'],['Focus ring','Focus','focus-primary']],
+ contrastNote:'White on the veil is 7.5:1 over a pure white photo, the worst case, and higher over any other.',
+ contrast:[['text-base-default','surface-component',0,'Title, below'],['text-base-neutral','surface-component',0,'Small text, below'],['focus-primary','surface-page',1,'Focus ring']],
+ js:[],
+ behavior:[['Size','Fills its column.','Full width.'],['Long captions','The card grows so the text always fits.','Same.'],['Zoom','On hover, only with a mouse.','None.']],
+ pane:t=>W(K.media({below:true}),320),
+ a11y:['<b>Elements:</b> <code>&lt;figure&gt;</code> with <code>&lt;figcaption&gt;</code>, so the caption belongs to the image.','<b><code>alt</code> is required.</b> Say what the photo shows, without repeating the caption. Use <code>alt=""</code> only if the caption already says it all.','<b>Link:</b> put it in the title. Its text names the link, and the whole card becomes the target.','<b>Keyboard:</b> one Tab stop per card, with the focus ring around the whole card.','<b>Size attributes:</b> give the image <code>width</code> and <code>height</code>, so the page does not jump while it loads.','<b>Motion:</b> the zoom is off with reduced motion.'],
+ rules:[['Two short lines of caption at most on the image.','More text covers the photo.'],['Choose photos whose subject is not at the bottom.','The veil covers that part.'],['One shape per gallery.','Equal frames are easier to scan.'],['Zoom only on cards that are links.','Movement on hover promises a click.'],['Don\'t change the veil.','Its strength is what guarantees the contrast.']],
+ dd:{do:[W(K.media(),300),'A short caption that reads over the photo.'],dont:[W(K.media({meta:'Taken on a cold morning after a very long walk through the forest with all our friends from the walking club',title:'A long story that should live in the article, not on the photo'}),300),'A paragraph that hides the image.']},
+ code:`<figure class="cm-media">
+  <img class="cm-media__img" src="photo.jpg" alt="Walkers on a ridge at sunrise" width="800" height="600">
+  <span class="cm-tag cm-media__tag">New</span>
+  <figcaption class="cm-media__caption">
+    <p class="cm-media__meta">Morning light</p>
+    <p class="cm-media__title">The north trail</p>
+  </figcaption>
+</figure>
+
+<!-- caption below, the whole card is a link, zoom on hover -->
+<figure class="cm-media cm-media--below cm-media--zoom">
+  <img class="cm-media__img" src="photo.jpg" alt="A lake between two hills" width="800" height="600">
+  <figcaption class="cm-media__caption">
+    <p class="cm-media__meta">Easy route</p>
+    <p class="cm-media__title"><a href="/lake">The lake walk</a></p>
+  </figcaption>
+</figure>`,
+ related:[['Page header','page-header.html','Uses it as media'],['Card','card.html','Text and actions'],['Feature','feature.html','Several images and a story']]
+}});
+</script></body></html>

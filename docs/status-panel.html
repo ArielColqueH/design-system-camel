@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Status panel · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=myas3da9"><link rel="stylesheet" href="../dist/typography.css?v=myas3da9"><link rel="stylesheet" href="../dist/components.css?v=myas3da9"><link rel="stylesheet" href="docs.css?v=myas3da9"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js?v=myas3da9';
+renderComponent((f,K)=>{
+const W=(h,m)=>`<div style="width:100%${m?';max-width:'+m+'px':''}">${h}</div>`;
+return {
+ current:'status-panel.html',name:'Status panel',
+level:'Molecule',lead:'The state of one thing: whether it is open, when, how full it is and what you can do.',
+ builtFrom:'Badge + title + dates or a fact + optional Progress + Button',usedIn:'Events, enrollments, campaigns, side columns',css:['.cm-status','.cm-status__title','.cm-status__value','.cm-status__progress','.cm-status__count','.cm-status__actions'],
+ hero:W(K.statusPanel(),360),
+ when:{use:['Show whether something is open, coming soon or closed','Show how many places or how much time is left','Put the action next to the state that allows it'],dont:['Report the result of an action. Use an Alert.','List many facts. Use a Description list.','Show a single number. Use a Stat.']},
+ why:'"Can I still join?" is a yes or no question. The panel answers it first, with a badge, and then gives the dates, the places left and the button, in the order people ask.',
+ anatomy:{html:W(K.statusPanel(),340),map:[{"s":".cm-badge","a":"l","side":"l"},{"s":".cm-status__title","a":"r","side":"r"},{"s":".cm-status__value","a":"l","side":"l"},{"s":".cm-progress","a":"r","side":"r"},{"s":".cm-status__count","a":"l","side":"l"},{"s":".cm-status__actions","a":"b","side":"b"}],mx:[{"between":[".cm-status__title",".cm-status__value"]}],callouts:[['State','A Badge: live, soon or closed.'],['Title','What the panel is about.'],['Dates or fact','The one detail people need.'],['Progress (optional)','A Progress bar.'],['Value in words','"12 of 20 places taken".'],['Action (optional)','One button.']]},
+ states:[{cols:['Status panel'],rows:[['Open',[W(K.statusPanel(),340)]],['Soon',[W(K.statusPanel({state:'soon',value:'Opens on March 5',progress:null,action:'Tell me when it opens'}),340)]],['Closed',[W(K.statusPanel({state:'closed',value:'Ended on April 2',progress:100,count:'All 20 places taken',action:''}),340)]]]}],
+ statesNote:'The project sets the state with the badge and changes the text and the action with it.',
+ specs:[['Padding','space-6',f.spacing['space-6'],'All sides.'],['Gap','space-3',f.spacing['space-3'],'Between parts.'],['Radius','radius-xl',f.radius['radius-xl'],'Large surfaces.'],['Border','border-width',f.size['border-width'],'border-light.'],['Title','type-brand','20px','Zilla Slab semibold.'],['Dates or fact','type-body-compact','16px',''],['Value in words','type-body-small','14px','space-2 below the bar.']],
+ tokens:[['Panel','Fill','surface-tint'],['Panel','Border','border-light'],['Title','Text','text-base-default'],['Dates or fact','Text','text-base-default'],['Value in words','Text','text-base-neutral']],
+ contrast:[['text-base-default','surface-tint',0,'Title and dates'],['text-base-neutral','surface-tint',0,'Value in words'],['icon-secondary-default','surface-wash',1,'Progress bar on its track']],
+ js:[],
+ behavior:[['Size','Fills its column.','Full width.'],['Updates','The project changes the badge, the texts and the bar.','Same.']],
+ pane:t=>W(K.statusPanel(),320),
+ a11y:['<b>Name it:</b> a <code>&lt;section&gt;</code> with an <code>aria-label</code>, or with <code>aria-labelledby</code> pointing to a heading.','<b>State in words:</b> the badge says "Open" or "Closed". The dot is only decoration.','<b>Progress:</b> <code>role="progressbar"</code> with a label and <code>aria-valuetext</code> with the same words people see.','<b>Closed:</b> remove the button, or say what to do instead. A disabled button does not explain why.','<b>Live changes:</b> if the state changes while people are on the page, announce it in a polite live region.'],
+ rules:[['The state comes first.','It decides whether the rest matters.'],['Always write the value in words next to the bar.','A bar alone says "about half".'],['One action, the one this state allows.','"Reserve" on something closed frustrates people.'],['Don\'t use it for errors.','That is an Alert.']],
+ dd:{do:[W(K.statusPanel(),300),'The state, the dates, the places left and one action.'],dont:[W(K.statusPanel({state:'closed',value:'',count:'60%',action:'Reserve a place'}),300),'A closed event that still offers to reserve, and a percent without meaning.']},
+ code:`<section class="cm-status" aria-label="Spring walk">
+  <span class="cm-badge cm-badge--live"><span class="cm-dot" aria-hidden="true"></span>Open</span>
+  <p class="cm-status__title">Spring walk</p>
+  <p class="cm-status__value">March 5 to April 2</p>
+  <div class="cm-status__progress">
+    <div class="cm-progress" role="progressbar" aria-label="Places taken" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-valuetext="12 of 20 places taken">
+      <div class="cm-progress__bar" style="width:60%"></div>
+    </div>
+    <p class="cm-status__count">12 of 20 places taken</p>
+  </div>
+  <div class="cm-status__actions">
+    <a class="cm-btn cm-btn--secondary" href="/reserve"><span class="cm-btn__label">Reserve a place</span></a>
+  </div>
+</section>
+
+<!-- soon: another badge, no progress -->
+<section class="cm-status" aria-label="Autumn walk">
+  <span class="cm-badge cm-badge--soon"><span class="cm-dot" aria-hidden="true"></span>Opens soon</span>
+  <p class="cm-status__title">Autumn walk</p>
+  <p class="cm-status__value">Opens on September 1</p>
+</section>`,
+ related:[['Badge','badge.html','The state on its own'],['Progress','progress.html','The bar on its own'],['Alert','alert.html','The result of an action']]
+}});
+</script></body></html>

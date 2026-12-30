@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.6.0
+
+- New components: Page header (`.cm-pagehead`), Media card (`.cm-media`), Section nav (`.cm-sectionnav`), Steps (`.cm-steps`) and Stepper (`.cm-stepper`).
+- New `initSectionNav()` in `behavior` (also run by `initAll()`): marks the section in view.
+- Chip: choice chips on native radios and checkboxes. `.cm-chips` group with `--grid`, `.cm-chip--choice` and `.cm-chip--two-line`. The filter chip does not change.
+- Feature (`.cm-feature`), Status panel (`.cm-status`) and Promo card (`.cm-promo`) replace `.cm-project`, `.cm-panel` and `.cm-hero-card`. The old classes keep working and will be removed in 3.0.
+- Nav bar has a layer of its own, so page content no longer covers a menu opened from it.
+- Progress: the bar is a lighter blue in dark, so it reaches 3:1 on its track (it was 2.9:1).
+- New `.cm-visually-hidden` for text meant only for screen readers.
+- New tokens: `z-sticky`, `z-header`, `z-dropdown`, `scrim-media`, `nav-height`, `nav-height-mobile`, `measure-text`, `ratio-media`, `chip-column-min`.
+
 ## 2.5.0
 
 - Banner: documented, with new `.cm-banner__copy`, `.cm-banner__actions` and `.cm-banner--primary`. On phones it stacks with `space-6` padding (it was `space-8`), and its text runs up to 56ch (it was 52ch). Existing markup keeps working.

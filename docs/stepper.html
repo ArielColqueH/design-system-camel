@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Stepper · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=myas3da9"><link rel="stylesheet" href="../dist/typography.css?v=myas3da9"><link rel="stylesheet" href="../dist/components.css?v=myas3da9"><link rel="stylesheet" href="docs.css?v=myas3da9"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js?v=myas3da9';
+renderComponent((f,K)=>{
+const W=(h,m)=>`<div style="width:100%${m?';max-width:'+m+'px':''}">${h}</div>`;
+return {
+ current:'stepper.html',name:'Stepper',
+level:'Molecule',lead:'Shows which step of a form you are on, what is done and what is left.',
+ builtFrom:'A summary + an ordered list of number or check icon + name',usedIn:'Forms and checkouts of three to five steps',css:['.cm-stepper','.cm-stepper__summary','.cm-stepper__list','.cm-stepper__step','.cm-stepper__step--done','.cm-stepper__num','.cm-stepper__name'],
+ hero:W(K.stepper()),
+ when:{use:['Split a long form into steps','Show progress in a checkout or a sign-up','Tell people how much is left'],dont:['Explain a process. Use Steps.','Switch between views. Use Tabs.','Show the progress of a task in percent. Use Progress.']},
+ why:'People finish long forms when they can see the end. A stepper shows how many steps there are, which ones are done and where they are now, so nobody has to guess.',
+ anatomy:{html:W(K.stepper({names:['Date','Details','Review']})),w:'wide',map:[{"s":".cm-stepper__step--done","a":"t","side":"t"},{"s":".cm-stepper__step--done .cm-stepper__num","a":"b","side":"b"},{"s":".cm-stepper__step[aria-current]","a":"t","side":"t"},{"s":".cm-stepper__step:last-child","a":"b","side":"b"}],mx:[],callouts:[['Completed step','Dark text and a check icon.'],['Number or check','A 32px circle.'],['Current step','Brand border, tint and a filled number.'],['Pending step','A light border and neutral text.']]},
+ states:[{cols:['Stepper'],rows:[['First step',[W(K.stepper({cur:0}))]],['In the middle',[W(K.stepper({cur:2}))]],['All completed',[W(K.stepper({cur:4}))]]]}],
+ statesNote:'The project sets the state of each step in the HTML when the page changes.',
+ specs:[['Height','control-min-height',f.size['control-min-height'],'min-height, to line up with the controls of the form.'],['Radius','radius-pill',f.radius['radius-pill'],''],['Border','border-width',f.size['border-width'],'border-light, brand on the current step.'],['Number','space-8',f.spacing['space-8'],'The circle.'],['Check icon','icon-size-sm',f.icon['icon-size-sm'],'Stroke 2.'],['Text','type-label','14px, semibold',''],['Gap','space-2',f.spacing['space-2'],'Between steps.']],
+ tokens:[['Step','Border','border-light'],['Step','Pending text','text-base-neutral'],['Number','Pending border','border-strong'],['Current step','Border','border-primary-default'],['Current step','Fill','surface-tint'],['Current number','Fill','surface-primary-default'],['Current number','Text','static-white'],['Completed number','Fill','surface-secondary-default'],['Completed number','Icon','static-white']],
+ contrast:[['text-base-neutral','surface-page',0,'Pending step'],['text-base-default','surface-tint',0,'Current step'],['static-white','surface-primary-default',0,'Current number'],['static-white','surface-secondary-default',0,'Check icon'],['border-strong','surface-page',1,'Pending circle'],['border-primary-default','surface-page',1,'Current border']],
+ js:[],
+ behavior:[['Layout','All the steps in a row that wraps.','Only the current step, beside "Step 2 of 4".'],['Summary','Hidden.','Visible.'],['Changing step','The project moves <code>aria-current</code> and adds <code>cm-stepper__step--done</code>.','Same.']],
+ pane:t=>W(K.stepper({names:['Date','Details','Review']})),
+ a11y:['<b>Element:</b> an <code>&lt;ol&gt;</code> with an <code>aria-label</code> such as "Progress".','<b>Current step:</b> <code>aria-current="step"</code>, on one step only.','<b>Completed steps</b> carry a check icon and hidden text, "completed", in <code>cm-visually-hidden</code>. Color is never the only sign.','<b>On phones</b> the other steps are hidden only from view. Screen readers still get the whole list.','<b>Keyboard:</b> nothing takes focus. Moving between steps is the job of the buttons of the form.','<b>When the step changes,</b> move focus to the heading of the new step.'],
+ rules:[['Three to five steps.','With two, a stepper is noise; with more, split the form.'],['Names of one or two words.','They sit in a pill.'],['Keep the summary up to date: "Step 2 of 4".','On phones it is the only sign of what is left.'],['Never remove a step that was already shown.','A total that changes breaks trust.'],['Don\'t use it to explain a process.','Without a form there is no "current" step.']],
+ dd:{do:[W(K.stepper({names:['Date','Details','Review']})),'Short names, one current step.'],dont:[W(K.stepper({names:['First you choose the date','Then you write all your details','And you pay'],cur:0})),'Sentences instead of names.']},
+ code:`<div class="cm-stepper">
+  <p class="cm-stepper__summary">Step 2 of 3</p>
+  <ol class="cm-stepper__list" role="list" aria-label="Progress">
+    <li class="cm-stepper__step cm-stepper__step--done">
+      <span class="cm-stepper__num" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+      <span class="cm-stepper__name">Date</span><span class="cm-visually-hidden">, completed</span>
+    </li>
+    <li class="cm-stepper__step" aria-current="step">
+      <span class="cm-stepper__num" aria-hidden="true">2</span>
+      <span class="cm-stepper__name">Details</span>
+    </li>
+    <li class="cm-stepper__step">
+      <span class="cm-stepper__num" aria-hidden="true">3</span>
+      <span class="cm-stepper__name">Review</span>
+    </li>
+  </ol>
+</div>`,
+ related:[['Steps','steps.html','Explain a process'],['Progress','progress.html','An amount done'],['Tabs','tabs.html','Views of the same content']]
+}});
+</script></body></html>

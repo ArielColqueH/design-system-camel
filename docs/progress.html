@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Progress · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myaqbxt5"><link rel="stylesheet" href="../dist/typography.css?v=myaqbxt5"><link rel="stylesheet" href="../dist/components.css?v=myaqbxt5"><link rel="stylesheet" href="docs.css?v=myaqbxt5"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=myas3da9"><link rel="stylesheet" href="../dist/typography.css?v=myas3da9"><link rel="stylesheet" href="../dist/components.css?v=myas3da9"><link rel="stylesheet" href="docs.css?v=myas3da9"></head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js?v=myaqbxt5';
+import {renderComponent} from './component.js?v=myas3da9';
 renderComponent((f,K)=>({
  current:'progress.html',level:'Atom',name:'Progress',
  lead:'A bar that shows how far along something is: a goal, a quota, an upload.',
@@ -15,8 +15,8 @@ renderComponent((f,K)=>({
  statesNote:'Progress shows a value, not an interaction state. The rows below show the bar at different values.',
  states:[{cols:['Progress'],rows:[['0%',['<div style="width:260px;max-width:100%">'+K.progress({value:0})+'</div>']],['25%',['<div style="width:260px;max-width:100%">'+K.progress({value:25})+'</div>']],['60%',['<div style="width:260px;max-width:100%">'+K.progress({value:60})+'</div>']],['100%',['<div style="width:260px;max-width:100%">'+K.progress({value:100})+'</div>']]]}],
  specs:[['Height','8px','8px','Slim, since the text carries the detail.'],['Radius','radius-pill',f.radius['radius-pill'],'Track and bar.'],['Width','fills its container','100%','Set the width of the container, not the bar.'],['Text','0.875rem','14px','Semibold value above or beside the bar.']],
- tokens:[['Track','Fill','surface-wash'],['Bar','Fill','surface-secondary-default'],['Value text','Text','text-base-default']],
- contrast:[['surface-secondary-default','surface-wash',1,'Bar against the track'],['text-base-default','surface-page',0,'Value text']],
+ tokens:[['Track','Fill','surface-wash'],['Bar','Fill','icon-secondary-default'],['Value text','Text','text-base-default']],
+ contrast:[['icon-secondary-default','surface-wash',1,'Bar against the track'],['text-base-default','surface-page',0,'Value text']],
  contrastNote:'The bar must reach 3:1 against its track, and the exact value is always given in text as well.',
  behavior:[['Width','Fills the width of its container.','Full width.'],['Value text','Above or beside the bar.','Above the bar.'],['Updates','Animate smoothly in about 150ms. No animation with reduced motion.','Same.']],
  pane:t=>'<div style="display:grid;gap:var(--space-2)"><p class="mb0 sm"><b>12 of 20 spots filled</b></p>'+K.progress({value:60})+'</div>',

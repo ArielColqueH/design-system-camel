@@ -69,6 +69,7 @@ Combine them: `<section class="cm-surface cm-surface--tint">`. Put `data-theme="
 | Tabs | Click, arrow keys, Home and End | `.cm-tabs[role="tablist"]`, tabs with `aria-controls` |
 | Dialog | Opens as a modal and closes | `data-cm-open="dialog-id"` on the opener, `data-cm-close` on buttons inside |
 | Chip | Toggles `aria-pressed` | `data-cm-toggle` on the chip |
+| Section nav | Marks the section in view with `aria-current="true"` and keeps its link visible | `.cm-sectionnav` with links to `#ids` of the page |
 | Menu | Opens and closes the list; arrows, Home, End and Escape; closes on a click outside | `.cm-menu` with a `.cm-menu__trigger` button and a `.cm-menu__list`. `data-cm-static` draws one open and unwired (for documentation) |
 
 Calling `initAll(root)` again is safe, so call it after adding markup (in Astro with view transitions, on `astro:page-load`). In React, manage open and selected state yourself instead of calling it on React-rendered markup.
@@ -257,6 +258,7 @@ Every role with its light and dark value. Use `var(--name)` in CSS.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
+| `scrim-media` | rgba(11, 11, 11, 0.7) | rgba(11, 11, 11, 0.7) | Dark veil between a photo and the text on it, the same in both themes. static-white on it is at least 7.5:1, also over a white photo. |
 | `static-white` | #ffffff | #ffffff | Text and icons on every filled surface-primary, -secondary and -error fill, in every theme. |
 | `focus-primary` | #0288d1 | #0288d1 | 2px keyboard focus outline, offset 2px, in every theme. |
 | `status-live` | #026da7 | #66b7e3 | Live-state dot and the dot inside tags, in the theme's secondary hue. |
@@ -387,6 +389,11 @@ One scale on a 4px base, with a few half steps for tight details. CSS variables 
 | `stroke-1` | 1px | Default stroke. |
 | `stroke-1.5` | 1.5px | Icon stroke. |
 | `stroke-2` | 2px | Emphasis stroke, focus outline. |
+| `nav-height` | 72px | Height of the nav bar from 768px. |
+| `nav-height-mobile` | 56px | Height of the nav bar below 768px. |
+| `measure-text` | 65ch | Longest line of reading text. |
+| `ratio-media` | 4 / 3 | Default shape of an image frame, as width / height. |
+| `chip-column-min` | 5rem | Narrowest column of a grid of chips. |
 
 - Every button, field, select, link row and icon button is at least 44px tall: `min-height: var(--control-min-height)`, never `height`, so it grows with text zoom.
 - Nothing clickable is smaller than 24px. Aim for 44px.
@@ -425,6 +432,14 @@ One scale on a 4px base, with a few half steps for tight details. CSS variables 
 - No shadow at rest on cards, panels or fields.
 - Shadows are black at low opacity and the same in both themes; in dark mode depth mostly comes from `surface-component` against `surface-page` plus `border-light`.
 - Never a custom or tinted `box-shadow`. A shadow is never the only cue.
+
+### Layers
+
+| Token | Value | Use |
+|---|---|---|
+| `z-sticky` | 10 | Bars that stick under the nav bar, such as a section nav. |
+| `z-header` | 20 | The nav bar. |
+| `z-dropdown` | 30 | Lists that open over the page, such as a menu. |
 
 ## Motion
 
@@ -555,7 +570,7 @@ Atomic levels: **atoms** work alone, **molecules** combine atoms into one unit, 
 | Checkbox | Atom | `.cm-check` |
 | Radio | Atom | `.cm-radio` |
 | Switch | Atom | `.cm-switch` |
-| Chip | Atom | `.cm-chip` |
+| Chip | Atom | `.cm-chip` `.cm-chip--choice` `.cm-chip--two-line` `.cm-chip__input` `.cm-chip__main` `.cm-chip__sub` `.cm-chip__icon` `.cm-chips` `.cm-chips--grid` `.cm-chips__legend` `.cm-chips__list` |
 | Tag | Atom | `.cm-tag` `.cm-dot` |
 | Badge | Atom | `.cm-badge` `.cm-badge--success` `.cm-badge--warning` `.cm-badge--error` `.cm-badge--info` |
 | Progress | Atom | `.cm-progress` `.cm-progress__bar` |
@@ -566,14 +581,22 @@ Atomic levels: **atoms** work alone, **molecules** combine atoms into one unit, 
 | Tabs | Molecule | `.cm-tabs` `.cm-tab` |
 | Nav card | Molecule | `.cm-navcard` |
 | Card | Molecule | `.cm-card` `.cm-card--tint` `.cm-card__media` |
+| Media card | Molecule | `.cm-media` `.cm-media--below` `.cm-media--zoom` `.cm-media__img` `.cm-media__caption` `.cm-media__meta` `.cm-media__title` `.cm-media__tag` |
 | Alert | Molecule | `.cm-alert` `.cm-alert--error` `.cm-alert--success` `.cm-alert--warning` `.cm-alert--info` |
 | Banner | Molecule | `.cm-banner` `.cm-banner--primary` `.cm-banner__copy` `.cm-banner__title` `.cm-banner__text` `.cm-banner__actions` |
 | Stat | Molecule | `.cm-stats` `.cm-stat` `.cm-stat__value` `.cm-stat__label` `.cm-stat__note` `.cm-stat--boxed` `.cm-stat--highlight` `.cm-stat--sm` |
 | Description list | Molecule | `.cm-dl` `.cm-dl__item` `.cm-dl--rows` `.cm-dl--columns` |
+| Steps | Molecule | `.cm-steps` `.cm-steps--vertical` `.cm-steps__item` `.cm-steps__num` `.cm-steps__title` `.cm-steps__text` |
+| Stepper | Molecule | `.cm-stepper` `.cm-stepper__summary` `.cm-stepper__list` `.cm-stepper__step` `.cm-stepper__step--done` `.cm-stepper__num` `.cm-stepper__name` |
+| Status panel | Molecule | `.cm-status` `.cm-status__title` `.cm-status__value` `.cm-status__progress` `.cm-status__count` `.cm-status__actions` |
+| Promo card | Molecule | `.cm-promo` `.cm-promo__top` `.cm-promo__mark` `.cm-promo__slot` `.cm-promo__text` `.cm-promo__value` |
 | Accordion | Molecule | `.cm-accordion` `.cm-accordion__item` `.cm-accordion__summary` `.cm-accordion__panel` |
 | Breadcrumb | Molecule | `.cm-breadcrumb` |
+| Page header | Organism | `.cm-pagehead` `.cm-pagehead--start` `.cm-pagehead--compact` `.cm-pagehead__copy` `.cm-pagehead__eyebrow` `.cm-pagehead__title` `.cm-pagehead__accent` `.cm-pagehead__text` `.cm-pagehead__actions` `.cm-pagehead__media` |
 | Nav bar | Organism | `.cm-nav` `.cm-nav__links` `.cm-nav__tools` `.cm-nav__toggle` |
+| Section nav | Organism | `.cm-sectionnav` `.cm-sectionnav__inner` `.cm-sectionnav__label` `.cm-sectionnav__links` `.cm-sectionnav__menu` |
 | Footer | Organism | `.cm-footer` `.cm-footer--columns` `.cm-footer__inner` `.cm-footer__brand` `.cm-footer__name` `.cm-footer__text` `.cm-footer__note` `.cm-footer__group` `.cm-footer__title` `.cm-footer__links` |
+| Feature | Organism | `.cm-feature` `.cm-feature--end` `.cm-feature__gallery` `.cm-feature__img` `.cm-feature__copy` `.cm-feature__meta` `.cm-feature__title` `.cm-feature__text` `.cm-feature__tags` `.cm-feature__actions` |
 | Dialog | Organism | `.cm-dialog` `.cm-dialog--modal` `.cm-dialog__title` `.cm-dialog__text` `.cm-dialog__actions` |
 
 ### Atoms
@@ -1144,24 +1167,25 @@ Turns one setting on or off, and the change takes effect straight away.
 
 #### Chip
 
-A small toggle for filtering a list or a gallery. Pressed means the filter is on.
+A pill to filter a list, or to choose from a short set of options such as a date, a time or a plan.
 
 - **Level:** Atom
-- **Built from:** A button with a pill shape and an optional icon
-- **Used in:** Filters, tag pickers
-- **CSS:** `.cm-chip`
+- **Built from:** Filter: a button. Choice: a native radio or checkbox inside a label
+- **Used in:** Filters, date and time pickers, plan pickers
+- **CSS:** `.cm-chip` `.cm-chip--choice` `.cm-chip--two-line` `.cm-chip__input` `.cm-chip__main` `.cm-chip__sub` `.cm-chip__icon` `.cm-chips` `.cm-chips--grid` `.cm-chips__legend` `.cm-chips__list`
 
 **Use chip to:**
 
 - Narrow a list or gallery (by type, by year).
 - Switch a filter on and off instantly.
-- Show which filters are active.
+- Choose one option, or several, from a short set of short answers.
 
 **Don't use it to:**
 
 - Submit or confirm. Use a Button.
 - Go to another page. Use a link or a nav card.
-- Choose an answer in a form. Use radios, checkboxes or a select.
+- Choose between long answers. Use radios or checkboxes.
+- Choose from more than about twelve options. Use a Select.
 
 **Anatomy**
 
@@ -1173,6 +1197,9 @@ A small toggle for filtering a list or a gallery. Pressed means the filter is on
 
 - **Filter:** A plain toggle. Pressed is filled with the warm tint and a brand outline.
 - **With icon:** An icon after the label, for example a close mark on an active filter.
+- **Choose one:** Native radios. The arrow keys move the choice.
+- **Choose several:** Native checkboxes.
+- **Two lines, in a grid:** A main and a secondary text, in equal columns.
 
 **Specs**
 
@@ -1200,27 +1227,40 @@ A small toggle for filtering a list or a gallery. Pressed means the filter is on
 | Label | Selected | `text-primary-default` |
 | Container | Disabled fill | `surface-disabled` |
 | Label | Disabled | `text-base-on-disabled` |
+| Second line | Text | `text-base-neutral` |
 | Focus ring | Focus | `focus-primary` |
+
+**Behavior**
+
+| Topic | How it works |
+|---|---|
+| Filter chip | The project toggles aria-pressed, or add data-cm-toggle and call initChips() or initAll(). |
+| Choice chip | No JavaScript. The browser handles it. |
+| Events | The native ones: click on a filter, change on a choice. |
 
 **Web and mobile**
 
 | Topic | Web | Mobile |
 |---|---|---|
 | Layout | Chips wrap onto the next line. Gap space-2. | Wrap too, or scroll in one row when there are many. Never shrink below 44px height. |
-| Selection | One tap toggles. Several can be on. | Same. |
+| Filter | One tap toggles. Several can be on. | Same. |
+| Choice | Radios keep one selected; checkboxes allow several. | Same. |
+| Grid | As many equal columns as fit, each at least 5rem wide. | Same: three on a small phone. |
 | Feedback | The list updates immediately, and the chip shows pressed. | Same, with the pressed tint as the tap feedback. |
 
 **Accessibility**
 
-- It is a toggle button: use <button type="button" aria-pressed="true|false">. Screen readers announce "pressed".
-- Selection is not color alone: pressed adds a tint and a brand outline, and the state is announced.
+- Choice chips are a form group: a <fieldset> with a <legend>, and an <input> inside each <label>. With radios, Tab enters the group and the arrows move the choice; with checkboxes, Tab goes through them and Space marks them.
+- A filter chip is a toggle button: use <button type="button" aria-pressed="true|false">. Screen readers announce "pressed".
+- Selection is not color alone: pressed adds a tint and a brand outline, a chosen option also doubles its outline, and the state is announced.
 - Announce the result: when the list changes, say how many items remain, for example in a polite live region.
 - Target size: 44px tall.
 - Focus: the standard 2px ring.
 
 **Rules**
 
-- Use for filtering only, not for form answers. *(Different jobs should look different.)*
+- Use a button to filter and a radio or a checkbox to answer. *(Each one is announced, and sent, as what it is.)*
+- Preselect an option only when most people would choose it. *(A default is easy to miss.)*
 - Short labels, one or two words. *(They sit in a row and must stay scannable.)*
 - Show the active filters clearly, and offer a way to clear them all. *(People must be able to undo.)*
 - Don't use as a button that runs an action. *(It reads as a filter.)*
@@ -1229,7 +1269,27 @@ A small toggle for filtering a list or a gallery. Pressed means the filter is on
 **HTML**
 
 ```html
-<button class="cm-chip " type="button" aria-pressed="true" data-cm-toggle>Branding</button>
+<!-- filter: a toggle button. initChips() or initAll() switches aria-pressed -->
+<button class="cm-chip" type="button" aria-pressed="false" data-cm-toggle>Web</button>
+<button class="cm-chip" type="button" aria-pressed="true" data-cm-toggle>Branding</button>
+
+<!-- choose one: no JavaScript -->
+<fieldset class="cm-chips">
+  <legend class="cm-chips__legend">Time of day</legend>
+  <div class="cm-chips__list">
+    <label class="cm-chip cm-chip--choice"><input class="cm-chip__input" type="radio" name="time" value="morning" checked><span class="cm-chip__main">Morning</span></label>
+    <label class="cm-chip cm-chip--choice"><input class="cm-chip__input" type="radio" name="time" value="afternoon"><span class="cm-chip__main">Afternoon</span></label>
+  </div>
+</fieldset>
+
+<!-- two lines, in a grid. Use type="checkbox" to choose several -->
+<fieldset class="cm-chips cm-chips--grid">
+  <legend class="cm-chips__legend">Day</legend>
+  <div class="cm-chips__list">
+    <label class="cm-chip cm-chip--choice cm-chip--two-line"><input class="cm-chip__input" type="radio" name="day" value="12"><span class="cm-chip__main">12</span><span class="cm-chip__sub">Mon</span></label>
+    <label class="cm-chip cm-chip--choice cm-chip--two-line"><input class="cm-chip__input" type="radio" name="day" value="13"><span class="cm-chip__main">13</span><span class="cm-chip__sub">Tue</span></label>
+  </div>
+</fieldset>
 ```
 
 #### Tag
@@ -1447,7 +1507,7 @@ A bar that shows how far along something is: a goal, a quota, an upload.
 | Part | Property | Token |
 |---|---|---|
 | Track | Fill | `surface-wash` |
-| Bar | Fill | `surface-secondary-default` |
+| Bar | Fill | `icon-secondary-default` |
 | Value text | Text | `text-base-default` |
 
 **Web and mobile**
@@ -2212,6 +2272,118 @@ A plain container that groups related content: a title, some text and an action.
 </div>
 ```
 
+#### Media card
+
+An image with its caption, on its own or as the media of a Page header.
+
+- **Level:** Molecule
+- **Built from:** Image + optional caption + optional Tag
+- **Used in:** Page headers, galleries, articles
+- **CSS:** `.cm-media` `.cm-media--below` `.cm-media--zoom` `.cm-media__img` `.cm-media__caption` `.cm-media__meta` `.cm-media__title` `.cm-media__tag`
+
+**Use media card to:**
+
+- Show a photo that needs a few words.
+- Give a Page header its image.
+- Build a gallery where each image opens a page.
+
+**Don't use it to:**
+
+- Hold a paragraph or several actions. Use a Card.
+- Tell a project with several images. Use a Feature.
+- Decorate without meaning. Use a plain image.
+
+**Anatomy**
+
+1. Image · Fills a fixed shape, 4:3 by default. Cropped, never stretched.
+2. Tag (optional) · A Tag in the top corner.
+3. Small text (optional) · A date, a place or a category.
+4. Title · The name of what is shown. It can be a link that covers the whole card.
+
+**Variants**
+
+- **Caption on the image (default):** White text on a dark veil.
+- **Caption below:** For long captions, or images that must be seen whole.
+- **Zoom:** The image grows a little on hover. Only when the card is a link.
+
+**Specs**
+
+| Property | Value | Token | Note |
+|---|---|---|---|
+| Shape | 4 / 3 | `ratio-media` | Change it with --cm-media-ratio. |
+| Radius | 12px | `radius-lg` | Image frames. |
+| Veil | black at 70% | `scrim-media` | Solid behind the text; it fades out above it, over space-12. |
+| Caption padding | 20px | `space-5` | Sides and bottom. |
+| Small text | 14px | `type-body-small` |  |
+| Title | 20px | `type-brand` | Zilla Slab semibold. |
+| Tag margin | 16px | `space-4` | From the top corner. |
+| Zoom | 600ms | `duration-slow` | Up to 1.04. Off with reduced motion. |
+
+**Tokens**
+
+| Part | Property | Token |
+|---|---|---|
+| Caption | Text on the image | `static-white` |
+| Caption | Veil | `scrim-media` |
+| Caption below | Fill | `surface-component` |
+| Caption below | Border | `border-light` |
+| Caption below | Small text | `text-base-neutral` |
+| Image | Fill while it loads | `surface-wash` |
+| Focus ring | Focus | `focus-primary` |
+
+**Behavior**
+
+| Topic | How it works |
+|---|---|
+| JavaScript | None. |
+
+**Web and mobile**
+
+| Topic | Web | Mobile |
+|---|---|---|
+| Size | Fills its column. | Full width. |
+| Long captions | The card grows so the text always fits. | Same. |
+| Zoom | On hover, only with a mouse. | None. |
+
+**Accessibility**
+
+- Elements: <figure> with <figcaption>, so the caption belongs to the image.
+- alt is required. Say what the photo shows, without repeating the caption. Use alt="" only if the caption already says it all.
+- Link: put it in the title. Its text names the link, and the whole card becomes the target.
+- Keyboard: one Tab stop per card, with the focus ring around the whole card.
+- Size attributes: give the image width and height, so the page does not jump while it loads.
+- Motion: the zoom is off with reduced motion.
+
+**Rules**
+
+- Two short lines of caption at most on the image. *(More text covers the photo.)*
+- Choose photos whose subject is not at the bottom. *(The veil covers that part.)*
+- One shape per gallery. *(Equal frames are easier to scan.)*
+- Zoom only on cards that are links. *(Movement on hover promises a click.)*
+- Don't change the veil. *(Its strength is what guarantees the contrast.)*
+
+**HTML**
+
+```html
+<figure class="cm-media">
+  <img class="cm-media__img" src="photo.jpg" alt="Walkers on a ridge at sunrise" width="800" height="600">
+  <span class="cm-tag cm-media__tag">New</span>
+  <figcaption class="cm-media__caption">
+    <p class="cm-media__meta">Morning light</p>
+    <p class="cm-media__title">The north trail</p>
+  </figcaption>
+</figure>
+
+<!-- caption below, the whole card is a link, zoom on hover -->
+<figure class="cm-media cm-media--below cm-media--zoom">
+  <img class="cm-media__img" src="photo.jpg" alt="A lake between two hills" width="800" height="600">
+  <figcaption class="cm-media__caption">
+    <p class="cm-media__meta">Easy route</p>
+    <p class="cm-media__title"><a href="/lake">The lake walk</a></p>
+  </figcaption>
+</figure>
+```
+
 #### Alert
 
 A message about the state of something, shown in the page: success, a warning, an error or information.
@@ -2630,6 +2802,424 @@ Labels with their values: the key facts of one thing, easy to scan.
 </dl>
 ```
 
+#### Steps
+
+A process explained in order, one short step at a time. Read only.
+
+- **Level:** Molecule
+- **Built from:** An ordered list of number + title + text
+- **Used in:** Landing pages, guides, help
+- **CSS:** `.cm-steps` `.cm-steps--vertical` `.cm-steps__item` `.cm-steps__num` `.cm-steps__title` `.cm-steps__text`
+
+**Use steps to:**
+
+- Explain how something works.
+- Show what happens after signing up.
+- Give short instructions in order.
+
+**Don't use it to:**
+
+- Show where someone is in a form. Use a Stepper.
+- List things without an order. Use Cards or a list.
+- Explain more than five steps. Split the process.
+
+**Anatomy**
+
+1. Step · A list item with a hairline above it.
+2. Number · Zilla Slab, in the brand color. Decorative: the list already has the order.
+3. Title · A verb and what it acts on.
+4. Text · One sentence.
+
+**Variants**
+
+- **Columns (default):** One column on phones, two from 768px, up to five from 1024px.
+- **Vertical:** One column at any size, with the number beside the text. For longer texts or narrow places.
+
+**Specs**
+
+| Property | Value | Token | Note |
+|---|---|---|---|
+| Gap | 24px | `space-6` | Between steps. |
+| Top padding | 16px | `space-4` | Below the line. |
+| Line | 1px | `border-width` | border-light, above each step. |
+| Number | 24px | `type-stat-small` | Vertical: in a column of space-10. |
+| Title | 17px, semibold | `type-body` |  |
+| Text | 16px | `type-body-compact` |  |
+| Column | 10rem | `item-column-min` | The narrowest column from 1024px, with five at most. |
+
+**Tokens**
+
+| Part | Property | Token |
+|---|---|---|
+| Line | Border | `border-light` |
+| Number | Text | `text-primary-default` |
+| Title | Text | `text-base-default` |
+| Text | Text | `text-base-neutral` |
+
+**Behavior**
+
+| Topic | How it works |
+|---|---|
+| JavaScript | None. |
+
+**Web and mobile**
+
+| Topic | Web | Mobile |
+|---|---|---|
+| Columns | Two from 768px, up to five from 1024px. | One. |
+| Vertical | One column. | Same. |
+
+**Accessibility**
+
+- Element: an <ol>, because the order matters. Keep role="list", because Safari drops the list when numbers are hidden.
+- The drawn number has aria-hidden="true", so it is not read twice.
+- Titles are headings of the level that follows the page, usually <h3>.
+- Keyboard: nothing takes focus.
+
+**Rules**
+
+- Three to five steps. *(A longer list makes the process look hard.)*
+- Start each title with a verb. *(A step is something to do.)*
+- Keep the texts of a similar length. *(Uneven columns look unfinished.)*
+- Don't mark a step as done. *(That is the job of a Stepper.)*
+
+**HTML**
+
+```html
+<ol class="cm-steps" role="list">
+  <li class="cm-steps__item">
+    <span class="cm-steps__num" aria-hidden="true">1</span>
+    <h3 class="cm-steps__title">Choose a date</h3>
+    <p class="cm-steps__text">Pick a day and a group size.</p>
+  </li>
+  <li class="cm-steps__item">
+    <span class="cm-steps__num" aria-hidden="true">2</span>
+    <h3 class="cm-steps__title">Confirm</h3>
+    <p class="cm-steps__text">You get an email with the meeting point.</p>
+  </li>
+</ol>
+
+<!-- vertical -->
+<ol class="cm-steps cm-steps--vertical" role="list">
+  <li class="cm-steps__item">
+    <span class="cm-steps__num" aria-hidden="true">1</span>
+    <h3 class="cm-steps__title">Choose a date</h3>
+    <p class="cm-steps__text">Pick a day and a group size.</p>
+  </li>
+</ol>
+```
+
+#### Stepper
+
+Shows which step of a form you are on, what is done and what is left.
+
+- **Level:** Molecule
+- **Built from:** A summary + an ordered list of number or check icon + name
+- **Used in:** Forms and checkouts of three to five steps
+- **CSS:** `.cm-stepper` `.cm-stepper__summary` `.cm-stepper__list` `.cm-stepper__step` `.cm-stepper__step--done` `.cm-stepper__num` `.cm-stepper__name`
+
+**Use stepper to:**
+
+- Split a long form into steps.
+- Show progress in a checkout or a sign-up.
+- Tell people how much is left.
+
+**Don't use it to:**
+
+- Explain a process. Use Steps.
+- Switch between views. Use Tabs.
+- Show the progress of a task in percent. Use Progress.
+
+**Anatomy**
+
+1. Completed step · Dark text and a check icon.
+2. Number or check · A 32px circle.
+3. Current step · Brand border, tint and a filled number.
+4. Pending step · A light border and neutral text.
+
+**Specs**
+
+| Property | Value | Token | Note |
+|---|---|---|---|
+| Height | 44px | `control-min-height` | min-height, to line up with the controls of the form. |
+| Radius | 9999px | `radius-pill` |  |
+| Border | 1px | `border-width` | border-light, brand on the current step. |
+| Number | 32px | `space-8` | The circle. |
+| Check icon | 16px | `icon-size-sm` | Stroke 2. |
+| Text | 14px, semibold | `type-label` |  |
+| Gap | 8px | `space-2` | Between steps. |
+
+**Tokens**
+
+| Part | Property | Token |
+|---|---|---|
+| Step | Border | `border-light` |
+| Step | Pending text | `text-base-neutral` |
+| Number | Pending border | `border-strong` |
+| Current step | Border | `border-primary-default` |
+| Current step | Fill | `surface-tint` |
+| Current number | Fill | `surface-primary-default` |
+| Current number | Text | `static-white` |
+| Completed number | Fill | `surface-secondary-default` |
+| Completed number | Icon | `static-white` |
+
+**Behavior**
+
+| Topic | How it works |
+|---|---|
+| JavaScript | None. |
+
+**Web and mobile**
+
+| Topic | Web | Mobile |
+|---|---|---|
+| Layout | All the steps in a row that wraps. | Only the current step, beside "Step 2 of 4". |
+| Summary | Hidden. | Visible. |
+| Changing step | The project moves aria-current and adds cm-stepper__step--done. | Same. |
+
+**Accessibility**
+
+- Element: an <ol> with an aria-label such as "Progress".
+- Current step: aria-current="step", on one step only.
+- Completed steps carry a check icon and hidden text, "completed", in cm-visually-hidden. Color is never the only sign.
+- On phones the other steps are hidden only from view. Screen readers still get the whole list.
+- Keyboard: nothing takes focus. Moving between steps is the job of the buttons of the form.
+- When the step changes, move focus to the heading of the new step.
+
+**Rules**
+
+- Three to five steps. *(With two, a stepper is noise; with more, split the form.)*
+- Names of one or two words. *(They sit in a pill.)*
+- Keep the summary up to date: "Step 2 of 4". *(On phones it is the only sign of what is left.)*
+- Never remove a step that was already shown. *(A total that changes breaks trust.)*
+- Don't use it to explain a process. *(Without a form there is no "current" step.)*
+
+**HTML**
+
+```html
+<div class="cm-stepper">
+  <p class="cm-stepper__summary">Step 2 of 3</p>
+  <ol class="cm-stepper__list" role="list" aria-label="Progress">
+    <li class="cm-stepper__step cm-stepper__step--done">
+      <span class="cm-stepper__num" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+      <span class="cm-stepper__name">Date</span><span class="cm-visually-hidden">, completed</span>
+    </li>
+    <li class="cm-stepper__step" aria-current="step">
+      <span class="cm-stepper__num" aria-hidden="true">2</span>
+      <span class="cm-stepper__name">Details</span>
+    </li>
+    <li class="cm-stepper__step">
+      <span class="cm-stepper__num" aria-hidden="true">3</span>
+      <span class="cm-stepper__name">Review</span>
+    </li>
+  </ol>
+</div>
+```
+
+#### Status panel
+
+The state of one thing: whether it is open, when, how full it is and what you can do.
+
+- **Level:** Molecule
+- **Built from:** Badge + title + dates or a fact + optional Progress + Button
+- **Used in:** Events, enrollments, campaigns, side columns
+- **CSS:** `.cm-status` `.cm-status__title` `.cm-status__value` `.cm-status__progress` `.cm-status__count` `.cm-status__actions`
+
+**Use status panel to:**
+
+- Show whether something is open, coming soon or closed.
+- Show how many places or how much time is left.
+- Put the action next to the state that allows it.
+
+**Don't use it to:**
+
+- Report the result of an action. Use an Alert.
+- List many facts. Use a Description list.
+- Show a single number. Use a Stat.
+
+**Anatomy**
+
+1. State · A Badge: live, soon or closed.
+2. Title · What the panel is about.
+3. Dates or fact · The one detail people need.
+4. Progress (optional) · A Progress bar.
+5. Value in words · "12 of 20 places taken".
+6. Action (optional) · One button.
+
+**Specs**
+
+| Property | Value | Token | Note |
+|---|---|---|---|
+| Padding | 24px | `space-6` | All sides. |
+| Gap | 12px | `space-3` | Between parts. |
+| Radius | 16px | `radius-xl` | Large surfaces. |
+| Border | 1px | `border-width` | border-light. |
+| Title | 20px | `type-brand` | Zilla Slab semibold. |
+| Dates or fact | 16px | `type-body-compact` |  |
+| Value in words | 14px | `type-body-small` | space-2 below the bar. |
+
+**Tokens**
+
+| Part | Property | Token |
+|---|---|---|
+| Panel | Fill | `surface-tint` |
+| Panel | Border | `border-light` |
+| Title | Text | `text-base-default` |
+| Dates or fact | Text | `text-base-default` |
+| Value in words | Text | `text-base-neutral` |
+
+**Behavior**
+
+| Topic | How it works |
+|---|---|
+| JavaScript | None. |
+
+**Web and mobile**
+
+| Topic | Web | Mobile |
+|---|---|---|
+| Size | Fills its column. | Full width. |
+| Updates | The project changes the badge, the texts and the bar. | Same. |
+
+**Accessibility**
+
+- Name it: a <section> with an aria-label, or with aria-labelledby pointing to a heading.
+- State in words: the badge says "Open" or "Closed". The dot is only decoration.
+- Progress: role="progressbar" with a label and aria-valuetext with the same words people see.
+- Closed: remove the button, or say what to do instead. A disabled button does not explain why.
+- Live changes: if the state changes while people are on the page, announce it in a polite live region.
+
+**Rules**
+
+- The state comes first. *(It decides whether the rest matters.)*
+- Always write the value in words next to the bar. *(A bar alone says "about half".)*
+- One action, the one this state allows. *("Reserve" on something closed frustrates people.)*
+- Don't use it for errors. *(That is an Alert.)*
+
+**HTML**
+
+```html
+<section class="cm-status" aria-label="Spring walk">
+  <span class="cm-badge cm-badge--live"><span class="cm-dot" aria-hidden="true"></span>Open</span>
+  <p class="cm-status__title">Spring walk</p>
+  <p class="cm-status__value">March 5 to April 2</p>
+  <div class="cm-status__progress">
+    <div class="cm-progress" role="progressbar" aria-label="Places taken" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-valuetext="12 of 20 places taken">
+      <div class="cm-progress__bar" style="width:60%"></div>
+    </div>
+    <p class="cm-status__count">12 of 20 places taken</p>
+  </div>
+  <div class="cm-status__actions">
+    <a class="cm-btn cm-btn--secondary" href="/reserve"><span class="cm-btn__label">Reserve a place</span></a>
+  </div>
+</section>
+
+<!-- soon: another badge, no progress -->
+<section class="cm-status" aria-label="Autumn walk">
+  <span class="cm-badge cm-badge--soon"><span class="cm-dot" aria-hidden="true"></span>Opens soon</span>
+  <p class="cm-status__title">Autumn walk</p>
+  <p class="cm-status__value">Opens on September 1</p>
+</section>
+```
+
+#### Promo card
+
+One short message on the brand color, with a large figure that carries it.
+
+- **Level:** Molecule
+- **Built from:** Mark + Badge + free area + text + large value + Link
+- **Used in:** Landing pages, next to a Page header, once per page
+- **CSS:** `.cm-promo` `.cm-promo__top` `.cm-promo__mark` `.cm-promo__slot` `.cm-promo__text` `.cm-promo__value`
+
+**Use promo card to:**
+
+- Promote one offer, event or release.
+- Add one strong brand moment to a page.
+- Lead with a figure: a price, a date, a discount.
+
+**Don't use it to:**
+
+- Repeat it in a grid. Use Cards.
+- Close the page. Use a Banner.
+- Show results. Use a Stat.
+
+**Anatomy**
+
+1. Mark (optional) · Initials or a logo in an outlined square.
+2. State (optional) · A Badge.
+3. Text · One sentence.
+4. Value · The figure to remember, in the stat style.
+5. Link (optional) · Where to go next.
+
+**Specs**
+
+| Property | Value | Token | Note |
+|---|---|---|---|
+| Padding | 24px | `space-6` | All sides. |
+| Gap | 16px | `space-4` | Between parts. |
+| Radius | 16px | `radius-xl` | Large surfaces. |
+| Mark | 44px | `control-min-height` | A square with radius-md. |
+| Text | 16px | `type-body-compact` |  |
+| Value | 32 to 48px | `type-stat` | Lining, tabular figures. |
+
+**Tokens**
+
+| Part | Property | Token |
+|---|---|---|
+| Card | Fill | `surface-primary-default` |
+| Card | Text and link | `static-white` |
+| Badge | Fill | `surface-primary-pressed` |
+| Focus ring | Focus on the card | `static-white` |
+
+**Behavior**
+
+| Topic | How it works |
+|---|---|
+| JavaScript | None. |
+
+**Web and mobile**
+
+| Topic | Web | Mobile |
+|---|---|---|
+| Size | Fills its column. | Full width. |
+| Long values | Wrap inside the card. | Same. |
+
+**Accessibility**
+
+- Name it: a <section> with an aria-label, or a <div> if it only decorates a page header.
+- Reading order: the text comes before the value, so the figure has context: "Walk with a local guide this spring. 20% off".
+- Mark: aria-hidden="true" if it repeats the name of the site.
+- Keyboard: only the link takes focus, with a white ring that shows on the brand color.
+- Free area: give images an alt, or alt="" if they decorate.
+
+**Rules**
+
+- One per page. *(Its strength comes from being the only one.)*
+- No primary button inside. *(Brown on brown disappears. Use a link.)*
+- Keep the value short. *(It should be read from across the room.)*
+- Don't tilt or animate it. *(The color is enough.)*
+
+**HTML**
+
+```html
+<section class="cm-promo" aria-label="Spring offer">
+  <div class="cm-promo__top">
+    <span class="cm-promo__mark" aria-hidden="true">NW</span>
+    <span class="cm-badge cm-badge--live"><span class="cm-dot" aria-hidden="true"></span>Open</span>
+  </div>
+  <p class="cm-promo__text">Walk with a local guide this spring.</p>
+  <p class="cm-promo__value">20% off</p>
+  <a class="cm-link" href="/dates">See the dates</a>
+</section>
+
+<!-- with something of your own in the free area -->
+<section class="cm-promo" aria-label="New route">
+  <div class="cm-promo__slot"><img src="photo.jpg" alt="" width="800" height="600" style="display:block;width:100%;height:auto"></div>
+  <p class="cm-promo__text">A new route by the lake.</p>
+  <p class="cm-promo__value">6 km</p>
+</section>
+```
+
 #### Accordion
 
 A list of headings that each open to reveal more. Good for FAQs and long, optional detail.
@@ -2825,6 +3415,125 @@ Shows where the current page sits in the site, and lets people step back up.
 
 ### Organisms
 
+#### Page header
+
+The opening of a page: its title, one supporting line and the first action.
+
+- **Level:** Organism
+- **Built from:** Optional eyebrow + h1 + text + Buttons + optional media
+- **Used in:** The top of every page, once
+- **CSS:** `.cm-pagehead` `.cm-pagehead--start` `.cm-pagehead--compact` `.cm-pagehead__copy` `.cm-pagehead__eyebrow` `.cm-pagehead__title` `.cm-pagehead__accent` `.cm-pagehead__text` `.cm-pagehead__actions` `.cm-pagehead__media`
+
+**Use page header to:**
+
+- Open a page and say what it is about.
+- Offer the first action of a landing page.
+- Give inner pages a consistent title, with the compact variant.
+
+**Don't use it to:**
+
+- Title a section inside a page. Use a heading.
+- Close a page with a call to action. Use a Banner.
+- Appear twice. A page has one h1.
+
+**Anatomy**
+
+1. Eyebrow (optional) · A short brand line and a few words of context.
+2. Title · The h1, in the display style. One word may use the brand color.
+3. Text · One or two sentences in text-base-neutral.
+4. Actions · One primary button and at most one quiet button.
+5. Media (optional) · A Media card or an image.
+
+**Variants**
+
+- **With media (default):** Two columns from 1024px, text first.
+- **Without media:** Leave out the media. The text runs up to 65 characters.
+- **Media on the left:** The same HTML. On phones the text still comes first.
+- **Compact:** The headline style and less space, for inner pages.
+
+**Specs**
+
+| Property | Value | Token | Note |
+|---|---|---|---|
+| Title | 40 to 64px | `type-display` | Compact uses type-headline, 34 to 52px. |
+| Eyebrow | 14px, semibold | `type-label` | space-4 above the title. |
+| Eyebrow line | 32px · 2px | `space-8 · stroke-2` | Decorative, in surface-primary-default. |
+| Text | 17px | `type-body` | space-5 below the title. |
+| Text width | 65ch | `measure-text` | Longest line. |
+| Actions | 32px | `space-8` | Above them. space-6 between them. |
+| Columns | from 1024px | `1.1fr · 0.9fr` | Text and media, centered on each other, with space-12 between them. |
+| Padding | 48px · 64px | `space-12 · space-16` | Above and below: phone · from 768px. Compact: space-8. |
+
+**Tokens**
+
+| Part | Property | Token |
+|---|---|---|
+| Eyebrow | Text | `text-base-neutral` |
+| Eyebrow | Line | `surface-primary-default` |
+| Title | Text | `text-base-default` |
+| Accent word | Text | `text-primary-default` |
+| Text | Text | `text-base-neutral` |
+
+**Behavior**
+
+| Topic | How it works |
+|---|---|
+| JavaScript | None. |
+
+**Web and mobile**
+
+| Topic | Web | Mobile |
+|---|---|---|
+| Layout | Two columns from 1024px, one below. | One column: text first, media after it. |
+| Title | Up to 64px, with balanced lines. | 40px. Very long words break. |
+| Actions | In a row. | In a row that wraps. |
+
+**Accessibility**
+
+- One <h1> per page, and it is this one. Use <header> inside <main>.
+- The eyebrow is a <p>, not a heading.
+- The accent is only color. The sentence must mean the same without it.
+- Reading order: text, then media, also when the media is drawn on the left.
+- Keyboard: only the buttons take focus, in the order they are read.
+- Image: describe it in alt, or leave alt="" if it only decorates.
+
+**Rules**
+
+- One page header per page. *(Two openings compete, and a page needs a single h1.)*
+- One primary action. *(It is the first thing people should do.)*
+- A title of up to eight words. *(At this size a long title fills the screen.)*
+- Color one word at most. *(A brand accent works because it is rare.)*
+- Use compact on inner pages. *(People already know where they are; the content matters more.)*
+
+**HTML**
+
+```html
+<header class="cm-pagehead">
+  <div class="cm-pagehead__copy">
+    <p class="cm-pagehead__eyebrow">Guided walks</p>
+    <h1 class="cm-pagehead__title">See the <span class="cm-pagehead__accent">mountains</span> with a local guide</h1>
+    <p class="cm-pagehead__text">Small groups, clear routes and a guide who knows every path.</p>
+    <div class="cm-pagehead__actions">
+      <a class="cm-btn cm-btn--primary" href="/dates"><span class="cm-btn__label">See the dates</span></a>
+      <a class="cm-btn cm-btn--quiet" href="/how"><span class="cm-btn__label">How it works</span></a>
+    </div>
+  </div>
+  <div class="cm-pagehead__media">
+    <figure class="cm-media">
+      <img class="cm-media__img" src="photo.jpg" alt="Walkers on a ridge at sunrise" width="800" height="600">
+    </figure>
+  </div>
+</header>
+
+<!-- inner page: compact, without media -->
+<header class="cm-pagehead cm-pagehead--compact">
+  <div class="cm-pagehead__copy">
+    <h1 class="cm-pagehead__title">Routes</h1>
+    <p class="cm-pagehead__text">Every walk, from the easiest to the hardest.</p>
+  </div>
+</header>
+```
+
 #### Nav bar
 
 The bar at the top of every page: the brand, the main sections and a few tools. On a phone, it collapses behind a hamburger icon.
@@ -2956,6 +3665,136 @@ Links are quiet (`text-base-neutral`, regular weight). Hover: `text-base-default
 </nav>
 ```
 
+#### Section nav
+
+Links to the sections of one long page. It sticks under the nav bar and marks where you are.
+
+- **Level:** Organism
+- **Built from:** Label + links to anchors (+ optional Menu on phones)
+- **Used in:** Long pages: guides, reports, product details
+- **CSS:** `.cm-sectionnav` `.cm-sectionnav__inner` `.cm-sectionnav__label` `.cm-sectionnav__links` `.cm-sectionnav__menu`
+
+**Use section nav to:**
+
+- Help people move inside a long page.
+- Show how far they are in it.
+- Let them share a link to one section.
+
+**Don't use it to:**
+
+- Move between pages. Use the Nav bar.
+- Swap the content shown. Use Tabs.
+- Serve a page with fewer than three sections. Headings are enough.
+
+**Anatomy**
+
+1. Bar · Full width, translucent, with a hairline below. Its content lines up with the page.
+2. Label · "On this page". Hidden on phones.
+3. Link · An anchor to a section, 44px tall.
+4. Current link · A tinted pill with a brand line below the text.
+
+**Specs**
+
+| Property | Value | Token | Note |
+|---|---|---|---|
+| Position | 72px · 56px | `nav-height · nav-height-mobile` | Below the nav bar, or at the top if the page has none. Change it with --cm-sectionnav-top on :root. |
+| Layer | 10 | `z-sticky` | Above the content and below the nav bar. |
+| Link height | 44px | `control-min-height` | min-height. |
+| Link padding | 12px | `space-3` | Left and right. |
+| Text | 14px, semibold | `type-label` | The same weight in every state, so links do not move. |
+| Current line | 2px | `stroke-2` | surface-primary-default. |
+| Room above sections | 32px | `space-8` | Added to both bars when a link jumps. |
+
+**Tokens**
+
+| Part | Property | Token |
+|---|---|---|
+| Bar | Fill | `surface-header` |
+| Bar | Bottom border | `border-light` |
+| Label | Text | `text-base-neutral` |
+| Link | Text | `text-base-neutral` |
+| Link | Hover fill | `surface-tint` |
+| Link | Current text | `text-base-default` |
+| Link | Current fill | `surface-wash` |
+| Link | Current line | `surface-primary-default` |
+| Focus ring | Focus | `focus-primary` |
+
+**Behavior**
+
+| Topic | How it works |
+|---|---|
+| Start it | initSectionNav(), or initAll(). Calling it again is safe. |
+| What it does | Marks the link of the section in view with aria-current="true", and scrolls the bar so that link is visible. |
+| Attributes | data-cm-section-label on an element inside the menu trigger shows the name of the current section. |
+| Offset | --cm-sectionnav-top on :root, for a header of your own height. With cm-nav on the page, or with no header, it is already right. |
+| Events | None. |
+| Without JavaScript | The links jump to their sections. No section is marked. |
+
+**Web and mobile**
+
+| Topic | Web | Mobile |
+|---|---|---|
+| Label | Visible. | Hidden, to leave room for the links. |
+| Links | In a row. If they do not fit, the bar scrolls sideways. | The bar scrolls sideways; the page does not. |
+| More than seven sections | The row scrolls. | Add a Menu with cm-menu--block inside cm-sectionnav__menu. It replaces the links on phones. |
+| Jumping | The section stops below both bars. | Same. |
+
+**Accessibility**
+
+- Landmark: a <nav> with its own aria-label, different from the one in the nav bar.
+- Links to real anchors: each href is the id of a section, and each section has a heading with the same words.
+- Current section: aria-current="true". It shows as a pill and a line, not by color alone.
+- Keyboard: Tab goes through the links, Enter jumps. A link that takes focus scrolls into view.
+- Not announced while scrolling: the mark changes in silence, so it does not interrupt reading.
+- Reduced motion: the bar moves without animation.
+
+**Rules**
+
+- Three to seven sections. *(Fewer do not need it; more are hard to scan.)*
+- Use the words of the headings. *(People check that they arrived in the right place.)*
+- One per page, right after the page header. *(Two sticky bars are already a lot of screen.)*
+- Don't mix links to other pages. *(Everything here stays on the page.)*
+- Don't use it instead of Tabs. *(All the content is on the page; nothing is hidden.)*
+
+**HTML**
+
+```html
+<nav class="cm-sectionnav" aria-label="On this page">
+  <div class="cm-page cm-sectionnav__inner">
+    <p class="cm-sectionnav__label">On this page</p>
+    <ul class="cm-sectionnav__links" role="list">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#routes">Routes</a></li>
+      <li><a href="#prices">Prices</a></li>
+    </ul>
+  </div>
+</nav>
+<main class="cm-page">
+  <section id="overview"><h2 class="type-title">Overview</h2></section>
+  <section id="routes"><h2 class="type-title">Routes</h2></section>
+  <section id="prices"><h2 class="type-title">Prices</h2></section>
+</main>
+<script type="module">
+  import { initSectionNav } from "camel-design-system/behavior";
+  initSectionNav(); // or initAll()
+</script>
+
+<!-- more than seven sections: add this before the <ul>, and call initAll(). It replaces the links on phones -->
+<div class="cm-sectionnav__menu">
+  <div class="cm-menu cm-menu--block">
+    <button class="cm-menu__trigger" type="button" aria-expanded="false" aria-controls="sections-list">
+      <span data-cm-section-label>On this page</span>
+      <svg class="cm-menu__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <ul class="cm-menu__list" id="sections-list" hidden>
+      <li><a class="cm-menu__item" href="#overview">Overview</a></li>
+      <li><a class="cm-menu__item" href="#routes">Routes</a></li>
+      <li><a class="cm-menu__item" href="#prices">Prices</a></li>
+    </ul>
+  </div>
+</div>
+```
+
 #### Footer
 
 The end of every page: whose site it is, how to get in touch and the links people look for last.
@@ -3072,6 +3911,131 @@ The end of every page: whose site it is, how to get in touch and the links peopl
     </div>
   </div>
 </footer>
+```
+
+#### Feature
+
+One item told with images and words: a project, a product or a place.
+
+- **Level:** Organism
+- **Built from:** One to three images + short fact + title + text + Tags + Button
+- **Used in:** Portfolios, product pages, lists of a few highlights
+- **CSS:** `.cm-feature` `.cm-feature--end` `.cm-feature__gallery` `.cm-feature__img` `.cm-feature__copy` `.cm-feature__meta` `.cm-feature__title` `.cm-feature__text` `.cm-feature__tags` `.cm-feature__actions`
+
+**Use feature to:**
+
+- Present a few items that deserve space.
+- Show a project with its images and tags.
+- Alternate items down a page, image left and right.
+
+**Don't use it to:**
+
+- List many items. Use Cards or Nav cards.
+- Show one image with a caption. Use a Media card.
+- Open the page. Use a Page header.
+
+**Anatomy**
+
+1. Images · One large and up to two small ones.
+2. Short fact (optional) · A date, a size, a category.
+3. Title · A heading with the link.
+4. Text · One or two sentences.
+5. Tags (optional) · Up to four.
+6. Action · One button.
+
+**Variants**
+
+- **Images first (default):** Images on the left.
+- **Images on the right:** The same HTML. Alternate it down a page.
+
+**Specs**
+
+| Property | Value | Token | Note |
+|---|---|---|---|
+| Columns | from 1024px | `1.1fr · 0.9fr` | Images and text, centered on each other. |
+| Gap | 24px · 48px | `space-6 · space-12` | Stacked · side by side. |
+| Gallery shape | 4 / 3 | `ratio-media` | Change it with --cm-media-ratio. |
+| Gallery gap | 12px | `space-3` | Between images. |
+| Image radius | 12px | `radius-lg` |  |
+| Title | 22 to 30px | `type-title` | Zilla Slab semibold. |
+| Text | 16px | `type-body-compact` | At most measure-text wide. |
+| Action | 24px | `space-6` | Above the button. |
+
+**Tokens**
+
+| Part | Property | Token |
+|---|---|---|
+| Short fact | Text | `text-base-neutral` |
+| Title | Text | `text-base-default` |
+| Title | Hover | `text-primary-default` |
+| Text | Text | `text-base-neutral` |
+| Image | Border | `border-light` |
+| Image | Fill while it loads | `surface-wash` |
+| Focus ring | Focus | `focus-primary` |
+
+**Behavior**
+
+| Topic | How it works |
+|---|---|
+| JavaScript | None. |
+
+**Web and mobile**
+
+| Topic | Web | Mobile |
+|---|---|---|
+| Layout | Two columns from 1024px. | One column, images first. |
+| Images | Cropped to fill their frame. | Same. |
+
+**Accessibility**
+
+- Element: an <article>, because each item stands on its own.
+- Title: a heading of the level that follows the page, with the link inside.
+- Images: an alt for each one, or alt="" for those that add nothing new.
+- Button text says what opens ("See the route"), so it makes sense out of context.
+- Reading order: images, then text, in both variants.
+- Keyboard: two stops, the title and the button.
+
+**Rules**
+
+- Three or four features per page. *(They work because they are few.)*
+- One action. *(A second button splits the attention.)*
+- The large image is the one that explains the item. *(It is the only one people surely see.)*
+- Up to four tags. *(More tags are noise.)*
+- Alternate sides only when there are several. *(A single one reads best with the image first.)*
+
+**HTML**
+
+```html
+<article class="cm-feature">
+  <div class="cm-feature__gallery">
+    <img class="cm-feature__img" src="photo.jpg" alt="The trail at sunrise" width="800" height="600">
+    <img class="cm-feature__img" src="photo.jpg" alt="The lake below the summit" width="800" height="600">
+    <img class="cm-feature__img" src="photo.jpg" alt="The forest path" width="800" height="600">
+  </div>
+  <div class="cm-feature__copy">
+    <p class="cm-feature__meta">6 km · 3 hours</p>
+    <h3 class="cm-feature__title"><a href="/north-trail">The north trail</a></h3>
+    <p class="cm-feature__text">A steady climb through the forest, with a wide view at the top.</p>
+    <ul class="cm-feature__tags" role="list">
+      <li class="cm-tag">Forest</li>
+      <li class="cm-tag">Views</li>
+    </ul>
+    <div class="cm-feature__actions">
+      <a class="cm-btn cm-btn--secondary" href="/north-trail"><span class="cm-btn__label">See the route</span></a>
+    </div>
+  </div>
+</article>
+
+<!-- images on the right: the same HTML with cm-feature--end -->
+<article class="cm-feature cm-feature--end">
+  <div class="cm-feature__gallery">
+    <img class="cm-feature__img" src="photo.jpg" alt="A lake between two hills" width="800" height="600">
+  </div>
+  <div class="cm-feature__copy">
+    <h3 class="cm-feature__title"><a href="/lake">The lake walk</a></h3>
+    <p class="cm-feature__text">Flat, short and good for a first walk.</p>
+  </div>
+</article>
 ```
 
 #### Dialog
