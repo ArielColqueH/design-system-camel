@@ -280,7 +280,7 @@ w('')
 # ---------------------------------------------------------------- page layout
 w('## Page layout')
 w('')
-for r in ['A sticky top bar (the Nav bar) at 72px on web and 56px on phones, on `surface-header` (translucent page color with a blur) and a `border-light` bottom border.', 'Content inside `.cm-page`: centered, capped at `content-wide`, with the page gutter on the sides (16px phones, 32px tablets, 48px desktop).', 'Sections separated by `space-12` to `space-24`; related blocks by `space-8`. Group a section on a `surface-tint` panel or a `surface-component` card with `border-light` and `radius-lg` or `radius-xl` instead of a shadow.', 'A page has one `h1`, a short lead paragraph under it, then sections with `h2`. Reading text is capped at about 65 characters per line; containers, tables and demos use the full width.', 'A "Skip to content" link is the first Tab stop.']: w('- ' + r)
+for r in ['A sticky top bar (the Nav bar) at 72px on web and 56px on phones, on `surface-header` (translucent page color with a blur) and a `border-light` bottom border.', 'Content inside `.cm-page`: centered, capped at `content-wide`, with the page gutter on the sides (16px phones, 32px tablets, 48px desktop).', 'Sections separated by `space-12` to `space-24`; related blocks by `space-8`. Group a section on a `surface-tint` panel or a `surface-component` card with `border-light` and `radius-lg` or `radius-xl` instead of a shadow.', 'A page has one `h1`, a short lead paragraph under it, then sections with `h2`. Reading text is capped at about 65 characters per line; containers, tables and demos use the full width.', 'Every page ends with the same `.cm-footer`; a `.cm-banner` just above it can carry the last call to action.', 'A "Skip to content" link is the first Tab stop.']: w('- ' + r)
 w('')
 
 # ---------------------------------------------------------------- iconography
@@ -320,7 +320,7 @@ w('')
 w('Atomic levels: **atoms** work alone, **molecules** combine atoms into one unit, **organisms** form a section of a page. Every component reads only semantic tokens, so it works in both themes.')
 w('')
 LV = {'Atom': 'Atoms', 'Molecule': 'Molecules', 'Organism': 'Organisms'}
-order = [('Atom', ['button', 'icon-button', 'link', 'checkbox', 'radio', 'switch', 'chip', 'tag', 'badge', 'progress']), ('Molecule', ['text-field', 'textarea', 'select', 'menu', 'tabs', 'nav-card', 'card', 'alert', 'banner', 'stat', 'description-list', 'accordion', 'breadcrumb']), ('Organism', ['nav-bar', 'dialog'])]
+order = [('Atom', ['button', 'icon-button', 'link', 'checkbox', 'radio', 'switch', 'chip', 'tag', 'badge', 'progress']), ('Molecule', ['text-field', 'textarea', 'select', 'menu', 'tabs', 'nav-card', 'card', 'alert', 'banner', 'stat', 'description-list', 'accordion', 'breadcrumb']), ('Organism', ['nav-bar', 'footer', 'dialog'])]
 table(['Component', 'Level', 'Classes'], [[C[k]['name'], lv, ' '.join(code(x) for x in C[k].get('css', []))] for lv, ks in order for k in ks])
 TF_CODE = '''<div class="cm-field">
   <label class="cm-field__label" for="email">Email address</label>

@@ -11,7 +11,7 @@ const SECTIONS=[
  {id:'components',label:'Components',groups:[
    ['Atoms',[['Button','button.html'],['Icon button','icon-button.html'],['Link','link.html'],['Checkbox','checkbox.html'],['Radio','radio.html'],['Switch','switch.html'],['Chip','chip.html'],['Tag','tag.html'],['Badge','badge.html'],['Progress','progress.html']]],
    ['Molecules',[['Text field','text-field.html'],['Textarea','textarea.html'],['Select','select.html'],['Menu','menu.html'],['Tabs','tabs.html'],['Nav card','nav-card.html'],['Card','card.html'],['Alert','alert.html'],['Banner','banner.html'],['Stat','stat.html'],['Description list','description-list.html'],['Accordion','accordion.html'],['Breadcrumb','breadcrumb.html']]],
-   ['Organisms',[['Nav bar','nav-bar.html'],['Dialog','dialog.html']]]]},
+   ['Organisms',[['Nav bar','nav-bar.html'],['Footer','footer.html'],['Dialog','dialog.html']]]]},
  {id:'patterns',label:'Patterns',groups:[
    ['',[['Forms','form-fields.html'],['Navigation','navigation.html']]]]},
 ];
@@ -69,8 +69,12 @@ const SHOW_COUNT=false;
 const ALIAS={'foundations.html':'basics tokens layers primitives semantic base start','typography.html':'font type text heading','color.html':'colour palette theme brand dark light','iconography.html':'icons svg tabler','spacing.html':'gap margin padding space','sizing.html':'size width height touch target','radius.html':'corner rounded border-radius','breakpoints.html':'responsive grid columns mobile tablet desktop','shadow.html':'elevation depth','motion.html':'animation duration easing transition',
  'button.html':'cta action submit','icon-button.html':'icon action','link.html':'anchor href','checkbox.html':'check tick','radio.html':'option choice','switch.html':'toggle on off','chip.html':'filter pill','tag.html':'label category','badge.html':'status count pill','progress.html':'loading bar meter',
  'text-field.html':'input form field','textarea.html':'multiline input','select.html':'dropdown picker option form','menu.html':'dropdown menu popover more overflow actions list','tabs.html':'tab segmented','nav-card.html':'link card','card.html':'container tile','alert.html':'message notice error warning success status','banner.html':'call to action cta callout promo closing','stat.html':'number metric kpi figure statistic count','description-list.html':'dl definition key value details data facts pairs','accordion.html':'collapse expand disclosure','breadcrumb.html':'path trail',
- 'nav-bar.html':'header navbar menu','dialog.html':'modal popup overlay','form-fields.html':'forms validation','navigation.html':'nav menu wayfinding','index.html':'overview start home'};
+ 'nav-bar.html':'header navbar menu','footer.html':'bottom contentinfo copyright links site map','dialog.html':'modal popup overlay','form-fields.html':'forms validation','navigation.html':'nav menu wayfinding','index.html':'overview start home'};
 
+// Sidebar marks: pages added or changed since 2.3.0. Clear old entries when a later version ships.
+const MARKS={'menu.html':['New','2.3.0'],'banner.html':['New','2.5.0'],'stat.html':['New','2.5.0'],'description-list.html':['New','2.5.0'],'footer.html':['New','2.5.0'],
+ 'select.html':['Updated','2.4.0'],'nav-bar.html':['Updated','2.4.1'],'dialog.html':['Updated','2.4.1'],'typography.html':['Updated','2.5.0'],'sizing.html':['Updated','2.5.0']};
+const markOf=h=>{const m=MARKS[h];return m?`<span class="sm-mark${m[0]==='New'?' is-new':''}" title="${m[0]} in ${m[1]}">${m[0]}</span>`:''};
 export function shell(current){
   const root=document.documentElement;
   const saved=localStorage.getItem('wb-theme');if(saved)root.dataset.theme=saved;
@@ -102,7 +106,7 @@ export function shell(current){
   // sidebar: the whole tree. Sections and groups fold in place; the one holding this page is open.
   const side=el('nav',{class:'side',id:'side','aria-label':'Documentation'});
   const navState=(()=>{try{return JSON.parse(localStorage.getItem('wb-nav3')||'{}')}catch{return{}}})();
-  const link=([n,h])=>`<li><a class="l" href="${h}"${h===current?' aria-current="page"':''}>${n}</a></li>`;
+  const link=([n,h])=>`<li><a class="l" href="${h}"${h===current?' aria-current="page"':''}>${n}${markOf(h)}</a></li>`;
   const list=items=>`<ul>${items.map(link).join('')}</ul>`;
   const fold=(cls,key,label,count,has,body)=>{const open=has||navState[key]===true;
     return `<details class="${cls}" data-k="${key}"${open?' open':''}><summary class="${cls==='sec'?'sh':'gl'}"><span>${label}</span>${SHOW_COUNT?`<span class="cnt">${count}</span>`:''}${I.chev}</summary>${body}</details>`};
@@ -289,7 +293,7 @@ function search(trigger,current){
   });
 }
 
-export const flat=()=>fetch('../dist/tokens.flat.json?v=myapz0uj').then(r=>r.json());
+export const flat=()=>fetch('../dist/tokens.flat.json?v=myaqbxt5').then(r=>r.json());
 
 // Reads components.css and returns which spacing / radius tokens each component rule uses.
 export async function componentUse(){

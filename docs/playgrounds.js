@@ -1,6 +1,6 @@
 // Playgrounds for every component page. Each one: controls + a render function that returns the component's HTML.
 // The code panel is generated from that same HTML, so the code shown always matches the preview.
-import * as K from './kit.js?v=myapz0uj';
+import * as K from './kit.js?v=myaqbxt5';
 
 const opt=(id,label,options,value)=>({id,label,type:'select',options,value});
 const chk=(id,label,value=false)=>({id,label,type:'check',value});
@@ -35,6 +35,8 @@ export const PG={
    return `<div data-pw style="width:100%">${K.dl(all.slice(0,+v.n),v.v==='Stacked'?'':v.v.toLowerCase())}</div>`}},
  'dialog.html':{viewports:true,controls:[txt('title','Title','Cancel this booking?'),txt('text','Message','You can rebook any time. We will send a confirmation to your email.')],
   render:v=>w(400,K.dialogStatic({title:v.title||'Title',text:v.text||''}))},
+ 'footer.html':{viewports:true,edge:true,controls:[opt('n','Groups',['1','2','3'],'1'),chk('cols','Columns'),txt('name','Name','Site name'),txt('text','Text','One line about what this site is for.'),chk('note','Show the year',true)],
+  render:v=>K.footer({name:v.name||'Site name',text:v.text,note:v.note?'© 2026 '+(v.name||'Site name'):'',columns:v.cols,groups:[['Contact',['Email','Phone','LinkedIn*']],['Site',['About','Services','Prices']],['Legal',['Privacy','Terms']]].slice(0,+v.n)})},
  'icon-button.html':{controls:[opt('k','Icon',['x','search','menu','copy','sun','info','check']),txt('label','Accessible name','Close'),opt('style','Style',['default','bare (on colored surfaces)']),chk('dis','Disabled')],
   render:v=>v.style==='default'?K.iconbtn({k:v.k,label:v.label||'Name this action',dis:v.dis}):`<div style="padding:var(--space-4);border-radius:var(--radius-md);background:var(--surface-information-invert);border:1px solid var(--border-information);color:var(--text-base-default)">${K.iconbtn({k:v.k,label:v.label||'Name this action',dis:v.dis,cls:'cm-iconbtn--bare'})}</div>`},
  'link.html':{controls:[txt('label','Label','Read the case study'),chk('ext','Opens another site'),chk('inline','Inside a sentence',true),chk('dis','Disabled')],

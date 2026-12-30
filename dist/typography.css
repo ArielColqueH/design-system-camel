@@ -18,6 +18,12 @@
   line-height: 1.2;
   font-weight: 600;
 }
+.type-brand {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  font-weight: 600;
+}
 .type-stat {
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3rem);

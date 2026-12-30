@@ -313,6 +313,7 @@ Targets: text 4.5:1 (AA), borders and icons that carry meaning 3:1. Never put wh
 | `.type-display` | Display | `clamp(2.5rem, 5.4vw, 4rem)` | 1.08 | 600 | -0.01em |
 | `.type-headline` | Display | `clamp(2.125rem, 5vw, 3.25rem)` | 1.12 | 600 | 0 |
 | `.type-title` | Display | `clamp(1.375rem, 2.4vw, 1.875rem)` | 1.2 | 600 | 0 |
+| `.type-brand` | Display | `1.25rem` | 1.2 | 600 | 0 |
 | `.type-stat` | Display | `clamp(2rem, 4vw, 3rem)` | 1.1 | 600 | 0 |
 | `.type-stat-small` | Display | `1.5rem` | 1.2 | 600 | 0 |
 | `.type-body` | Sans | `1.0625rem` | 1.8 | 400 | 0 |
@@ -486,6 +487,7 @@ Write the phone layout first, then add rules with `min-width`:
 - Content inside `.cm-page`: centered, capped at `content-wide`, with the page gutter on the sides (16px phones, 32px tablets, 48px desktop).
 - Sections separated by `space-12` to `space-24`; related blocks by `space-8`. Group a section on a `surface-tint` panel or a `surface-component` card with `border-light` and `radius-lg` or `radius-xl` instead of a shadow.
 - A page has one `h1`, a short lead paragraph under it, then sections with `h2`. Reading text is capped at about 65 characters per line; containers, tables and demos use the full width.
+- Every page ends with the same `.cm-footer`; a `.cm-banner` just above it can carry the last call to action.
 - A "Skip to content" link is the first Tab stop.
 
 ## Iconography
@@ -571,6 +573,7 @@ Atomic levels: **atoms** work alone, **molecules** combine atoms into one unit, 
 | Accordion | Molecule | `.cm-accordion` `.cm-accordion__item` `.cm-accordion__summary` `.cm-accordion__panel` |
 | Breadcrumb | Molecule | `.cm-breadcrumb` |
 | Nav bar | Organism | `.cm-nav` `.cm-nav__links` `.cm-nav__tools` `.cm-nav__toggle` |
+| Footer | Organism | `.cm-footer` `.cm-footer--columns` `.cm-footer__inner` `.cm-footer__brand` `.cm-footer__name` `.cm-footer__text` `.cm-footer__note` `.cm-footer__group` `.cm-footer__title` `.cm-footer__links` |
 | Dialog | Organism | `.cm-dialog` `.cm-dialog--modal` `.cm-dialog__title` `.cm-dialog__text` `.cm-dialog__actions` |
 
 ### Atoms
@@ -2951,6 +2954,124 @@ Links are quiet (`text-base-neutral`, regular weight). Hover: `text-base-default
     </button>
   </div>
 </nav>
+```
+
+#### Footer
+
+The end of every page: whose site it is, how to get in touch and the links people look for last.
+
+- **Level:** Organism
+- **Built from:** Brand + optional text and year + one or more groups of Links
+- **Used in:** Every page of the site
+- **CSS:** `.cm-footer` `.cm-footer--columns` `.cm-footer__inner` `.cm-footer__brand` `.cm-footer__name` `.cm-footer__text` `.cm-footer__note` `.cm-footer__group` `.cm-footer__title` `.cm-footer__links`
+
+**Use footer to:**
+
+- Close every page of a site in the same way.
+- Give contact details and legal links a fixed place.
+- Offer a second way to the main pages.
+
+**Don't use it to:**
+
+- Hold the main call to action. Put a Banner above it.
+- Hide information people need earlier.
+- Close a card or a dialog. Those have their own actions.
+
+**Anatomy**
+
+1. Name · The site name or logo, in the brand style. Links home.
+2. Text (optional) · One line about the site.
+3. Note (optional) · The year and the owner.
+4. Group title · Names the links below it, in the label style.
+5. Links · Links in body-small. External ones carry their icon.
+
+**Variants**
+
+- **Default:** Links in a row that wraps. For one or two short groups.
+- **Columns:** Links in a vertical list. For several groups.
+
+**Specs**
+
+| Property | Value | Token | Note |
+|---|---|---|---|
+| Padding | 48px | `space-12` | Above and below. The sides come from cm-page. |
+| Top border | 1px | `border-width` | border-light. |
+| Name | 20px | `type-brand` | Zilla Slab semibold, as in the Nav bar. |
+| Text, note and links | 14px | `type-body-small` | The text is at most measure-compact wide. |
+| Group title | 14px, semibold | `type-label` | space-2 above its links. |
+| Links gap | 16px · 8px | `space-4 · space-2` | Between links in a row · between rows. |
+| Block gap | 32px · 48px | `space-8 · space-12` | Between the brand and the groups · from 1024px. |
+| Link height | 26px, at least 24px | `hit-target-floor` | With the padding of cm-link. |
+| Breakpoint | 768px | `breakpoint-tablet` | From here the groups sit on the right. |
+
+**Tokens**
+
+| Part | Property | Token |
+|---|---|---|
+| Footer | Top border | `border-light` |
+| Name | Text | `text-primary-default` |
+| Text and note | Text | `text-base-neutral` |
+| Group title | Text | `text-base-default` |
+| Link | Text | `text-secondary-default` |
+| Focus ring | Focus | `focus-primary` |
+
+**Web and mobile**
+
+| Topic | Web | Mobile |
+|---|---|---|
+| Layout | Brand on the left, groups on the right, aligned at the bottom. Columns align at the top. | Stacked: brand first, then each group. |
+| Links | In a row that wraps, or in a vertical list with cm-footer--columns. | Same. |
+| Many groups | The ones that do not fit move to a new row. | One below the other. |
+| Scripts | None. It works without JavaScript. | Same. |
+
+**Accessibility**
+
+- Landmark: use <footer> as a direct child of the page, outside <main>, so screen readers announce it as the footer of the site.
+- Navigation: when a group links to pages of the site, make it <nav class="cm-footer__group" aria-label="Footer">. Contact and social links do not need a <nav>.
+- Lists: keep role="list" on the links, because Safari drops the list when bullets are hidden.
+- External links: the icon is decorative. If a link opens a new tab, say so in its text or its aria-label.
+- Logo: if the name is an image, give it an alt with the site name.
+- Target size: every link is at least 24px tall, with space around it.
+
+**Rules**
+
+- The same footer on every page. *(People learn where it is once.)*
+- Group links by topic, and give each group a title. *(A long list without titles cannot be scanned.)*
+- No buttons. *(The main action goes in a Banner above.)*
+- Keep the year current. *(An old year makes a site look abandoned.)*
+- Links say where they go: "Email", "Privacy". *(They are read out of context.)*
+
+**HTML**
+
+```html
+<footer class="cm-footer">
+  <div class="cm-page cm-footer__inner">
+    <div class="cm-footer__brand">
+      <a class="cm-footer__name" href="#">Site name</a>
+      <p class="cm-footer__text">One line about what this site is for.</p>
+      <p class="cm-footer__note">© 2026 Site name</p>
+    </div>
+    <div class="cm-footer__group">
+      <p class="cm-footer__title">Contact</p>
+      <ul class="cm-footer__links" role="list">
+        <li>
+          <a class="cm-link" href="#">Email</a>
+        </li>
+        <li>
+          <a class="cm-link" href="#">Phone</a>
+        </li>
+        <li>
+          <a class="cm-link" href="#">
+            LinkedIn
+            <span class="cm-link__icon">
+              <svg aria-hidden="true">…</svg>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>
 ```
 
 #### Dialog

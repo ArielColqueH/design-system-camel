@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Footer · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=myaqbxt5"><link rel="stylesheet" href="../dist/typography.css?v=myaqbxt5"><link rel="stylesheet" href="../dist/components.css?v=myaqbxt5"><link rel="stylesheet" href="docs.css?v=myaqbxt5"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js?v=myaqbxt5';
+renderComponent((f,K)=>{
+const three=[['Site',['About','Services','Prices']],['Contact',['Email','Phone','LinkedIn*']],['Legal',['Privacy','Terms']]];
+const fr=h=>'<div class="frame" style="width:100%">'+h+'</div>';
+return {
+ current:'footer.html',level:'Organism',name:'Footer',
+ lead:'The end of every page: whose site it is, how to get in touch and the links people look for last.',
+ builtFrom:'Brand + optional text and year + one or more groups of Links',usedIn:'Every page of the site',css:['.cm-footer','.cm-footer--columns','.cm-footer__inner','.cm-footer__brand','.cm-footer__name','.cm-footer__text','.cm-footer__note','.cm-footer__group','.cm-footer__title','.cm-footer__links'],
+ hero:fr(K.footer()),
+ when:{use:['Close every page of a site in the same way','Give contact details and legal links a fixed place','Offer a second way to the main pages'],dont:['Hold the main call to action. Put a Banner above it.','Hide information people need earlier.','Close a card or a dialog. Those have their own actions.']},
+ why:'People scroll to the end of a page to find contact details, legal text and "who is behind this". A footer that is always the same lets them find it on any page. It stays quiet, a thin line and small text, because the page above it is what matters.',
+ anatomy:{html:'<div style="width:100%">'+K.footer({groups:three.slice(1,2)})+'</div>',w:'wide',map:[{"s":".cm-footer__name","a":"t","side":"t"},{"s":".cm-footer__text","a":"l","side":"l"},{"s":".cm-footer__note","a":"b","side":"b"},{"s":".cm-footer__title","a":"t","side":"t"},{"s":".cm-footer__links","a":"b","side":"b"}],mx:[{"between":[".cm-footer__name",".cm-footer__text"]},{"between":[".cm-footer__title",".cm-footer__links"]}],callouts:[['Name','The site name or logo, in the brand style. Links home.'],['Text (optional)','One line about the site.'],['Note (optional)','The year and the owner.'],['Group title','Names the links below it, in the label style.'],['Links','Links in body-small. External ones carry their icon.']]},
+ variants:[{name:'Default',desc:'Links in a row that wraps. For one or two short groups.',html:K.footer({text:'',note:'© 2026 Site name'}),code:'cm-footer'},{name:'Columns',desc:'Links in a vertical list. For several groups.',html:K.footer({columns:true,text:'',note:'© 2026 Site name',groups:three.slice(0,2)}),code:'cm-footer cm-footer--columns'}],
+ variantsNote:'Use columns when there are three groups or more, or when a group has more than four links.',
+ statesNote:'The footer does not change. Its links bring their own hover, focus and pressed states.',
+ states:[{cols:['Footer'],rows:[['One group',[fr(K.footer())]],['Several groups',[fr(K.footer({columns:true,groups:three}))]],['Name and year only',[fr(K.footer({text:'',groups:[]}))]]]}],
+ specs:[['Padding','space-12',f.spacing['space-12'],'Above and below. The sides come from cm-page.'],['Top border','border-width',f.size['border-width'],'border-light.'],['Name','type-brand','20px','Zilla Slab semibold, as in the Nav bar.'],['Text, note and links','type-body-small','14px','The text is at most measure-compact wide.'],['Group title','type-label','14px, semibold','space-2 above its links.'],['Links gap','space-4 · space-2',f.spacing['space-4']+' · '+f.spacing['space-2'],'Between links in a row · between rows.'],['Block gap','space-8 · space-12',f.spacing['space-8']+' · '+f.spacing['space-12'],'Between the brand and the groups · from 1024px.'],['Link height','hit-target-floor','26px, at least '+f.size['hit-target-floor'],'With the padding of cm-link.'],['Breakpoint','breakpoint-tablet',f.breakpoint['breakpoint-tablet'],'From here the groups sit on the right.']],
+ tokens:[['Footer','Top border','border-light'],['Name','Text','text-primary-default'],['Text and note','Text','text-base-neutral'],['Group title','Text','text-base-default'],['Link','Text','text-secondary-default'],['Focus ring','Focus','focus-primary']],
+ contrast:[['text-primary-default','surface-page',0,'Name'],['text-base-neutral','surface-page',0,'Text and note'],['text-base-default','surface-page',0,'Group title'],['text-secondary-default','surface-page',0,'Links'],['focus-primary','surface-page',1,'Focus ring']],
+ behavior:[['Layout','Brand on the left, groups on the right, aligned at the bottom. Columns align at the top.','Stacked: brand first, then each group.'],['Links','In a row that wraps, or in a vertical list with <code>cm-footer--columns</code>.','Same.'],['Many groups','The ones that do not fit move to a new row.','One below the other.'],['Scripts','None. It works without JavaScript.','Same.']],
+ pane:t=>K.footer(),
+ a11y:['<b>Landmark:</b> use <code>&lt;footer&gt;</code> as a direct child of the page, outside <code>&lt;main&gt;</code>, so screen readers announce it as the footer of the site.','<b>Navigation:</b> when a group links to pages of the site, make it <code>&lt;nav class="cm-footer__group" aria-label="Footer"&gt;</code>. Contact and social links do not need a <code>&lt;nav&gt;</code>.','<b>Lists:</b> keep <code>role="list"</code> on the links, because Safari drops the list when bullets are hidden.','<b>External links:</b> the icon is decorative. If a link opens a new tab, say so in its text or its <code>aria-label</code>.','<b>Logo:</b> if the name is an image, give it an <code>alt</code> with the site name.','<b>Target size:</b> every link is at least 24px tall, with space around it.'],
+ rules:[['The same footer on every page.','People learn where it is once.'],['Group links by topic, and give each group a title.','A long list without titles cannot be scanned.'],['No buttons.','The main action goes in a Banner above.'],['Keep the year current.','An old year makes a site look abandoned.'],['Links say where they go: "Email", "Privacy".','They are read out of context.']],
+ dd:{do:[fr(K.footer({text:''})),'The name, one titled group and short links.'],dont:[fr(K.footer({name:'WELCOME',text:'',note:'',groups:[['More',['Click here','Read more','See more','Go','Another link','Click here']]]})),'All capitals, a vague title and links that do not say where they go.']},
+ code:`<footer class="cm-footer">
+  <div class="cm-page cm-footer__inner">
+    <div class="cm-footer__brand">
+      <a class="cm-footer__name" href="/">Site name</a>
+      <p class="cm-footer__text">One line about what this site is for.</p>
+      <p class="cm-footer__note">© 2026 Site name</p>
+    </div>
+    <div class="cm-footer__group">
+      <p class="cm-footer__title">Contact</p>
+      <ul class="cm-footer__links" role="list">
+        <li><a class="cm-link" href="mailto:hello@example.com">Email</a></li>
+        <li><a class="cm-link" href="https://example.com">LinkedIn<span class="cm-link__icon"><svg aria-hidden="true">…</svg></span></a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- several groups: add cm-footer--columns. A group that links to pages of the site is a <nav> -->
+<nav class="cm-footer__group" aria-label="Footer">…</nav>`,
+ related:[['Nav bar','nav-bar.html','The top of the page'],['Banner','banner.html','The last call to action'],['Link','link.html','The links inside']]
+}});
+</script></body></html>
