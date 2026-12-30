@@ -320,7 +320,7 @@ w('')
 w('Atomic levels: **atoms** work alone, **molecules** combine atoms into one unit, **organisms** form a section of a page. Every component reads only semantic tokens, so it works in both themes.')
 w('')
 LV = {'Atom': 'Atoms', 'Molecule': 'Molecules', 'Organism': 'Organisms'}
-order = [('Atom', ['button', 'icon-button', 'link', 'checkbox', 'radio', 'switch', 'chip', 'tag', 'badge', 'progress']), ('Molecule', ['text-field', 'textarea', 'select', 'menu', 'tabs', 'nav-card', 'card', 'alert', 'banner', 'stat', 'accordion', 'breadcrumb']), ('Organism', ['nav-bar', 'dialog'])]
+order = [('Atom', ['button', 'icon-button', 'link', 'checkbox', 'radio', 'switch', 'chip', 'tag', 'badge', 'progress']), ('Molecule', ['text-field', 'textarea', 'select', 'menu', 'tabs', 'nav-card', 'card', 'alert', 'banner', 'stat', 'description-list', 'accordion', 'breadcrumb']), ('Organism', ['nav-bar', 'dialog'])]
 table(['Component', 'Level', 'Classes'], [[C[k]['name'], lv, ' '.join(code(x) for x in C[k].get('css', []))] for lv, ks in order for k in ks])
 TF_CODE = '''<div class="cm-field">
   <label class="cm-field__label" for="email">Email address</label>

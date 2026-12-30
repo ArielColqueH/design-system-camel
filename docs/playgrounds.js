@@ -1,6 +1,6 @@
 // Playgrounds for every component page. Each one: controls + a render function that returns the component's HTML.
 // The code panel is generated from that same HTML, so the code shown always matches the preview.
-import * as K from './kit.js?v=myaptzo9';
+import * as K from './kit.js?v=myapz0uj';
 
 const opt=(id,label,options,value)=>({id,label,type:'select',options,value});
 const chk=(id,label,value=false)=>({id,label,type:'check',value});
@@ -30,6 +30,9 @@ export const PG={
   render:v=>K.check({checked:v.state==='checked',ind:v.state==='indeterminate',err:v.err,dis:v.dis,label:v.label||'Label'})},
  'chip.html':{controls:[txt('label','Label','Branding'),chk('on','Selected',true),opt('icon','Icon',['none','x','check']),chk('dis','Disabled')],
   render:v=>K.chip({on:v.on,dis:v.dis,label:v.label||'Label',icon:v.icon==='none'?'':v.icon})},
+ 'description-list.html':{viewports:true,controls:[opt('v','Layout',['Stacked','Rows','Columns']),opt('n','Pairs',['2','3','4','5','6'],'4'),txt('label','First label','Price'),txt('value','First value','$40 per hour')],
+  render:v=>{const all=[[v.label||'Label',v.value||'Value'],['Length','60 minutes'],['Language','English or Spanish'],['Starts','Monday, 9:00'],['Place','Online'],['Contact','<a class="cm-link" href="#">hello@example.com</a>']];
+   return `<div data-pw style="width:100%">${K.dl(all.slice(0,+v.n),v.v==='Stacked'?'':v.v.toLowerCase())}</div>`}},
  'dialog.html':{viewports:true,controls:[txt('title','Title','Cancel this booking?'),txt('text','Message','You can rebook any time. We will send a confirmation to your email.')],
   render:v=>w(400,K.dialogStatic({title:v.title||'Title',text:v.text||''}))},
  'icon-button.html':{controls:[opt('k','Icon',['x','search','menu','copy','sun','info','check']),txt('label','Accessible name','Close'),opt('style','Style',['default','bare (on colored surfaces)']),chk('dis','Disabled')],

@@ -381,6 +381,7 @@ One scale on a 4px base, with a few half steps for tight details. CSS variables 
 | `label-column-min` | 8rem | Narrowest label column when labels sit beside their values. |
 | `label-column-max` | 12rem | Widest label column when labels sit beside their values. |
 | `stat-column-min` | 14rem | Narrowest column of a group of stats before it wraps. Fits a five-digit value at full size inside a box. |
+| `item-column-min` | 10rem | Narrowest column when label and value pairs sit side by side. |
 | `stroke-0.5` | 0.5px | Hairline stroke on dense icons. |
 | `stroke-1` | 1px | Default stroke. |
 | `stroke-1.5` | 1.5px | Icon stroke. |
@@ -566,6 +567,7 @@ Atomic levels: **atoms** work alone, **molecules** combine atoms into one unit, 
 | Alert | Molecule | `.cm-alert` `.cm-alert--error` `.cm-alert--success` `.cm-alert--warning` `.cm-alert--info` |
 | Banner | Molecule | `.cm-banner` `.cm-banner--primary` `.cm-banner__copy` `.cm-banner__title` `.cm-banner__text` `.cm-banner__actions` |
 | Stat | Molecule | `.cm-stats` `.cm-stat` `.cm-stat__value` `.cm-stat__label` `.cm-stat__note` `.cm-stat--boxed` `.cm-stat--highlight` `.cm-stat--sm` |
+| Description list | Molecule | `.cm-dl` `.cm-dl__item` `.cm-dl--rows` `.cm-dl--columns` |
 | Accordion | Molecule | `.cm-accordion` `.cm-accordion__item` `.cm-accordion__summary` `.cm-accordion__panel` |
 | Breadcrumb | Molecule | `.cm-breadcrumb` |
 | Nav bar | Organism | `.cm-nav` `.cm-nav__links` `.cm-nav__tools` `.cm-nav__toggle` |
@@ -2519,6 +2521,110 @@ One number to read at a glance, with the words that explain it.
     <span class="cm-stat__label">Average rating</span>
   </li>
 </ul>
+```
+
+#### Description list
+
+Labels with their values: the key facts of one thing, easy to scan.
+
+- **Level:** Molecule
+- **Built from:** A list of pairs, each a label (dt) + one or more values (dd)
+- **Used in:** Detail pages, summaries, profiles, order reviews
+- **CSS:** `.cm-dl` `.cm-dl__item` `.cm-dl--rows` `.cm-dl--columns`
+
+**Use description list to:**
+
+- Show the key facts of one item: price, length, date.
+- Sum up what someone entered before they confirm.
+- Present a profile, an order or a product sheet.
+
+**Don't use it to:**
+
+- Compare several items by the same facts. Use a table.
+- Show one big number. Use a Stat.
+- Write questions and answers. Use an Accordion.
+
+**Anatomy**
+
+1. Label · A dt in the label style, text-base-neutral. A noun, without a colon.
+2. Value · A dd at 16px in text-base-default. Text, a link, a tag or a badge.
+3. Item · A div that keeps a label with its values. The line or the column belongs to it.
+
+**Variants**
+
+- **Stacked (default):** The label above its value. For narrow places such as a side panel or a card.
+- **Rows:** The label beside its value, with a line between rows. For long lists and long values.
+- **Columns:** Pairs side by side with a line between them. For two to six short facts.
+
+**Specs**
+
+| Property | Value | Token | Note |
+|---|---|---|---|
+| Label | 14px, semibold | `type-label` | In text-base-neutral. |
+| Value | 16px | `type-body-compact` | In text-base-default. |
+| Label to value | 4px | `space-1` | When stacked. |
+| Between pairs | 16px | `space-4` | Stacked and columns. |
+| Row padding | 12px | `space-3` | Above and below each row. |
+| Label column | 8rem to 12rem | `label-column-min · label-column-max` | 30% of the list between those limits. Rows, from 768px. |
+| Column gap | 24px | `space-6` | The line sits in the middle of it. |
+| Column | 10rem | `item-column-min` | The narrowest column. Two on a phone; from 768px as many as fit, and never fewer than two. |
+| Lines | 1px | `border-width` | border-light. |
+
+**Tokens**
+
+| Part | Property | Token |
+|---|---|---|
+| Label | Text | `text-base-neutral` |
+| Value | Text | `text-base-default` |
+| Lines | Border | `border-light` |
+
+**Web and mobile**
+
+| Topic | Web | Mobile |
+|---|---|---|
+| Stacked | The label above its value. | Same. |
+| Rows | The label on the left, the value on the right. | Stacked, and the lines stay. |
+| Columns | As many columns as fit. The first of each row has no line. | Two columns. |
+| Long values | Wrap inside their column, also a long link or code. | Same. |
+| Scripts | None. It works without JavaScript. | Same. |
+
+**Accessibility**
+
+- Native elements: <dl>, <dt> and <dd> tie each value to its label with no ARIA.
+- Wrap each pair in <div class="cm-dl__item">. A <div> is the only wrapper allowed inside a <dl>.
+- Say when a value is missing: write "Not given". A lone dash or an empty value says nothing to a screen reader.
+- Give it a heading when the list stands on its own, so people know what the facts describe.
+- The lines are decoration. The order and the labels carry the meaning.
+
+**Rules**
+
+- Labels are nouns, in sentence case, without a colon. *(The layout already separates them from the value.)*
+- Order by importance, not by the alphabet. *(The first two facts are the ones people read.)*
+- Use columns only for short values. *(Long text in a narrow column is hard to read.)*
+- Keep the unit with the value: "60 minutes". *(A bare number makes people guess.)*
+- Don't use it to compare items. *(Rows and columns of a table do that.)*
+
+**HTML**
+
+```html
+<dl class="cm-dl">
+  <div class="cm-dl__item">
+    <dt>Price</dt>
+    <dd>$40 per hour</dd>
+  </div>
+  <div class="cm-dl__item">
+    <dt>Length</dt>
+    <dd>60 minutes</dd>
+  </div>
+  <div class="cm-dl__item">
+    <dt>Language</dt>
+    <dd>English or Spanish</dd>
+  </div>
+  <div class="cm-dl__item">
+    <dt>Starts</dt>
+    <dd>Monday, 9:00</dd>
+  </div>
+</dl>
 ```
 
 #### Accordion

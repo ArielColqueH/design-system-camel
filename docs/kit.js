@@ -1,5 +1,5 @@
 // Builders for live component examples, shared by every component page.
-import * as B from "../dist/behavior.js?v=myaptzo9";
+import * as B from "../dist/behavior.js?v=myapz0uj";
 export const sv=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 export const I={
   x:'<path d="M18 6L6 18M6 6l12 12"/>',search:'<circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/>',
@@ -39,6 +39,7 @@ export const menu=({label='Sections',items,cur=-1,open=false,end=false,block=fal
 export const banner=({title='Need help choosing?',text='Tell us what you are looking for and we will point you to the right option.',primary=false,action='Contact us',link='',cls=''}={})=>{const i=uid();return`<section class="cm-banner${primary?' cm-banner--primary':''}${cls?' '+cls:''}" aria-labelledby="${i}"><div class="cm-banner__copy"><h2 class="cm-banner__title" id="${i}">${title}</h2>${text?`<p class="cm-banner__text">${text}</p>`:''}</div>${action||link?`<div class="cm-banner__actions">${link?`<a class="cm-link" href="#">${link}</a>`:''}${action?`<a class="cm-btn cm-btn--${primary?'primary':'secondary'}" href="#"><span class="cm-btn__label">${action}</span></a>`:''}</div>`:''}</section>`};
 export const stat=({value='1,284',label='Valid responses',note='',style='plain',sm=false,tag='div'}={})=>`<${tag} class="cm-stat${style==='boxed'||style==='highlight'?' cm-stat--boxed':''}${style==='highlight'?' cm-stat--highlight':''}${sm?' cm-stat--sm':''}"><strong class="cm-stat__value">${value}</strong><span class="cm-stat__label">${label}</span>${note?`<span class="cm-stat__note">${note}</span>`:''}</${tag}>`;
 export const stats=(list,o={})=>`<ul class="cm-stats" role="list">${list.map(x=>stat({...o,...x,tag:'li'})).join('')}</ul>`;
+export const dl=(pairs=[['Price','$40 per hour'],['Length','60 minutes'],['Language','English or Spanish'],['Starts','Monday, 9:00']],v='')=>`<dl class="cm-dl${v?' cm-dl--'+v:''}">${pairs.map(([t,...d])=>`<div class="cm-dl__item"><dt>${t}</dt>${d.map(x=>`<dd>${x}</dd>`).join('')}</div>`).join('')}</dl>`;
 export const link=({label='Read the case study',cls='',dis=false,ext=false}={})=>`<a class="cm-link ${cls}" href="#"${dis?' aria-disabled="true"':''}>${label}${ext?`<span class="cm-link__icon">${sv(I.ext)}</span>`:''}</a>`;
 export const tag=({label='Branding',dot=false}={})=>`<span class="cm-tag">${dot?'<span class="cm-dot" style="background:var(--surface-secondary-default)"></span>':''}${label}</span>`;
 export const badge=({label='Live',v='live',dot=true}={})=>`<span class="cm-badge cm-badge--${v}">${dot?'<span class="cm-dot" aria-hidden="true"></span>':''}${label}</span>`;

@@ -4,8 +4,9 @@
 
 - Banner: documented, with new `.cm-banner__copy`, `.cm-banner__actions` and `.cm-banner--primary`. On phones it stacks with `space-6` padding (it was `space-8`), and its text runs up to 56ch (it was 52ch). Existing markup keeps working.
 - Stat: new component. `.cm-stats` groups them; `.cm-stat` with `__value`, `__label`, `__note`, and `--boxed`, `--highlight`, `--sm`.
+- Description list: new component. `.cm-dl` on a `<dl>` with `.cm-dl__item` pairs, and `--rows` and `--columns`.
 - New text styles `stat` and `stat-small` (`.type-stat`, `.type-stat-small`), with lining, tabular figures.
-- New size tokens: `measure-compact`, `label-column-min`, `label-column-max` and `stat-column-min`.
+- New size tokens: `measure-compact`, `label-column-min`, `label-column-max`, `stat-column-min` and `item-column-min`.
 - Every text style is also available to CSS as `--type-<name>-size` and `--type-<name>-leading`.
 
 ## 2.4.1

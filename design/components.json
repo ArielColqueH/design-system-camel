@@ -3724,6 +3724,186 @@
   ],
   "code": "<ul class=\"cm-stats\" role=\"list\">\n  <li class=\"cm-stat cm-stat--boxed\">\n    <strong class=\"cm-stat__value\">1,284</strong>\n    <span class=\"cm-stat__label\">Valid responses</span>\n  </li>\n  <li class=\"cm-stat cm-stat--boxed\">\n    <strong class=\"cm-stat__value\">92%</strong>\n    <span class=\"cm-stat__label\">Would recommend it</span>\n  </li>\n  <li class=\"cm-stat cm-stat--boxed\">\n    <strong class=\"cm-stat__value\">4.8</strong>\n    <span class=\"cm-stat__label\">Average rating</span>\n  </li>\n</ul>"
  },
+ "description-list": {
+  "name": "Description list",
+  "lead": "Labels with their values: the key facts of one thing, easy to scan.",
+  "level": "Molecule",
+  "Built from": "A list of pairs, each a label (dt) + one or more values (dd)",
+  "Used in": "Detail pages, summaries, profiles, order reviews",
+  "css": [
+   ".cm-dl",
+   ".cm-dl__item",
+   ".cm-dl--rows",
+   ".cm-dl--columns"
+  ],
+  "specs": [
+   [
+    "Label",
+    "14px, semibold",
+    "type-label",
+    "In text-base-neutral."
+   ],
+   [
+    "Value",
+    "16px",
+    "type-body-compact",
+    "In text-base-default."
+   ],
+   [
+    "Label to value",
+    "4px",
+    "space-1",
+    "When stacked."
+   ],
+   [
+    "Between pairs",
+    "16px",
+    "space-4",
+    "Stacked and columns."
+   ],
+   [
+    "Row padding",
+    "12px",
+    "space-3",
+    "Above and below each row."
+   ],
+   [
+    "Label column",
+    "8rem to 12rem",
+    "label-column-min · label-column-max",
+    "30% of the list between those limits. Rows, from 768px."
+   ],
+   [
+    "Column gap",
+    "24px",
+    "space-6",
+    "The line sits in the middle of it."
+   ],
+   [
+    "Column",
+    "10rem",
+    "item-column-min",
+    "The narrowest column. Two on a phone; from 768px as many as fit, and never fewer than two."
+   ],
+   [
+    "Lines",
+    "1px",
+    "border-width",
+    "border-light."
+   ]
+  ],
+  "tokens": [
+   [
+    "Label",
+    "Text",
+    "text-base-neutral"
+   ],
+   [
+    "Value",
+    "Text",
+    "text-base-default"
+   ],
+   [
+    "Lines",
+    "Border",
+    "border-light"
+   ]
+  ],
+  "rules": [
+   [
+    "Labels are nouns, in sentence case, without a colon.",
+    "The layout already separates them from the value."
+   ],
+   [
+    "Order by importance, not by the alphabet.",
+    "The first two facts are the ones people read."
+   ],
+   [
+    "Use columns only for short values.",
+    "Long text in a narrow column is hard to read."
+   ],
+   [
+    "Keep the unit with the value: \"60 minutes\".",
+    "A bare number makes people guess."
+   ],
+   [
+    "Don't use it to compare items.",
+    "Rows and columns of a table do that."
+   ]
+  ],
+  "a11y": [
+   "Native elements: <dl>, <dt> and <dd> tie each value to its label with no ARIA.",
+   "Wrap each pair in <div class=\"cm-dl__item\">. A <div> is the only wrapper allowed inside a <dl>.",
+   "Say when a value is missing: write \"Not given\". A lone dash or an empty value says nothing to a screen reader.",
+   "Give it a heading when the list stands on its own, so people know what the facts describe.",
+   "The lines are decoration. The order and the labels carry the meaning."
+  ],
+  "behavior": [
+   [
+    "Stacked",
+    "The label above its value.",
+    "Same."
+   ],
+   [
+    "Rows",
+    "The label on the left, the value on the right.",
+    "Stacked, and the lines stay."
+   ],
+   [
+    "Columns",
+    "As many columns as fit. The first of each row has no line.",
+    "Two columns."
+   ],
+   [
+    "Long values",
+    "Wrap inside their column, also a long link or code.",
+    "Same."
+   ],
+   [
+    "Scripts",
+    "None. It works without JavaScript.",
+    "Same."
+   ]
+  ],
+  "use": [
+   [
+    "Use description list to",
+    [
+     "Show the key facts of one item: price, length, date",
+     "Sum up what someone entered before they confirm",
+     "Present a profile, an order or a product sheet"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Compare several items by the same facts. Use a table.",
+     "Show one big number. Use a Stat.",
+     "Write questions and answers. Use an Accordion."
+    ]
+   ]
+  ],
+  "variants": [
+   [
+    "Stacked (default)",
+    "The label above its value. For narrow places such as a side panel or a card."
+   ],
+   [
+    "Rows",
+    "The label beside its value, with a line between rows. For long lists and long values."
+   ],
+   [
+    "Columns",
+    "Pairs side by side with a line between them. For two to six short facts."
+   ]
+  ],
+  "anatomy": [
+   "Label · A dt in the label style, text-base-neutral. A noun, without a colon.",
+   "Value · A dd at 16px in text-base-default. Text, a link, a tag or a badge.",
+   "Item · A div that keeps a label with its values. The line or the column belongs to it."
+  ],
+  "code": "<dl class=\"cm-dl\">\n  <div class=\"cm-dl__item\">\n    <dt>Price</dt>\n    <dd>$40 per hour</dd>\n  </div>\n  <div class=\"cm-dl__item\">\n    <dt>Length</dt>\n    <dd>60 minutes</dd>\n  </div>\n  <div class=\"cm-dl__item\">\n    <dt>Language</dt>\n    <dd>English or Spanish</dd>\n  </div>\n  <div class=\"cm-dl__item\">\n    <dt>Starts</dt>\n    <dd>Monday, 9:00</dd>\n  </div>\n</dl>"
+ },
  "accordion": {
   "name": "Accordion",
   "lead": "A list of headings that each open to reveal more. Good for FAQs and long, optional detail.",

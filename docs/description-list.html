@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Description list · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=myapz0uj"><link rel="stylesheet" href="../dist/typography.css?v=myapz0uj"><link rel="stylesheet" href="../dist/components.css?v=myapz0uj"><link rel="stylesheet" href="docs.css?v=myapz0uj"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js?v=myapz0uj';
+renderComponent((f,K)=>{
+const wide=h=>'<div style="width:100%">'+h+'</div>';
+const two=[['Price','$40 per hour'],['Length','60 minutes']];
+return {
+ current:'description-list.html',level:'Molecule',name:'Description list',
+ lead:'Labels with their values: the key facts of one thing, easy to scan.',
+ builtFrom:'A list of pairs, each a label (dt) + one or more values (dd)',usedIn:'Detail pages, summaries, profiles, order reviews',css:['.cm-dl','.cm-dl__item','.cm-dl--rows','.cm-dl--columns'],
+ hero:wide(K.dl(undefined,'rows')),
+ when:{use:['Show the key facts of one item: price, length, date','Sum up what someone entered before they confirm','Present a profile, an order or a product sheet'],dont:['Compare several items by the same facts. Use a table.','Show one big number. Use a Stat.','Write questions and answers. Use an Accordion.']},
+ why:'People look for one fact, not for a paragraph. Pairing every value with its label lets them find it by scanning. The native <code>dl</code>, <code>dt</code> and <code>dd</code> elements keep each pair together for screen readers too.',
+ anatomy:{html:'<div style="width:100%;max-width:520px">'+K.dl(two.concat([['Language','English or Spanish']]),'rows')+'</div>',map:[{"s":".cm-dl dt","a":"l","side":"l","dx":-8},{"s":".cm-dl dd","a":"r","side":"r"},{"s":".cm-dl__item:last-child","a":"b","side":"b"}],mx:[],callouts:[['Label','A dt in the label style, text-base-neutral. A noun, without a colon.'],['Value','A dd at 16px in text-base-default. Text, a link, a tag or a badge.'],['Item','A div that keeps a label with its values. The line or the column belongs to it.']]},
+ variants:[{name:'Stacked (default)',desc:'The label above its value. For narrow places such as a side panel or a card.',html:K.dl(two),code:'cm-dl'},{name:'Rows',desc:'The label beside its value, with a line between rows. For long lists and long values.',html:K.dl(two,'rows'),code:'cm-dl cm-dl--rows'},{name:'Columns',desc:'Pairs side by side with a line between them. For two to six short facts.',html:K.dl(two,'columns'),code:'cm-dl cm-dl--columns'}],
+ variantsNote:'Choose by the length of the values: columns for a few words, rows for anything longer, stacked when there is little room.',
+ statesNote:'A description list is not interactive. These are its content options; links inside bring their own states.',
+ states:[{cols:['Description list'],rows:[['Several values',[wide(K.dl([['Languages','English','Spanish','Portuguese'],['Place','Online']],'rows'))]],['With a link and a badge',[wide(K.dl([['Status',K.badge({v:'success',label:'Confirmed'})],['Contact','<a class="cm-link" href="#">hello@example.com</a>']],'rows'))]],['Missing value',[wide(K.dl([['Phone','Not given'],['Place','Online']],'rows'))]],['Uneven columns',[wide(K.dl([['Price','$40 per hour'],['Length','60 minutes'],['Language','English'],['Starts','Monday'],['Place','Online']],'columns'))]]]}],
+ specs:[['Label','type-label','14px, semibold','In text-base-neutral.'],['Value','type-body-compact','16px','In text-base-default.'],['Label to value','space-1',f.spacing['space-1'],'When stacked.'],['Between pairs','space-4',f.spacing['space-4'],'Stacked and columns.'],['Row padding','space-3',f.spacing['space-3'],'Above and below each row.'],['Label column','label-column-min · label-column-max',f.size['label-column-min']+' to '+f.size['label-column-max'],'30% of the list between those limits. Rows, from 768px.'],['Column gap','space-6',f.spacing['space-6'],'The line sits in the middle of it.'],['Column','item-column-min',f.size['item-column-min'],'The narrowest column. Two on a phone; from 768px as many as fit, and never fewer than two.'],['Lines','border-width',f.size['border-width'],'border-light.']],
+ tokens:[['Label','Text','text-base-neutral'],['Value','Text','text-base-default'],['Lines','Border','border-light']],
+ contrast:[['text-base-neutral','surface-page',0,'Label on the page'],['text-base-default','surface-page',0,'Value on the page'],['text-base-neutral','surface-tint',0,'Label on a tint'],['text-base-neutral','surface-component',0,'Label on a card']],
+ behavior:[['Stacked','The label above its value.','Same.'],['Rows','The label on the left, the value on the right.','Stacked, and the lines stay.'],['Columns','As many columns as fit. The first of each row has no line.','Two columns.'],['Long values','Wrap inside their column, also a long link or code.','Same.'],['Scripts','None. It works without JavaScript.','Same.']],
+ pane:t=>'<div style="width:100%;display:grid;gap:var(--space-8)">'+K.dl(two,'rows')+K.dl(two,'columns')+'</div>',
+ a11y:['<b>Native elements:</b> <code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code> and <code>&lt;dd&gt;</code> tie each value to its label with no ARIA.','<b>Wrap each pair</b> in <code>&lt;div class="cm-dl__item"&gt;</code>. A <code>&lt;div&gt;</code> is the only wrapper allowed inside a <code>&lt;dl&gt;</code>.','<b>Say when a value is missing:</b> write "Not given". A lone dash or an empty value says nothing to a screen reader.','<b>Give it a heading</b> when the list stands on its own, so people know what the facts describe.','<b>The lines are decoration.</b> The order and the labels carry the meaning.'],
+ rules:[['Labels are nouns, in sentence case, without a colon.','The layout already separates them from the value.'],['Order by importance, not by the alphabet.','The first two facts are the ones people read.'],['Use columns only for short values.','Long text in a narrow column is hard to read.'],['Keep the unit with the value: "60 minutes".','A bare number makes people guess.'],['Don\'t use it to compare items.','Rows and columns of a table do that.']],
+ dd:{do:[wide(K.dl(two,'rows')),'Short nouns, and values with their unit.'],dont:[wide(K.dl([['How much does it cost?:','40'],['The total length of the session is:','60']],'rows')),'Long questions with colons, and numbers without units.']},
+ code:`<dl class="cm-dl cm-dl--rows">
+  <div class="cm-dl__item"><dt>Price</dt><dd>$40 per hour</dd></div>
+  <div class="cm-dl__item"><dt>Length</dt><dd>60 minutes</dd></div>
+  <div class="cm-dl__item"><dt>Languages</dt><dd>English</dd><dd>Spanish</dd></div>
+</dl>
+
+<!-- side by side -->
+<dl class="cm-dl cm-dl--columns">…</dl>`,
+ related:[['Stat','stat.html','One number at a glance'],['Card','card.html','Group content'],['Accordion','accordion.html','Questions and answers']]
+}});
+</script></body></html>

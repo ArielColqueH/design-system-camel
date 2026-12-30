@@ -224,6 +224,7 @@
   --label-column-min: 8rem;
   --label-column-max: 12rem;
   --stat-column-min: 14rem;
+  --item-column-min: 10rem;
   --stroke-0-5: 0.5px;
   --stroke-1: 1px;
   --stroke-1-5: 1.5px;
@@ -548,6 +549,27 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; line-heig
 /* The one to notice: a brand border that is also thicker, so it does not depend on color. The padding gives back the extra width. */
 .cm-stat--highlight { padding: calc(var(--space-6) + var(--border-width) - var(--stroke-2)); border: var(--stroke-2) solid var(--border-primary-default); }
 .cm-stat--sm .cm-stat__value { font-size: var(--type-stat-small-size); line-height: var(--type-stat-small-leading); }
+
+/* Description list: labels with their values. A <dl> whose pairs are wrapped in <div class="cm-dl__item">. */
+.cm-dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin: 0; }
+.cm-dl__item { min-width: 0; }
+.cm-dl dt { font-size: var(--type-label-size); line-height: var(--type-label-leading); font-weight: 600; color: var(--text-base-neutral); overflow-wrap: anywhere; }
+.cm-dl dd { margin: var(--space-1) 0 0; font-size: var(--type-body-compact-size); line-height: var(--type-body-compact-leading); color: var(--text-base-default); overflow-wrap: anywhere; }
+/* Rows: a hairline between pairs; from 768px the label sits beside its value. */
+.cm-dl--rows { gap: 0; }
+.cm-dl--rows .cm-dl__item { padding-block: var(--space-3); }
+.cm-dl--rows .cm-dl__item + .cm-dl__item { border-top: var(--border-width) solid var(--border-light); }
+@media (min-width: 768px) {
+  .cm-dl--rows .cm-dl__item { display: grid; grid-template-columns: clamp(var(--label-column-min), 30%, var(--label-column-max)) minmax(0, 1fr); column-gap: var(--space-6); align-items: baseline; }
+  .cm-dl--rows dt { grid-column: 1; }
+  .cm-dl--rows dd { grid-column: 2; margin-top: 0; }
+}
+/* Columns: pairs side by side with a line between them. Each line is drawn in the gap before its item, so in the first
+   column it falls outside the list and is clipped, however many columns fit. The clip leaves room for a focus ring. */
+.cm-dl--columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-6); padding-top: var(--space-4); border-top: var(--border-width) solid var(--border-light); clip-path: inset(0 calc(-1 * var(--space-1)) calc(-1 * var(--space-1))); }
+.cm-dl--columns .cm-dl__item { position: relative; }
+.cm-dl--columns .cm-dl__item::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: calc(-1 * var(--space-3)); border-inline-start: var(--border-width) solid var(--border-light); }
+@media (min-width: 768px) { .cm-dl--columns { grid-template-columns: repeat(auto-fit, minmax(min((100% - var(--space-6)) / 2, var(--item-column-min)), 1fr)); } }
 
 /* Navigation */
 .cm-nav { position: sticky; top: 0; display: flex; align-items: center; gap: var(--space-6); padding: 0 var(--gutter-tablet); min-height: 72px;
