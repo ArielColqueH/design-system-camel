@@ -320,6 +320,10 @@
     "grid-cell": "42px",
     "grid-cell-mobile": "30px",
     "content-wide": "1280px",
+    "measure-compact": "56ch",
+    "label-column-min": "8rem",
+    "label-column-max": "12rem",
+    "stat-column-min": "12rem",
     "stroke-0.5": "0.5px",
     "stroke-1": "1px",
     "stroke-1.5": "1.5px",
@@ -861,6 +865,10 @@
     "grid-cell": "Background measuring grid cell on desktop.",
     "grid-cell-mobile": "Background measuring grid cell on mobile.",
     "content-wide": "page-shell--wide max width, for galleries.",
+    "measure-compact": "Longest line of short supporting text, such as the text of a banner.",
+    "label-column-min": "Narrowest label column when labels sit beside their values.",
+    "label-column-max": "Widest label column when labels sit beside their values.",
+    "stat-column-min": "Narrowest column of a group of stats before it wraps.",
     "stroke-0.5": "Hairline stroke on dense icons.",
     "stroke-1": "Default stroke.",
     "stroke-1.5": "Icon stroke.",
@@ -917,6 +925,24 @@
         "min": "1.375rem",
         "preferred": "2.4vw"
       }
+    },
+    "stat": {
+      "family": "display",
+      "fontSize": "3rem",
+      "lineHeight": 1.1,
+      "fontWeight": 600,
+      "fluid": {
+        "min": "2rem",
+        "preferred": "4vw"
+      },
+      "numeric": "tabular-nums"
+    },
+    "stat-small": {
+      "family": "display",
+      "fontSize": "1.5rem",
+      "lineHeight": 1.2,
+      "fontWeight": 600,
+      "numeric": "tabular-nums"
     },
     "body": {
       "family": "sans",

@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Typography · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myapn4p9"><link rel="stylesheet" href="../dist/typography.css?v=myapn4p9"><link rel="stylesheet" href="../dist/components.css?v=myapn4p9"><link rel="stylesheet" href="docs.css?v=myapn4p9"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=myapp3v0"><link rel="stylesheet" href="../dist/typography.css?v=myapp3v0"><link rel="stylesheet" href="../dist/components.css?v=myapp3v0"><link rel="stylesheet" href="docs.css?v=myapp3v0"></head>
 <body><main>
 <p class="crumb">Foundations</p>
 <h1>Typography</h1>
@@ -58,8 +58,8 @@
 
 <h3>Responsive web example</h3>
 <pre class="card mono">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-&lt;link rel="stylesheet" href="dist/tokens.css?v=myapn4p9"&gt;
-&lt;link rel="stylesheet" href="dist/typography.css?v=myapn4p9"&gt;
+&lt;link rel="stylesheet" href="dist/tokens.css?v=myapp3v0"&gt;
+&lt;link rel="stylesheet" href="dist/typography.css?v=myapp3v0"&gt;
 
 &lt;h1 class="type-display"&gt;Systems built with care&lt;/h1&gt;   &lt;!-- 40px phone, 64px desktop --&gt;
 &lt;p class="type-body" style="max-width:65ch"&gt;...&lt;/p&gt;      &lt;!-- 17px everywhere --&gt;</pre>
@@ -88,7 +88,7 @@
 
 <h2 id="usage">Using it</h2>
 <h3>CSS</h3>
-<pre class="card mono">&lt;link rel="stylesheet" href="dist/typography.css?v=myapn4p9"&gt;
+<pre class="card mono">&lt;link rel="stylesheet" href="dist/typography.css?v=myapp3v0"&gt;
 &lt;h1 class="type-display"&gt;Hello&lt;/h1&gt;
 &lt;p class="type-body"&gt;Walk at 3pm&lt;/p&gt;</pre>
 <h3>Rules</h3>
@@ -114,7 +114,7 @@
 &lt;/p&gt;</pre></div></div>
 </main>
 <script type="module">
-import {shell,flat} from './docs.js?v=myapn4p9';shell('typography.html');
+import {shell,flat} from './docs.js?v=myapp3v0';shell('typography.html');
 const f=await flat();
 const px=s=>String(s).endsWith('rem')?parseFloat(s)*16:parseFloat(s);
 const lh=(s)=>typeof s.lineHeight==='number'?Math.round(px(s.fontSize)*s.lineHeight*10)/10:px(s.lineHeight);
@@ -129,7 +129,7 @@ document.getElementById('fam').innerHTML=Object.keys(f.fontFamilies).map(k=>`<di
 const p=Object.entries(f.typeStyles);
 const ramp=(id,arr)=>document.getElementById(id).innerHTML=arr.map(([k,s])=>`<div><span>${k}</span><span>${px(s.fontSize)}px</span><i style="width:${px(s.fontSize)/64*100}%"></i></div>`).join('');
 ramp('ramp1',p);
-const sample=k=>/^(display|headline)$/.test(k)?'Walk the dog':'The quick brown fox jumps over the lazy dog';
+const sample=k=>/^(display|headline)$/.test(k)?'Walk the dog':/^stat/.test(k)?'1,284':'The quick brown fox jumps over the lazy dog';
 document.getElementById('t1').innerHTML=`<tr><th>Style</th><th>Class</th><th>Font</th><th>Size</th><th>Line height</th><th>Weight</th><th>Tracking</th></tr>`+
 p.map(([k,s])=>`<tr><td colspan="7" style="padding-bottom:0;border:0"><div class="type-${k}">${sample(k)}</div></td></tr><tr><td><b>${k}</b></td><td><code>.type-${k}</code></td><td>${famName(s.family)}</td><td>${s.fontSize}<br>${px(s.fontSize)}px</td><td>${lhLabel(s)}</td><td>${s.fontWeight} ${W[s.fontWeight]||''}</td><td>${s.letterSpacing||'0'}</td></tr>`).join('');
 

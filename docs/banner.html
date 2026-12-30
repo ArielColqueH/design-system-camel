@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Banner · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=myapp3v0"><link rel="stylesheet" href="../dist/typography.css?v=myapp3v0"><link rel="stylesheet" href="../dist/components.css?v=myapp3v0"><link rel="stylesheet" href="docs.css?v=myapp3v0"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js?v=myapp3v0';
+renderComponent((f,K)=>({
+ current:'banner.html',level:'Molecule',name:'Banner',
+ lead:'A wide block with one message and one main action. Use it to close a page or make a single offer.',
+ builtFrom:'Title + optional text + Button (+ optional Link)',usedIn:'The end of a page, between two sections',css:['.cm-banner','.cm-banner--primary','.cm-banner__copy','.cm-banner__title','.cm-banner__text','.cm-banner__actions'],
+ hero:'<div style="width:100%;display:grid;gap:var(--space-4)">'+K.banner()+K.banner({primary:true,title:'Ready to start?',text:'It takes about five minutes.',action:'Create an account'})+'</div>',
+ when:{use:['Close a page with a clear next step','Make one offer between two sections','Invite people to contact, sign up or continue'],dont:['Report a status, an error or a success. Use an Alert.','Hold several cards or options. Use Cards.','Appear more than once in the same view.']},
+ why:'At the end of a page people ask "what now?". A banner answers with one sentence and one button. It stands out by a tint and a thin border, not by a shadow, so it stays part of the page.',
+ anatomy:{html:'<div style="width:100%">'+K.banner({link:'Read the guide'})+'</div>',w:'wide',map:[{"s":".cm-banner","a":"l","side":"l"},{"s":".cm-banner__title","a":"t","side":"t"},{"s":".cm-banner__text","a":"b","side":"b"},{"s":".cm-banner__actions","a":"t","side":"t"}],mx:[{"between":[".cm-banner__title",".cm-banner__text"]}],callouts:[['Container','A tinted block with a hairline border and radius-xl. No shadow.'],['Title','The title style. A question or a short statement.'],['Text (optional)','One supporting sentence in text-base-neutral, at most 56 characters wide.'],['Actions','One main button, and at most one link beside it.']]},
+ variants:[{name:'Secondary (default)',desc:'The secondary tint and border. Its button is <code>cm-btn--secondary</code>.',html:K.banner({text:'We reply within a day.'}),code:'cm-banner'},{name:'Primary',desc:'The warm tint and a light border. Its button is <code>cm-btn--primary</code>.',html:K.banner({primary:true,title:'Ready to start?',text:'It takes about five minutes.',action:'Get started'}),code:'cm-banner cm-banner--primary'}],
+ variantsNote:'The button matches the surface: secondary on the default banner, primary on <code>--primary</code>. Use the primary banner only when the page has no other primary button in view.',
+ statesNote:'The banner itself does not change. Its button and link bring their own hover, focus and pressed states.',
+ states:[{cols:['Banner'],rows:[['Title, text and action',[K.banner()]],['With a link',[K.banner({link:'Read the guide'})]],['Title and action',[K.banner({text:''})]],['Message only',[K.banner({action:''})]]]}],
+ specs:[['Padding','space-6 · space-8',f.spacing['space-6']+' · '+f.spacing['space-8'],'Phone · from 768px.'],['Gap','space-6',f.spacing['space-6'],'Between the copy and the actions.'],['Radius','radius-xl',f.radius['radius-xl'],'Large surfaces.'],['Border','border-width',f.size['border-width'],'border-secondary, or border-light on the primary variant.'],['Title','type-title','22 to 30px','Zilla Slab 600, fluid.'],['Text','type-body-compact','16px','space-2 below the title.'],['Text width','measure-compact',f.size['measure-compact'],'Longest line of the supporting text.'],['Actions gap','space-4',f.spacing['space-4'],'Between the button and the link.'],['Breakpoint','breakpoint-tablet',f.breakpoint['breakpoint-tablet'],'From here the actions sit on the right.']],
+ tokens:[['Default','Fill','surface-secondary-tint'],['Default','Border','border-secondary'],['Primary','Fill','surface-tint'],['Primary','Border','border-light'],['Title','Text','text-base-default'],['Text','Text','text-base-neutral']],
+ contrast:[['text-base-default','surface-secondary-tint',0,'Title, default'],['text-base-neutral','surface-secondary-tint',0,'Text, default'],['text-secondary-default','surface-secondary-tint',0,'Link, default'],['text-base-default','surface-tint',0,'Title, primary'],['text-base-neutral','surface-tint',0,'Text, primary'],['static-white','surface-secondary-default',0,'Label of the secondary button'],['static-white','surface-primary-default',0,'Label of the primary button'],['focus-primary','surface-secondary-tint',1,'Focus ring, default'],['focus-primary','surface-tint',1,'Focus ring, primary']],
+ behavior:[['Layout','Copy on the left, actions on the right, centered on each other.','Stacked. Actions go below the text, aligned to the left.'],['Long content','The copy takes at least half the width. If the actions do not fit beside it, they move below and stay on the right.','Text and actions wrap. Nothing scrolls sideways.'],['Scripts','None. It works without JavaScript.','Same.']],
+ pane:t=>'<div style="display:grid;gap:var(--space-4);width:100%">'+K.banner()+K.banner({primary:true,title:'Ready to start?',text:'It takes about five minutes.',action:'Get started'})+'</div>',
+ a11y:['<b>Name the section:</b> a <code>&lt;section&gt;</code> with <code>aria-labelledby</code> pointing to the title becomes a landmark people can jump to.','<b>Heading level:</b> use the level that follows the page outline. It is an <code>&lt;h2&gt;</code> in most cases.','<b>Not a live region:</b> do not add <code>role="alert"</code> or <code>role="status"</code>. If the message reports something that just happened, use an Alert.','<b>Link or button:</b> use <code>&lt;a class="cm-btn"&gt;</code> to go to a page and <code>&lt;button&gt;</code> to run an action.','<b>Clear action:</b> the button says what happens ("Contact us"), so it makes sense on its own.','<b>Target size:</b> the button is at least 44px tall.'],
+ rules:[['One main action per banner.','Two equal buttons leave people deciding instead of acting.'],['Match the button to the surface.','Secondary on the default banner, primary on the primary one.'],['One sentence of text at most.','A banner is read in a glance.'],['One banner per view, usually the last block of the page.','Repeated banners get ignored.'],['Don\'t use it for system status.','That is the job of an Alert, with its icon and role.'],['Don\'t add a shadow.','Tint and border already set it apart.']],
+ dd:{do:[K.banner({text:'We reply within a day.'}),'One question, one sentence, one action.'],dont:['<section class="cm-banner" aria-label="Example to avoid"><div class="cm-banner__copy"><p class="cm-banner__title">Welcome to our website</p><p class="cm-banner__text">Here you can find many things. Have a look around and choose what you prefer.</p></div><div class="cm-banner__actions"><button class="cm-btn cm-btn--primary" type="button"><span class="cm-btn__label">Sign up</span></button><button class="cm-btn cm-btn--secondary" type="button"><span class="cm-btn__label">Buy</span></button></div></section>','A vague message and two competing buttons.']},
+ code:`<section class="cm-banner" aria-labelledby="help-title">
+  <div class="cm-banner__copy">
+    <h2 class="cm-banner__title" id="help-title">Need help choosing?</h2>
+    <p class="cm-banner__text">Tell us what you are looking for.</p>
+  </div>
+  <div class="cm-banner__actions">
+    <a class="cm-link" href="/guide">Read the guide</a>
+    <a class="cm-btn cm-btn--secondary" href="/contact"><span class="cm-btn__label">Contact us</span></a>
+  </div>
+</section>
+
+<!-- warm surface: the primary button goes here -->
+<section class="cm-banner cm-banner--primary" aria-labelledby="start-title">…</section>`,
+ related:[['Alert','alert.html','Report a status'],['Card','card.html','Group content'],['Button','button.html','The main action']]
+}));
+</script></body></html>

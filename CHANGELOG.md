@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.0 (in progress)
+
+- Banner: documented, with new `.cm-banner__copy`, `.cm-banner__actions` and `.cm-banner--primary`. On phones it stacks with `space-6` padding (it was `space-8`), and its text runs up to 56ch (it was 52ch). Existing markup keeps working.
+- New text styles `stat` and `stat-small` (`.type-stat`, `.type-stat-small`), with tabular figures.
+- New size tokens: `measure-compact`, `label-column-min`, `label-column-max` and `stat-column-min`.
+- Every text style is also available to CSS as `--type-<name>-size` and `--type-<name>-leading`.
+
 ## 2.4.1
 
 - Fix: `hidden` now hides every `cm-` element. Closed menus looked open in 2.4.0 wherever only the package CSS was loaded. A closed `<dialog class="cm-dialog">` is hidden too.

@@ -18,6 +18,20 @@
   line-height: 1.2;
   font-weight: 600;
 }
+.type-stat {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.type-stat-small {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 .type-body {
   font-family: var(--font-sans);
   font-size: 1.0625rem;

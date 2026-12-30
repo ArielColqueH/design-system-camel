@@ -3332,6 +3332,195 @@
   ],
   "code": "<div class=\"cm-alert cm-alert--info\" role=\"status\">\n  <span class=\"cm-alert__icon\">\n    <svg aria-hidden=\"true\">…</svg>\n  </span>\n  <div class=\"cm-alert__body\">\n    <p class=\"cm-alert__title\">New schedule</p>\n    <p class=\"cm-alert__text\">Walk times change on Monday.</p>\n  </div>\n</div>"
  },
+ "banner": {
+  "name": "Banner",
+  "lead": "A wide block with one message and one main action. Use it to close a page or make a single offer.",
+  "level": "Molecule",
+  "Built from": "Title + optional text + Button (+ optional Link)",
+  "Used in": "The end of a page, between two sections",
+  "css": [
+   ".cm-banner",
+   ".cm-banner--primary",
+   ".cm-banner__copy",
+   ".cm-banner__title",
+   ".cm-banner__text",
+   ".cm-banner__actions"
+  ],
+  "specs": [
+   [
+    "Padding",
+    "24px · 32px",
+    "space-6 · space-8",
+    "Phone · from 768px."
+   ],
+   [
+    "Gap",
+    "24px",
+    "space-6",
+    "Between the copy and the actions."
+   ],
+   [
+    "Radius",
+    "16px",
+    "radius-xl",
+    "Large surfaces."
+   ],
+   [
+    "Border",
+    "1px",
+    "border-width",
+    "border-secondary, or border-light on the primary variant."
+   ],
+   [
+    "Title",
+    "22 to 30px",
+    "type-title",
+    "Zilla Slab 600, fluid."
+   ],
+   [
+    "Text",
+    "16px",
+    "type-body-compact",
+    "space-2 below the title."
+   ],
+   [
+    "Text width",
+    "56ch",
+    "measure-compact",
+    "Longest line of the supporting text."
+   ],
+   [
+    "Actions gap",
+    "16px",
+    "space-4",
+    "Between the button and the link."
+   ],
+   [
+    "Breakpoint",
+    "768px",
+    "breakpoint-tablet",
+    "From here the actions sit on the right."
+   ]
+  ],
+  "tokens": [
+   [
+    "Default",
+    "Fill",
+    "surface-secondary-tint"
+   ],
+   [
+    "Default",
+    "Border",
+    "border-secondary"
+   ],
+   [
+    "Primary",
+    "Fill",
+    "surface-tint"
+   ],
+   [
+    "Primary",
+    "Border",
+    "border-light"
+   ],
+   [
+    "Title",
+    "Text",
+    "text-base-default"
+   ],
+   [
+    "Text",
+    "Text",
+    "text-base-neutral"
+   ]
+  ],
+  "rules": [
+   [
+    "One main action per banner.",
+    "Two equal buttons leave people deciding instead of acting."
+   ],
+   [
+    "Match the button to the surface.",
+    "Secondary on the default banner, primary on the primary one."
+   ],
+   [
+    "One sentence of text at most.",
+    "A banner is read in a glance."
+   ],
+   [
+    "One banner per view, usually the last block of the page.",
+    "Repeated banners get ignored."
+   ],
+   [
+    "Don't use it for system status.",
+    "That is the job of an Alert, with its icon and role."
+   ],
+   [
+    "Don't add a shadow.",
+    "Tint and border already set it apart."
+   ]
+  ],
+  "a11y": [
+   "Name the section: a <section> with aria-labelledby pointing to the title becomes a landmark people can jump to.",
+   "Heading level: use the level that follows the page outline. It is an <h2> in most cases.",
+   "Not a live region: do not add role=\"alert\" or role=\"status\". If the message reports something that just happened, use an Alert.",
+   "Link or button: use <a class=\"cm-btn\"> to go to a page and <button> to run an action.",
+   "Clear action: the button says what happens (\"Contact us\"), so it makes sense on its own.",
+   "Target size: the button is at least 44px tall."
+  ],
+  "behavior": [
+   [
+    "Layout",
+    "Copy on the left, actions on the right, centered on each other.",
+    "Stacked. Actions go below the text, aligned to the left."
+   ],
+   [
+    "Long content",
+    "The copy takes at least half the width. If the actions do not fit beside it, they move below and stay on the right.",
+    "Text and actions wrap. Nothing scrolls sideways."
+   ],
+   [
+    "Scripts",
+    "None. It works without JavaScript.",
+    "Same."
+   ]
+  ],
+  "use": [
+   [
+    "Use banner to",
+    [
+     "Close a page with a clear next step",
+     "Make one offer between two sections",
+     "Invite people to contact, sign up or continue"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Report a status, an error or a success. Use an Alert.",
+     "Hold several cards or options. Use Cards.",
+     "Appear more than once in the same view."
+    ]
+   ]
+  ],
+  "variants": [
+   [
+    "Secondary (default)",
+    "The secondary tint and border. Its button is cm-btn--secondary."
+   ],
+   [
+    "Primary",
+    "The warm tint and a light border. Its button is cm-btn--primary."
+   ]
+  ],
+  "anatomy": [
+   "Container · A tinted block with a hairline border and radius-xl. No shadow.",
+   "Title · The title style. A question or a short statement.",
+   "Text (optional) · One supporting sentence in text-base-neutral, at most 56 characters wide.",
+   "Actions · One main button, and at most one link beside it."
+  ],
+  "code": "<section class=\"cm-banner\" aria-labelledby=\"id\">\n  <div class=\"cm-banner__copy\">\n    <h2 class=\"cm-banner__title\" id=\"id\">Need help choosing?</h2>\n    <p class=\"cm-banner__text\">\n      Tell us what you are looking for and we will point you to the right option.\n    </p>\n  </div>\n  <div class=\"cm-banner__actions\">\n    <a class=\"cm-btn cm-btn--secondary\" href=\"#\">\n      <span class=\"cm-btn__label\">Contact us</span>\n    </a>\n  </div>\n</section>"
+ },
  "accordion": {
   "name": "Accordion",
   "lead": "A list of headings that each open to reveal more. Good for FAQs and long, optional detail.",

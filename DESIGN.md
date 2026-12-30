@@ -313,6 +313,8 @@ Targets: text 4.5:1 (AA), borders and icons that carry meaning 3:1. Never put wh
 | `.type-display` | Display | `clamp(2.5rem, 5.4vw, 4rem)` | 1.08 | 600 | -0.01em |
 | `.type-headline` | Display | `clamp(2.125rem, 5vw, 3.25rem)` | 1.12 | 600 | 0 |
 | `.type-title` | Display | `clamp(1.375rem, 2.4vw, 1.875rem)` | 1.2 | 600 | 0 |
+| `.type-stat` | Display | `clamp(2rem, 4vw, 3rem)` | 1.1 | 600 | 0 |
+| `.type-stat-small` | Display | `1.5rem` | 1.2 | 600 | 0 |
 | `.type-body` | Sans | `1.0625rem` | 1.8 | 400 | 0 |
 | `.type-body-compact` | Sans | `1rem` | 1.5 | 400 | 0 |
 | `.type-body-small` | Sans | `0.875rem` | 1.6 | 400 | 0 |
@@ -375,6 +377,10 @@ One scale on a 4px base, with a few half steps for tight details. CSS variables 
 | `grid-cell` | 42px | Background measuring grid cell on desktop. |
 | `grid-cell-mobile` | 30px | Background measuring grid cell on mobile. |
 | `content-wide` | 1280px | page-shell--wide max width, for galleries. |
+| `measure-compact` | 56ch | Longest line of short supporting text, such as the text of a banner. |
+| `label-column-min` | 8rem | Narrowest label column when labels sit beside their values. |
+| `label-column-max` | 12rem | Widest label column when labels sit beside their values. |
+| `stat-column-min` | 12rem | Narrowest column of a group of stats before it wraps. |
 | `stroke-0.5` | 0.5px | Hairline stroke on dense icons. |
 | `stroke-1` | 1px | Default stroke. |
 | `stroke-1.5` | 1.5px | Icon stroke. |
@@ -558,6 +564,7 @@ Atomic levels: **atoms** work alone, **molecules** combine atoms into one unit, 
 | Nav card | Molecule | `.cm-navcard` |
 | Card | Molecule | `.cm-card` `.cm-card--tint` `.cm-card__media` |
 | Alert | Molecule | `.cm-alert` `.cm-alert--error` `.cm-alert--success` `.cm-alert--warning` `.cm-alert--info` |
+| Banner | Molecule | `.cm-banner` `.cm-banner--primary` `.cm-banner__copy` `.cm-banner__title` `.cm-banner__text` `.cm-banner__actions` |
 | Accordion | Molecule | `.cm-accordion` `.cm-accordion__item` `.cm-accordion__summary` `.cm-accordion__panel` |
 | Breadcrumb | Molecule | `.cm-breadcrumb` |
 | Nav bar | Organism | `.cm-nav` `.cm-nav__links` `.cm-nav__tools` `.cm-nav__toggle` |
@@ -2304,6 +2311,108 @@ The dismiss control is the bare icon button (`cm-iconbtn cm-iconbtn--bare`): no 
     <p class="cm-alert__text">Walk times change on Monday.</p>
   </div>
 </div>
+```
+
+#### Banner
+
+A wide block with one message and one main action. Use it to close a page or make a single offer.
+
+- **Level:** Molecule
+- **Built from:** Title + optional text + Button (+ optional Link)
+- **Used in:** The end of a page, between two sections
+- **CSS:** `.cm-banner` `.cm-banner--primary` `.cm-banner__copy` `.cm-banner__title` `.cm-banner__text` `.cm-banner__actions`
+
+**Use banner to:**
+
+- Close a page with a clear next step.
+- Make one offer between two sections.
+- Invite people to contact, sign up or continue.
+
+**Don't use it to:**
+
+- Report a status, an error or a success. Use an Alert.
+- Hold several cards or options. Use Cards.
+- Appear more than once in the same view.
+
+**Anatomy**
+
+1. Container · A tinted block with a hairline border and radius-xl. No shadow.
+2. Title · The title style. A question or a short statement.
+3. Text (optional) · One supporting sentence in text-base-neutral, at most 56 characters wide.
+4. Actions · One main button, and at most one link beside it.
+
+**Variants**
+
+- **Secondary (default):** The secondary tint and border. Its button is cm-btn--secondary.
+- **Primary:** The warm tint and a light border. Its button is cm-btn--primary.
+
+**Specs**
+
+| Property | Value | Token | Note |
+|---|---|---|---|
+| Padding | 24px · 32px | `space-6 · space-8` | Phone · from 768px. |
+| Gap | 24px | `space-6` | Between the copy and the actions. |
+| Radius | 16px | `radius-xl` | Large surfaces. |
+| Border | 1px | `border-width` | border-secondary, or border-light on the primary variant. |
+| Title | 22 to 30px | `type-title` | Zilla Slab 600, fluid. |
+| Text | 16px | `type-body-compact` | space-2 below the title. |
+| Text width | 56ch | `measure-compact` | Longest line of the supporting text. |
+| Actions gap | 16px | `space-4` | Between the button and the link. |
+| Breakpoint | 768px | `breakpoint-tablet` | From here the actions sit on the right. |
+
+**Tokens**
+
+| Part | Property | Token |
+|---|---|---|
+| Default | Fill | `surface-secondary-tint` |
+| Default | Border | `border-secondary` |
+| Primary | Fill | `surface-tint` |
+| Primary | Border | `border-light` |
+| Title | Text | `text-base-default` |
+| Text | Text | `text-base-neutral` |
+
+**Web and mobile**
+
+| Topic | Web | Mobile |
+|---|---|---|
+| Layout | Copy on the left, actions on the right, centered on each other. | Stacked. Actions go below the text, aligned to the left. |
+| Long content | The copy takes at least half the width. If the actions do not fit beside it, they move below and stay on the right. | Text and actions wrap. Nothing scrolls sideways. |
+| Scripts | None. It works without JavaScript. | Same. |
+
+**Accessibility**
+
+- Name the section: a <section> with aria-labelledby pointing to the title becomes a landmark people can jump to.
+- Heading level: use the level that follows the page outline. It is an <h2> in most cases.
+- Not a live region: do not add role="alert" or role="status". If the message reports something that just happened, use an Alert.
+- Link or button: use <a class="cm-btn"> to go to a page and <button> to run an action.
+- Clear action: the button says what happens ("Contact us"), so it makes sense on its own.
+- Target size: the button is at least 44px tall.
+
+**Rules**
+
+- One main action per banner. *(Two equal buttons leave people deciding instead of acting.)*
+- Match the button to the surface. *(Secondary on the default banner, primary on the primary one.)*
+- One sentence of text at most. *(A banner is read in a glance.)*
+- One banner per view, usually the last block of the page. *(Repeated banners get ignored.)*
+- Don't use it for system status. *(That is the job of an Alert, with its icon and role.)*
+- Don't add a shadow. *(Tint and border already set it apart.)*
+
+**HTML**
+
+```html
+<section class="cm-banner" aria-labelledby="id">
+  <div class="cm-banner__copy">
+    <h2 class="cm-banner__title" id="id">Need help choosing?</h2>
+    <p class="cm-banner__text">
+      Tell us what you are looking for and we will point you to the right option.
+    </p>
+  </div>
+  <div class="cm-banner__actions">
+    <a class="cm-btn cm-btn--secondary" href="#">
+      <span class="cm-btn__label">Contact us</span>
+    </a>
+  </div>
+</section>
 ```
 
 #### Accordion

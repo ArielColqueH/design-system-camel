@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sizing · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myapn4p9"><link rel="stylesheet" href="../dist/typography.css?v=myapn4p9"><link rel="stylesheet" href="../dist/components.css?v=myapn4p9"><link rel="stylesheet" href="docs.css?v=myapn4p9">
+<link rel="stylesheet" href="../dist/tokens.css?v=myapp3v0"><link rel="stylesheet" href="../dist/typography.css?v=myapp3v0"><link rel="stylesheet" href="../dist/components.css?v=myapp3v0"><link rel="stylesheet" href="docs.css?v=myapp3v0">
 <style>
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.tags span{font-size:.75rem;padding:1px 6px;border-radius:99px;background:var(--surface-wash)}
 .box{display:grid;place-items:center;font-size:.75rem;border:1px dashed var(--border-strong);background:var(--surface-tint)}
@@ -73,12 +73,12 @@
 </table>
 </main>
 <script type="module">
-import {shell,flat,componentUse} from './docs.js?v=myapn4p9';shell('sizing.html');
+import {shell,flat,componentUse} from './docs.js?v=myapp3v0';shell('sizing.html');
 const f=await flat();const use=await componentUse();
 const $=id=>document.getElementById(id);
 const clean=u=>(u||'').replace(/\s*Camel[^.]*\.?/g,'').trim();
 const px=v=>parseFloat(v);
-const groups=[['Touch targets',['control-min-height','hit-target-floor']],['Borders and focus',['border-width','focus-ring-width','focus-ring-offset']],['Page layout',['gutter-mobile','gutter-desktop','content-wide','grid-cell','grid-cell-mobile']],['Stroke widths',['stroke-0.5','stroke-1','stroke-1.5','stroke-2']]];
+const groups=[['Touch targets',['control-min-height','hit-target-floor']],['Borders and focus',['border-width','focus-ring-width','focus-ring-offset']],['Page layout',['gutter-mobile','gutter-tablet','gutter-desktop','content-wide','grid-cell','grid-cell-mobile']],['Text and columns',['measure-compact','label-column-min','label-column-max','stat-column-min']],['Stroke widths',['stroke-0.5','stroke-1','stroke-1.5','stroke-2']]];
 const pv=(n,v)=>{const x=px(v);
  if(n==='control-min-height')return`<div class="box" style="width:96px;height:${x}px;border-radius:var(--radius-md)">44px</div>`;
  if(n==='hit-target-floor')return`<div class="box" style="width:${x}px;height:${x}px"></div>`;
@@ -86,6 +86,7 @@ const pv=(n,v)=>{const x=px(v);
  if(n.startsWith('focus-ring'))return`<div class="box" style="width:64px;height:32px;border-radius:var(--radius-md);outline:var(--focus-ring-width) solid var(--focus-primary);outline-offset:var(--focus-ring-offset);margin:6px">btn</div>`;
  if(n.startsWith('gutter'))return`<div class="pg" style="width:${n.endsWith('mobile')?110:150}px"><i style="width:${x}px"></i><b></b><i style="width:${x}px"></i></div>`;
  if(n==='content-wide')return`<div style="width:100%;max-width:200px;height:12px;background:var(--surface-primary-default);border-radius:6px;opacity:.5"></div>`;
+ if(/^(measure|label|stat)-/.test(n))return`<div style="width:${v};max-width:100%;height:12px;background:var(--surface-wash);border-radius:var(--radius-sm)"></div>`;
  if(n.startsWith('grid-cell'))return`<div class="grid" style="width:126px;height:84px;background-size:${x}px ${x}px"></div>`;
  if(n.startsWith('stroke'))return`<div class="ln" style="height:${v}"></div>`;
  return'';};

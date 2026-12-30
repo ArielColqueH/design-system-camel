@@ -1,6 +1,6 @@
 // Playgrounds for every component page. Each one: controls + a render function that returns the component's HTML.
 // The code panel is generated from that same HTML, so the code shown always matches the preview.
-import * as K from './kit.js?v=myapn4p9';
+import * as K from './kit.js?v=myapp3v0';
 
 const opt=(id,label,options,value)=>({id,label,type:'select',options,value});
 const chk=(id,label,value=false)=>({id,label,type:'check',value});
@@ -18,6 +18,8 @@ export const PG={
    return `<div data-pw style="width:${v.block?'320px':'auto'};max-width:100%;min-height:${v.open?(a&&v.danger?340:300):60}px;display:flex;justify-content:${v.align==='End'&&!v.block?'flex-end':'flex-start'};align-items:flex-start">${K.menu({kind:a?'actions':'links',items:(a?acts:links).slice(0,+v.n),cur:a?-1:{None:-1,First:0,Second:1}[v.cur],trigger:v.trigger==='Icon button'?'icon':'button',label:v.label||'Sections',end:v.align==='End',block:v.block,icons:v.icons,danger:a&&v.danger,open:v.open})}</div>`}},
  'alert.html':{controls:[opt('v','Status',['info','success','warning','error']),txt('title','Title','New schedule'),txt('text','Message','Walk times change on Monday.'),chk('close','Can be dismissed')],
   render:v=>w(480,K.alertBox({v:v.v,title:v.title||'Title',text:v.text||'Message',close:v.close}))},
+ 'banner.html':{viewports:true,controls:[opt('style','Style',['Secondary','Primary']),txt('title','Title','Need help choosing?'),txt('text','Text','Tell us what you are looking for and we will point you to the right option.'),txt('action','Button','Contact us'),chk('link','Show a link')],
+  render:v=>K.banner({primary:v.style==='Primary',title:v.title||'Title',text:v.text,action:v.action||'Action',link:v.link?'Read the guide':''})},
  'badge.html':{controls:[opt('v','Status',['live','soon','success','warning','error','info','closed']),txt('label','Label','Live'),chk('dot','Show dot',true)],
   render:v=>K.badge({label:v.label||'Label',v:v.v,dot:v.dot})},
  'breadcrumb.html':{controls:[opt('n','Levels',['2','3','4'],'3'),txt('cur','Current page','Case study')],

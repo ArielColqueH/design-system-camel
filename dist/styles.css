@@ -220,6 +220,10 @@
   --grid-cell: 42px;
   --grid-cell-mobile: 30px;
   --content-wide: 1280px;
+  --measure-compact: 56ch;
+  --label-column-min: 8rem;
+  --label-column-max: 12rem;
+  --stat-column-min: 12rem;
   --stroke-0-5: 0.5px;
   --stroke-1: 1px;
   --stroke-1-5: 1.5px;
@@ -246,6 +250,25 @@
   /* font families */
   --font-display: "Zilla Slab", Georgia, "Times New Roman", serif;
   --font-sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* text styles: size and line height, for component CSS. Fonts and weight come with the .type-* classes. */
+  --type-display-size: clamp(2.5rem, 5.4vw, 4rem);
+  --type-display-leading: 1.08;
+  --type-headline-size: clamp(2.125rem, 5vw, 3.25rem);
+  --type-headline-leading: 1.12;
+  --type-title-size: clamp(1.375rem, 2.4vw, 1.875rem);
+  --type-title-leading: 1.2;
+  --type-stat-size: clamp(2rem, 4vw, 3rem);
+  --type-stat-leading: 1.1;
+  --type-stat-small-size: 1.5rem;
+  --type-stat-small-leading: 1.2;
+  --type-body-size: 1.0625rem;
+  --type-body-leading: 1.8;
+  --type-body-compact-size: 1rem;
+  --type-body-compact-leading: 1.5;
+  --type-body-small-size: 0.875rem;
+  --type-body-small-leading: 1.6;
+  --type-label-size: 0.875rem;
+  --type-label-leading: 1.4;
 }
 
 [data-theme="dark"] {
@@ -364,6 +387,20 @@
   font-size: clamp(1.375rem, 2.4vw, 1.875rem);
   line-height: 1.2;
   font-weight: 600;
+}
+.type-stat {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.type-stat-small {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 .type-body {
   font-family: var(--font-sans);
@@ -486,11 +523,19 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; line-heig
 .cm-fieldset > legend { padding: 0; margin-bottom: var(--space-2); }
 .cm-field--error .cm-field__hint { color: var(--text-state-error); }
 
-/* Banner */
-.cm-banner { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: center; justify-content: space-between;
-  padding: var(--space-8); border: var(--border-width) solid var(--border-secondary); border-radius: var(--radius-xl); background: var(--surface-secondary-tint); }
-.cm-banner__title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.375rem, 2.4vw, 1.875rem); line-height: 1.2; }
-.cm-banner__text { margin: var(--space-2) 0 0; font-size: 1rem; line-height: 1.5rem; color: var(--text-base-neutral); max-width: 52ch; }
+/* Banner: closes a page or makes one offer, with one main action. Phones stack it; from 768px the actions sit on the right. */
+.cm-banner { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); padding: var(--space-6); box-sizing: border-box;
+  border: var(--border-width) solid var(--border-secondary); border-radius: var(--radius-xl); background: var(--surface-secondary-tint); color: var(--text-base-default); }
+.cm-banner--primary { border-color: var(--border-light); background: var(--surface-tint); }
+.cm-banner__copy { min-width: 0; max-width: 100%; }
+.cm-banner__title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--type-title-size); line-height: var(--type-title-leading); overflow-wrap: anywhere; }
+.cm-banner__text { margin: var(--space-2) 0 0; font-size: var(--type-body-compact-size); line-height: var(--type-body-compact-leading); color: var(--text-base-neutral); max-width: var(--measure-compact); overflow-wrap: anywhere; }
+.cm-banner__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); max-width: 100%; }
+@media (min-width: 768px) {
+  .cm-banner { flex-flow: row wrap; align-items: center; justify-content: space-between; padding: var(--space-8); }
+  .cm-banner__copy { flex: 1 1 50%; }
+  .cm-banner__actions { justify-content: flex-end; margin-left: auto; }
+}
 
 /* Navigation */
 .cm-nav { position: sticky; top: 0; display: flex; align-items: center; gap: var(--space-6); padding: 0 var(--gutter-tablet); min-height: 72px;

@@ -31,6 +31,11 @@ for (const fam of ["spacing", "radius", "shadow", "size", "motion", "breakpoint"
 }
 lines.push("  /* font families */");
 for (const [k, v] of Object.entries(src.type.families)) lines.push(`  --font-${k}: ${v};`);
+lines.push("  /* text styles: size and line height, for component CSS. Fonts and weight come with the .type-* classes. */");
+for (const s of src.type.groups.flatMap((g) => g.styles)) {
+  lines.push(`  --type-${css(s.name)}-size: ${s.fluid ? `clamp(${s.fluid.min}, ${s.fluid.preferred}, ${s.fontSize})` : s.fontSize};`);
+  lines.push(`  --type-${css(s.name)}-leading: ${s.lineHeight};`);
+}
 lines.push("}");
 for (const th of themes.slice(1)) {
   lines.push(`\n[data-theme="${th}"] {`);
@@ -49,6 +54,7 @@ for (const g of src.type.groups) {
     tl.push(`  line-height: ${s.lineHeight};`);
     tl.push(`  font-weight: ${s.fontWeight};`);
     if (s.letterSpacing) tl.push(`  letter-spacing: ${s.letterSpacing};`);
+    if (s.numeric) tl.push(`  font-variant-numeric: ${s.numeric};`);
     tl.push("}");
   }
 }
@@ -65,7 +71,7 @@ for (const fam of ["spacing", "radius", "shadow", "size", "motion", "breakpoint"
 flat.refs = Object.fromEntries(semantic.map((t) => [t.name, Object.fromEntries(themes.map((th) => [th, (t.value[th] !== undefined ? t.value[th] : t.value[themes[0]]).replace(/[{}]/g, "")]))]));
 flat.usage = Object.fromEntries([...semantic, ...["spacing", "radius", "shadow", "size", "motion", "breakpoint", "icon"].flatMap((fam) => src[fam].tokens)].map((t) => [t.name, t.usage]));
 flat.fontFamilies = src.type.families;
-flat.typeStyles = Object.fromEntries(src.type.groups.flatMap((g) => g.styles.map((s) => [s.name, { family: g.family, fontSize: s.fontSize, lineHeight: s.lineHeight, fontWeight: s.fontWeight, ...(s.fluid ? { fluid: s.fluid } : {}), ...(s.letterSpacing ? { letterSpacing: s.letterSpacing } : {}) }])));
+flat.typeStyles = Object.fromEntries(src.type.groups.flatMap((g) => g.styles.map((s) => [s.name, { family: g.family, fontSize: s.fontSize, lineHeight: s.lineHeight, fontWeight: s.fontWeight, ...(s.fluid ? { fluid: s.fluid } : {}), ...(s.letterSpacing ? { letterSpacing: s.letterSpacing } : {}), ...(s.numeric ? { numeric: s.numeric } : {}) }])));
 fs.writeFileSync(path.join(dist, "tokens.flat.json"), JSON.stringify(flat, null, 2) + "\n");
 
 // ---- tailwind.preset.cjs (every value points at a CSS variable, so themes switch without a rebuild) ----
