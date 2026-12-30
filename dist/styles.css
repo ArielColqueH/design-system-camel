@@ -223,7 +223,7 @@
   --measure-compact: 56ch;
   --label-column-min: 8rem;
   --label-column-max: 12rem;
-  --stat-column-min: 12rem;
+  --stat-column-min: 14rem;
   --stroke-0-5: 0.5px;
   --stroke-1: 1px;
   --stroke-1-5: 1.5px;
@@ -393,14 +393,14 @@
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1.1;
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .type-stat-small {
   font-family: var(--font-display);
   font-size: 1.5rem;
   line-height: 1.2;
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .type-body {
   font-family: var(--font-sans);
@@ -536,6 +536,18 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; line-heig
   .cm-banner__copy { flex: 1 1 50%; }
   .cm-banner__actions { justify-content: flex-end; margin-left: auto; }
 }
+
+/* Stat: one number to read at a glance, with the words that explain it. Group several in .cm-stats. */
+.cm-stats { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { .cm-stats { grid-template-columns: repeat(auto-fit, minmax(var(--stat-column-min), 1fr)); } }
+.cm-stat { display: grid; gap: var(--space-1); align-content: start; min-width: 0; box-sizing: border-box; color: var(--text-base-default); }
+.cm-stat__value { font-family: var(--font-display); font-weight: 600; font-size: var(--type-stat-size); line-height: var(--type-stat-leading); font-variant-numeric: lining-nums tabular-nums; overflow-wrap: anywhere; }
+.cm-stat__label, .cm-stat__note { font-size: var(--type-body-small-size); line-height: var(--type-body-small-leading); font-weight: 400; color: var(--text-base-neutral); overflow-wrap: anywhere; }
+.cm-stat__note { margin-top: var(--space-2); }
+.cm-stat--boxed, .cm-stat--highlight { padding: var(--space-6); border: var(--border-width) solid var(--border-light); border-radius: var(--radius-xl); background: var(--surface-component); }
+/* The one to notice: a brand border that is also thicker, so it does not depend on color. The padding gives back the extra width. */
+.cm-stat--highlight { padding: calc(var(--space-6) + var(--border-width) - var(--stroke-2)); border: var(--stroke-2) solid var(--border-primary-default); }
+.cm-stat--sm .cm-stat__value { font-size: var(--type-stat-small-size); line-height: var(--type-stat-small-leading); }
 
 /* Navigation */
 .cm-nav { position: sticky; top: 0; display: flex; align-items: center; gap: var(--space-6); padding: 0 var(--gutter-tablet); min-height: 72px;

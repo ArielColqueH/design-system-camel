@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Stat · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=myaptzo9"><link rel="stylesheet" href="../dist/typography.css?v=myaptzo9"><link rel="stylesheet" href="../dist/components.css?v=myaptzo9"><link rel="stylesheet" href="docs.css?v=myaptzo9"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js?v=myaptzo9';
+renderComponent((f,K)=>{
+const three=[{value:'1,284',label:'Valid responses'},{value:'92%',label:'Would recommend it'},{value:'4.8',label:'Average rating, out of 5'}];
+return {
+ current:'stat.html',level:'Molecule',name:'Stat',
+ lead:'One number to read at a glance, with the words that explain it.',
+ builtFrom:'Value + label + optional note',usedIn:'Summaries, reports, landing pages, the top of a dashboard',css:['.cm-stats','.cm-stat','.cm-stat__value','.cm-stat__label','.cm-stat__note','.cm-stat--boxed','.cm-stat--highlight','.cm-stat--sm'],
+ hero:'<div style="width:100%">'+K.stats([{...three[0],style:'highlight',note:'Out of 1,310 received'},{...three[1],note:'Up from 88% last year'}],{style:'boxed'})+'</div>',
+ when:{use:['Show a figure people should see first','Sum up a result in two to four numbers','Open a report before the detail'],dont:['Show text or a phrase as the value. Use a heading.','Compare many rows and columns. Use a table.','List labels with their values, such as a price or a date. Use a Description list.']},
+ why:'A number alone means nothing, and a sentence hides the number. A stat pairs both: the value is large enough to catch the eye, and the label right under it says what it counts. Figures are lining and tabular: all the same height and width, so values stay even and line up.',
+ anatomy:{html:'<div style="width:300px;max-width:100%">'+K.stat({style:'boxed',note:'Out of 1,310 received'})+'</div>',map:[{"s":".cm-stat__value","a":"l","side":"l"},{"s":".cm-stat__label","a":"r","side":"r"},{"s":".cm-stat__note","a":"l","side":"l"},{"s":".cm-stat","a":"t","side":"t"}],mx:[{"between":[".cm-stat__value",".cm-stat__label"]},{"between":[".cm-stat__label",".cm-stat__note"]}],callouts:[['Value','Zilla Slab semibold with lining, tabular figures. Include the unit: "92%", "36 km".'],['Label','What the number counts, in body-small and text-base-neutral.'],['Note (optional)','The context: a comparison, a total or a date.'],['Box (optional)','surface-component, a hairline border and radius-xl. No shadow.']]},
+ variants:[{name:'Plain (default)',desc:'No box. For a short row inside a section.',html:K.stat(three[0]),code:'cm-stat'},{name:'Boxed',desc:'A bordered box. For a group that stands on its own.',html:K.stat({...three[1],style:'boxed'}),code:'cm-stat cm-stat--boxed'},{name:'Highlight',desc:'A thicker brand border. For one stat in the group.',html:K.stat({...three[0],style:'highlight'}),code:'cm-stat cm-stat--boxed cm-stat--highlight'},{name:'Small',desc:'A 24px value. For long numbers or tight spaces.',html:K.stat({value:'1,284,900',label:'Total views',style:'boxed',sm:true}),code:'cm-stat cm-stat--boxed cm-stat--sm'}],
+ variantsNote:'Highlight one stat per group at most, and say why in its label or note. The border helps people see it, but only the words explain it.',
+ statesNote:'A stat is not interactive, so it has no hover or focus. These are its content options.',
+ states:[{cols:['Stat'],rows:[['Value and label',[K.stat(three[0])]],['With a note',[K.stat({...three[0],note:'Out of 1,310 received'})]],['No data yet',[K.stat({value:'0',label:'Valid responses',note:'The survey opens on Monday'})]],['In a group',[K.stats(three,{style:'boxed'})]]]}],
+ specs:[['Value','type-stat','32 to 48px','Fluid, semibold, lining and tabular figures.'],['Small value','type-stat-small','24px','With cm-stat--sm.'],['Label and note','type-body-small','14px','Both in text-base-neutral.'],['Gap','space-1 · space-3',f.spacing['space-1']+' · '+f.spacing['space-3'],'Value to label · label to note.'],['Box padding','space-6',f.spacing['space-6'],'All sides.'],['Box radius','radius-xl',f.radius['radius-xl'],'Large surfaces.'],['Box border','border-width',f.size['border-width'],'border-light. The highlight uses stroke-2, and the size of the box does not change.'],['Group gap','space-6',f.spacing['space-6'],'Between stats.'],['Column','stat-column-min',f.size['stat-column-min'],'The narrowest column. The grid fits as many as it can from 768px.']],
+ tokens:[['Value','Text','text-base-default'],['Label','Text','text-base-neutral'],['Note','Text','text-base-neutral'],['Box','Fill','surface-component'],['Box','Border','border-light'],['Highlight','Border','border-primary-default']],
+ contrast:[['text-base-default','surface-page',0,'Value, plain'],['text-base-default','surface-component',0,'Value, boxed'],['text-base-neutral','surface-page',0,'Label, plain'],['text-base-neutral','surface-component',0,'Label, boxed'],['border-primary-default','surface-component',1,'Highlight border'],['border-primary-default','surface-page',1,'Highlight border, outside']],
+ behavior:[['Group','The grid fits as many equal columns as it can, each at least 14rem wide.','One column.'],['Value','Grows with the screen, up to 48px.','32px.'],['Long values','Shorten them ("1.2M") or use <code>cm-stat--sm</code>. A value that still does not fit wraps inside the stat.','Same.'],['Scripts','None. It works without JavaScript.','Same.']],
+ pane:t=>'<div style="width:100%;display:grid;gap:var(--space-4)">'+K.stat({...three[0],style:'highlight',note:'Out of 1,310 received'})+K.stat({...three[1],style:'boxed'})+'</div>',
+ a11y:['<b>Group as a list:</b> use <code>&lt;ul class="cm-stats" role="list"&gt;</code> with one <code>&lt;li&gt;</code> per stat. Screen readers say how many there are. <code>role="list"</code> keeps that in Safari, which drops it when bullets are hidden.','<b>Reading order:</b> value, then label, then note: "1,284, Valid responses". Keep the unit in the value.','<b>Not color alone:</b> the highlight has a thicker border, and its label or note says why it matters.','<b>Not a heading:</b> the value is a <code>&lt;strong&gt;</code>. Put a real heading above the group.','<b>Changes in words:</b> write "Up from 88%", not only an arrow or a color.'],
+ rules:[['Two to four stats in a group.','More than that and none of them stands out.'],['One highlight per group.','If everything is highlighted, nothing is.'],['Labels say what is counted, in a few words.','A number without its meaning is noise.'],['Keep values short: up to five digits, or shorten them.','Long numbers are hard to read and may wrap.'],['Use the same precision across a group.','"92%" beside "88.37%" looks like an error.'],['Don\'t use it for text.','A phrase at this size is a heading.']],
+ dd:{do:[K.stat({value:'92%',label:'Would recommend it',note:'Up from 88% last year',style:'boxed'}),'A short value, what it means and what changed.'],dont:[K.stat({value:'Very good results',label:'Performance',style:'boxed'}),'A phrase as the value, and a label that explains nothing.']},
+ code:`<ul class="cm-stats" role="list">
+  <li class="cm-stat cm-stat--boxed cm-stat--highlight">
+    <strong class="cm-stat__value">1,284</strong>
+    <span class="cm-stat__label">Valid responses</span>
+    <span class="cm-stat__note">Out of 1,310 received</span>
+  </li>
+  <li class="cm-stat cm-stat--boxed">
+    <strong class="cm-stat__value">92%</strong>
+    <span class="cm-stat__label">Would recommend it</span>
+  </li>
+</ul>`,
+ related:[['Card','card.html','Group content'],['Progress','progress.html','How much is done'],['Badge','badge.html','A short status']]
+}});
+</script></body></html>

@@ -380,7 +380,7 @@ One scale on a 4px base, with a few half steps for tight details. CSS variables 
 | `measure-compact` | 56ch | Longest line of short supporting text, such as the text of a banner. |
 | `label-column-min` | 8rem | Narrowest label column when labels sit beside their values. |
 | `label-column-max` | 12rem | Widest label column when labels sit beside their values. |
-| `stat-column-min` | 12rem | Narrowest column of a group of stats before it wraps. |
+| `stat-column-min` | 14rem | Narrowest column of a group of stats before it wraps. Fits a five-digit value at full size inside a box. |
 | `stroke-0.5` | 0.5px | Hairline stroke on dense icons. |
 | `stroke-1` | 1px | Default stroke. |
 | `stroke-1.5` | 1.5px | Icon stroke. |
@@ -565,6 +565,7 @@ Atomic levels: **atoms** work alone, **molecules** combine atoms into one unit, 
 | Card | Molecule | `.cm-card` `.cm-card--tint` `.cm-card__media` |
 | Alert | Molecule | `.cm-alert` `.cm-alert--error` `.cm-alert--success` `.cm-alert--warning` `.cm-alert--info` |
 | Banner | Molecule | `.cm-banner` `.cm-banner--primary` `.cm-banner__copy` `.cm-banner__title` `.cm-banner__text` `.cm-banner__actions` |
+| Stat | Molecule | `.cm-stats` `.cm-stat` `.cm-stat__value` `.cm-stat__label` `.cm-stat__note` `.cm-stat--boxed` `.cm-stat--highlight` `.cm-stat--sm` |
 | Accordion | Molecule | `.cm-accordion` `.cm-accordion__item` `.cm-accordion__summary` `.cm-accordion__panel` |
 | Breadcrumb | Molecule | `.cm-breadcrumb` |
 | Nav bar | Organism | `.cm-nav` `.cm-nav__links` `.cm-nav__tools` `.cm-nav__toggle` |
@@ -2413,6 +2414,111 @@ A wide block with one message and one main action. Use it to close a page or mak
     </a>
   </div>
 </section>
+```
+
+#### Stat
+
+One number to read at a glance, with the words that explain it.
+
+- **Level:** Molecule
+- **Built from:** Value + label + optional note
+- **Used in:** Summaries, reports, landing pages, the top of a dashboard
+- **CSS:** `.cm-stats` `.cm-stat` `.cm-stat__value` `.cm-stat__label` `.cm-stat__note` `.cm-stat--boxed` `.cm-stat--highlight` `.cm-stat--sm`
+
+**Use stat to:**
+
+- Show a figure people should see first.
+- Sum up a result in two to four numbers.
+- Open a report before the detail.
+
+**Don't use it to:**
+
+- Show text or a phrase as the value. Use a heading.
+- Compare many rows and columns. Use a table.
+- List labels with their values, such as a price or a date. Use a Description list.
+
+**Anatomy**
+
+1. Value · Zilla Slab semibold with lining, tabular figures. Include the unit: "92%", "36 km".
+2. Label · What the number counts, in body-small and text-base-neutral.
+3. Note (optional) · The context: a comparison, a total or a date.
+4. Box (optional) · surface-component, a hairline border and radius-xl. No shadow.
+
+**Variants**
+
+- **Plain (default):** No box. For a short row inside a section.
+- **Boxed:** A bordered box. For a group that stands on its own.
+- **Highlight:** A thicker brand border. For one stat in the group.
+- **Small:** A 24px value. For long numbers or tight spaces.
+
+**Specs**
+
+| Property | Value | Token | Note |
+|---|---|---|---|
+| Value | 32 to 48px | `type-stat` | Fluid, semibold, lining and tabular figures. |
+| Small value | 24px | `type-stat-small` | With cm-stat--sm. |
+| Label and note | 14px | `type-body-small` | Both in text-base-neutral. |
+| Gap | 4px · 12px | `space-1 · space-3` | Value to label · label to note. |
+| Box padding | 24px | `space-6` | All sides. |
+| Box radius | 16px | `radius-xl` | Large surfaces. |
+| Box border | 1px | `border-width` | border-light. The highlight uses stroke-2, and the size of the box does not change. |
+| Group gap | 24px | `space-6` | Between stats. |
+| Column | 14rem | `stat-column-min` | The narrowest column. The grid fits as many as it can from 768px. |
+
+**Tokens**
+
+| Part | Property | Token |
+|---|---|---|
+| Value | Text | `text-base-default` |
+| Label | Text | `text-base-neutral` |
+| Note | Text | `text-base-neutral` |
+| Box | Fill | `surface-component` |
+| Box | Border | `border-light` |
+| Highlight | Border | `border-primary-default` |
+
+**Web and mobile**
+
+| Topic | Web | Mobile |
+|---|---|---|
+| Group | The grid fits as many equal columns as it can, each at least 14rem wide. | One column. |
+| Value | Grows with the screen, up to 48px. | 32px. |
+| Long values | Shorten them ("1.2M") or use cm-stat--sm. A value that still does not fit wraps inside the stat. | Same. |
+| Scripts | None. It works without JavaScript. | Same. |
+
+**Accessibility**
+
+- Group as a list: use <ul class="cm-stats" role="list"> with one <li> per stat. Screen readers say how many there are. role="list" keeps that in Safari, which drops it when bullets are hidden.
+- Reading order: value, then label, then note: "1,284, Valid responses". Keep the unit in the value.
+- Not color alone: the highlight has a thicker border, and its label or note says why it matters.
+- Not a heading: the value is a <strong>. Put a real heading above the group.
+- Changes in words: write "Up from 88%", not only an arrow or a color.
+
+**Rules**
+
+- Two to four stats in a group. *(More than that and none of them stands out.)*
+- One highlight per group. *(If everything is highlighted, nothing is.)*
+- Labels say what is counted, in a few words. *(A number without its meaning is noise.)*
+- Keep values short: up to five digits, or shorten them. *(Long numbers are hard to read and may wrap.)*
+- Use the same precision across a group. *("92%" beside "88.37%" looks like an error.)*
+- Don't use it for text. *(A phrase at this size is a heading.)*
+
+**HTML**
+
+```html
+<ul class="cm-stats" role="list">
+  <li class="cm-stat cm-stat--boxed">
+    <strong class="cm-stat__value">1,284</strong>
+    <span class="cm-stat__label">Valid responses</span>
+  </li>
+  <li class="cm-stat cm-stat--boxed">
+    <strong class="cm-stat__value">92%</strong>
+    <span class="cm-stat__label">Would recommend it</span>
+  </li>
+  <li class="cm-stat cm-stat--boxed">
+    <strong class="cm-stat__value">4.8</strong>
+    <span class="cm-stat__label">Average rating</span>
+  </li>
+</ul>
 ```
 
 #### Accordion

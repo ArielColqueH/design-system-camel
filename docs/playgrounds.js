@@ -1,6 +1,6 @@
 // Playgrounds for every component page. Each one: controls + a render function that returns the component's HTML.
 // The code panel is generated from that same HTML, so the code shown always matches the preview.
-import * as K from './kit.js?v=myapp3v0';
+import * as K from './kit.js?v=myaptzo9';
 
 const opt=(id,label,options,value)=>({id,label,type:'select',options,value});
 const chk=(id,label,value=false)=>({id,label,type:'check',value});
@@ -46,6 +46,9 @@ export const PG={
   render:v=>{const o=['30 minutes','45 minutes','60 minutes'];return `<fieldset class="cm-fieldset" style="border:0;margin:0;padding:0"><legend class="cm-field__label">Walk length</legend><div style="display:grid;gap:var(--space-1)">${o.map((l,i)=>K.radio({label:l,name:'pgr',checked:l===v.sel,dis:v.dis&&i===2})).join('')}</div></fieldset>`}},
  'select.html':{controls:[txt('label','Label','Walk length'),txt('hint','Hint','You can change it later'),opt('state','State',['default','error','disabled'])],
   render:v=>w(320,K.select({label:v.label||'Label',hint:v.state==='error'?'Choose how long the walk should be':v.hint,err:v.state==='error',dis:v.state==='disabled',options:v.state==='error'?['Choose a length','30 minutes','45 minutes']:['30 minutes','45 minutes','60 minutes']}))},
+ 'stat.html':{viewports:true,controls:[opt('n','Stats',['1','2','3','4'],'3'),opt('style','Style',['Boxed','Plain']),chk('hl','Highlight the first one'),chk('sm','Small'),chk('note','Show a note'),txt('value','First value','1,284'),txt('label','First label','Valid responses')],
+  render:v=>{const all=[[v.value||'0',v.label||'Label','Out of 1,310 received'],['92%','Would recommend it','Up from 88% last year'],['4.8','Average rating','On a scale of 1 to 5'],['36','Countries','Across five regions']];const st=v.style.toLowerCase();
+   return `<div data-pw style="width:100%">${K.stats(all.slice(0,+v.n).map(([value,label,note],i)=>({value,label,note:v.note?note:'',style:v.hl&&i===0?'highlight':st,sm:v.sm})))}</div>`}},
  'switch.html':{controls:[txt('label','Label','Email notifications'),chk('on','On',true),chk('dis','Disabled')],
   render:v=>K.sw({on:v.on,dis:v.dis,label:v.label||'Label'})},
  'tabs.html':{controls:[opt('n','Tabs',['2','3','4'],'3'),opt('sel','Selected',['1','2','3','4'],'1')],

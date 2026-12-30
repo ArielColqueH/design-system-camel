@@ -323,7 +323,7 @@
     "measure-compact": "56ch",
     "label-column-min": "8rem",
     "label-column-max": "12rem",
-    "stat-column-min": "12rem",
+    "stat-column-min": "14rem",
     "stroke-0.5": "0.5px",
     "stroke-1": "1px",
     "stroke-1.5": "1.5px",
@@ -868,7 +868,7 @@
     "measure-compact": "Longest line of short supporting text, such as the text of a banner.",
     "label-column-min": "Narrowest label column when labels sit beside their values.",
     "label-column-max": "Widest label column when labels sit beside their values.",
-    "stat-column-min": "Narrowest column of a group of stats before it wraps.",
+    "stat-column-min": "Narrowest column of a group of stats before it wraps. Fits a five-digit value at full size inside a box.",
     "stroke-0.5": "Hairline stroke on dense icons.",
     "stroke-1": "Default stroke.",
     "stroke-1.5": "Icon stroke.",
@@ -935,14 +935,14 @@
         "min": "2rem",
         "preferred": "4vw"
       },
-      "numeric": "tabular-nums"
+      "numeric": "lining-nums tabular-nums"
     },
     "stat-small": {
       "family": "display",
       "fontSize": "1.5rem",
       "lineHeight": 1.2,
       "fontWeight": 600,
-      "numeric": "tabular-nums"
+      "numeric": "lining-nums tabular-nums"
     },
     "body": {
       "family": "sans",
