@@ -1,5 +1,5 @@
 /* Docs shell. Uses only Camel tokens so docs follow the active theme. */
-[hidden]{display:none!important}
+[hidden]:not([class*="cm-"]){display:none!important}
 *{box-sizing:border-box}
 body{margin:0}
 

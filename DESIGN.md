@@ -1859,6 +1859,7 @@ A button that opens a short list of links or actions over the page. Also called 
 | Moving | Up and down arrows move between items and wrap around. Home and End jump to the first and last. Tab leaves the menu and closes it. | Tap an item. The list scrolls with the page. |
 | Closing | Escape closes and returns focus to the trigger. So does choosing an action. A click outside closes it. | Tap an item, the trigger, or anywhere outside. |
 | Placement | Opens below the trigger, aligned to its start. Use cm-menu--end near the right edge. | Same. Use cm-menu--block to span the full width. |
+| In a nav bar | Add cm-nav__menu to the trigger so it looks like a nav link. | The list opens in place, under its trigger, and pushes the links below. |
 | Links | Following a link closes the menu and loads the page or section. | Same. |
 
 **Accessibility**
@@ -2521,7 +2522,11 @@ The bar at the top of every page: the brand, the main sections and a few tools. 
 - Hold more than five links. Move the rest into a page.
 - Open a menu of menus. Keep it one level.
 
-On phones the links hide behind a **hamburger icon** (`.cm-nav__toggle`, icon only, 44px, `aria-label="Open menu"`). It toggles `data-open` on `.cm-nav` and `aria-expanded`; while open, the icon turns into an X and the label becomes "Close menu". Escape closes the menu and returns focus to the icon.
+On phones the links hide behind a **hamburger icon** (`.cm-nav__toggle`, icon only, 44px, `aria-label="Open menu"`). It toggles `data-open` on `.cm-nav` and `aria-expanded`; while open, the icon turns into an X and the label becomes "Close menu". `data-label-open` and `data-label-close` on the button set those texts in any language; a name given with `aria-labelledby` or your own `aria-label` is left alone. Escape closes the menu and returns focus to the icon.
+
+`.cm-nav__tools` sits on the right on web, and in a row under the links when the phone menu is open.
+
+A dropdown inside the bar: put a `.cm-menu` in an `<li>` of `.cm-nav__links` and add `cm-nav__menu` to its `.cm-menu__trigger`. It looks like a nav link; on a phone the list opens in place.
 
 Links are quiet (`text-base-neutral`, regular weight). Hover: `text-base-default` on `surface-tint`. The current page: `text-base-default`, semibold, on a `surface-wash` pill with `radius-md`. No underline, no secondary color.
 
@@ -2529,7 +2534,7 @@ Links are quiet (`text-base-neutral`, regular weight). Hover: `text-base-default
 
 1. Brand · Zilla Slab, 20px, brand color. Links home.
 2. Links · 14px, 44px tall, in the neutral text color. The current page sits on a warm tinted pill (surface-wash) in darker, semibold text, and is marked aria-current="page".
-3. Tools · Icon buttons on the right (search, theme). Hidden on a phone.
+3. Tools · Icon buttons on the right (search, theme). On a phone they sit in a row under the links when the menu is open.
 4. Surface · surface-header (80% opaque) with a blur and a hairline bottom border. 72px tall on web, 56px on mobile.
 
 **Specs**
@@ -2539,8 +2544,8 @@ Links are quiet (`text-base-neutral`, regular weight). Hover: `text-base-default
 | Height | 72px web · 56px mobile | `72px · 56px` | Sticky at the top. |
 | Link height | 44px | `control-min-height` | Links, the hamburger and icon buttons. |
 | Link padding | 12px | `space-3` | Left and right. Gap between links: space-1. |
-| Page padding | 24px · 16px | `space-6 · space-4` | Web · mobile. |
-| Current marker | warm tinted pill | `surface-wash` | Darker, semibold text on a tinted fill with radius-md. No underline, no olive. |
+| Page padding | 48px · 32px · 16px | `gutter-desktop · gutter-tablet · gutter-mobile` | Desktop · tablet · phone. |
+| Current marker | warm tinted pill | `surface-wash` | Darker, semibold text on a tinted fill with radius-md. No underline, no secondary color. |
 | Mobile breakpoint | 768px | `breakpoint-tablet` | Below this, links collapse behind the hamburger icon. |
 | Focus ring | 2px + 2px offset | `focus-ring-width` | Color focus-primary. |
 
@@ -2566,15 +2571,16 @@ Links are quiet (`text-base-neutral`, regular weight). Hover: `text-base-default
 | Topic | Web | Mobile |
 |---|---|---|
 | Layout | Brand on the left, links in a row, tools on the right. | Brand and a hamburger icon. Links stack full width when it is open. |
-| Menu | Not needed. | The hamburger has aria-expanded and a label that says Open menu or Close menu. Escape closes the menu and returns focus to it. |
-| Tools | Search and theme on the right. | Hidden to save space. Move them into the menu if needed. |
+| Menu | Not needed. | The hamburger has aria-expanded and a label that says Open menu or Close menu. Set data-label-open and data-label-close to write it in another language. Escape closes the menu and returns focus to it. |
+| Tools | Search and theme on the right. | In a row under the links when the menu is open. A menu taller than the screen scrolls inside itself. |
+| Dropdown | Add cm-nav__menu to the trigger of a Menu inside cm-nav__links. It looks like a nav link, and its list floats. | The list opens in place and pushes the links below. Escape closes the list first, then the nav. |
 | Scrolling | Sticky. Content scrolls behind a blurred bar. | Same, at 56px. |
 
 **Accessibility**
 
 - Landmark: wrap the bar in <nav aria-label="Main">. If a page has two navs, give each a different label.
 - Current page: mark it with aria-current="page". The tinted pill and the heavier weight follow that attribute, so the visual and the announcement always agree.
-- Hamburger: an icon-only button with aria-label, aria-expanded and aria-controls. Escape closes the menu and focus returns to the button.
+- Hamburger: an icon-only button with aria-label, aria-expanded and aria-controls. Escape closes the menu and focus returns to the button. If you name the button with aria-labelledby, or with your own aria-label, the script leaves that name alone.
 - Skip link: put "Skip to content" before the bar so keyboard users can jump past it.
 - Not color alone: the current page has a tinted pill and a heavier weight, not only a darker color.
 - Target size: every link and button is at least 44px tall.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.4.1
+
+- Fix: `hidden` now hides every `cm-` element. Closed menus looked open in 2.4.0 wherever only the package CSS was loaded. A closed `<dialog class="cm-dialog">` is hidden too.
+- Fix: `initNav` accepts `data-label-open` and `data-label-close` on the toggle, and no longer overwrites a name given with `aria-labelledby` or your own `aria-label`.
+- Fix: a Menu inside the Nav bar combines cleanly. With `cm-nav__menu` the trigger looks like a nav link, and items keep the Menu look. On a phone the list opens in place, and Escape closes the list before the nav.
+- Fix: `.cm-nav__tools` appears on phones when the menu is open, under the links. An open menu taller than the screen scrolls inside itself.
+
 ## 2.4.0
 
 - Select: the open list looks like the Menu list (panel, 44px options, the chosen option on a `surface-wash` pill, chevron turns while open). Uses customizable select (`appearance: base-select`), so it stays a native select. Chrome and Edge 135+; Safari and Firefox keep their native list.

@@ -12,19 +12,29 @@ const all = (root, selector) => [
   ...root.querySelectorAll(selector),
 ];
 
-/** Nav bar: the hamburger opens and closes the links; Escape closes them. */
+/** Nav bar: the hamburger opens and closes the links; Escape closes them.
+    The button's name: data-label-open and data-label-close set the two texts, in any language.
+    A name you wrote yourself (aria-labelledby, or an aria-label without data-label-*) is left alone;
+    aria-expanded already says whether the menu is open. */
 export function initNav(root = document) {
   for (const nav of all(root, ".cm-nav")) {
     const toggle = nav.querySelector(".cm-nav__toggle");
     if (!toggle || !once(nav, "Nav")) continue;
+    const { labelOpen, labelClose } = toggle.dataset;
+    const own = toggle.getAttribute("aria-label");
+    const keepName = toggle.hasAttribute("aria-labelledby") || (own && own !== "Open menu" && !labelOpen && !labelClose);
+    const name = (open) => {
+      if (!keepName) toggle.setAttribute("aria-label", open ? labelClose || labelOpen || "Close menu" : labelOpen || own || "Open menu");
+    };
     const set = (open) => {
       nav.toggleAttribute("data-open", open);
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      name(open);
     };
+    name(nav.hasAttribute("data-open"));
     toggle.addEventListener("click", () => set(!nav.hasAttribute("data-open")));
     nav.addEventListener("keydown", (e) => {
-      if (e.key !== "Escape" || !nav.hasAttribute("data-open")) return;
+      if (e.key !== "Escape" || e.defaultPrevented || !nav.hasAttribute("data-open")) return;
       set(false);
       toggle.focus();
     });
@@ -123,7 +133,7 @@ export function initMenus(root = document) {
       if (to !== undefined) { e.preventDefault(); it[(to + it.length) % it.length]?.focus(); }
       else if (e.key === "Escape") { e.preventDefault(); closeMenu(menu, true); }
     });
-    menu.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.activeElement === trigger) closeMenu(menu); });
+    menu.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.activeElement === trigger && !list.hidden) { e.preventDefault(); closeMenu(menu); } });
     menu.addEventListener("focusout", (e) => { if (!menu.contains(e.relatedTarget) && e.relatedTarget) closeMenu(menu); });
     list.addEventListener("click", (e) => {
       const item = e.target.closest(".cm-menu__item");

@@ -2553,6 +2553,11 @@
     "Same. Use cm-menu--block to span the full width."
    ],
    [
+    "In a nav bar",
+    "Add cm-nav__menu to the trigger so it looks like a nav link.",
+    "The list opens in place, under its trigger, and pushes the links below."
+   ],
+   [
     "Links",
     "Following a link closes the menu and loads the page or section.",
     "Same."
@@ -3663,15 +3668,15 @@
    ],
    [
     "Page padding",
-    "24px · 16px",
-    "space-6 · space-4",
-    "Web · mobile."
+    "48px · 32px · 16px",
+    "gutter-desktop · gutter-tablet · gutter-mobile",
+    "Desktop · tablet · phone."
    ],
    [
     "Current marker",
     "warm tinted pill",
     "surface-wash",
-    "Darker, semibold text on a tinted fill with radius-md. No underline, no olive."
+    "Darker, semibold text on a tinted fill with radius-md. No underline, no secondary color."
    ],
    [
     "Mobile breakpoint",
@@ -3777,7 +3782,7 @@
   "a11y": [
    "Landmark: wrap the bar in <nav aria-label=\"Main\">. If a page has two navs, give each a different label.",
    "Current page: mark it with aria-current=\"page\". The tinted pill and the heavier weight follow that attribute, so the visual and the announcement always agree.",
-   "Hamburger: an icon-only button with aria-label, aria-expanded and aria-controls. Escape closes the menu and focus returns to the button.",
+   "Hamburger: an icon-only button with aria-label, aria-expanded and aria-controls. Escape closes the menu and focus returns to the button. If you name the button with aria-labelledby, or with your own aria-label, the script leaves that name alone.",
    "Skip link: put \"Skip to content\" before the bar so keyboard users can jump past it.",
    "Not color alone: the current page has a tinted pill and a heavier weight, not only a darker color.",
    "Target size: every link and button is at least 44px tall."
@@ -3791,12 +3796,17 @@
    [
     "Menu",
     "Not needed.",
-    "The hamburger has aria-expanded and a label that says Open menu or Close menu. Escape closes the menu and returns focus to it."
+    "The hamburger has aria-expanded and a label that says Open menu or Close menu. Set data-label-open and data-label-close to write it in another language. Escape closes the menu and returns focus to it."
    ],
    [
     "Tools",
     "Search and theme on the right.",
-    "Hidden to save space. Move them into the menu if needed."
+    "In a row under the links when the menu is open. A menu taller than the screen scrolls inside itself."
+   ],
+   [
+    "Dropdown",
+    "Add cm-nav__menu to the trigger of a Menu inside cm-nav__links. It looks like a nav link, and its list floats.",
+    "The list opens in place and pushes the links below. Escape closes the list first, then the nav."
    ],
    [
     "Scrolling",
@@ -3826,7 +3836,7 @@
   "anatomy": [
    "Brand · Zilla Slab, 20px, brand color. Links home.",
    "Links · 14px, 44px tall, in the neutral text color. The current page sits on a warm tinted pill (surface-wash) in darker, semibold text, and is marked aria-current=\"page\".",
-   "Tools · Icon buttons on the right (search, theme). Hidden on a phone.",
+   "Tools · Icon buttons on the right (search, theme). On a phone they sit in a row under the links when the menu is open.",
    "Surface · surface-header (80% opaque) with a blur and a hairline bottom border. 72px tall on web, 56px on mobile."
   ],
   "code": "<nav class=\"cm-nav\" aria-label=\"Main\" style=\"position:static\">\n  <a class=\"cm-nav__brand\" href=\"#\">Camel</a>\n  <button class=\"cm-nav__toggle\" type=\"button\" aria-expanded=\"false\" aria-label=\"Open menu\">\n    <svg class=\"cm-nav__icon cm-nav__icon--open\" aria-hidden=\"true\">…</svg>\n    <svg class=\"cm-nav__icon cm-nav__icon--close\" aria-hidden=\"true\">…</svg>\n  </button>\n  <ul class=\"cm-nav__links\">\n    <li>\n      <a class=\"cm-nav__link\" href=\"#\" aria-current=\"page\">Work</a>\n    </li>\n    <li>\n      <a class=\"cm-nav__link\" href=\"#\">About</a>\n    </li>\n    <li>\n      <a class=\"cm-nav__link\" href=\"#\">Writing</a>\n    </li>\n    <li>\n      <a class=\"cm-nav__link\" href=\"#\">Contact</a>\n    </li>\n  </ul>\n  <div class=\"cm-nav__tools\">\n    <button class=\"cm-iconbtn \" type=\"button\" aria-label=\"Search\">\n      <span style=\"width:var(--icon-size-md);height:var(--icon-size-md);display:block\">\n        <svg aria-hidden=\"true\">…</svg>\n      </span>\n    </button>\n    <button class=\"cm-iconbtn \" type=\"button\" aria-label=\"Switch theme\">\n      <span style=\"width:var(--icon-size-md);height:var(--icon-size-md);display:block\">\n        <svg aria-hidden=\"true\">…</svg>\n      </span>\n    </button>\n  </div>\n</nav>"
