@@ -1,6 +1,6 @@
 {
   "name": "camel-design-system",
-  "version": "2.8.0",
+  "version": "2.8.1",
   "description": "Camel Design System: design tokens, CSS components and behavior in light and dark.",
   "license": "MIT",
   "author": "Ariel Colque",
@@ -9,7 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/ArielColqueH/design-system-camel.git"
   },
-  "homepage": "https://workbench-ds.web.app/docs/",
+  "homepage": "https://ds.arielcolqueh.com",
   "keywords": [
     "design-system",
     "design-tokens",

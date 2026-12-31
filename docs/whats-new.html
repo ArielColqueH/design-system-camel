@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>What's new · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Changes in each version of the Camel Design System.">
+<meta property="og:type" content="website"><meta property="og:title" content="What's new · Camel Design System"><meta property="og:description" content="Changes in each version of the Camel Design System."><meta property="og:url" content="https://ds.arielcolqueh.com/docs/whats-new"><meta property="og:image" content="https://ds.arielcolqueh.com/docs/img/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=myc81nbf"><link rel="stylesheet" href="../dist/typography.css?v=myc81nbf"><link rel="stylesheet" href="../dist/components.css?v=myc81nbf"><link rel="stylesheet" href="docs.css?v=myc81nbf"></head>
+<body><main>
+<p class="crumb">Get started</p><h1>What's new</h1>
+<p class="lead">What changed in each version, newest first.</p>
+<div id="log"></div>
+</main>
+<script type="module">
+import {shell} from './docs.js?v=myc81nbf';
+// The list is the package's own CHANGELOG.md, so the two never disagree.
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,'$1');
+const box=document.getElementById('log');
+try{
+  const r=await fetch('../CHANGELOG.md');if(!r.ok)throw 0;
+  const parts=(await r.text()).split(/^## /m).slice(1);
+  box.outerHTML=parts.map(p=>{const [v,...l]=p.trim().split('\n');return `<h2 id="v${v.trim().replace(/[^0-9a-z]+/gi,'-')}">${esc(v)}</h2><div class="rel"><ul>${l.filter(x=>x.startsWith('- ')).map(x=>`<li>${esc(x.slice(2))}</li>`).join('')}</ul></div>`}).join('');
+}catch{box.innerHTML='<p>The list could not load. Read it in <a href="https://github.com/ArielColqueH/design-system-camel/blob/main/CHANGELOG.md">CHANGELOG.md on GitHub</a>.</p>'}
+shell('whats-new.html');
+</script></body></html>

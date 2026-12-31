@@ -1,21 +1,31 @@
+import {track,startAnalytics} from './analytics.js?v=myc81nbf';
 // Shared docs shell: skip link, top bar (sections, theme, DESIGN.md), section sidebar, prev/next, copy buttons.
 // Add a page = add a line to its section here.
-const SECTIONS=[
+// Components are grouped by what people want to do, not by atomic level: a visitor knows they need a form
+// control, not that a Select is a molecule. The level lives in LEVEL and is a second view on components.html.
+export const SECTIONS=[
  {id:'start',label:'Get started',groups:[
-   ['',[['Overview','index.html']]]]},
+   ['',[['Overview','index.html'],['Install','install.html'],['What\'s new','whats-new.html']]]]},
  {id:'foundations',label:'Foundations',groups:[
-   ['',[['About foundations','foundations.html']]],
-   ['Visual',[['Typography','typography.html'],['Color','color.html'],['Iconography','iconography.html']]],
-   ['Space and shape',[['Spacing','spacing.html'],['Sizing','sizing.html'],['Radius','radius.html'],['Breakpoints','breakpoints.html']]],
-   ['Depth and motion',[['Shadow','shadow.html'],['Motion','motion.html']]]]},
+   ['',[['About foundations','foundations.html'],['Color','color.html'],['Typography','typography.html'],['Iconography','iconography.html'],['Spacing','spacing.html'],['Sizing','sizing.html'],['Radius','radius.html'],['Breakpoints','breakpoints.html'],['Shadow','shadow.html'],['Motion','motion.html']]]]},
  {id:'components',label:'Components',groups:[
-   ['Atoms',[['Button','button.html'],['Icon button','icon-button.html'],['Link','link.html'],['Checkbox','checkbox.html'],['Radio','radio.html'],['Switch','switch.html'],['Chip','chip.html'],['Tag','tag.html'],['Badge','badge.html'],['Progress','progress.html']]],
-   ['Molecules',[['Text field','text-field.html'],['Textarea','textarea.html'],['Select','select.html'],['Menu','menu.html'],['Tabs','tabs.html'],['Nav card','nav-card.html'],['Card','card.html'],['Media card','media-card.html'],['Alert','alert.html'],['Banner','banner.html'],['Stat','stat.html'],['Description list','description-list.html'],['Steps','steps.html'],['Stepper','stepper.html'],['Status panel','status-panel.html'],['Promo card','promo-card.html'],['Accordion','accordion.html'],['Breadcrumb','breadcrumb.html']]],
-   ['Organisms',[['Page header','page-header.html'],['Nav bar','nav-bar.html'],['Section nav','section-nav.html'],['Footer','footer.html'],['Feature','feature.html'],['Dialog','dialog.html']]],
-   ['Charts',[['Chart','chart.html'],['Bar list','bar-list.html'],['Column chart','column-chart.html'],['Stacked bar','stacked-bar.html'],['Unit chart','unit-chart.html'],['Unit matrix','unit-matrix.html'],['Chart atoms','chart-atoms.html'],['Chart molecules','chart-molecules.html']]]]},
+   ['',[['All components','components.html']]],
+   ['Actions',[['Button','button.html'],['Icon button','icon-button.html'],['Link','link.html'],['Menu','menu.html']]],
+   ['Form controls',[['Text field','text-field.html'],['Textarea','textarea.html'],['Select','select.html'],['Checkbox','checkbox.html'],['Radio','radio.html'],['Switch','switch.html'],['Chip','chip.html']]],
+   ['Navigation',[['Nav bar','nav-bar.html'],['Section nav','section-nav.html'],['Tabs','tabs.html'],['Breadcrumb','breadcrumb.html'],['Nav card','nav-card.html'],['Stepper','stepper.html']]],
+   ['Content',[['Card','card.html'],['Media card','media-card.html'],['Stat','stat.html'],['Description list','description-list.html'],['Steps','steps.html'],['Accordion','accordion.html'],['Tag','tag.html']]],
+   ['Feedback',[['Alert','alert.html'],['Dialog','dialog.html'],['Status panel','status-panel.html'],['Badge','badge.html'],['Progress','progress.html']]],
+   ['Page sections',[['Page header','page-header.html'],['Feature','feature.html'],['Banner','banner.html'],['Promo card','promo-card.html'],['Footer','footer.html']]]]},
+ {id:'charts',label:'Charts',groups:[
+   ['',[['Choose a chart','charts.html']]],
+   ['Chart types',[['Bar list','bar-list.html'],['Column chart','column-chart.html'],['Stacked bar','stacked-bar.html'],['Unit chart','unit-chart.html'],['Unit matrix','unit-matrix.html']]],
+   ['Building blocks',[['Chart frame','chart.html'],['Chart rows','chart-molecules.html'],['Chart marks','chart-atoms.html']]]]},
  {id:'patterns',label:'Patterns',groups:[
-   ['',[['Forms','form-fields.html'],['Navigation','navigation.html']]]]},
+   ['',[['Build a form','form-fields.html'],['Plan the navigation','navigation.html']]]]},
 ];
+export const LEVEL={Atoms:['button','icon-button','link','checkbox','radio','switch','chip','tag','badge','progress'],
+ Molecules:['text-field','textarea','select','menu','tabs','nav-card','card','media-card','alert','banner','stat','description-list','steps','stepper','status-panel','promo-card','accordion','breadcrumb'],
+ Organisms:['page-header','nav-bar','section-nav','footer','feature','dialog']};
 // Reading order for previous / next.
 const PAGES=SECTIONS.flatMap(s=>s.groups.flatMap(([,l])=>l));
 const sectionOf=h=>SECTIONS.find(s=>s.groups.some(([g,l])=>l.some(([,x])=>x===h)))||SECTIONS[0];
@@ -62,20 +72,18 @@ const SUBS={
 const COMP_SUBS=[['specs','Specs and tokens','Exact sizes, the tokens each part uses, and contrast.',['specs','tokens','contrast']],
  ['behavior','Behavior and accessibility','Web and mobile behavior, light and dark, and the accessibility checklist.',['js','behavior','themes','a11y']],
  ['playground','Playground','Every option, live, with the code to copy.',['playground']]];
-const subsFor=(h,secId)=>SUBS[h]||(secId==='components'?COMP_SUBS:[]);
-const LANDING={start:'index.html',foundations:'foundations.html'};
-// Sidebar rule: group rows show a page-count badge only when this is true. Off by default; the counts add noise when every group is short.
-const SHOW_COUNT=false;
+const LANDING={start:'index.html',foundations:'foundations.html',components:'components.html',charts:'charts.html'};
+const subsFor=(h,secId)=>SUBS[h]||((secId==='components'||secId==='charts')&&h!==LANDING[secId]?COMP_SUBS:[]);
 // Words people type that are not the page name.
 const ALIAS={'foundations.html':'basics tokens layers primitives semantic base start','typography.html':'font type text heading','color.html':'colour palette theme brand dark light','iconography.html':'icons svg tabler','spacing.html':'gap margin padding space','sizing.html':'size width height touch target','radius.html':'corner rounded border-radius','breakpoints.html':'responsive grid columns mobile tablet desktop','shadow.html':'elevation depth','motion.html':'animation duration easing transition',
  'button.html':'cta action submit','icon-button.html':'icon action','link.html':'anchor href','checkbox.html':'check tick','radio.html':'option choice','switch.html':'toggle on off','chip.html':'filter pill choice option radio date time','tag.html':'label category','badge.html':'status count pill','progress.html':'loading bar meter',
  'text-field.html':'input form field','textarea.html':'multiline input','select.html':'dropdown picker option form','menu.html':'dropdown menu popover more overflow actions list','tabs.html':'tab segmented','nav-card.html':'link card','card.html':'container tile','alert.html':'message notice error warning success status','banner.html':'call to action cta callout promo closing','stat.html':'number metric kpi figure statistic count','description-list.html':'dl definition key value details data facts pairs','accordion.html':'collapse expand disclosure','breadcrumb.html':'path trail',
- 'nav-bar.html':'header navbar menu','chart.html':'graph data visualization dataviz frame','bar-list.html':'graph horizontal bars compare ranking','column-chart.html':'graph histogram vertical bars','stacked-bar.html':'graph parts whole likert percent','unit-chart.html':'graph dots waffle pictogram','unit-matrix.html':'graph dots table heatmap','chart-atoms.html':'swatch bar segment unit','chart-molecules.html':'legend bar row column stack units','page-header.html':'hero h1 title intro','media-card.html':'image photo picture caption figure','section-nav.html':'anchor on this page table of contents toc','steps.html':'process how it works numbered','stepper.html':'wizard progress form steps','feature.html':'project showcase case gallery','status-panel.html':'panel open closed dates places','promo-card.html':'hero card offer promotion','footer.html':'bottom contentinfo copyright links site map','dialog.html':'modal popup overlay','form-fields.html':'forms validation','navigation.html':'nav menu wayfinding','index.html':'overview start home'};
+ 'nav-bar.html':'header navbar menu','chart.html':'graph data visualization dataviz frame','bar-list.html':'graph horizontal bars compare ranking','column-chart.html':'graph histogram vertical bars','stacked-bar.html':'graph parts whole likert percent','unit-chart.html':'graph dots waffle pictogram','unit-matrix.html':'graph dots table heatmap','chart-atoms.html':'swatch bar segment unit','chart-molecules.html':'legend bar row column stack units','page-header.html':'hero h1 title intro','media-card.html':'image photo picture caption figure','section-nav.html':'anchor on this page table of contents toc','steps.html':'process how it works numbered','stepper.html':'wizard progress form steps','feature.html':'project showcase case gallery','status-panel.html':'panel open closed dates places','promo-card.html':'hero card offer promotion','footer.html':'bottom contentinfo copyright links site map','dialog.html':'modal popup overlay','form-fields.html':'forms validation','navigation.html':'nav menu wayfinding','index.html':'overview start home about','install.html':'setup npm package import get started cdn html react astro next vite tailwind ai claude','whats-new.html':'changelog releases versions updates','components.html':'gallery catalog list atoms molecules organisms atomic','charts.html':'graph data visualization dataviz which'};
 
-// Sidebar marks: pages added or changed since 2.3.0. Clear old entries when a later version ships.
-const MARKS={'chart.html':['New','2.7.0'],'bar-list.html':['New','2.7.0'],'column-chart.html':['New','2.7.0'],'stacked-bar.html':['New','2.7.0'],'unit-chart.html':['New','2.7.0'],'unit-matrix.html':['New','2.7.0'],'chart-atoms.html':['New','2.7.0'],'chart-molecules.html':['New','2.7.0'],'page-header.html':['New','2.6.0'],'media-card.html':['New','2.6.0'],'section-nav.html':['New','2.6.0'],'steps.html':['New','2.6.0'],'stepper.html':['New','2.6.0'],'feature.html':['New','2.6.0'],'status-panel.html':['New','2.6.0'],'promo-card.html':['New','2.6.0'],'chip.html':['Updated','2.6.0'],'progress.html':['Updated','2.6.0'],'menu.html':['New','2.3.0'],'banner.html':['New','2.5.0'],'stat.html':['New','2.5.0'],'description-list.html':['New','2.5.0'],'footer.html':['New','2.5.0'],
- 'select.html':['Updated','2.4.0'],'nav-bar.html':['Updated','2.6.0'],'dialog.html':['Updated','2.4.1'],'typography.html':['Updated','2.5.0'],'sizing.html':['Updated','2.6.0'],'color.html':['Updated','2.8.0']};
-const markOf=h=>{const m=MARKS[h];return m?`<span class="sm-mark${m[0]==='New'?' is-new':''}" title="${m[0]} in ${m[1]}">${m[0]}</span>`:''};
+// "New" marks in the sidebar: only pages added in the last two minor versions, so the mark keeps its meaning.
+// Changes to existing pages are listed in What's new. Clear old entries when a version ships.
+const MARKS={'page-header.html':['New','2.6.0'],'media-card.html':['New','2.6.0'],'section-nav.html':['New','2.6.0'],'steps.html':['New','2.6.0'],'stepper.html':['New','2.6.0'],'feature.html':['New','2.6.0'],'status-panel.html':['New','2.6.0'],'promo-card.html':['New','2.6.0'],charts:['New','2.7.0']};
+export const markOf=h=>{const m=MARKS[h];return m?`<span class="sm-mark${m[0]==='New'?' is-new':''}" title="${m[0]} in ${m[1]}">${m[0]}</span>`:''};
 export function shell(current){
   const root=document.documentElement;
   const saved=localStorage.getItem('wb-theme');if(saved)root.dataset.theme=saved;
@@ -98,33 +106,33 @@ export function shell(current){
     `<a class="brand" href="index.html" aria-label="Camel Design System, overview">${MARK}<span class="bn">Camel</span><span class="bs">Design System</span></a>`+
     `<div class="tools">`+
       `<button class="sbtn" type="button" aria-haspopup="dialog" aria-label="Search the docs">${I.search}<span class="sbtn-t">Search</span><kbd class="kbd">${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd></button>`+
-      `<button class="ibtn theme-btn" type="button" aria-label="Dark theme" aria-pressed="${isDark()}"><span class="i-sun">${I.sun}</span><span class="i-moon">${I.moon}</span></button>`+
-      `<a class="cta" href="${DL_HREF}" download="DESIGN.md">${I.dl}<span>Download <span class="cta-l">DESIGN.md</span></span></a>`+
-      `<button class="ibtn menu-btn" type="button" aria-expanded="false" aria-controls="side" aria-label="Open navigation">${I.menu}</button>`+
+      `<button class="cm-iconbtn theme-btn" type="button" aria-label="Dark theme" aria-pressed="${isDark()}"><span class="i-sun">${I.sun}</span><span class="i-moon">${I.moon}</span></button>`+
+      `<a class="cm-btn cm-btn--primary cta" href="${DL_HREF}" download="DESIGN.md">${I.dl}<span class="cm-btn__label">Download <span class="cta-l">DESIGN.md</span></span></a>`+
+      `<button class="cm-iconbtn menu-btn" type="button" aria-expanded="false" aria-controls="side" aria-label="Open navigation">${I.menu}</button>`+
     `</div>`);
   document.body.prepend(skip,top);
 
   // sidebar: the whole tree. Sections and groups fold in place; the one holding this page is open.
   const side=el('nav',{class:'side',id:'side','aria-label':'Documentation'});
-  const navState=(()=>{try{return JSON.parse(localStorage.getItem('wb-nav3')||'{}')}catch{return{}}})();
+  const navState=(()=>{try{return JSON.parse(localStorage.getItem('wb-nav4')||'{}')}catch{return{}}})();
   const link=([n,h])=>`<li><a class="l" href="${h}"${h===current?' aria-current="page"':''}>${n}${markOf(h)}</a></li>`;
   const list=items=>`<ul>${items.map(link).join('')}</ul>`;
-  const fold=(cls,key,label,count,has,body)=>{const open=has||navState[key]===true;
-    return `<details class="${cls}" data-k="${key}"${open?' open':''}><summary class="${cls==='sec'?'sh':'gl'}"><span>${label}</span>${SHOW_COUNT?`<span class="cnt">${count}</span>`:''}${I.chev}</summary>${body}</details>`};
+  // A fold opens when it holds this page, when the person left it open, or (Components only) by default, so the groups are seen.
+  const fold=(cls,key,label,has,body,def=false)=>{const open=has||(navState[key]??def);
+    return `<details class="${cls}" data-k="${key}"${open?' open':''}><summary class="${cls==='sec'?'sh':'gl'}"><span>${label}</span>${markOf(key)}${I.chev}</summary>${body}</details>`};
+  const holds=l=>l.some(([,h])=>h===current);
   side.innerHTML=SECTIONS.map(s=>{
-    const items=s.groups.flatMap(([,l])=>l);
-    if(s.id==='start')return `<div class="top-l">${list(items)}</div>`;
-    const body=s.groups.length>1
-      ? `<div class="subs">`+s.groups.map(([g,l])=>g?`<div class="gset"><p class="glab">${g}</p>${list(l)}</div>`:`<ul class="own">${l.map(link).join('')}</ul>`).join('')+`</div>`
-      : `<div class="subs">${list(items)}</div>`;
-    return fold('sec',s.id,s.label,items.length,s===sec,body)}).join('')+
-    `<a class="cta cta-side" href="${DL_HREF}" download="DESIGN.md">${I.dl}<span>Download DESIGN.md</span></a>`;
-  side.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{let m={};try{m=JSON.parse(localStorage.getItem('wb-nav3')||'{}')}catch{}m[d.dataset.k]=d.open;localStorage.setItem('wb-nav3',JSON.stringify(m))}));
+    if(s.id==='start')return `<div class="top-l">${list(s.groups[0][1])}</div>`;
+    const body=`<div class="subs">`+s.groups.map(([g,l])=>g?fold('grp',s.id+'/'+g,g,holds(l),list(l)):list(l)).join('')+`</div>`;
+    return fold('sec',s.id,s.label,s===sec,body,s.id==='components')}).join('')+
+    `<a class="cm-btn cm-btn--primary cta-side" href="${DL_HREF}" download="DESIGN.md">${I.dl}<span class="cm-btn__label">Download DESIGN.md</span></a>`;
+  // Only a person's own click is remembered. The "toggle" event also fires when the page opens a fold, which would leave every visited group open.
+  side.querySelectorAll('summary').forEach(x=>x.addEventListener('click',()=>{const d=x.parentElement;let m={};try{m=JSON.parse(localStorage.getItem('wb-nav4')||'{}')}catch{}m[d.dataset.k]=!d.open;localStorage.setItem('wb-nav4',JSON.stringify(m));if(!d.open)track('nav_group_opened',{location:'sidebar',label:d.dataset.k})}));
   const wrap=el('div',{class:'shell'});main.replaceWith(wrap);wrap.append(side,main);
 
   // theme toggle
   const tb=top.querySelector('.theme-btn');
-  tb.onclick=()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;localStorage.setItem('wb-theme',t);tb.setAttribute('aria-pressed',t==='dark')};
+  tb.onclick=()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;localStorage.setItem('wb-theme',t);tb.setAttribute('aria-pressed',t==='dark');track('theme_changed',{location:'header'})};
 
   search(top.querySelector('.sbtn'),current);
 
@@ -133,7 +141,7 @@ export function shell(current){
   const setMenu=(open,focus=true)=>{side.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);btn.setAttribute('aria-label',open?'Close navigation':'Open navigation');btn.innerHTML=open?I.x:I.menu;document.body.classList.toggle('menu-open',open);
     wrap.querySelectorAll('main').forEach(e=>{e.inert=open});
     if(open)(side.querySelector('a[aria-current=page]')||side.querySelector('a.l'))?.focus();else if(focus)btn.focus()};
-  btn.onclick=()=>setMenu(!side.classList.contains('open'));
+  btn.onclick=()=>{setMenu(!side.classList.contains('open'));if(side.classList.contains('open'))track('mobile_menu_toggled',{location:'header'})};
   addEventListener('keydown',e=>{if(e.key==='Escape'&&side.classList.contains('open'))setMenu(false)});
   matchMedia('(min-width: 801px)').addEventListener('change',e=>{if(e.matches)setMenu(false,false)});
   // keep the current page in view inside a long sidebar
@@ -190,11 +198,9 @@ export function shell(current){
   main.querySelectorAll(':scope > .pn').forEach(p=>{const id=p.querySelector(':scope > h2')?.id;p.hidden=view?!view.ids.includes(id):inSub.has(id)});
   const crumbEl=main.querySelector('.crumb');
   const grp=(sec.groups.find(([,l])=>l.some(([,h])=>h===current))||[''])[0];
-  const parts=[LANDING[sec.id]&&LANDING[sec.id]!==current?`<a href="${LANDING[sec.id]}">${sec.label}</a>`:sec.label];
-  if(grp)parts.push(grp);
-  // a page outside the tree (the 404) points home instead of claiming a section
-  if(!pageName)parts.splice(0,parts.length,'<a href="index.html">Overview</a>');
-  const bc=el('nav',{class:'bc','aria-label':'Breadcrumb'},`<ol>${parts.map(x=>`<li>${x}</li>`).join('')}</ol>`);
+  const items=!pageName?['<a href="index.html">Overview</a>','<span aria-current="page">Page not found</span>']
+    :[LANDING[sec.id]&&LANDING[sec.id]!==current?`<a href="${LANDING[sec.id]}">${sec.label}</a>`:`<span>${sec.label}</span>`,...(grp?[`<span>${grp}</span>`]:[]),`<span aria-current="page">${pageName}</span>`];
+  const bc=el('nav',{class:'cm-breadcrumb bc','aria-label':'Breadcrumb'},`<ol>${items.map(x=>`<li>${x}</li>`).join('')}</ol>`);
   if(crumbEl)crumbEl.replaceWith(bc);else main.prepend(bc);
   if(subs.length){
     // one level below the page lives in tabs under the title, not in the sidebar
@@ -212,6 +218,8 @@ export function shell(current){
     }
   }
 
+  startAnalytics({page:current,section:sec.id,view:view?.id||'overview',known:!!pageName});
+
   // previous / next
   const at=PAGES.findIndex(([,h])=>h===current);
   if(at>-1){let pv=PAGES[at-1],nx=PAGES[at+1];
@@ -219,8 +227,8 @@ export function shell(current){
       pv=i>0?[pageName+' › '+subs[i-1].name,subHref(subs[i-1])]:[pageName,current];
       if(i<subs.length-1)nx=[pageName+' › '+subs[i+1].name,subHref(subs[i+1])];}
     main.append(el('nav',{class:'pager','aria-label':'Pages'},
-      (pv?`<a rel="prev" href="${pv[1]}"><span class="pg-i">${I.prev}</span><span class="pg-t"><small>Previous</small><b>${pv[0]}</b></span></a>`:'<span></span>')+
-      (nx?`<a rel="next" href="${nx[1]}"><span class="pg-t"><small>Next</small><b>${nx[0]}</b></span><span class="pg-i">${I.next}</span></a>`:'<span></span>')))}
+      (pv?`<a class="cm-navcard" rel="prev" href="${pv[1]}"><span class="cm-navcard__icon">${I.prev}</span><span class="cm-navcard__body"><span class="cm-navcard__meta">Previous</span><span class="cm-navcard__title">${pv[0]}</span></span></a>`:'<span></span>')+
+      (nx?`<a class="cm-navcard" rel="next" href="${nx[1]}"><span class="cm-navcard__body"><span class="cm-navcard__meta">Next</span><span class="cm-navcard__title">${nx[0]}</span></span><span class="cm-navcard__icon">${I.next}</span></a>`:'<span></span>')))}
 }
 // ---- Search: Cmd/Ctrl+K or "/" opens it. Pages are listed at once; descriptions and section headings load on first open. ----
 const COMP_H=[['when','When to use it'],['anatomy','Anatomy'],['variants','Variants'],['states','States'],['specs','Specs'],['tokens','Tokens'],['contrast','Contrast'],['a11y','Accessibility'],['code','Code']];
@@ -233,7 +241,7 @@ const near=(q,text)=>q.length>=4&&text.split(/[^a-z0-9]+/).some(w=>w.length>=3&&
 function search(trigger,current){
   const entries=SECTIONS.flatMap(s=>s.groups.flatMap(([g,l])=>l.map(([name,href])=>({name,href,sec:s.label,grp:g,alias:ALIAS[href]||'',lead:'',heads:[]}))));
   // sub-pages are searchable too (playground only where a page declares it, since not every component has one)
-  SECTIONS.forEach(sc=>sc.groups.forEach(([g,l])=>l.forEach(([name,href])=>(SUBS[href]||(sc.id==='components'?COMP_SUBS:[])).forEach(([id,sn,desc])=>
+  SECTIONS.forEach(sc=>sc.groups.forEach(([g,l])=>l.forEach(([name,href])=>subsFor(href,sc.id).forEach(([id,sn,desc])=>
     entries.push({name:name+' › '+sn,href:href+'?view='+id,sec:sc.label,grp:g,alias:'',lead:desc,heads:[],sub:true})))));
   let loaded=null;
   const load=()=>loaded||(loaded=Promise.all(entries.filter(e=>!e.sub).map(e=>fetch(e.href).then(r=>r.text()).then(html=>{
@@ -276,7 +284,7 @@ function search(trigger,current){
     input.setAttribute('aria-activedescendant',opts[act].id);
     if(scroll)opts[act].scrollIntoView({block:'nearest'});
   }
-  const open=()=>{if(dlg.open)return;input.value='';render();dlg.showModal();input.focus();document.body.classList.add('search-open');load()};
+  const open=()=>{if(dlg.open)return;input.value='';render();dlg.showModal();input.focus();document.body.classList.add('search-open');load();track('search_opened',{location:'header'})};
   const close=()=>dlg.close();
   dlg.addEventListener('close',()=>{document.body.classList.remove('search-open');trigger.focus()});
   dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
@@ -284,7 +292,7 @@ function search(trigger,current){
   input.addEventListener('keydown',e=>{
     if(e.key==='ArrowDown'){e.preventDefault();setAct(act+1)}
     else if(e.key==='ArrowUp'){e.preventDefault();setAct(act-1)}
-    else if(e.key==='Enter'&&opts[act]){e.preventDefault();location.href=opts[act].getAttribute('href');close()}
+    else if(e.key==='Enter'&&opts[act]){e.preventDefault();opts[act].click();close()}
   });
   trigger.addEventListener('click',open);
   addEventListener('keydown',e=>{
@@ -294,7 +302,7 @@ function search(trigger,current){
   });
 }
 
-export const flat=()=>fetch('../dist/tokens.flat.json?v=myc7dkqg').then(r=>r.json());
+export const flat=()=>fetch('../dist/tokens.flat.json?v=myc81nbf').then(r=>r.json());
 
 // Reads components.css and returns which spacing / radius tokens each component rule uses.
 export async function componentUse(){

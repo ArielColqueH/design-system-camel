@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Choose a chart · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Five charts in HTML and CSS for reports and survey results, and how to choose between them.">
+<meta property="og:type" content="website"><meta property="og:title" content="Choose a chart · Camel Design System"><meta property="og:description" content="Five charts in HTML and CSS for reports and survey results, and how to choose between them."><meta property="og:url" content="https://ds.arielcolqueh.com/docs/charts"><meta property="og:image" content="https://ds.arielcolqueh.com/docs/img/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=myc81nbf"><link rel="stylesheet" href="../dist/typography.css?v=myc81nbf"><link rel="stylesheet" href="../dist/components.css?v=myc81nbf"><link rel="stylesheet" href="../dist/charts.css?v=myc81nbf"><link rel="stylesheet" href="docs.css?v=myc81nbf"></head>
+<body><main>
+<p class="crumb">Charts</p><h1>Choose a chart</h1>
+<p class="lead">Five charts for reports, survey results and dashboards. Start from the data you have, not from the shape you like.</p>
+
+<h2 id="which">Which one to use</h2>
+<table><tr><th>You have…</th><th>Use</th><th>Why</th></tr>
+<tr><td>Categories without an order, such as ways to travel</td><td><a href="bar-list.html">Bar list</a></td><td>Lengths on one line are the easiest to compare, and long names fit.</td></tr>
+<tr><td>The same categories in two groups</td><td><a href="bar-list.html">Bar list, comparison</a></td><td>Each category keeps its two bars together.</td></tr>
+<tr><td>Ranges in order, such as ages or prices</td><td><a href="column-chart.html">Column chart</a></td><td>Left to right reads as low to high.</td></tr>
+<tr><td>Parts of a whole in order, such as never to always</td><td><a href="stacked-bar.html">Stacked bar</a></td><td>One bar is 100%, and the shades follow the order.</td></tr>
+<tr><td>A share that should feel like people</td><td><a href="unit-chart.html">Unit chart</a></td><td>Seven dots of ten are quicker to grasp than 70%.</td></tr>
+<tr><td>Two questions crossed, with few cases</td><td><a href="unit-matrix.html">Unit matrix</a></td><td>Every person stays visible, so small groups are not hidden behind percents.</td></tr>
+<tr><td>One number</td><td><a href="stat.html">Stat</a></td><td>It does not need a chart.</td></tr></table>
+
+<h2 id="types">Chart types</h2>
+<div id="g-types"></div>
+
+<h2 id="blocks">Building blocks</h2>
+<p>Every chart is made of the same pieces: marks join into rows, rows make a chart, and the frame gives it a title, a sample and a data table. Open these to build a chart that is not in the list.</p>
+<div id="g-blocks"></div>
+
+<h2 id="load">Load the charts</h2>
+<p>Charts have their own files, so a page without charts loads nothing extra. The script is optional: it only plays the entrance animation.</p>
+<pre class="card mono">import "camel-design-system/styles.css";
+import "camel-design-system/charts.css";
+import { initCharts } from "camel-design-system/charts"; // optional
+initCharts();</pre>
+
+<h2 id="rules">Rules for every chart</h2>
+<table><tr><th>Rule</th><th>Reason</th></tr>
+<tr><td>The title says what is shown, not the conclusion.</td><td>Readers can check a fact. A conclusion belongs in the text.</td></tr>
+<tr><td>Always give the size of the sample.</td><td>60% of 5 people is 3 people.</td></tr>
+<tr><td>Color never works alone.</td><td>A legend and visible values go with it, and the data is in a table.</td></tr>
+<tr><td>Brown first, blue second.</td><td>They were checked as a pair for color blindness. Olive is too close to brown.</td></tr></table>
+</main>
+<script type="module">
+import {shell,SECTIONS} from './docs.js?v=myc81nbf';
+import {gallery} from './previews.js?v=myc81nbf';
+const g=n=>SECTIONS.find(s=>s.id==='charts').groups.find(([x])=>x===n)[1];
+document.getElementById('g-types').innerHTML=gallery(g('Chart types'));
+document.getElementById('g-blocks').innerHTML=gallery(g('Building blocks'));
+shell('charts.html');
+</script></body></html>

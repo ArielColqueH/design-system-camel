@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Stacked bar · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myc7dkqg"><link rel="stylesheet" href="../dist/typography.css?v=myc7dkqg"><link rel="stylesheet" href="../dist/components.css?v=myc7dkqg"><link rel="stylesheet" href="../dist/charts.css?v=myc7dkqg"><link rel="stylesheet" href="docs.css?v=myc7dkqg"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=myc81nbf"><link rel="stylesheet" href="../dist/typography.css?v=myc81nbf"><link rel="stylesheet" href="../dist/components.css?v=myc81nbf"><link rel="stylesheet" href="../dist/charts.css?v=myc81nbf"><link rel="stylesheet" href="docs.css?v=myc81nbf"></head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js?v=myc7dkqg';
-import {codeOf} from './playgrounds.js?v=myc7dkqg';
-import {initCharts} from '../dist/charts.js?v=myc7dkqg';
+import {renderComponent} from './component.js?v=myc81nbf';
+import {codeOf} from './playgrounds.js?v=myc81nbf';
+import {initCharts} from '../dist/charts.js?v=myc81nbf';
 renderComponent((f,K)=>{
 const C=K.ch,W=(h,m)=>`<div style="width:100%${m?';max-width:'+m+'px':''}">${h}</div>`;
 return {
@@ -30,6 +30,6 @@ level:'Organism',lead:'The parts of a whole in one bar, or in several bars that 
  rules:[['Up to five ordered groups, plus the rest.','Six segments are the most a phone can hold.'],['The rest goes last.','In light mode its gray is close to step 2, so they must not touch.'],['The same order in every row, and in the legend.','People compare by position.'],['Percentages of the same total.','A bar is always one whole.'],['Write the size of each row.','Two bars look equal even when one has 5 answers.']],
  dd:{do:[W(C.legend(C.F.map((t,i)=>[t,C.FC[i]]),true)+'<br>'+C.stacked(C.S.slice(0,1)),440),'An ordered scale with its legend.'],dont:[W(C.stacked([['Favorite fruit','47 answers',[30,25,20,15,10]]]),440),'Groups without an order in an ordered scale, and no legend.']},
  code:codeOf(C.X.stk())+'\n\n<!-- two groups and the rest -->\n'+codeOf(C.legend([['Yes','1'],['No','2'],["Don't know",'rest']],true)+C.stacked([['Weekdays','47 answers',[62,30,8]]],['1','2','rest'])),
- related:[['Bar list','bar-list.html','Groups without an order'],['Unit chart','unit-chart.html','One share in people'],['Chart','chart.html','The frame']]
+ related:[['Bar list','bar-list.html','Groups without an order'],['Unit chart','unit-chart.html','One share in people'],['Chart frame','chart.html','The frame']]
 }});
 </script></body></html>

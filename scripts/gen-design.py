@@ -40,8 +40,9 @@ w('# Camel Design System')
 w('')
 w('Everything needed to design and build an interface with the Camel Design System: the rules, every token with its real value, the layout and responsive behavior, and every component with its anatomy, specs, states and HTML. It is written so that a person or an AI can follow it without seeing the documentation site.')
 w('')
+w(f"- **Version:** {json.load(open(os.path.join(ROOT, 'package.json')))['version']}. If the installed package has another version, read the DESIGN.md inside it.")
 w('- **Source of truth:** `tokens.json`. `npm run build` turns it into the files in `dist/`.')
-w('- **Docs:** https://workbench-ds.web.app/docs/ (every value here is shown live there, with a playground for each component).')
+w('- **Docs:** https://ds.arielcolqueh.com/docs/ (every value here is shown live there, with a playground for each component).')
 w('- **How to read this file:** rules written as "Always" or "Never" are hard constraints. When a value is needed, use the token named here, never the raw value.')
 w('')
 
@@ -51,16 +52,14 @@ w('')
 w('### Install')
 w('')
 w('```bash')
-w('npm install github:ArielColqueH/design-system-camel --allow-git=root')
+w('npm install camel-design-system')
 w('```')
-w('')
-w('npm 12 and later refuses Git dependencies unless you pass `--allow-git=root`. Older versions don\'t need it.')
 w('')
 w('With a bundler (Astro, Vite, Next.js):')
 w('')
 w('```js')
 w('import "camel-design-system/styles.css";               // tokens, text styles, components and fonts')
-w('import { initAll } from "camel-design-system/behavior"; // nav bar, tabs, dialog, chips, menus')
+w('import { initAll } from "camel-design-system/behavior"; // nav bar, tabs, dialog, chips, menus, section nav')
 w('initAll();')
 w('```')
 w('')
@@ -212,6 +211,9 @@ for r in ['Pick a style by role (`.type-title` for a section title), never set s
           'Sentence case, no all capitals, no title case.']: w('- ' + r)
 w('')
 
+w('In your own CSS, every style is also available as `--type-<name>-size` and `--type-<name>-leading` (for example `var(--type-body-size)`), with `--font-display` and `--font-sans` for the families.')
+w('')
+
 # ---------------------------------------------------------------- spacing
 w('## Spacing')
 w('')
@@ -322,7 +324,16 @@ w('')
 # ---------------------------------------------------------------- components
 w('## Components')
 w('')
-w('Atomic levels: **atoms** work alone, **molecules** combine atoms into one unit, **organisms** form a section of a page. Every component reads only semantic tokens, so it works in both themes.')
+w('Every component reads only semantic tokens, so it works in both themes. Pick one by what it is for:')
+w('')
+PURPOSE = [('Actions', ['button', 'icon-button', 'link', 'menu']), ('Form controls', ['text-field', 'textarea', 'select', 'checkbox', 'radio', 'switch', 'chip']),
+ ('Navigation', ['nav-bar', 'section-nav', 'tabs', 'breadcrumb', 'nav-card', 'stepper']), ('Content', ['card', 'media-card', 'stat', 'description-list', 'steps', 'accordion', 'tag']),
+ ('Feedback', ['alert', 'dialog', 'status-panel', 'badge', 'progress']), ('Page sections', ['page-header', 'feature', 'banner', 'promo-card', 'footer']),
+ ('Charts', ['bar-list', 'column-chart', 'stacked-bar', 'unit-chart', 'unit-matrix', 'chart', 'chart-molecules', 'chart-atoms'])]
+_p = [k for _, ks in PURPOSE for k in ks]
+assert sorted(_p) == sorted(C), 'PURPOSE must list every component once: ' + str(set(_p) ^ set(C))
+table(['Purpose', 'Components'], [[p, ', '.join(C[k]['name'] for k in ks)] for p, ks in PURPOSE])
+w('Below they are ordered by atomic level: **atoms** work alone, **molecules** combine atoms into one unit, **organisms** form a section of a page.')
 w('')
 LV = {'Atom': 'Atoms', 'Molecule': 'Molecules', 'Organism': 'Organisms', 'Chart': 'Charts'}
 order = [('Atom', ['button', 'icon-button', 'link', 'checkbox', 'radio', 'switch', 'chip', 'tag', 'badge', 'progress']), ('Molecule', ['text-field', 'textarea', 'select', 'menu', 'tabs', 'nav-card', 'card', 'media-card', 'alert', 'banner', 'stat', 'description-list', 'steps', 'stepper', 'status-panel', 'promo-card', 'accordion', 'breadcrumb']), ('Organism', ['page-header', 'nav-bar', 'section-nav', 'footer', 'feature', 'dialog']), ('Chart', ['chart', 'bar-list', 'column-chart', 'stacked-bar', 'unit-chart', 'unit-matrix', 'chart-atoms', 'chart-molecules'])]
@@ -422,6 +433,18 @@ for lv, ks in order:
             w('```html'); w(snippet); w('```'); w('')
 
 # ---------------------------------------------------------------- writing + a11y + checklist
+w('### Shared modifiers and helpers')
+w('')
+table(['Class', 'What it does'], [
+ ['`.cm-check--error`, `.cm-select--error`', 'Error look for a Checkbox and a Select. Add `aria-invalid="true"` to the control and a message in words'],
+ ['`.cm-badge--closed`, `.cm-badge--soon`, `.cm-badge--live`', 'Status colors of a Badge. `.cm-dot` is its dot; add `.cm-dot--live` to make it pulse, for something happening now'],
+ ['`.cm-bar--rest`, `.cm-column--2`, `.cm-column--rest`, `.cm-unit--rest`, `.cm-unit--seq-1` to `--seq-5`', 'Chart colors: second series, the rest, and the ordered scale'],
+ ['`.cm-visually-hidden`', 'Text only for screen readers'],
+ ['`.cm-stage`, `.cm-stage--col`', 'A padded row, or a column, to lay out examples'],
+ ['`.cm-focusable`', 'The system focus ring on an element of your own'],
+])
+w('**Deprecated, removed in 3.0:** `.cm-project`, `.cm-panel` and `.cm-hero-card`, with their parts. Use `.cm-feature`, `.cm-status` and `.cm-promo`.')
+w('')
 w('## Writing')
 w('')
 for r in ['Sentence case for every label, button, heading and menu item. Never all capitals, never title case.', 'Buttons start with a verb and say what happens ("Book a walk", "Save changes"), one to three words, no trailing period.', 'Errors name the problem and the fix ("Enter an email like name@example.com"), never just "Invalid".', 'Short noun labels in navigation ("Work", "About").', 'Name a setting, not an action, on switches ("Email notifications").']: w('- ' + r)

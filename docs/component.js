@@ -1,15 +1,15 @@
 // One template for every component page: same sections, same order, so the docs teach a pattern.
-import {shell,flat} from './docs.js?v=myc7dkqg';
-import * as K from './kit.js?v=myc7dkqg';
-import {anatomyMarkup,wireAnatomy} from './anatomy.js?v=myc7dkqg';
-import {PG,codeOf,playgroundMarkup,wirePlayground} from './playgrounds.js?v=myc7dkqg';
+import {shell,flat} from './docs.js?v=myc81nbf';
+import * as K from './kit.js?v=myc81nbf';
+import {anatomyMarkup,wireAnatomy} from './anatomy.js?v=myc81nbf';
+import {PG,codeOf,playgroundMarkup,wirePlayground} from './playgrounds.js?v=myc81nbf';
 export {K};
 
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const LEVEL={Atom:'Atoms',Molecule:'Molecules',Organism:'Organisms'};
 const LV={Atom:[1,'The smallest part. Works on its own.'],Molecule:[2,'Atoms combined into one unit.'],Organism:[3,'Molecules and atoms that form a section of a page.']};
 const ICO=d=>`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const COPY=ICO('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),ARROW=ICO('<path d="M5 12h14M13 6l6 6-6 6"/>');
+const COPY=ICO('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),CHEV=ICO('<path d="M9 6l6 6-6 6"/>'),ARROW=ICO('<path d="M5 12h14M13 6l6 6-6 6"/>');
 // The first thing a reader sees on a component page: a live preview next to the facts that matter.
 export function summaryMarkup(c,hero){const [n,d]=LV[c.level]||[1,''];
   return `<section class="csum" aria-label="${c.name} at a glance"><div class="csum-p" data-hero>${hero}</div>
@@ -26,10 +26,10 @@ export async function renderComponent(build){
   const list=a=>`<ul class="list">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   let h=`<p class="crumb">Components · ${LEVEL[c.level]}</p><h1>${c.name}</h1><p class="lead">${c.lead}</p>
   ${summaryMarkup(c,c.hero)}`;
-  h+=`<h2 id="when">When to use it</h2><div class="cards"><div class="card"><h3 class="mt0">Use ${c.name.toLowerCase()} to</h3>${list(c.when.use)}</div><div class="card"><h3 class="mt0">Don't use it to</h3>${list(c.when.dont)}</div></div><div class="why"><b>Why</b><p>${c.why}</p></div>`;
+  h+=`<h2 id="when">When to use it</h2><div class="cards"><div class="cm-card cm-card--tint card"><h3 class="mt0">Use ${c.name.toLowerCase()} to</h3>${list(c.when.use)}</div><div class="cm-card cm-card--tint card"><h3 class="mt0">Don't use it to</h3>${list(c.when.dont)}</div></div><div class="why"><b>Why</b><p>${c.why}</p></div>`;
   if(c.anatomy)h+=`<h2 id="anatomy">Anatomy</h2>${anatomyMarkup(c.anatomy)}`;
   if(c.pieces)h+=`<h2 id="pieces">Pieces</h2>${c.pieces.map(p=>`<section class="piece"><h3>${p.name}</h3><p>${p.what}</p><div class="piece-d">${p.html}</div><dl class="piece-f">${[['Use it to',p.use],['Don\'t use it to',p.dont],['Parts',p.parts],['Variants',p.variants],['On phones',p.phone],['Accessibility',p.a11y]].filter(x=>x[1]).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><pre class="card mono">${esc(codeOf(p.html))}</pre></section>`).join('')}`;
-  if(c.variants)h+=`<h2 id="variants">Variants</h2><div class="vgrid">${c.variants.map(v=>`<div class="card"><h3>${v.name}</h3><p class="sm mb0">${v.desc}</p><div>${v.html}</div><code>${v.code}</code></div>`).join('')}</div>${c.variantsNote?`<div class="why"><b>Rule</b><p>${c.variantsNote}</p></div>`:''}`;
+  if(c.variants)h+=`<h2 id="variants">Variants</h2><div class="vgrid">${c.variants.map(v=>`<div class="cm-card cm-card--tint card"><h3>${v.name}</h3><p class="sm mb0">${v.desc}</p><div>${v.html}</div><code>${v.code}</code></div>`).join('')}</div>${c.variantsNote?`<div class="why"><b>Rule</b><p>${c.variantsNote}</p></div>`:''}`;
   h+=`<h2 id="states">States</h2><p>${c.statesNote||'Hover and focus are forced here so you can see them. Try the real control above to feel the transitions.'}</p>`;
   for(const m of c.states)h+=`${m.title?`<h3>${m.title}</h3>`:''}<table class="smat"><tr><th></th>${m.cols.map(x=>`<th>${x}</th>`).join('')}</tr>${m.rows.map(([s,cells])=>`<tr><td>${s}</td>${cells.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
   h+=`<h2 id="specs">Specs</h2><div class="sl"><div class="sl-cols"><span>Property</span><span>Value</span><span>Token</span><span>Note</span></div>${c.specs.map(([p,t,v,n])=>`<div class="sl-r"><div class="sl-n"><b>${p}</b></div><div class="sl-v">${v}</div><div class="sl-p"><code>${t}</code></div><div class="sl-u">${n}</div></div>`).join('')}</div>`;
@@ -43,7 +43,7 @@ export async function renderComponent(build){
   h+=`<h2 id="a11y">Accessibility</h2><ul class="checks">${c.a11y.map(x=>`<li><span>${x}</span></li>`).join('')}</ul>`;
   h+=`<h2 id="rules">Rules</h2><table><tr><th>Rule</th><th>Reason</th></tr>${c.rules.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table><div class="dd"><div class="do"><b>Do</b><div class="mt3">${c.dd.do[0]}</div><p>${c.dd.do[1]}</p></div><div class="dont"><b>Don't</b><div class="mt3">${c.dd.dont[0]}</div><p>${c.dd.dont[1]}</p></div></div>`;
   h+=`<h2 id="code">Code</h2><pre class="card mono">${esc(c.code)}</pre>`;
-  if(c.related)h+=`<h2 id="related">Related components</h2><div class="related">${c.related.map(([n,u,d])=>`<a href="${u}"><span>${n}</span><small>${d}</small></a>`).join('')}</div>`;
+  if(c.related)h+=`<h2 id="related">Related components</h2><div class="related">${c.related.map(([n,u,d])=>`<a class="cm-navcard" href="${u}"><span class="cm-navcard__body"><span class="cm-navcard__title">${n}</span><span class="cm-navcard__meta">${d}</span></span><span class="cm-navcard__chevron">${CHEV}</span></a>`).join('')}</div>`;
   const main=document.querySelector('main');main.innerHTML=h;
   shell(c.current);
   const root=document.querySelector('main');

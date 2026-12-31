@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.1
+
+- Documentation: components are grouped by purpose, charts have their own section, and there are new pages: Install, What's new, All components and Choose a chart. The CSS and scripts do not change.
+- The chart pages have clearer names: Chart is now Chart frame, Chart molecules is Chart rows, and Chart atoms is Chart marks. Classes and addresses stay the same.
+- `DESIGN.md`: installs from npm, says its version, groups components by purpose, and lists the helper classes, the type variables and the deprecated classes.
+
 ## 2.8.0
 
 - The secondary color is olive green again (`moss-500` in light, `moss-400` fills and `moss-200` text in dark), with the same values as before 2.2.0. It was blue from 2.2.0 to 2.7.0, as a test. Buttons, links, icons, borders, banners and the live dot change; no class or token was renamed.

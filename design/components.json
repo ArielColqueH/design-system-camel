@@ -6287,7 +6287,7 @@
   "code": "<section class=\"cm-promo\" aria-label=\"Offer\">\n  <div class=\"cm-promo__top\">\n    <span class=\"cm-promo__mark\" aria-hidden=\"true\">NW</span>\n    <span class=\"cm-badge cm-badge--live\">\n      <span class=\"cm-dot\" aria-hidden=\"true\"></span>\n      Open\n    </span>\n  </div>\n  <p class=\"cm-promo__text\">Walk with a local guide this spring.</p>\n  <p class=\"cm-promo__value\">20% off</p>\n  <a class=\"cm-link\" href=\"#\">See the dates</a>\n</section>"
  },
  "chart": {
-  "name": "Chart",
+  "name": "Chart frame",
   "lead": "The frame every chart shares: what it shows, how many answers it has, the chart, and its data as text.",
   "level": "Organism",
   "Built from": "Card + title and note + Legend + chart + remark + Accordion with a table",
@@ -6422,7 +6422,7 @@
   "html": "<figure class=\"cm-card cm-chart\">\n  <figcaption class=\"cm-chart-header\">\n    <h3 class=\"cm-chart-header__title\">How people get to work</h3>\n    <p class=\"cm-chart-header__note\">47 answers</p>\n  </figcaption>\n  <ul class=\"cm-barlist\" role=\"list\">\n    <li class=\"cm-barrow\">\n      <span class=\"cm-chart-label\">Walk</span>\n      <span class=\"cm-bar cm-bar--1\" style=\"--value:64\" aria-hidden=\"true\"></span>\n      <span class=\"cm-barrow__figures\">\n        <span class=\"cm-chart-value\">64%</span>\n        <span class=\"cm-barrow__count\">30</span>\n      </span>\n    </li>\n    <li class=\"cm-barrow\">\n      <span class=\"cm-chart-label\">Bus</span>\n      <span class=\"cm-bar cm-bar--1\" style=\"--value:19\" aria-hidden=\"true\"></span>\n      <span class=\"cm-barrow__figures\">\n        <span class=\"cm-chart-value\">19%</span>\n        <span class=\"cm-barrow__count\">9</span>\n      </span>\n    </li>\n    <li class=\"cm-barrow\">\n      <span class=\"cm-chart-label\">Bicycle</span>\n      <span class=\"cm-bar cm-bar--1\" style=\"--value:11\" aria-hidden=\"true\"></span>\n      <span class=\"cm-barrow__figures\">\n        <span class=\"cm-chart-value\">11%</span>\n        <span class=\"cm-barrow__count\">5</span>\n      </span>\n    </li>\n    <li class=\"cm-barrow\">\n      <span class=\"cm-chart-label\">Car</span>\n      <span class=\"cm-bar cm-bar--1\" style=\"--value:6\" aria-hidden=\"true\"></span>\n      <span class=\"cm-barrow__figures\">\n        <span class=\"cm-chart-value\">6%</span>\n        <span class=\"cm-barrow__count\">3</span>\n      </span>\n    </li>\n  </ul>\n  <div class=\"cm-accordion\">\n    <details class=\"cm-accordion__item\">\n      <summary class=\"cm-accordion__summary\">See the data</summary>\n      <div class=\"cm-accordion__panel\">\n        <table class=\"cm-chart__table\">\n          <thead>\n            <tr>\n              <th scope=\"col\">Way</th>\n              <th scope=\"col\">Percent</th>\n              <th scope=\"col\">Answers</th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr>\n              <th scope=\"row\">Walk</th>\n              <td>64%</td>\n              <td>30</td>\n            </tr>\n            <tr>\n              <th scope=\"row\">Bus</th>\n              <td>19%</td>\n              <td>9</td>\n            </tr>\n            <tr>\n              <th scope=\"row\">Bicycle</th>\n              <td>11%</td>\n              <td>5</td>\n            </tr>\n            <tr>\n              <th scope=\"row\">Car</th>\n              <td>6%</td>\n              <td>3</td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </details>\n  </div>\n</figure>",
   "use": [
    [
-    "Use chart to",
+    "Use chart frame to",
     [
      "Hold any of the five charts",
      "Give a chart its title, sample and data",
@@ -7309,7 +7309,7 @@
   "code": "<div class=\"cm-unitmatrix\">\n  <table class=\"cm-unitmatrix__table\" role=\"table\">\n    <thead role=\"rowgroup\">\n      <tr role=\"row\">\n        <th scope=\"col\" role=\"columnheader\">Group</th>\n        <th scope=\"col\" role=\"columnheader\">Under 2 years</th>\n        <th scope=\"col\" role=\"columnheader\">2 to 5 years</th>\n        <th scope=\"col\" role=\"columnheader\">Over 5 years</th>\n      </tr>\n    </thead>\n    <tbody role=\"rowgroup\">\n      <tr role=\"row\">\n        <th scope=\"row\" role=\"rowheader\">Beginners</th>\n        <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"Under 2 years\">\n          <span class=\"cm-units__grid\" aria-hidden=\"true\">\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          </span>\n          <span class=\"cm-chart-value\">9</span>\n        </td>\n        <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"2 to 5 years\">\n          <span class=\"cm-units__grid\" aria-hidden=\"true\">\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          </span>\n          <span class=\"cm-chart-value\">3</span>\n        </td>\n        <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"Over 5 years\">\n          <span class=\"cm-units__grid\" aria-hidden=\"true\"></span>\n          <span class=\"cm-chart-value\">0</span>\n        </td>\n      </tr>\n      <tr role=\"row\">\n        <th scope=\"row\" role=\"rowheader\">Regulars</th>\n        <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"Under 2 years\">\n          <span class=\"cm-units__grid\" aria-hidden=\"true\">\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          </span>\n          <span class=\"cm-chart-value\">4</span>\n        </td>\n        <td class=\"cm-unitmatrix__cell cm-unitmatrix__cell--highlight\" role=\"cell\" data-label=\"2 to 5 years\">\n          <span class=\"cm-units__grid\" aria-hidden=\"true\">\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          </span>\n          <span class=\"cm-chart-value\">12</span>\n        </td>\n        <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"Over 5 years\">\n          <span class=\"cm-units__grid\" aria-hidden=\"true\">\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          </span>\n          <span class=\"cm-chart-value\">5</span>\n        </td>\n      </tr>\n      <tr role=\"row\">\n        <th scope=\"row\" role=\"rowheader\">Guides</th>\n        <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"Under 2 years\">\n          <span class=\"cm-units__grid\" aria-hidden=\"true\"></span>\n          <span class=\"cm-chart-value\">0</span>\n        </td>\n        <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"2 to 5 years\">\n          <span class=\"cm-units__grid\" aria-hidden=\"true\">\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          </span>\n          <span class=\"cm-chart-value\">3</span>\n        </td>\n        <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"Over 5 years\">\n          <span class=\"cm-units__grid\" aria-hidden=\"true\">\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          </span>\n          <span class=\"cm-chart-value\">11</span>\n        </td>\n      </tr>\n    </tbody>\n  </table>\n</div>"
  },
  "chart-atoms": {
-  "name": "Chart atoms",
+  "name": "Chart marks",
   "lead": "The smallest parts of a chart: a swatch, a bar, a segment, a unit, a value and a label.",
   "level": "Atom",
   "Built from": "One element each, colored by a modifier",
@@ -7615,7 +7615,7 @@
   ],
   "use": [
    [
-    "Use chart atoms to",
+    "Use chart marks to",
     [
      "Compose the molecules and charts",
      "Build a chart of your own with the same look"
@@ -7635,10 +7635,10 @@
   "code": "<span class=\"cm-bar cm-bar--1\" style=\"--value:63\" aria-hidden=\"true\"></span>"
  },
  "chart-molecules": {
-  "name": "Chart molecules",
+  "name": "Chart rows",
   "lead": "Atoms joined into the rows and groups that charts repeat: a legend, a bar row, a column, a stack row, a group of units and a header.",
   "level": "Molecule",
-  "Built from": "Chart atoms",
+  "Built from": "Chart marks",
   "Used in": "Every chart",
   "css": [
    ".cm-legend",
@@ -7946,7 +7946,7 @@
   ],
   "use": [
    [
-    "Use chart molecules to",
+    "Use chart rows to",
     [
      "Build one of the five charts",
      "Put one row or one group inside a card"

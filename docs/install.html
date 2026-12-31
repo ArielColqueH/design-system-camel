@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Install · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Install the Camel Design System from npm, or load it in plain HTML.">
+<meta property="og:type" content="website"><meta property="og:title" content="Install · Camel Design System"><meta property="og:description" content="Install the Camel Design System from npm, or load it in plain HTML."><meta property="og:url" content="https://ds.arielcolqueh.com/docs/install"><meta property="og:image" content="https://ds.arielcolqueh.com/docs/img/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=myc81nbf"><link rel="stylesheet" href="../dist/typography.css?v=myc81nbf"><link rel="stylesheet" href="../dist/components.css?v=myc81nbf"><link rel="stylesheet" href="docs.css?v=myc81nbf"></head>
+<body><main>
+<p class="crumb">Get started</p><h1>Install</h1>
+<p class="lead">Add one stylesheet and one small script, then copy the HTML of any component.</p>
+
+<h2 id="npm">With npm</h2>
+<p>For Astro, Vite, Next.js and any project with a bundler.</p>
+<pre class="card mono">npm install camel-design-system</pre>
+<p>Load it once, in the layout or entry file:</p>
+<pre class="card mono">import "camel-design-system/styles.css";
+import { initAll } from "camel-design-system/behavior";
+initAll(); // nav bar, tabs, dialog, chips, menus, section nav</pre>
+<div class="why"><b>In React</b><p>Use the classes in your JSX, but keep open and selected state in React instead of calling <code>initAll()</code> on markup that React renders.</p></div>
+
+<h2 id="html">In plain HTML</h2>
+<p>Good for trying it out. The files come from the npm package, through the jsDelivr CDN. For a real site, copy <code>dist/</code> into your project.</p>
+<pre class="card mono">&lt;!doctype html&gt;
+&lt;html lang="en" data-theme="light"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;My page&lt;/title&gt;
+  &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/camel-design-system@2/dist/styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class="cm-page"&gt;
+    &lt;h1 class="type-headline"&gt;Hello&lt;/h1&gt;
+    &lt;button class="cm-btn cm-btn--primary" type="button"&gt;&lt;span class="cm-btn__label"&gt;Book a walk&lt;/span&gt;&lt;/button&gt;
+  &lt;/main&gt;
+  &lt;script type="module"&gt;
+    import { initAll } from "https://cdn.jsdelivr.net/npm/camel-design-system@2/dist/behavior.js";
+    initAll();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+<h2 id="theme">Light and dark</h2>
+<p>Set <code>data-theme</code> on <code>&lt;html&gt;</code>. Put it on any other element to show only that part in the other theme. To follow the setting of the device:</p>
+<pre class="card mono">document.documentElement.dataset.theme =
+  matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";</pre>
+
+<h2 id="ai">With an AI tool</h2>
+<p>Add this to the instruction file of your project, for example <code>CLAUDE.md</code> or <code>AGENTS.md</code>:</p>
+<pre class="card mono">Use the camel-design-system package. Read node_modules/camel-design-system/DESIGN.md
+before building UI. Don't invent colors or copy component CSS. If something is missing,
+say so instead of making it up.</pre>
+<p>Without npm, <a href="../DESIGN.md" download="DESIGN.md">download DESIGN.md</a> and attach it to the conversation.</p>
+
+<h2 id="files">What you can import</h2>
+<table><tr><th>Import</th><th>What you get</th></tr>
+<tr><td><code>camel-design-system/styles.css</code></td><td>Tokens, text styles, components and fonts, in one file</td></tr>
+<tr><td><code>camel-design-system/behavior</code></td><td><code>initAll()</code>, and one function per component</td></tr>
+<tr><td><code>camel-design-system/charts.css</code></td><td>The charts. Load it after <code>styles.css</code></td></tr>
+<tr><td><code>camel-design-system/charts</code></td><td><code>initCharts()</code>, the entrance animation. Optional</td></tr>
+<tr><td><code>camel-design-system/tokens.css</code></td><td>Only the tokens, as CSS custom properties</td></tr>
+<tr><td><code>camel-design-system/tokens.json</code></td><td>The values, for anything that is not CSS</td></tr>
+<tr><td><code>camel-design-system/tailwind</code></td><td>A Tailwind preset</td></tr>
+<tr><td><code>camel-design-system/icons/&lt;name&gt;.svg</code></td><td>The icons the components use</td></tr></table>
+
+<h2 id="support">Browsers and license</h2>
+<p>It works in the versions of Chrome, Edge, Safari and Firefox released since the end of 2023. The code is free to use under the <a href="https://github.com/ArielColqueH/design-system-camel/blob/main/LICENSE">MIT license</a>.</p>
+</main>
+<script type="module">
+import {shell} from './docs.js?v=myc81nbf';
+shell('install.html');
+</script></body></html>

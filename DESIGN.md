@@ -2,8 +2,9 @@
 
 Everything needed to design and build an interface with the Camel Design System: the rules, every token with its real value, the layout and responsive behavior, and every component with its anatomy, specs, states and HTML. It is written so that a person or an AI can follow it without seeing the documentation site.
 
+- **Version:** 2.8.1. If the installed package has another version, read the DESIGN.md inside it.
 - **Source of truth:** `tokens.json`. `npm run build` turns it into the files in `dist/`.
-- **Docs:** https://workbench-ds.web.app/docs/ (every value here is shown live there, with a playground for each component).
+- **Docs:** https://ds.arielcolqueh.com/docs/ (every value here is shown live there, with a playground for each component).
 - **How to read this file:** rules written as "Always" or "Never" are hard constraints. When a value is needed, use the token named here, never the raw value.
 
 ## Quick start
@@ -11,16 +12,14 @@ Everything needed to design and build an interface with the Camel Design System:
 ### Install
 
 ```bash
-npm install github:ArielColqueH/design-system-camel --allow-git=root
+npm install camel-design-system
 ```
-
-npm 12 and later refuses Git dependencies unless you pass `--allow-git=root`. Older versions don't need it.
 
 With a bundler (Astro, Vite, Next.js):
 
 ```js
 import "camel-design-system/styles.css";               // tokens, text styles, components and fonts
-import { initAll } from "camel-design-system/behavior"; // nav bar, tabs, dialog, chips, menus
+import { initAll } from "camel-design-system/behavior"; // nav bar, tabs, dialog, chips, menus, section nav
 initAll();
 ```
 
@@ -348,6 +347,8 @@ Targets: text 4.5:1 (AA), borders and icons that carry meaning 3:1. Never put wh
 - Keep reading lines to about 45 to 75 characters (`max-width: 65ch`). One `h1` per page; don't skip heading levels.
 - Sentence case, no all capitals, no title case.
 
+In your own CSS, every style is also available as `--type-<name>-size` and `--type-<name>-leading` (for example `var(--type-body-size)`), with `--font-display` and `--font-sans` for the families.
+
 ## Spacing
 
 One scale on a 4px base, with a few half steps for tight details. CSS variables cannot contain a dot: `space-2.5` is `--space-2-5`.
@@ -581,7 +582,19 @@ Write the phone layout first, then add rules with `min-width`:
 
 ## Components
 
-Atomic levels: **atoms** work alone, **molecules** combine atoms into one unit, **organisms** form a section of a page. Every component reads only semantic tokens, so it works in both themes.
+Every component reads only semantic tokens, so it works in both themes. Pick one by what it is for:
+
+| Purpose | Components |
+|---|---|
+| Actions | Button, Icon button, Link, Menu |
+| Form controls | Text field, Textarea, Select, Checkbox, Radio, Switch, Chip |
+| Navigation | Nav bar, Section nav, Tabs, Breadcrumb, Nav card, Stepper |
+| Content | Card, Media card, Stat, Description list, Steps, Accordion, Tag |
+| Feedback | Alert, Dialog, Status panel, Badge, Progress |
+| Page sections | Page header, Feature, Banner, Promo card, Footer |
+| Charts | Bar list, Column chart, Stacked bar, Unit chart, Unit matrix, Chart frame, Chart rows, Chart marks |
+
+Below they are ordered by atomic level: **atoms** work alone, **molecules** combine atoms into one unit, **organisms** form a section of a page.
 
 | Component | Level | Classes |
 |---|---|---|
@@ -619,14 +632,14 @@ Atomic levels: **atoms** work alone, **molecules** combine atoms into one unit, 
 | Footer | Organism | `.cm-footer` `.cm-footer--columns` `.cm-footer__inner` `.cm-footer__brand` `.cm-footer__name` `.cm-footer__text` `.cm-footer__note` `.cm-footer__group` `.cm-footer__title` `.cm-footer__links` |
 | Feature | Organism | `.cm-feature` `.cm-feature--end` `.cm-feature__gallery` `.cm-feature__img` `.cm-feature__copy` `.cm-feature__meta` `.cm-feature__title` `.cm-feature__text` `.cm-feature__tags` `.cm-feature__actions` |
 | Dialog | Organism | `.cm-dialog` `.cm-dialog--modal` `.cm-dialog__title` `.cm-dialog__text` `.cm-dialog__actions` |
-| Chart | Chart | `.cm-chart` `.cm-chart__note` `.cm-chart__table` |
+| Chart frame | Chart | `.cm-chart` `.cm-chart__note` `.cm-chart__table` |
 | Bar list | Chart | `.cm-barlist` `.cm-barlist--compare` `.cm-barrow` `.cm-barrow__figures` `.cm-barrow__count` `.cm-barrow__pair` `.cm-barrow__line` `.cm-barrow__group` |
 | Column chart | Chart | `.cm-columnchart` `.cm-columnchart__columns` `.cm-column` `.cm-column__plot` `.cm-column__fill` |
 | Stacked bar | Chart | `.cm-stacked` `.cm-stackrow` `.cm-stackrow__head` `.cm-stackrow__total` `.cm-stackrow__bar` `.cm-seg` `.cm-seg__value` |
 | Unit chart | Chart | `.cm-unitchart` `.cm-unitchart__group` `.cm-units` `.cm-units__grid` `.cm-units__caption` `.cm-unit` `.cm-unit--on` `.cm-unit--square` |
 | Unit matrix | Chart | `.cm-unitmatrix` `.cm-unitmatrix__table` `.cm-unitmatrix__cell` `.cm-unitmatrix__cell--highlight` `.cm-units__grid` `.cm-unit` |
-| Chart atoms | Chart | `.cm-swatch` `.cm-swatch--square` `.cm-bar` `.cm-seg` `.cm-seg__value` `.cm-unit` `.cm-unit--on` `.cm-unit--square` `.cm-chart-value` `.cm-chart-label` |
-| Chart molecules | Chart | `.cm-legend` `.cm-barrow` `.cm-column` `.cm-stackrow` `.cm-units` `.cm-chart-header` `.cm-chart-header__title` `.cm-chart-header__note` |
+| Chart marks | Chart | `.cm-swatch` `.cm-swatch--square` `.cm-bar` `.cm-seg` `.cm-seg__value` `.cm-unit` `.cm-unit--on` `.cm-unit--square` `.cm-chart-value` `.cm-chart-label` |
+| Chart rows | Chart | `.cm-legend` `.cm-barrow` `.cm-column` `.cm-stackrow` `.cm-units` `.cm-chart-header` `.cm-chart-header__title` `.cm-chart-header__note` |
 
 ### Atoms
 
@@ -4199,7 +4212,7 @@ initCharts();
 - Use `chart-1` and `chart-2` for the same group in every chart of a page. Text uses text tokens, never the color of a series.
 - If rounded percentages do not add up to 100, say so in a note.
 
-#### Chart
+#### Chart frame
 
 The frame every chart shares: what it shows, how many answers it has, the chart, and its data as text.
 
@@ -4208,7 +4221,7 @@ The frame every chart shares: what it shows, how many answers it has, the chart,
 - **Used in:** Reports, survey results, dashboards
 - **CSS:** `.cm-chart` `.cm-chart__note` `.cm-chart__table`
 
-**Use chart to:**
+**Use chart frame to:**
 
 - Hold any of the five charts.
 - Give a chart its title, sample and data.
@@ -5409,7 +5422,7 @@ A table of dots: groups in rows, ranges in columns, one dot per case.
 </figure>
 ```
 
-#### Chart atoms
+#### Chart marks
 
 The smallest parts of a chart: a swatch, a bar, a segment, a unit, a value and a label.
 
@@ -5418,7 +5431,7 @@ The smallest parts of a chart: a swatch, a bar, a segment, a unit, a value and a
 - **Used in:** Every chart
 - **CSS:** `.cm-swatch` `.cm-swatch--square` `.cm-bar` `.cm-seg` `.cm-seg__value` `.cm-unit` `.cm-unit--on` `.cm-unit--square` `.cm-chart-value` `.cm-chart-label`
 
-**Use chart atoms to:**
+**Use chart marks to:**
 
 - Compose the molecules and charts.
 - Build a chart of your own with the same look.
@@ -5608,16 +5621,16 @@ The smallest parts of a chart: a swatch, a bar, a segment, a unit, a value and a
 </span>
 ```
 
-#### Chart molecules
+#### Chart rows
 
 Atoms joined into the rows and groups that charts repeat: a legend, a bar row, a column, a stack row, a group of units and a header.
 
 - **Level:** Molecule
-- **Built from:** Chart atoms
+- **Built from:** Chart marks
 - **Used in:** Every chart
 - **CSS:** `.cm-legend` `.cm-barrow` `.cm-column` `.cm-stackrow` `.cm-units` `.cm-chart-header` `.cm-chart-header__title` `.cm-chart-header__note`
 
-**Use chart molecules to:**
+**Use chart rows to:**
 
 - Build one of the five charts.
 - Put one row or one group inside a card.
@@ -5902,6 +5915,19 @@ Atoms joined into the rows and groups that charts repeat: a legend, a bar row, a
   </p>
 </div>
 ```
+
+### Shared modifiers and helpers
+
+| Class | What it does |
+|---|---|
+| `.cm-check--error`, `.cm-select--error` | Error look for a Checkbox and a Select. Add `aria-invalid="true"` to the control and a message in words |
+| `.cm-badge--closed`, `.cm-badge--soon`, `.cm-badge--live` | Status colors of a Badge. `.cm-dot` is its dot; add `.cm-dot--live` to make it pulse, for something happening now |
+| `.cm-bar--rest`, `.cm-column--2`, `.cm-column--rest`, `.cm-unit--rest`, `.cm-unit--seq-1` to `--seq-5` | Chart colors: second series, the rest, and the ordered scale |
+| `.cm-visually-hidden` | Text only for screen readers |
+| `.cm-stage`, `.cm-stage--col` | A padded row, or a column, to lay out examples |
+| `.cm-focusable` | The system focus ring on an element of your own |
+
+**Deprecated, removed in 3.0:** `.cm-project`, `.cm-panel` and `.cm-hero-card`, with their parts. Use `.cm-feature`, `.cm-status` and `.cm-promo`.
 
 ## Writing
 

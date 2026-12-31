@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Unit matrix · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myc7dkqg"><link rel="stylesheet" href="../dist/typography.css?v=myc7dkqg"><link rel="stylesheet" href="../dist/components.css?v=myc7dkqg"><link rel="stylesheet" href="../dist/charts.css?v=myc7dkqg"><link rel="stylesheet" href="docs.css?v=myc7dkqg"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=myc81nbf"><link rel="stylesheet" href="../dist/typography.css?v=myc81nbf"><link rel="stylesheet" href="../dist/components.css?v=myc81nbf"><link rel="stylesheet" href="../dist/charts.css?v=myc81nbf"><link rel="stylesheet" href="docs.css?v=myc81nbf"></head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js?v=myc7dkqg';
-import {codeOf} from './playgrounds.js?v=myc7dkqg';
-import {initCharts} from '../dist/charts.js?v=myc7dkqg';
+import {renderComponent} from './component.js?v=myc81nbf';
+import {codeOf} from './playgrounds.js?v=myc81nbf';
+import {initCharts} from '../dist/charts.js?v=myc81nbf';
 renderComponent((f,K)=>{
 const C=K.ch,W=(h,m)=>`<div style="width:100%${m?';max-width:'+m+'px':''}">${h}</div>`;
 return {
@@ -28,6 +28,6 @@ level:'Organism',lead:'A table of dots: groups in rows, ranges in columns, one d
  rules:[['Say that a dot is one person.','It is not obvious.'],['Always write the count, zero too.','An empty cell could be missing data.'],['Ranges from low to high.','The shape reads from left to right.'],['Outline one cell at most.','Two of them compete.'],['Up to six groups and four ranges.','More cells become a texture.']],
  dd:{do:[W(C.matrix(),520),'A count in every cell, one outlined.'],dont:[W('<div class="cm-unitmatrix"><table class="cm-unitmatrix__table" role="table"><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Beginners</th><td class="cm-unitmatrix__cell" role="cell" data-label="">'+C.grid(9)+'</td><td class="cm-unitmatrix__cell" role="cell" data-label=""></td></tr></tbody></table></div>',520),'No ranges, no counts, and a cell that could mean zero or missing.']},
  code:codeOf(C.X.mat()),
- related:[['Unit chart','unit-chart.html','One share per group'],['Column chart','column-chart.html','One question'],['Chart','chart.html','The frame']]
+ related:[['Unit chart','unit-chart.html','One share per group'],['Column chart','column-chart.html','One question'],['Chart frame','chart.html','The frame']]
 }});
 </script></body></html>

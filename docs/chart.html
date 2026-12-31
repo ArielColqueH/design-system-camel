@@ -1,15 +1,15 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Chart · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Chart frame · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myc7dkqg"><link rel="stylesheet" href="../dist/typography.css?v=myc7dkqg"><link rel="stylesheet" href="../dist/components.css?v=myc7dkqg"><link rel="stylesheet" href="../dist/charts.css?v=myc7dkqg"><link rel="stylesheet" href="docs.css?v=myc7dkqg"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=myc81nbf"><link rel="stylesheet" href="../dist/typography.css?v=myc81nbf"><link rel="stylesheet" href="../dist/components.css?v=myc81nbf"><link rel="stylesheet" href="../dist/charts.css?v=myc81nbf"><link rel="stylesheet" href="docs.css?v=myc81nbf"></head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js?v=myc7dkqg';
-import {codeOf} from './playgrounds.js?v=myc7dkqg';
-import {initCharts} from '../dist/charts.js?v=myc7dkqg';
+import {renderComponent} from './component.js?v=myc81nbf';
+import {codeOf} from './playgrounds.js?v=myc81nbf';
+import {initCharts} from '../dist/charts.js?v=myc81nbf';
 renderComponent((f,K)=>{
 const C=K.ch,W=(h,m)=>`<div style="width:100%${m?';max-width:'+m+'px':''}">${h}</div>`;
 return {
- current:'chart.html',name:'Chart',after:r=>initCharts(r),
+ current:'chart.html',name:'Chart frame',after:r=>initCharts(r),
  js:[['Start it','Optional: <code>initCharts()</code> from <code>camel-design-system/charts</code>. Calling it again is safe.'],['What it does','Plays the entrance once, when the chart comes into view. It animates only transform and opacity.'],['Attributes','<code>data-cm-chart="off"</code> on the chart keeps it still.'],['Events','None.'],['Without JavaScript, with reduced motion, or in print','The chart shows complete.']],
 level:'Organism',lead:'The frame every chart shares: what it shows, how many answers it has, the chart, and its data as text.',
  builtFrom:'Card + title and note + Legend + chart + remark + Accordion with a table',usedIn:'Reports, survey results, dashboards',css:['.cm-chart','.cm-chart__note','.cm-chart__table'],

@@ -1,18 +1,18 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Chart molecules · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Chart rows · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myc7dkqg"><link rel="stylesheet" href="../dist/typography.css?v=myc7dkqg"><link rel="stylesheet" href="../dist/components.css?v=myc7dkqg"><link rel="stylesheet" href="../dist/charts.css?v=myc7dkqg"><link rel="stylesheet" href="docs.css?v=myc7dkqg"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=myc81nbf"><link rel="stylesheet" href="../dist/typography.css?v=myc81nbf"><link rel="stylesheet" href="../dist/components.css?v=myc81nbf"><link rel="stylesheet" href="../dist/charts.css?v=myc81nbf"><link rel="stylesheet" href="docs.css?v=myc81nbf"></head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js?v=myc7dkqg';
-import {codeOf} from './playgrounds.js?v=myc7dkqg';
-import {initCharts} from '../dist/charts.js?v=myc7dkqg';
+import {renderComponent} from './component.js?v=myc81nbf';
+import {codeOf} from './playgrounds.js?v=myc81nbf';
+import {initCharts} from '../dist/charts.js?v=myc81nbf';
 renderComponent((f,K)=>{
 const C=K.ch,W=(h,m)=>`<div style="width:100%${m?';max-width:'+m+'px':''}">${h}</div>`;
 return {
- current:'chart-molecules.html',name:'Chart molecules',after:r=>initCharts(r),
+ current:'chart-molecules.html',name:'Chart rows',after:r=>initCharts(r),
  js:[['Start it','Optional: <code>initCharts()</code> from <code>camel-design-system/charts</code>. Calling it again is safe.'],['What it does','Plays the entrance once, when the chart comes into view. It animates only transform and opacity.'],['Attributes','<code>data-cm-chart="off"</code> on the chart keeps it still.'],['Events','None.'],['Without JavaScript, with reduced motion, or in print','The chart shows complete.']],
 level:'Molecule',lead:'Atoms joined into the rows and groups that charts repeat: a legend, a bar row, a column, a stack row, a group of units and a header.',
- builtFrom:'Chart atoms',usedIn:'Every chart',css:['.cm-legend','.cm-barrow','.cm-column','.cm-stackrow','.cm-units','.cm-chart-header','.cm-chart-header__title','.cm-chart-header__note'],
+ builtFrom:'Chart marks',usedIn:'Every chart',css:['.cm-legend','.cm-barrow','.cm-column','.cm-stackrow','.cm-units','.cm-chart-header','.cm-chart-header__title','.cm-chart-header__note'],
  hero:W('<div style="display:grid;gap:var(--space-6)">'+C.legend([['Adults','1'],['Students','2']])+C.barlist(C.T.slice(0,2))+C.units(7,10,'people walk every day')+'</div>',420),
  when:{use:['Build one of the five charts','Put one row or one group inside a card'],dont:['Use a row without its label. The label is part of it.','Mix rows of different scales in one chart.','Replace a table. Use a table when people look up exact values.']},
  why:'A chart is the same row repeated. If the row is right, with its label, its mark and its value, the chart is right too.',
@@ -34,6 +34,6 @@ level:'Molecule',lead:'Atoms joined into the rows and groups that charts repeat:
  rules:[['Put a row inside its chart.','The chart gives it the width it answers to.'],['Always write the label and the value.','They are the data; the mark only helps.'],['The legend follows the order of the chart.','People match them by position.']],
  dd:{do:[W(C.barlist(C.T.slice(0,2)),320),'Label, mark and value together.'],dont:[W('<div style="display:grid;gap:var(--space-3)">'+C.bar(64)+C.bar(19)+'</div>',320),'Marks without names or values.']},
  code:codeOf(C.legend([['Adults','1'],['Students','2']])+C.barlist(C.T.slice(0,1))+C.stacked([['Weekdays','47 answers',[62,30,8]]],['1','2','rest'])+C.units(3,5,'people walk every day')),
- related:[['Chart atoms','chart-atoms.html','The parts'],['Chart','chart.html','The frame'],['Bar list','bar-list.html','Rows in use']]
+ related:[['Chart marks','chart-atoms.html','The parts'],['Chart frame','chart.html','The frame'],['Bar list','bar-list.html','Rows in use']]
 }});
 </script></body></html>

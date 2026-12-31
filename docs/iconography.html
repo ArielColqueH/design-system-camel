@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Iconography · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myc7dkqg"><link rel="stylesheet" href="../dist/typography.css?v=myc7dkqg"><link rel="stylesheet" href="../dist/components.css?v=myc7dkqg"><link rel="stylesheet" href="docs.css?v=myc7dkqg">
+<link rel="stylesheet" href="../dist/tokens.css?v=myc81nbf"><link rel="stylesheet" href="../dist/typography.css?v=myc81nbf"><link rel="stylesheet" href="../dist/components.css?v=myc81nbf"><link rel="stylesheet" href="docs.css?v=myc81nbf">
 <style>
 .exg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--space-4);margin:var(--space-4) 0}
 .ex{display:grid;grid-template-rows:auto 1fr auto;gap:var(--space-4);padding:var(--space-5);border:1px solid var(--border-light);border-radius:var(--radius-lg);background:var(--surface-tint)}
@@ -9,10 +9,6 @@
 .ex-d.col{flex-direction:column;align-items:stretch;justify-content:center;gap:var(--space-3)}
 .ex-c{margin:0;font-size:.8125rem;color:var(--text-base-neutral);line-height:1.5}
 .ex-s{display:grid;justify-items:center;gap:var(--space-2);font-size:.8125rem;color:var(--text-base-neutral)}
-.ex-m{list-style:none;margin:0;padding:var(--space-2);display:grid;gap:2px;width:100%;border:1px solid var(--border-light);border-radius:var(--radius-md);background:var(--surface-component)}
-.ex-m a.mi{display:flex;align-items:center;gap:var(--space-3);min-height:var(--control-min-height);padding:0 var(--space-3);border-radius:var(--radius-sm);color:var(--text-base-default);text-decoration:none;font-size:.9375rem}
-.ex-m a.mi:hover{background:var(--surface-tint)}.ex-m a.mi[aria-current]{background:var(--surface-wash);font-weight:600}
-.ex-m a.mi:focus-visible{outline:var(--focus-ring-width) solid var(--focus-primary);outline-offset:calc(var(--focus-ring-offset) * -1)}
 .ex-tb{display:inline-flex;flex-wrap:wrap;max-width:100%;box-sizing:border-box;gap:var(--space-2);padding:var(--space-2);border:1px solid var(--border-light);border-radius:var(--radius-md);background:var(--surface-component)}
 .ex-tb .cm-iconbtn{border-color:transparent}
 .ex-tb .sep{width:1px;background:var(--border-light);margin:var(--space-2) var(--space-1)}
@@ -65,7 +61,7 @@
 <p class="note">The size and stroke pairing is my recommendation. Tell me if you'd rather use one stroke everywhere.</p>
 
 <h2 id="gallery">Icon set</h2>
-<div class="tkt" id="gsrc" role="group" aria-label="Which icons to show"><button type="button" data-s="used" aria-pressed="true">Used in Camel <span id="cu" class="muted"></span></button><button type="button" data-s="all" aria-pressed="false">All Tabler icons <span id="ca" class="muted"></span></button></div>
+<div class="tkt" id="gsrc" role="group" aria-label="Which icons to show"><button class="cm-chip" type="button" data-s="used" aria-pressed="true">Used in Camel <span id="cu" class="muted"></span></button><button class="cm-chip" type="button" data-s="all" aria-pressed="false">All Tabler icons <span id="ca" class="muted"></span></button></div>
 <div class="ctl">
 <label>Size<select id="sz"></select></label>
 <label>Stroke<select id="st"></select></label>
@@ -131,7 +127,7 @@
 </main>
 <div class="toast" id="toast"></div>
 <script type="module">
-import {shell,flat,componentUse} from './docs.js?v=myc7dkqg';shell('iconography.html');
+import {shell,flat,componentUse} from './docs.js?v=myc81nbf';shell('iconography.html');
 const f=await flat();const use=await componentUse();
 const $=id=>document.getElementById(id);
 const NAMES="arrow-right arrow-left arrow-up-right chevron-down chevron-right x menu-2 check plus minus search mail phone brand-github brand-linkedin external-link download copy calendar clock map-pin user home settings info-circle alert-triangle circle-check circle-x alert-circle eye eye-off sun moon star heart link photo file-text code send bell trash pencil filter dots refresh".split(' ');
@@ -230,7 +226,7 @@ $('ex-cx').innerHTML=
   `<a class="cm-navcard" href="#iconography"><span class="cm-navcard__icon">${await icon('file-text',24,1.5,'icon-primary-default')}</span><span class="cm-navcard__body"><span class="cm-navcard__title">Case study</span><span class="cm-navcard__meta">6 min read</span></span><span class="cm-navcard__chevron" style="display:block">${await icon('chevron-right',16,2)}</span></a><a class="cm-navcard" href="#iconography"><span class="cm-navcard__icon">${await icon('calendar',24,1.5,'icon-primary-default')}</span><span class="cm-navcard__body"><span class="cm-navcard__title">Book a walk</span><span class="cm-navcard__meta">Pick a day and time</span></span><span class="cm-navcard__chevron" style="display:block">${await icon('chevron-right',16,2)}</span></a>`,
   '<code>icon-size-lg</code> (24px) in the tile, a 16px chevron at the end.',true)+
  ex('A menu','An icon and a label on every row, so the list scans quickly.',
-  `<ul class="ex-m" aria-label="Account menu"><li><a class="mi" href="#iconography" aria-current="page">${await icon('home',20,1.5,'icon-primary-default')}Home</a></li><li><a class="mi" href="#iconography">${await icon('user',20,1.5,'icon-neutral')}Profile</a></li><li><a class="mi" href="#iconography">${await icon('bell',20,1.5,'icon-neutral')}Notifications</a></li><li><a class="mi" href="#iconography">${await icon('settings',20,1.5,'icon-neutral')}Settings</a></li></ul>`,
+  `<div class="menu-static"><div class="cm-menu cm-menu--block"><ul class="cm-menu__list" aria-label="Account menu"><li><a class="cm-menu__item" href="#iconography" aria-current="page">${await icon('home',20,1.5,'icon-primary-default')}Home</a></li><li><a class="cm-menu__item" href="#iconography">${await icon('user',20,1.5,'icon-neutral')}Profile</a></li><li><a class="cm-menu__item" href="#iconography">${await icon('bell',20,1.5,'icon-neutral')}Notifications</a></li><li><a class="cm-menu__item" href="#iconography">${await icon('settings',20,1.5,'icon-neutral')}Settings</a></li></ul></div></div>`,
   '20px icons in <code>icon-neutral</code>. The current row uses <code>icon-primary-default</code>.',true)+
  ex('Do and don\'t, together','The same icon at the wrong size or color reads as a different system.',
   `<div class="ex-s">${await icon('heart',24,1.5,'icon-primary-default')}<span>24px, token color</span></div><div class="ex-s"><span style="display:block;width:19px;height:19px;color:#2a8;line-height:0">${(await load('heart')).replace('<svg','<svg style="width:100%;height:100%;stroke-width:3;fill:none;stroke:currentColor"')}</span><span>19px, hex, heavy</span></div>`,

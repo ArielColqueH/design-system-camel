@@ -2,20 +2,20 @@
 
 Design tokens, CSS components and small behavior scripts, in light and dark. The palette is coffee brown and olive green.
 
-Docs: https://workbench-ds.web.app/docs/
+Docs: https://ds.arielcolqueh.com
 
 ## Install
 
 ```sh
-npm install github:ArielColqueH/design-system-camel --allow-git=root
+npm install camel-design-system
 ```
 
-npm 12 and later refuses Git dependencies unless you pass `--allow-git=root`. Older versions don't need it.
+To install a version from GitHub instead: `npm install github:ArielColqueH/design-system-camel#v2.8.1 --allow-git=root` (npm 12 and later needs the flag).
 
 ```js
 import "camel-design-system/styles.css";
 import { initAll } from "camel-design-system/behavior";
-initAll(); // nav bar, tabs, dialog, chips, menus
+initAll(); // nav bar, tabs, dialog, chips, menus, section nav
 ```
 
 ```html
@@ -28,7 +28,7 @@ initAll(); // nav bar, tabs, dialog, chips, menus
 |---|---|
 | `camel-design-system/styles.css` | Everything in one file |
 | `camel-design-system/tokens.css` | Only the CSS custom properties |
-| `camel-design-system/behavior` | `initAll`, `initNav`, `initTabs`, `initDialogs`, `initChips`, `initMenus` |
+| `camel-design-system/behavior` | `initAll`, `initNav`, `initTabs`, `initDialogs`, `initChips`, `initMenus`, `initSectionNav` |
 | `camel-design-system/charts.css` | The charts. Load it after `styles.css`, only where there are charts |
 | `camel-design-system/charts` | `initCharts()`, their entrance animation. Optional |
 | `camel-design-system/tokens.json` | Resolved values, for anything that is not CSS |
@@ -47,6 +47,10 @@ Add this to your project's instruction file (for example `CLAUDE.md`):
 `tokens.json` is the source of truth. `npm run build` (Node 18+ and Python 3) writes `dist/` and `DESIGN.md`. Commit them with your change.
 
 After changing a component page in `docs/`, run `npm run extract` (needs Google Chrome; set `CHROME` to its path if it is not in the default macOS location). It reads the rendered pages into `design/components.json` and rebuilds, so `DESIGN.md` matches the docs.
+
+## Documentation site
+
+`docs/docs.js` holds the sidebar. Components are grouped by purpose, charts have their own section, and the atomic level is a second view on "All components". A new component needs a line in `SECTIONS` and `LEVEL` there, a preview in `docs/previews.js`, and an entry in `PURPOSE` in `scripts/gen-design.py`. Analytics for the site are described in `design/analytics.md`; the package has none.
 
 ## Files
 
