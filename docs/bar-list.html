@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Bar list · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=myasg7yr"><link rel="stylesheet" href="../dist/typography.css?v=myasg7yr"><link rel="stylesheet" href="../dist/components.css?v=myasg7yr"><link rel="stylesheet" href="../dist/charts.css?v=myasg7yr"><link rel="stylesheet" href="docs.css?v=myasg7yr"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js?v=myasg7yr';
+import {codeOf} from './playgrounds.js?v=myasg7yr';
+import {initCharts} from '../dist/charts.js?v=myasg7yr';
+renderComponent((f,K)=>{
+const C=K.ch,W=(h,m)=>`<div style="width:100%${m?';max-width:'+m+'px':''}">${h}</div>`;
+return {
+ current:'bar-list.html',name:'Bar list',after:r=>initCharts(r),
+ js:[['Start it','Optional: <code>initCharts()</code> from <code>camel-design-system/charts</code>. Calling it again is safe.'],['What it does','Plays the entrance once, when the chart comes into view. It animates only transform and opacity.'],['Attributes','<code>data-cm-chart="off"</code> on the chart keeps it still.'],['Events','None.'],['Without JavaScript, with reduced motion, or in print','The chart shows complete.']],
+level:'Organism',lead:'Categories compared by length, one bar per row, with an optional second group.',
+ builtFrom:'Bar rows: label + bar + percent + count',usedIn:'Survey answers, rankings, results by category',css:['.cm-barlist','.cm-barlist--compare','.cm-barrow','.cm-barrow__figures','.cm-barrow__count','.cm-barrow__pair','.cm-barrow__line','.cm-barrow__group'],
+ hero:W(C.X.bar(),560),
+ when:{use:['Compare categories without an order','Show many categories, or long names','Compare the same categories in two groups'],dont:['Show ranges in order, such as age. Use a Column chart.','Show ordered parts of a whole. Use a Stacked bar.','Compare three groups or more. Use one chart per group.']},
+ why:'Length is what the eye compares best, and rows leave room for real names. The percent and the count sit beside each bar, so nobody has to estimate.',
+ anatomy:{html:W(C.barlist(C.T.slice(0,3)),560),w:'wide',map:[{"s":".cm-barrow .cm-chart-label","a":"l","side":"l"},{"s":".cm-barrow .cm-bar","a":"t","side":"t"},{"s":".cm-barrow .cm-chart-value","a":"t","side":"t"},{"s":".cm-barrow .cm-barrow__count","a":"r","side":"r"}],mx:[],callouts:[['Label','The category.'],['Bar','From 0 to 100, on a track.'],['Percent','Always visible.'],['Count (optional)','How many answers.']]},
+ variants:[{name:'One group (default)',desc:'One color. Sort from most to least.',html:C.barlist(C.T.slice(0,3)),code:'cm-barlist'},{name:'Comparison',desc:'Two bars per row, each with the name of its group. A Badge can carry the difference.',html:C.compare(C.CMP.slice(0,2)),code:'cm-barlist cm-barlist--compare'}],
+ statesNote:'The chart is not interactive.',
+ states:[{cols:['Bar list'],rows:[['With zero',[W(C.barlist([['Walk',64,30],['Boat',0,0]]),520)]],['Long names',[W(C.barlist([['A combination of bus and bicycle on the same trip',19,9],['Walk',64,30]]),520)]],['Comparison',[W(C.compare(),640)]]]}],
+ specs:[['Bar','space-3',f.spacing['space-3'],'Height, with radius-sm.'],['Between rows','space-4 · space-5',f.spacing['space-4']+' · '+f.spacing['space-5'],'One group · comparison.'],['Label column','label-column-min · label-column-max',f.size['label-column-min']+' to '+f.size['label-column-max'],'30% of the chart between those limits, from 480px of chart width.'],['Figures column','chart-figures',f.size['chart-figures'],'At least this wide, so bars line up.'],['Values','type-label','14px, semibold','Lining, tabular figures.'],['Value','--value','0 to 100','On each cm-bar.']],
+ tokens:[['Bar','First group','chart-1'],['Bar','Second group','chart-2'],['Track','Fill','chart-track'],['Percent and label','Text','text-base-default'],['Count and group name','Text','text-base-neutral']],
+ contrast:[['chart-1','chart-track',1,'Bar on its track'],['chart-2','chart-track',1,'Second bar on its track'],['chart-1','surface-component',1,'Bar on the card'],['chart-2','surface-component',1,'Second bar on the card'],['text-base-neutral','surface-component',0,'Count']],
+ behavior:[['Row','Label, bar and figures in one line, from 480px of chart width.','The label and the figures go above the bar.'],['Comparison','The badge sits on the right. If one row has it, every row keeps the room, so all the bars share one scale.','The badge sits beside the label.']],
+ pane:t=>W(C.barlist(C.T.slice(0,3))+'<br>'+C.compare(C.CMP.slice(0,1))),
+ a11y:['<b>Element:</b> a list, one item per category. Each one reads "Walk, 64%, 30".','<b>Bars are hidden</b> with <code>aria-hidden</code>; the text has everything.','<b>Comparison:</b> each bar has the name of its group in words, not only its color.','<b>Color blindness:</b> the two colors stay apart in every common type.','<b>Keep <code>role="list"</code>,</b> because Safari drops the list when bullets are hidden.'],
+ rules:[['Sort from most to least, unless the categories have an order.','The ranking is what people look for.'],['"Other" goes last, in chart-rest.','It is not a category.'],['Always from zero.','A cut bar exaggerates the difference.'],['One color for one group.','Color without meaning makes people look for one.'],['Up to about ten rows.','Join the rest in "Other".']],
+ dd:{do:[W(C.barlist(C.T.slice(0,3)),420),'Sorted, one color, values in sight.'],dont:[W('<ul class="cm-barlist" role="list">'+C.barrow('Car',6,3,'2')+C.barrow('Walk',64,30,'1')+C.barrow('Bicycle',11,5,'rest')+'</ul>',420),'Without an order, and with colors that mean nothing.']},
+ code:codeOf(C.X.bar())+'\n\n<!-- comparison -->\n'+codeOf(C.legend([['Adults','1'],['Students','2']])+C.compare(C.CMP.slice(0,2))),
+ related:[['Column chart','column-chart.html','Ranges in order'],['Stacked bar','stacked-bar.html','Parts of a whole'],['Progress','progress.html','One task'],['Chart','chart.html','The frame']]
+}});
+</script></body></html>

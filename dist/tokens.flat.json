@@ -9,6 +9,24 @@
       "surface-secondary-tint": "#e3f2fa",
       "surface-header": "rgba(255, 255, 255, 0.8)",
       "scrim-media": "rgba(11, 11, 11, 0.7)",
+      "chart-1": "#a75e2a",
+      "chart-2": "#026da7",
+      "chart-rest": "#b1b1b1",
+      "chart-track": "#eddfd4",
+      "chart-rule": "#d8d8d8",
+      "chart-seq-1": "#e5cfbf",
+      "chart-seq-2": "#ca9e7f",
+      "chart-seq-3": "#a75e2a",
+      "chart-seq-4": "#643819",
+      "chart-seq-5": "#2a1e15",
+      "chart-on-1": "#ffffff",
+      "chart-on-2": "#ffffff",
+      "chart-on-rest": "#0b0b0b",
+      "chart-on-seq-1": "#0b0b0b",
+      "chart-on-seq-2": "#0b0b0b",
+      "chart-on-seq-3": "#ffffff",
+      "chart-on-seq-4": "#ffffff",
+      "chart-on-seq-5": "#ffffff",
       "surface-primary-default": "#a75e2a",
       "surface-primary-hover": "#864b22",
       "surface-primary-pressed": "#643819",
@@ -106,6 +124,24 @@
       "surface-secondary-tint": "#013654",
       "surface-header": "rgba(11, 11, 11, 0.8)",
       "scrim-media": "rgba(11, 11, 11, 0.7)",
+      "chart-1": "#a75e2a",
+      "chart-2": "#34a0da",
+      "chart-rest": "#808080",
+      "chart-track": "#2a1e15",
+      "chart-rule": "#454545",
+      "chart-seq-1": "#643819",
+      "chart-seq-2": "#a75e2a",
+      "chart-seq-3": "#ca9e7f",
+      "chart-seq-4": "#e5cfbf",
+      "chart-seq-5": "#fbf7f5",
+      "chart-on-1": "#ffffff",
+      "chart-on-2": "#0b0b0b",
+      "chart-on-rest": "#0b0b0b",
+      "chart-on-seq-1": "#ffffff",
+      "chart-on-seq-2": "#ffffff",
+      "chart-on-seq-3": "#0b0b0b",
+      "chart-on-seq-4": "#0b0b0b",
+      "chart-on-seq-5": "#0b0b0b",
       "surface-primary-default": "#a75e2a",
       "surface-primary-hover": "#864b22",
       "surface-primary-pressed": "#643819",
@@ -335,7 +371,9 @@
     "nav-height-mobile": "56px",
     "measure-text": "65ch",
     "ratio-media": "4 / 3",
-    "chip-column-min": "5rem"
+    "chip-column-min": "5rem",
+    "chart-height": "14rem",
+    "chart-figures": "5.5rem"
   },
   "motion": {
     "duration-fast": "150ms",
@@ -396,6 +434,78 @@
     "scrim-media": {
       "light": "rgba(11, 11, 11, 0.7)",
       "dark": "rgba(11, 11, 11, 0.7)"
+    },
+    "chart-1": {
+      "light": "brown-500",
+      "dark": "brown-500"
+    },
+    "chart-2": {
+      "light": "blue-600",
+      "dark": "blue-400"
+    },
+    "chart-rest": {
+      "light": "grey-400",
+      "dark": "grey-600"
+    },
+    "chart-track": {
+      "light": "brown-100",
+      "dark": "brown-900"
+    },
+    "chart-rule": {
+      "light": "grey-200",
+      "dark": "grey-800"
+    },
+    "chart-seq-1": {
+      "light": "brown-150",
+      "dark": "brown-700"
+    },
+    "chart-seq-2": {
+      "light": "brown-300",
+      "dark": "brown-500"
+    },
+    "chart-seq-3": {
+      "light": "brown-500",
+      "dark": "brown-300"
+    },
+    "chart-seq-4": {
+      "light": "brown-700",
+      "dark": "brown-150"
+    },
+    "chart-seq-5": {
+      "light": "brown-900",
+      "dark": "brown-25"
+    },
+    "chart-on-1": {
+      "light": "white-100",
+      "dark": "white-100"
+    },
+    "chart-on-2": {
+      "light": "white-100",
+      "dark": "black-900"
+    },
+    "chart-on-rest": {
+      "light": "black-900",
+      "dark": "black-900"
+    },
+    "chart-on-seq-1": {
+      "light": "black-900",
+      "dark": "white-100"
+    },
+    "chart-on-seq-2": {
+      "light": "black-900",
+      "dark": "white-100"
+    },
+    "chart-on-seq-3": {
+      "light": "white-100",
+      "dark": "black-900"
+    },
+    "chart-on-seq-4": {
+      "light": "white-100",
+      "dark": "black-900"
+    },
+    "chart-on-seq-5": {
+      "light": "white-100",
+      "dark": "black-900"
     },
     "surface-primary-default": {
       "light": "brown-500",
@@ -755,6 +865,24 @@
     "surface-secondary-tint": "Banner ground, in the theme's secondary hue.",
     "surface-header": "Translucent sticky-header ground over the page.",
     "scrim-media": "Dark veil between a photo and the text on it, the same in both themes. static-white on it is at least 7.5:1, also over a white photo.",
+    "chart-1": "First series of a chart.",
+    "chart-2": "Second series of a chart. It stays apart from chart-1 with every common type of color blindness.",
+    "chart-rest": "\"Other\", \"Don't know\" and anything left over. Always the last part.",
+    "chart-track": "The unfilled part of a bar.",
+    "chart-rule": "Baselines and lines between the rows of a chart.",
+    "chart-seq-1": "Step 1 of 5 of an ordered scale, the lowest.",
+    "chart-seq-2": "Step 2 of 5 of an ordered scale.",
+    "chart-seq-3": "Step 3 of 5 of an ordered scale.",
+    "chart-seq-4": "Step 4 of 5 of an ordered scale.",
+    "chart-seq-5": "Step 5 of 5 of an ordered scale, the highest.",
+    "chart-on-1": "Text on chart-1.",
+    "chart-on-2": "Text on chart-2.",
+    "chart-on-rest": "Text on chart-rest.",
+    "chart-on-seq-1": "Text on chart-seq-1.",
+    "chart-on-seq-2": "Text on chart-seq-2.",
+    "chart-on-seq-3": "Text on chart-seq-3.",
+    "chart-on-seq-4": "Text on chart-seq-4.",
+    "chart-on-seq-5": "Text on chart-seq-5.",
     "surface-primary-default": "Primary button fill: the one call to action. Label is static-white.",
     "surface-primary-hover": "Primary hover.",
     "surface-primary-pressed": "Primary pressed.",
@@ -897,6 +1025,8 @@
     "measure-text": "Longest line of reading text.",
     "ratio-media": "Default shape of an image frame, as width / height.",
     "chip-column-min": "Narrowest column of a grid of chips.",
+    "chart-height": "Height of the plot of a column chart.",
+    "chart-figures": "Column for the percent and the count beside a bar.",
     "duration-fast": "Hover, press and focus feedback on controls: color, shadow and small movements.",
     "duration-base": "Elements entering or leaving: menus, dialogs, panels. Proposed; no component uses it yet.",
     "duration-slow": "Decorative one-off sweeps, such as the shine across a button on hover.",
@@ -1000,6 +1130,12 @@
       "fontSize": "0.875rem",
       "lineHeight": 1.4,
       "fontWeight": 600
+    },
+    "chart-small": {
+      "family": "sans",
+      "fontSize": "0.75rem",
+      "lineHeight": 1.35,
+      "fontWeight": 400
     }
   }
 }

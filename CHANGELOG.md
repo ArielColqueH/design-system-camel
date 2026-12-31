@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.7.0
+
+- Charts, in their own entry points: `camel-design-system/charts.css` and `camel-design-system/charts`. `styles.css` and `initAll()` do not include them.
+- Five charts in HTML and CSS: Bar list (with a comparison of two groups), Column chart, Stacked bar, Unit chart and Unit matrix, inside a common frame, `.cm-chart`.
+- `initCharts()` grows the bars and brings in the units when a chart comes into view. Optional, and off with reduced motion.
+- New color tokens: `chart-1`, `chart-2`, `chart-rest`, `chart-track`, `chart-rule`, an ordered scale `chart-seq-1` to `chart-seq-5`, and the text color for each. Checked for color blindness in both themes.
+- New text style `chart-small` (12px), only for column labels on phones. New sizes `chart-height` and `chart-figures`.
+
 ## 2.6.0
 
 - New components: Page header (`.cm-pagehead`), Media card (`.cm-media`), Section nav (`.cm-sectionnav`), Steps (`.cm-steps`) and Stepper (`.cm-stepper`).

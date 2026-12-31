@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Unit matrix · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=myasg7yr"><link rel="stylesheet" href="../dist/typography.css?v=myasg7yr"><link rel="stylesheet" href="../dist/components.css?v=myasg7yr"><link rel="stylesheet" href="../dist/charts.css?v=myasg7yr"><link rel="stylesheet" href="docs.css?v=myasg7yr"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js?v=myasg7yr';
+import {codeOf} from './playgrounds.js?v=myasg7yr';
+import {initCharts} from '../dist/charts.js?v=myasg7yr';
+renderComponent((f,K)=>{
+const C=K.ch,W=(h,m)=>`<div style="width:100%${m?';max-width:'+m+'px':''}">${h}</div>`;
+return {
+ current:'unit-matrix.html',name:'Unit matrix',after:r=>initCharts(r),
+ js:[['Start it','Optional: <code>initCharts()</code> from <code>camel-design-system/charts</code>. Calling it again is safe.'],['What it does','Plays the entrance once, when the chart comes into view. It animates only transform and opacity.'],['Attributes','<code>data-cm-chart="off"</code> on the chart keeps it still.'],['Events','None.'],['Without JavaScript, with reduced motion, or in print','The chart shows complete.']],
+level:'Organism',lead:'A table of dots: groups in rows, ranges in columns, one dot per case.',
+ builtFrom:'A table with units and a count in each cell',usedIn:'Small surveys, teams, any data with few cases',css:['.cm-unitmatrix','.cm-unitmatrix__table','.cm-unitmatrix__cell','.cm-unitmatrix__cell--highlight','.cm-units__grid','.cm-unit'],
+ hero:W(C.X.mat(),620),
+ when:{use:['Cross two questions with few cases, up to about 100','Show where cases gather and where there are none','Point at one cell'],dont:['Show hundreds of cases. Use a Stacked bar per group.','Cross more than six ranges. Join some.','Show one question. Use a Column chart.']},
+ why:'With 47 people, percentages by group hide how few cases there are. A dot per person is honest: the clusters show, and so do the empty cells.',
+ anatomy:{html:W(C.matrix(),600),w:'wide',map:[{"s":".cm-unitmatrix__table thead th:nth-child(2)","a":"t","side":"t"},{"s":".cm-unitmatrix__table tbody th","a":"l","side":"l"},{"s":".cm-unitmatrix__cell:last-child","a":"r","side":"r"},{"s":".cm-unitmatrix__cell--highlight","a":"b","side":"b"}],mx:[],callouts:[['Range','A column, in order.'],['Group','A row.'],['Cell','One dot per case, and the count.'],['Outlined cell (optional)','A brand border. The note says why.']]},
+ statesNote:'The chart is not interactive.',
+ states:[{cols:['Unit matrix'],rows:[['With an outlined cell',[W(C.matrix(),620)]],['Without one',[W(C.matrix(null),620)]]]}],
+ specs:[['Cell padding','space-3 · space-2',f.spacing['space-3']+' · '+f.spacing['space-2'],'Vertical · horizontal.'],['Unit','space-3',f.spacing['space-3'],'With space-1 between them. They wrap inside the cell.'],['Outline','stroke-2',f.size['stroke-2'],'border-primary-default, with radius-md.'],['Lines','border-width',f.size['border-width'],'chart-rule, between rows.'],['Text','type-label','14px, semibold','']],
+ tokens:[['Unit','Filled','chart-1'],['Lines','Between rows','chart-rule'],['Outlined cell','Border','border-primary-default'],['Group and count','Text','text-base-default'],['Range','Text','text-base-neutral']],
+ contrast:[['chart-1','surface-component',1,'Unit'],['border-primary-default','surface-component',1,'Outlined cell'],['text-base-neutral','surface-component',0,'Range'],['text-base-default','surface-component',0,'Count']],
+ behavior:[['Layout','A table, from 480px of chart width.','One block per group, with a line per range: its name, its dots and its count.']],
+ pane:t=>W(C.matrix()),
+ a11y:['<b>It is a real <code>&lt;table&gt;</code></b> with column and row headers, so it is its own text alternative. It needs no second table.','<b>Keep the <code>role</code> attributes.</b> On phones the rows become blocks, and without them some browsers stop reading a table.','<b><code>data-label</code></b> repeats the range in each cell; phones show it.','<b>The dots are hidden</b> with <code>aria-hidden</code>; the count is read, also when it is 0.','<b>The outlined cell</b> is explained in words in the note.'],
+ rules:[['Say that a dot is one person.','It is not obvious.'],['Always write the count, zero too.','An empty cell could be missing data.'],['Ranges from low to high.','The shape reads from left to right.'],['Outline one cell at most.','Two of them compete.'],['Up to six groups and four ranges.','More cells become a texture.']],
+ dd:{do:[W(C.matrix(),520),'A count in every cell, one outlined.'],dont:[W('<div class="cm-unitmatrix"><table class="cm-unitmatrix__table" role="table"><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Beginners</th><td class="cm-unitmatrix__cell" role="cell" data-label="">'+C.grid(9)+'</td><td class="cm-unitmatrix__cell" role="cell" data-label=""></td></tr></tbody></table></div>',520),'No ranges, no counts, and a cell that could mean zero or missing.']},
+ code:codeOf(C.X.mat()),
+ related:[['Unit chart','unit-chart.html','One share per group'],['Column chart','column-chart.html','One question'],['Chart','chart.html','The frame']]
+}});
+</script></body></html>

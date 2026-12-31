@@ -103,8 +103,11 @@ const componentsCss = read("components.css");
 const imports = componentsCss.match(/^@import .*$/gm) ?? [];
 fs.writeFileSync(path.join(dist, "styles.css"), [...imports, read("tokens.css"), read("typography.css"), componentsCss.replace(/^@import .*\n/gm, "")].join("\n"));
 
-// ---- behavior.js (copied) ----
-for (const f of ["behavior.js", "behavior.d.ts"]) fs.copyFileSync(path.join(root, "src", f), path.join(dist, f));
+// ---- charts.css (its own entry: styles.css does not include it) ----
+fs.copyFileSync(path.join(root, "charts.css"), path.join(dist, "charts.css"));
+
+// ---- behavior.js and charts.js (copied) ----
+for (const f of ["behavior.js", "behavior.d.ts", "charts.js", "charts.d.ts"]) fs.copyFileSync(path.join(root, "src", f), path.join(dist, f));
 
 // ---- icons/sprite.svg (the curated icons as one file of <symbol>s) ----
 const iconDir = path.join(root, "icons");

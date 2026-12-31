@@ -6285,5 +6285,1684 @@
    "Link (optional) · Where to go next."
   ],
   "code": "<section class=\"cm-promo\" aria-label=\"Offer\">\n  <div class=\"cm-promo__top\">\n    <span class=\"cm-promo__mark\" aria-hidden=\"true\">NW</span>\n    <span class=\"cm-badge cm-badge--live\">\n      <span class=\"cm-dot\" aria-hidden=\"true\"></span>\n      Open\n    </span>\n  </div>\n  <p class=\"cm-promo__text\">Walk with a local guide this spring.</p>\n  <p class=\"cm-promo__value\">20% off</p>\n  <a class=\"cm-link\" href=\"#\">See the dates</a>\n</section>"
+ },
+ "chart": {
+  "name": "Chart",
+  "lead": "The frame every chart shares: what it shows, how many answers it has, the chart, and its data as text.",
+  "level": "Organism",
+  "Built from": "Card + title and note + Legend + chart + remark + Accordion with a table",
+  "Used in": "Reports, survey results, dashboards",
+  "css": [
+   ".cm-chart",
+   ".cm-chart__note",
+   ".cm-chart__table"
+  ],
+  "specs": [
+   [
+    "Frame",
+    "Card",
+    "cm-card",
+    "Its padding, border and radius."
+   ],
+   [
+    "Gap",
+    "20px",
+    "space-5",
+    "Between parts."
+   ],
+   [
+    "Title",
+    "17px, semibold",
+    "type-body",
+    "In the sans family, so the chart leads."
+   ],
+   [
+    "Note and remark",
+    "14px",
+    "type-body-small",
+    ""
+   ],
+   [
+    "Table text",
+    "14px",
+    "type-body-small",
+    "Tabular figures."
+   ]
+  ],
+  "tokens": [
+   [
+    "Title",
+    "Text",
+    "text-base-default"
+   ],
+   [
+    "Note",
+    "Text",
+    "text-base-neutral"
+   ],
+   [
+    "Table",
+    "Lines",
+    "chart-rule"
+   ],
+   [
+    "Frame",
+    "Fill",
+    "surface-component"
+   ],
+   [
+    "Frame",
+    "Border",
+    "border-light"
+   ]
+  ],
+  "rules": [
+   [
+    "The title says what is shown: \"Age of the people who answered\".",
+    "A conclusion belongs in the text around it, where it can be argued."
+   ],
+   [
+    "Always give the sample.",
+    "60% of 5 people is 3 people."
+   ],
+   [
+    "Say when percentages do not add up to 100.",
+    "People do add them."
+   ],
+   [
+    "One question per chart.",
+    "Two questions need two charts."
+   ],
+   [
+    "The same color for the same group on the whole page.",
+    "People remember colors, not legends."
+   ]
+  ],
+  "a11y": [
+   "Element: a <figure> with its title in <figcaption>.",
+   "The data in text: a table in an Accordion. It helps everyone, not only people who use a screen reader.",
+   "Drawn parts are hidden with aria-hidden=\"true\". Labels and values stay readable.",
+   "Heading level: use the one that follows the page.",
+   "Never only in title: a tooltip does not exist on a phone or with a keyboard."
+  ],
+  "behavior": [
+   [
+    "Width",
+    "Fills its column. Each chart changes its layout by its own width, not by the window.",
+    "Full width."
+   ],
+   [
+    "Print",
+    "Colors are exact, and a chart is never cut between two pages.",
+    "Same."
+   ]
+  ],
+  "js": [
+   [
+    "Start it",
+    "Optional: initCharts() from camel-design-system/charts. Calling it again is safe."
+   ],
+   [
+    "What it does",
+    "Plays the entrance once, when the chart comes into view. It animates only transform and opacity."
+   ],
+   [
+    "Attributes",
+    "data-cm-chart=\"off\" on the chart keeps it still."
+   ],
+   [
+    "Events",
+    "None."
+   ],
+   [
+    "Without JavaScript, with reduced motion, or in print",
+    "The chart shows complete."
+   ]
+  ],
+  "html": "<figure class=\"cm-card cm-chart\">\n  <figcaption class=\"cm-chart-header\">\n    <h3 class=\"cm-chart-header__title\">How people get to work</h3>\n    <p class=\"cm-chart-header__note\">47 answers</p>\n  </figcaption>\n  <ul class=\"cm-barlist\" role=\"list\">\n    <li class=\"cm-barrow\">\n      <span class=\"cm-chart-label\">Walk</span>\n      <span class=\"cm-bar cm-bar--1\" style=\"--value:64\" aria-hidden=\"true\"></span>\n      <span class=\"cm-barrow__figures\">\n        <span class=\"cm-chart-value\">64%</span>\n        <span class=\"cm-barrow__count\">30</span>\n      </span>\n    </li>\n    <li class=\"cm-barrow\">\n      <span class=\"cm-chart-label\">Bus</span>\n      <span class=\"cm-bar cm-bar--1\" style=\"--value:19\" aria-hidden=\"true\"></span>\n      <span class=\"cm-barrow__figures\">\n        <span class=\"cm-chart-value\">19%</span>\n        <span class=\"cm-barrow__count\">9</span>\n      </span>\n    </li>\n    <li class=\"cm-barrow\">\n      <span class=\"cm-chart-label\">Bicycle</span>\n      <span class=\"cm-bar cm-bar--1\" style=\"--value:11\" aria-hidden=\"true\"></span>\n      <span class=\"cm-barrow__figures\">\n        <span class=\"cm-chart-value\">11%</span>\n        <span class=\"cm-barrow__count\">5</span>\n      </span>\n    </li>\n    <li class=\"cm-barrow\">\n      <span class=\"cm-chart-label\">Car</span>\n      <span class=\"cm-bar cm-bar--1\" style=\"--value:6\" aria-hidden=\"true\"></span>\n      <span class=\"cm-barrow__figures\">\n        <span class=\"cm-chart-value\">6%</span>\n        <span class=\"cm-barrow__count\">3</span>\n      </span>\n    </li>\n  </ul>\n  <div class=\"cm-accordion\">\n    <details class=\"cm-accordion__item\">\n      <summary class=\"cm-accordion__summary\">See the data</summary>\n      <div class=\"cm-accordion__panel\">\n        <table class=\"cm-chart__table\">\n          <thead>\n            <tr>\n              <th scope=\"col\">Way</th>\n              <th scope=\"col\">Percent</th>\n              <th scope=\"col\">Answers</th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr>\n              <th scope=\"row\">Walk</th>\n              <td>64%</td>\n              <td>30</td>\n            </tr>\n            <tr>\n              <th scope=\"row\">Bus</th>\n              <td>19%</td>\n              <td>9</td>\n            </tr>\n            <tr>\n              <th scope=\"row\">Bicycle</th>\n              <td>11%</td>\n              <td>5</td>\n            </tr>\n            <tr>\n              <th scope=\"row\">Car</th>\n              <td>6%</td>\n              <td>3</td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </details>\n  </div>\n</figure>",
+  "use": [
+   [
+    "Use chart to",
+    [
+     "Hold any of the five charts",
+     "Give a chart its title, sample and data",
+     "Keep charts equal across a report"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Show one number. Use a Stat.",
+     "List facts about one thing. Use a Description list.",
+     "Hold a table on its own. A chart frame promises a chart."
+    ]
+   ]
+  ],
+  "variants": [],
+  "anatomy": [
+   "Title · What the chart shows. Not the conclusion.",
+   "Note · The size of the sample, always.",
+   "Legend · Only with two groups or more.",
+   "Chart · One of the five.",
+   "Data · The same values in a table, inside an Accordion."
+  ],
+  "code": "<figure class=\"cm-card cm-chart\">\n  <figcaption class=\"cm-chart-header\">\n    <h3 class=\"cm-chart-header__title\">How people get to work</h3>\n    <p class=\"cm-chart-header__note\">47 answers</p>\n  </figcaption>\n  <ul class=\"cm-barlist\" role=\"list\">\n    <li class=\"cm-barrow\">\n      <span class=\"cm-chart-label\">Walk</span>\n      <span class=\"cm-bar cm-bar--1\" style=\"--value:64\" aria-hidden=\"true\"></span>\n      <span class=\"cm-barrow__figures\">\n        <span class=\"cm-chart-value\">64%</span>\n        <span class=\"cm-barrow__count\">30</span>\n      </span>\n    </li>\n    <li class=\"cm-barrow\">\n      <span class=\"cm-chart-label\">Bus</span>\n      <span class=\"cm-bar cm-bar--1\" style=\"--value:19\" aria-hidden=\"true\"></span>\n      <span class=\"cm-barrow__figures\">\n        <span class=\"cm-chart-value\">19%</span>\n        <span class=\"cm-barrow__count\">9</span>\n      </span>\n    </li>\n    <li class=\"cm-barrow\">\n      <span class=\"cm-chart-label\">Bicycle</span>\n      <span class=\"cm-bar cm-bar--1\" style=\"--value:11\" aria-hidden=\"true\"></span>\n      <span class=\"cm-barrow__figures\">\n        <span class=\"cm-chart-value\">11%</span>\n        <span class=\"cm-barrow__count\">5</span>\n      </span>\n    </li>\n    <li class=\"cm-barrow\">\n      <span class=\"cm-chart-label\">Car</span>\n      <span class=\"cm-bar cm-bar--1\" style=\"--value:6\" aria-hidden=\"true\"></span>\n      <span class=\"cm-barrow__figures\">\n        <span class=\"cm-chart-value\">6%</span>\n        <span class=\"cm-barrow__count\">3</span>\n      </span>\n    </li>\n  </ul>\n  <div class=\"cm-accordion\">\n    <details class=\"cm-accordion__item\">\n      <summary class=\"cm-accordion__summary\">See the data</summary>\n      <div class=\"cm-accordion__panel\">\n        <table class=\"cm-chart__table\">\n          <thead>\n            <tr>\n              <th scope=\"col\">Way</th>\n              <th scope=\"col\">Percent</th>\n              <th scope=\"col\">Answers</th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr>\n              <th scope=\"row\">Walk</th>\n              <td>64%</td>\n              <td>30</td>\n            </tr>\n            <tr>\n              <th scope=\"row\">Bus</th>\n              <td>19%</td>\n              <td>9</td>\n            </tr>\n            <tr>\n              <th scope=\"row\">Bicycle</th>\n              <td>11%</td>\n              <td>5</td>\n            </tr>\n            <tr>\n              <th scope=\"row\">Car</th>\n              <td>6%</td>\n              <td>3</td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </details>\n  </div>\n</figure>"
+ },
+ "bar-list": {
+  "name": "Bar list",
+  "lead": "Categories compared by length, one bar per row, with an optional second group.",
+  "level": "Organism",
+  "Built from": "Bar rows: label + bar + percent + count",
+  "Used in": "Survey answers, rankings, results by category",
+  "css": [
+   ".cm-barlist",
+   ".cm-barlist--compare",
+   ".cm-barrow",
+   ".cm-barrow__figures",
+   ".cm-barrow__count",
+   ".cm-barrow__pair",
+   ".cm-barrow__line",
+   ".cm-barrow__group"
+  ],
+  "specs": [
+   [
+    "Bar",
+    "12px",
+    "space-3",
+    "Height, with radius-sm."
+   ],
+   [
+    "Between rows",
+    "16px · 20px",
+    "space-4 · space-5",
+    "One group · comparison."
+   ],
+   [
+    "Label column",
+    "8rem to 12rem",
+    "label-column-min · label-column-max",
+    "30% of the chart between those limits, from 480px of chart width."
+   ],
+   [
+    "Figures column",
+    "5.5rem",
+    "chart-figures",
+    "At least this wide, so bars line up."
+   ],
+   [
+    "Values",
+    "14px, semibold",
+    "type-label",
+    "Lining, tabular figures."
+   ],
+   [
+    "Value",
+    "0 to 100",
+    "--value",
+    "On each cm-bar."
+   ]
+  ],
+  "tokens": [
+   [
+    "Bar",
+    "First group",
+    "chart-1"
+   ],
+   [
+    "Bar",
+    "Second group",
+    "chart-2"
+   ],
+   [
+    "Track",
+    "Fill",
+    "chart-track"
+   ],
+   [
+    "Percent and label",
+    "Text",
+    "text-base-default"
+   ],
+   [
+    "Count and group name",
+    "Text",
+    "text-base-neutral"
+   ]
+  ],
+  "rules": [
+   [
+    "Sort from most to least, unless the categories have an order.",
+    "The ranking is what people look for."
+   ],
+   [
+    "\"Other\" goes last, in chart-rest.",
+    "It is not a category."
+   ],
+   [
+    "Always from zero.",
+    "A cut bar exaggerates the difference."
+   ],
+   [
+    "One color for one group.",
+    "Color without meaning makes people look for one."
+   ],
+   [
+    "Up to about ten rows.",
+    "Join the rest in \"Other\"."
+   ]
+  ],
+  "a11y": [
+   "Element: a list, one item per category. Each one reads \"Walk, 64%, 30\".",
+   "Bars are hidden with aria-hidden; the text has everything.",
+   "Comparison: each bar has the name of its group in words, not only its color.",
+   "Color blindness: the two colors stay apart in every common type.",
+   "Keep role=\"list\", because Safari drops the list when bullets are hidden."
+  ],
+  "behavior": [
+   [
+    "Row",
+    "Label, bar and figures in one line, from 480px of chart width.",
+    "The label and the figures go above the bar."
+   ],
+   [
+    "Comparison",
+    "The badge sits on the right. If one row has it, every row keeps the room, so all the bars share one scale.",
+    "The badge sits beside the label."
+   ]
+  ],
+  "js": [
+   [
+    "Start it",
+    "Optional: initCharts() from camel-design-system/charts. Calling it again is safe."
+   ],
+   [
+    "What it does",
+    "Plays the entrance once, when the chart comes into view. It animates only transform and opacity."
+   ],
+   [
+    "Attributes",
+    "data-cm-chart=\"off\" on the chart keeps it still."
+   ],
+   [
+    "Events",
+    "None."
+   ],
+   [
+    "Without JavaScript, with reduced motion, or in print",
+    "The chart shows complete."
+   ]
+  ],
+  "html": "<figure class=\"cm-card cm-chart\">\n  <figcaption class=\"cm-chart-header\">\n    <h3 class=\"cm-chart-header__title\">How people get to work</h3>\n    <p class=\"cm-chart-header__note\">47 answers</p>\n  </figcaption>\n  <ul class=\"cm-barlist\" role=\"list\">\n    <li class=\"cm-barrow\">\n      <span class=\"cm-chart-label\">Walk</span>\n      <span class=\"cm-bar cm-bar--1\" style=\"--value:64\" aria-hidden=\"true\"></span>\n      <span class=\"cm-barrow__figures\">\n        <span class=\"cm-chart-value\">64%</span>\n        <span class=\"cm-barrow__count\">30</span>\n      </span>\n    </li>\n    <li class=\"cm-barrow\">\n      <span class=\"cm-chart-label\">Bus</span>\n      <span class=\"cm-bar cm-bar--1\" style=\"--value:19\" aria-hidden=\"true\"></span>\n      <span class=\"cm-barrow__figures\">\n        <span class=\"cm-chart-value\">19%</span>\n        <span class=\"cm-barrow__count\">9</span>\n      </span>\n    </li>\n    <li class=\"cm-barrow\">\n      <span class=\"cm-chart-label\">Bicycle</span>\n      <span class=\"cm-bar cm-bar--1\" style=\"--value:11\" aria-hidden=\"true\"></span>\n      <span class=\"cm-barrow__figures\">\n        <span class=\"cm-chart-value\">11%</span>\n        <span class=\"cm-barrow__count\">5</span>\n      </span>\n    </li>\n    <li class=\"cm-barrow\">\n      <span class=\"cm-chart-label\">Car</span>\n      <span class=\"cm-bar cm-bar--1\" style=\"--value:6\" aria-hidden=\"true\"></span>\n      <span class=\"cm-barrow__figures\">\n        <span class=\"cm-chart-value\">6%</span>\n        <span class=\"cm-barrow__count\">3</span>\n      </span>\n    </li>\n  </ul>\n  <div class=\"cm-accordion\">\n    <details class=\"cm-accordion__item\">\n      <summary class=\"cm-accordion__summary\">See the data</summary>\n      <div class=\"cm-accordion__panel\">\n        <table class=\"cm-chart__table\">\n          <thead>\n            <tr>\n              <th scope=\"col\">Way</th>\n              <th scope=\"col\">Percent</th>\n              <th scope=\"col\">Answers</th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr>\n              <th scope=\"row\">Walk</th>\n              <td>64%</td>\n              <td>30</td>\n            </tr>\n            <tr>\n              <th scope=\"row\">Bus</th>\n              <td>19%</td>\n              <td>9</td>\n            </tr>\n            <tr>\n              <th scope=\"row\">Bicycle</th>\n              <td>11%</td>\n              <td>5</td>\n            </tr>\n            <tr>\n              <th scope=\"row\">Car</th>\n              <td>6%</td>\n              <td>3</td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </details>\n  </div>\n</figure>\n\n<!-- comparison -->\n<ul class=\"cm-legend\" role=\"list\">\n  <li>\n    <span class=\"cm-swatch cm-swatch--1\" aria-hidden=\"true\"></span>\n    Adults\n  </li>\n  <li>\n    <span class=\"cm-swatch cm-swatch--2\" aria-hidden=\"true\"></span>\n    Students\n  </li>\n</ul>\n<ul class=\"cm-barlist cm-barlist--compare\" role=\"list\">\n  <li class=\"cm-barrow\">\n    <span class=\"cm-chart-label\">Walk</span>\n    <div class=\"cm-barrow__pair\">\n      <div class=\"cm-barrow__line\">\n        <span class=\"cm-barrow__group\">Adults</span>\n        <span class=\"cm-bar cm-bar--1\" style=\"--value:58\" aria-hidden=\"true\"></span>\n        <span class=\"cm-chart-value\">58%</span>\n      </div>\n      <div class=\"cm-barrow__line\">\n        <span class=\"cm-barrow__group\">Students</span>\n        <span class=\"cm-bar cm-bar--2\" style=\"--value:70\" aria-hidden=\"true\"></span>\n        <span class=\"cm-chart-value\">70%</span>\n      </div>\n    </div>\n    <span class=\"cm-badge\">+12 points</span>\n  </li>\n  <li class=\"cm-barrow\">\n    <span class=\"cm-chart-label\">Bus</span>\n    <div class=\"cm-barrow__pair\">\n      <div class=\"cm-barrow__line\">\n        <span class=\"cm-barrow__group\">Adults</span>\n        <span class=\"cm-bar cm-bar--1\" style=\"--value:25\" aria-hidden=\"true\"></span>\n        <span class=\"cm-chart-value\">25%</span>\n      </div>\n      <div class=\"cm-barrow__line\">\n        <span class=\"cm-barrow__group\">Students</span>\n        <span class=\"cm-bar cm-bar--2\" style=\"--value:13\" aria-hidden=\"true\"></span>\n        <span class=\"cm-chart-value\">13%</span>\n      </div>\n    </div>\n  </li>\n</ul>",
+  "use": [
+   [
+    "Use bar list to",
+    [
+     "Compare categories without an order",
+     "Show many categories, or long names",
+     "Compare the same categories in two groups"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Show ranges in order, such as age. Use a Column chart.",
+     "Show ordered parts of a whole. Use a Stacked bar.",
+     "Compare three groups or more. Use one chart per group."
+    ]
+   ]
+  ],
+  "variants": [
+   [
+    "One group (default)",
+    "One color. Sort from most to least."
+   ],
+   [
+    "Comparison",
+    "Two bars per row, each with the name of its group. A Badge can carry the difference."
+   ]
+  ],
+  "anatomy": [
+   "Label · The category.",
+   "Bar · From 0 to 100, on a track.",
+   "Percent · Always visible.",
+   "Count (optional) · How many answers."
+  ],
+  "code": "<ul class=\"cm-barlist\" role=\"list\">\n  <li class=\"cm-barrow\">\n    <span class=\"cm-chart-label\">Walk</span>\n    <span class=\"cm-bar cm-bar--1\" style=\"--value:64\" aria-hidden=\"true\"></span>\n    <span class=\"cm-barrow__figures\">\n      <span class=\"cm-chart-value\">64%</span>\n      <span class=\"cm-barrow__count\">30</span>\n    </span>\n  </li>\n  <li class=\"cm-barrow\">\n    <span class=\"cm-chart-label\">Bus</span>\n    <span class=\"cm-bar cm-bar--1\" style=\"--value:19\" aria-hidden=\"true\"></span>\n    <span class=\"cm-barrow__figures\">\n      <span class=\"cm-chart-value\">19%</span>\n      <span class=\"cm-barrow__count\">9</span>\n    </span>\n  </li>\n  <li class=\"cm-barrow\">\n    <span class=\"cm-chart-label\">Bicycle</span>\n    <span class=\"cm-bar cm-bar--1\" style=\"--value:11\" aria-hidden=\"true\"></span>\n    <span class=\"cm-barrow__figures\">\n      <span class=\"cm-chart-value\">11%</span>\n      <span class=\"cm-barrow__count\">5</span>\n    </span>\n  </li>\n</ul>"
+ },
+ "column-chart": {
+  "name": "Column chart",
+  "lead": "Ranges in order, such as ages or prices, as columns side by side.",
+  "level": "Organism",
+  "Built from": "Columns: value + column + label",
+  "Used in": "Age groups, price ranges, results by period",
+  "css": [
+   ".cm-columnchart",
+   ".cm-columnchart__columns",
+   ".cm-column",
+   ".cm-column__plot",
+   ".cm-column__fill"
+  ],
+  "specs": [
+   [
+    "Height",
+    "14rem",
+    "chart-height",
+    "Of the plot, with the value included."
+   ],
+   [
+    "Column",
+    "48px",
+    "space-12",
+    "At most. Rounded only at the top."
+   ],
+   [
+    "Gap",
+    "4px · 12px",
+    "space-1 · space-3",
+    "Under 480px of chart width · above. The baseline does not break."
+   ],
+   [
+    "Label",
+    "14px · 12px",
+    "type-body-small · type-chart-small",
+    "12px only under 480px of chart width."
+   ],
+   [
+    "Value",
+    "0 to 100",
+    "--value",
+    "On each cm-column."
+   ],
+   [
+    "Top of the scale",
+    "100",
+    "--max",
+    "On the list. Use a round number above the highest value."
+   ]
+  ],
+  "tokens": [
+   [
+    "Column",
+    "Fill",
+    "chart-1"
+   ],
+   [
+    "Baseline",
+    "Line",
+    "chart-rule"
+   ],
+   [
+    "Value and label",
+    "Text",
+    "text-base-default"
+   ]
+  ],
+  "rules": [
+   [
+    "Keep the natural order.",
+    "Sorting by size destroys the shape."
+   ],
+   [
+    "Start at zero, always.",
+    "A cut axis makes small differences look large."
+   ],
+   [
+    "Three to six columns.",
+    "On a phone, more than six do not leave room for the labels."
+   ],
+   [
+    "Short labels: \"18–24\", \"55+\".",
+    "They sit in a narrow column."
+   ],
+   [
+    "Ranges of the same width.",
+    "If one is wider, say so in a note."
+   ]
+  ],
+  "a11y": [
+   "Element: a list in the order of the ranges. Each item reads \"13%, 18–24\".",
+   "The column is hidden with aria-hidden.",
+   "Values are always visible, so nobody reads them off an axis.",
+   "Labels do not turn or shrink below 12px."
+  ],
+  "behavior": [
+   [
+    "Columns",
+    "Share the width, up to 48px each.",
+    "Thinner, with 12px labels. Words are never cut."
+   ]
+  ],
+  "js": [
+   [
+    "Start it",
+    "Optional: initCharts() from camel-design-system/charts. Calling it again is safe."
+   ],
+   [
+    "What it does",
+    "Plays the entrance once, when the chart comes into view. It animates only transform and opacity."
+   ],
+   [
+    "Attributes",
+    "data-cm-chart=\"off\" on the chart keeps it still."
+   ],
+   [
+    "Events",
+    "None."
+   ],
+   [
+    "Without JavaScript, with reduced motion, or in print",
+    "The chart shows complete."
+   ]
+  ],
+  "html": "<figure class=\"cm-card cm-chart\">\n  <figcaption class=\"cm-chart-header\">\n    <h3 class=\"cm-chart-header__title\">Age of the people who answered</h3>\n    <p class=\"cm-chart-header__note\">47 answers</p>\n  </figcaption>\n  <div class=\"cm-columnchart\">\n    <ul class=\"cm-columnchart__columns\" role=\"list\" style=\"--max:40\">\n      <li class=\"cm-column cm-column--1\" style=\"--value:13\">\n        <span class=\"cm-column__plot\">\n          <span class=\"cm-chart-value\">13%</span>\n          <span class=\"cm-column__fill\" aria-hidden=\"true\"></span>\n        </span>\n        <span class=\"cm-chart-label\">18–24</span>\n      </li>\n      <li class=\"cm-column cm-column--1\" style=\"--value:36\">\n        <span class=\"cm-column__plot\">\n          <span class=\"cm-chart-value\">36%</span>\n          <span class=\"cm-column__fill\" aria-hidden=\"true\"></span>\n        </span>\n        <span class=\"cm-chart-label\">25–34</span>\n      </li>\n      <li class=\"cm-column cm-column--1\" style=\"--value:26\">\n        <span class=\"cm-column__plot\">\n          <span class=\"cm-chart-value\">26%</span>\n          <span class=\"cm-column__fill\" aria-hidden=\"true\"></span>\n        </span>\n        <span class=\"cm-chart-label\">35–44</span>\n      </li>\n      <li class=\"cm-column cm-column--1\" style=\"--value:17\">\n        <span class=\"cm-column__plot\">\n          <span class=\"cm-chart-value\">17%</span>\n          <span class=\"cm-column__fill\" aria-hidden=\"true\"></span>\n        </span>\n        <span class=\"cm-chart-label\">45–54</span>\n      </li>\n      <li class=\"cm-column cm-column--1\" style=\"--value:9\">\n        <span class=\"cm-column__plot\">\n          <span class=\"cm-chart-value\">9%</span>\n          <span class=\"cm-column__fill\" aria-hidden=\"true\"></span>\n        </span>\n        <span class=\"cm-chart-label\">55+</span>\n      </li>\n    </ul>\n  </div>\n  <p class=\"cm-chart__note\">Percentages are rounded and add up to 101.</p>\n  <div class=\"cm-accordion\">\n    <details class=\"cm-accordion__item\">\n      <summary class=\"cm-accordion__summary\">See the data</summary>\n      <div class=\"cm-accordion__panel\">\n        <table class=\"cm-chart__table\">\n          <thead>\n            <tr>\n              <th scope=\"col\">Age</th>\n              <th scope=\"col\">Percent</th>\n              <th scope=\"col\">Answers</th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr>\n              <th scope=\"row\">18–24</th>\n              <td>13%</td>\n              <td>6</td>\n            </tr>\n            <tr>\n              <th scope=\"row\">25–34</th>\n              <td>36%</td>\n              <td>17</td>\n            </tr>\n            <tr>\n              <th scope=\"row\">35–44</th>\n              <td>26%</td>\n              <td>12</td>\n            </tr>\n            <tr>\n              <th scope=\"row\">45–54</th>\n              <td>17%</td>\n              <td>8</td>\n            </tr>\n            <tr>\n              <th scope=\"row\">55+</th>\n              <td>9%</td>\n              <td>4</td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </details>\n  </div>\n</figure>",
+  "use": [
+   [
+    "Use column chart to",
+    [
+     "Show how something spreads over ranges in order",
+     "Show a few periods, such as years",
+     "Let people see the shape: where it rises and falls"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Compare categories without an order. Use a Bar list.",
+     "Show more than six columns. Use a Bar list.",
+     "Show parts of a whole in one line. Use a Stacked bar."
+    ]
+   ]
+  ],
+  "variants": [],
+  "anatomy": [
+   "Value · On top of its column.",
+   "Column · Grows from the baseline.",
+   "Label · The range, below."
+  ],
+  "code": "<div class=\"cm-columnchart\">\n  <ul class=\"cm-columnchart__columns\" role=\"list\" style=\"--max:40\">\n    <li class=\"cm-column cm-column--1\" style=\"--value:13\">\n      <span class=\"cm-column__plot\">\n        <span class=\"cm-chart-value\">13%</span>\n        <span class=\"cm-column__fill\" aria-hidden=\"true\"></span>\n      </span>\n      <span class=\"cm-chart-label\">18–24</span>\n    </li>\n    <li class=\"cm-column cm-column--1\" style=\"--value:36\">\n      <span class=\"cm-column__plot\">\n        <span class=\"cm-chart-value\">36%</span>\n        <span class=\"cm-column__fill\" aria-hidden=\"true\"></span>\n      </span>\n      <span class=\"cm-chart-label\">25–34</span>\n    </li>\n    <li class=\"cm-column cm-column--1\" style=\"--value:26\">\n      <span class=\"cm-column__plot\">\n        <span class=\"cm-chart-value\">26%</span>\n        <span class=\"cm-column__fill\" aria-hidden=\"true\"></span>\n      </span>\n      <span class=\"cm-chart-label\">35–44</span>\n    </li>\n    <li class=\"cm-column cm-column--1\" style=\"--value:17\">\n      <span class=\"cm-column__plot\">\n        <span class=\"cm-chart-value\">17%</span>\n        <span class=\"cm-column__fill\" aria-hidden=\"true\"></span>\n      </span>\n      <span class=\"cm-chart-label\">45–54</span>\n    </li>\n    <li class=\"cm-column cm-column--1\" style=\"--value:9\">\n      <span class=\"cm-column__plot\">\n        <span class=\"cm-chart-value\">9%</span>\n        <span class=\"cm-column__fill\" aria-hidden=\"true\"></span>\n      </span>\n      <span class=\"cm-chart-label\">55+</span>\n    </li>\n  </ul>\n</div>"
+ },
+ "stacked-bar": {
+  "name": "Stacked bar",
+  "lead": "The parts of a whole in one bar, or in several bars that share a legend.",
+  "level": "Organism",
+  "Built from": "Stack rows: name + total + segments",
+  "Used in": "Agreement scales, frequency, yes or no answers",
+  "css": [
+   ".cm-stacked",
+   ".cm-stackrow",
+   ".cm-stackrow__head",
+   ".cm-stackrow__total",
+   ".cm-stackrow__bar",
+   ".cm-seg",
+   ".cm-seg__value"
+  ],
+  "specs": [
+   [
+    "Height",
+    "40px",
+    "space-10",
+    "Room for the percent."
+   ],
+   [
+    "Gap",
+    "2px",
+    "space-0.5",
+    "Between segments, so two steps never touch."
+   ],
+   [
+    "Radius",
+    "4px",
+    "radius-sm",
+    "Only at both ends of the bar."
+   ],
+   [
+    "Between rows",
+    "16px",
+    "space-4",
+    ""
+   ],
+   [
+    "Percent",
+    "14px, semibold",
+    "type-label",
+    "Hidden when it does not fit, at about 14% on a phone."
+   ],
+   [
+    "Value",
+    "0 to 100",
+    "--value",
+    "On each cm-seg. Leave out the parts with zero."
+   ]
+  ],
+  "tokens": [
+   [
+    "Scale",
+    "Step 1, the lowest",
+    "chart-seq-1"
+   ],
+   [
+    "Scale",
+    "Step 2",
+    "chart-seq-2"
+   ],
+   [
+    "Scale",
+    "Step 3",
+    "chart-seq-3"
+   ],
+   [
+    "Scale",
+    "Step 4",
+    "chart-seq-4"
+   ],
+   [
+    "Scale",
+    "Step 5, the highest",
+    "chart-seq-5"
+   ],
+   [
+    "First group",
+    "Fill",
+    "chart-1"
+   ],
+   [
+    "Second group",
+    "Fill",
+    "chart-2"
+   ],
+   [
+    "Rest",
+    "Fill",
+    "chart-rest"
+   ],
+   [
+    "Light steps",
+    "Outline",
+    "border-strong"
+   ]
+  ],
+  "rules": [
+   [
+    "Up to five ordered groups, plus the rest.",
+    "Six segments are the most a phone can hold."
+   ],
+   [
+    "The rest goes last.",
+    "In light mode its gray is close to step 2, so they must not touch."
+   ],
+   [
+    "The same order in every row, and in the legend.",
+    "People compare by position."
+   ],
+   [
+    "Percentages of the same total.",
+    "A bar is always one whole."
+   ],
+   [
+    "Write the size of each row.",
+    "Two bars look equal even when one has 5 answers."
+   ]
+  ],
+  "a11y": [
+   "Always with the data table: small segments do not show their percent, so the table is the only place with every value.",
+   "The bar is hidden with aria-hidden. The name and the total are read.",
+   "Not color alone: the legend follows the order of the bar, segments are separated, and light steps have an outline.",
+   "Color blindness: neighboring steps stay apart in every common type, in both themes.",
+   "Contrast: every percent is at least 4.5:1 on its segment."
+  ],
+  "behavior": [
+   [
+    "Row",
+    "Name and total above the bar.",
+    "Same. Fewer percents fit inside."
+   ],
+   [
+    "Legend",
+    "In one line.",
+    "Wraps."
+   ]
+  ],
+  "js": [
+   [
+    "Start it",
+    "Optional: initCharts() from camel-design-system/charts. Calling it again is safe."
+   ],
+   [
+    "What it does",
+    "Plays the entrance once, when the chart comes into view. It animates only transform and opacity."
+   ],
+   [
+    "Attributes",
+    "data-cm-chart=\"off\" on the chart keeps it still."
+   ],
+   [
+    "Events",
+    "None."
+   ],
+   [
+    "Without JavaScript, with reduced motion, or in print",
+    "The chart shows complete."
+   ]
+  ],
+  "html": "<figure class=\"cm-card cm-chart\">\n  <figcaption class=\"cm-chart-header\">\n    <h3 class=\"cm-chart-header__title\">How often people walk</h3>\n    <p class=\"cm-chart-header__note\">47 answers</p>\n  </figcaption>\n  <ul class=\"cm-legend\" role=\"list\">\n    <li>\n      <span class=\"cm-swatch cm-swatch--seq-1 cm-swatch--square\" aria-hidden=\"true\"></span>\n      Never\n    </li>\n    <li>\n      <span class=\"cm-swatch cm-swatch--seq-2 cm-swatch--square\" aria-hidden=\"true\"></span>\n      Rarely\n    </li>\n    <li>\n      <span class=\"cm-swatch cm-swatch--seq-3 cm-swatch--square\" aria-hidden=\"true\"></span>\n      Sometimes\n    </li>\n    <li>\n      <span class=\"cm-swatch cm-swatch--seq-4 cm-swatch--square\" aria-hidden=\"true\"></span>\n      Often\n    </li>\n    <li>\n      <span class=\"cm-swatch cm-swatch--seq-5 cm-swatch--square\" aria-hidden=\"true\"></span>\n      Always\n    </li>\n  </ul>\n  <ul class=\"cm-stacked\" role=\"list\">\n    <li class=\"cm-stackrow\">\n      <div class=\"cm-stackrow__head\">\n        <span class=\"cm-chart-label\">Weekdays</span>\n        <span class=\"cm-stackrow__total\">47 answers</span>\n      </div>\n      <div class=\"cm-stackrow__bar\" aria-hidden=\"true\">\n        <span class=\"cm-seg cm-seg--seq-1\" style=\"--value:4\">\n          <span class=\"cm-seg__value\">4%</span>\n        </span>\n        <span class=\"cm-seg cm-seg--seq-2\" style=\"--value:11\">\n          <span class=\"cm-seg__value\">11%</span>\n        </span>\n        <span class=\"cm-seg cm-seg--seq-3\" style=\"--value:21\">\n          <span class=\"cm-seg__value\">21%</span>\n        </span>\n        <span class=\"cm-seg cm-seg--seq-4\" style=\"--value:38\">\n          <span class=\"cm-seg__value\">38%</span>\n        </span>\n        <span class=\"cm-seg cm-seg--seq-5\" style=\"--value:26\">\n          <span class=\"cm-seg__value\">26%</span>\n        </span>\n      </div>\n    </li>\n    <li class=\"cm-stackrow\">\n      <div class=\"cm-stackrow__head\">\n        <span class=\"cm-chart-label\">Weekends</span>\n        <span class=\"cm-stackrow__total\">47 answers</span>\n      </div>\n      <div class=\"cm-stackrow__bar\" aria-hidden=\"true\">\n        <span class=\"cm-seg cm-seg--seq-1\" style=\"--value:17\">\n          <span class=\"cm-seg__value\">17%</span>\n        </span>\n        <span class=\"cm-seg cm-seg--seq-2\" style=\"--value:28\">\n          <span class=\"cm-seg__value\">28%</span>\n        </span>\n        <span class=\"cm-seg cm-seg--seq-3\" style=\"--value:30\">\n          <span class=\"cm-seg__value\">30%</span>\n        </span>\n        <span class=\"cm-seg cm-seg--seq-4\" style=\"--value:17\">\n          <span class=\"cm-seg__value\">17%</span>\n        </span>\n        <span class=\"cm-seg cm-seg--seq-5\" style=\"--value:8\">\n          <span class=\"cm-seg__value\">8%</span>\n        </span>\n      </div>\n    </li>\n  </ul>\n  <div class=\"cm-accordion\">\n    <details class=\"cm-accordion__item\">\n      <summary class=\"cm-accordion__summary\">See the data</summary>\n      <div class=\"cm-accordion__panel\">\n        <table class=\"cm-chart__table\">\n          <thead>\n            <tr>\n              <th scope=\"col\">Days</th>\n              <th scope=\"col\">Never</th>\n              <th scope=\"col\">Rarely</th>\n              <th scope=\"col\">Sometimes</th>\n              <th scope=\"col\">Often</th>\n              <th scope=\"col\">Always</th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr>\n              <th scope=\"row\">Weekdays</th>\n              <td>4%</td>\n              <td>11%</td>\n              <td>21%</td>\n              <td>38%</td>\n              <td>26%</td>\n            </tr>\n            <tr>\n              <th scope=\"row\">Weekends</th>\n              <td>17%</td>\n              <td>28%</td>\n              <td>30%</td>\n              <td>17%</td>\n              <td>8%</td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </details>\n  </div>\n</figure>\n\n<!-- two groups and the rest -->\n<ul class=\"cm-legend\" role=\"list\">\n  <li>\n    <span class=\"cm-swatch cm-swatch--1 cm-swatch--square\" aria-hidden=\"true\"></span>\n    Yes\n  </li>\n  <li>\n    <span class=\"cm-swatch cm-swatch--2 cm-swatch--square\" aria-hidden=\"true\"></span>\n    No\n  </li>\n  <li>\n    <span class=\"cm-swatch cm-swatch--rest cm-swatch--square\" aria-hidden=\"true\"></span>\n    Don't know\n  </li>\n</ul>\n<ul class=\"cm-stacked\" role=\"list\">\n  <li class=\"cm-stackrow\">\n    <div class=\"cm-stackrow__head\">\n      <span class=\"cm-chart-label\">Weekdays</span>\n      <span class=\"cm-stackrow__total\">47 answers</span>\n    </div>\n    <div class=\"cm-stackrow__bar\" aria-hidden=\"true\">\n      <span class=\"cm-seg cm-seg--1\" style=\"--value:62\">\n        <span class=\"cm-seg__value\">62%</span>\n      </span>\n      <span class=\"cm-seg cm-seg--2\" style=\"--value:30\">\n        <span class=\"cm-seg__value\">30%</span>\n      </span>\n      <span class=\"cm-seg cm-seg--rest\" style=\"--value:8\">\n        <span class=\"cm-seg__value\">8%</span>\n      </span>\n    </div>\n  </li>\n</ul>",
+  "use": [
+   [
+    "Use stacked bar to",
+    [
+     "Show ordered answers, from never to always",
+     "Split a whole in two, plus \"Don't know\"",
+     "Compare the same split in several rows"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Show three groups or more without an order. Use a Bar list.",
+     "Compare the middle parts exactly. Use a Bar list.",
+     "Show parts that do not make a whole. Use a Bar list."
+    ]
+   ]
+  ],
+  "variants": [
+   [
+    "Ordered scale",
+    "Up to five steps, light to dark. In dark mode, dark to light."
+   ],
+   [
+    "Two groups and the rest",
+    "chart-1, chart-2 and chart-rest."
+   ]
+  ],
+  "anatomy": [
+   "Legend · In the order of the bar.",
+   "Name · What the row is.",
+   "Total · The size of its sample.",
+   "Segment · One part, with its percent where it fits."
+  ],
+  "code": "<ul class=\"cm-legend\" role=\"list\">\n  <li>\n    <span class=\"cm-swatch cm-swatch--seq-1 cm-swatch--square\" aria-hidden=\"true\"></span>\n    Never\n  </li>\n  <li>\n    <span class=\"cm-swatch cm-swatch--seq-2 cm-swatch--square\" aria-hidden=\"true\"></span>\n    Rarely\n  </li>\n  <li>\n    <span class=\"cm-swatch cm-swatch--seq-3 cm-swatch--square\" aria-hidden=\"true\"></span>\n    Sometimes\n  </li>\n  <li>\n    <span class=\"cm-swatch cm-swatch--seq-4 cm-swatch--square\" aria-hidden=\"true\"></span>\n    Often\n  </li>\n  <li>\n    <span class=\"cm-swatch cm-swatch--seq-5 cm-swatch--square\" aria-hidden=\"true\"></span>\n    Always\n  </li>\n</ul>\n<ul class=\"cm-stacked\" role=\"list\">\n  <li class=\"cm-stackrow\">\n    <div class=\"cm-stackrow__head\">\n      <span class=\"cm-chart-label\">Weekdays</span>\n      <span class=\"cm-stackrow__total\">47 answers</span>\n    </div>\n    <div class=\"cm-stackrow__bar\" aria-hidden=\"true\">\n      <span class=\"cm-seg cm-seg--seq-1\" style=\"--value:4\">\n        <span class=\"cm-seg__value\">4%</span>\n      </span>\n      <span class=\"cm-seg cm-seg--seq-2\" style=\"--value:11\">\n        <span class=\"cm-seg__value\">11%</span>\n      </span>\n      <span class=\"cm-seg cm-seg--seq-3\" style=\"--value:21\">\n        <span class=\"cm-seg__value\">21%</span>\n      </span>\n      <span class=\"cm-seg cm-seg--seq-4\" style=\"--value:38\">\n        <span class=\"cm-seg__value\">38%</span>\n      </span>\n      <span class=\"cm-seg cm-seg--seq-5\" style=\"--value:26\">\n        <span class=\"cm-seg__value\">26%</span>\n      </span>\n    </div>\n  </li>\n  <li class=\"cm-stackrow\">\n    <div class=\"cm-stackrow__head\">\n      <span class=\"cm-chart-label\">Weekends</span>\n      <span class=\"cm-stackrow__total\">47 answers</span>\n    </div>\n    <div class=\"cm-stackrow__bar\" aria-hidden=\"true\">\n      <span class=\"cm-seg cm-seg--seq-1\" style=\"--value:17\">\n        <span class=\"cm-seg__value\">17%</span>\n      </span>\n      <span class=\"cm-seg cm-seg--seq-2\" style=\"--value:28\">\n        <span class=\"cm-seg__value\">28%</span>\n      </span>\n      <span class=\"cm-seg cm-seg--seq-3\" style=\"--value:30\">\n        <span class=\"cm-seg__value\">30%</span>\n      </span>\n      <span class=\"cm-seg cm-seg--seq-4\" style=\"--value:17\">\n        <span class=\"cm-seg__value\">17%</span>\n      </span>\n      <span class=\"cm-seg cm-seg--seq-5\" style=\"--value:8\">\n        <span class=\"cm-seg__value\">8%</span>\n      </span>\n    </div>\n  </li>\n</ul>"
+ },
+ "unit-chart": {
+  "name": "Unit chart",
+  "lead": "A share drawn as people or things: seven dots of ten, instead of 70%.",
+  "level": "Organism",
+  "Built from": "Groups: label + units + caption",
+  "Used in": "Reports for a general audience, key findings",
+  "css": [
+   ".cm-unitchart",
+   ".cm-unitchart__group",
+   ".cm-units",
+   ".cm-units__grid",
+   ".cm-units__caption",
+   ".cm-unit",
+   ".cm-unit--on",
+   ".cm-unit--square"
+  ],
+  "specs": [
+   [
+    "Unit",
+    "12px",
+    "space-3",
+    "Width and height."
+   ],
+   [
+    "Gap",
+    "4px",
+    "space-1",
+    "Between units."
+   ],
+   [
+    "Per row",
+    "10",
+    "--per-row",
+    "On cm-units__grid. Keep it at 5 or 10."
+   ],
+   [
+    "Group column",
+    "10rem",
+    "item-column-min",
+    "At least. As many as fit."
+   ],
+   [
+    "Caption",
+    "14px",
+    "type-body-small",
+    "The value in semibold."
+   ]
+  ],
+  "tokens": [
+   [
+    "Unit",
+    "Filled",
+    "chart-1"
+   ],
+   [
+    "Unit",
+    "Outline when empty",
+    "border-strong"
+   ],
+   [
+    "Label and value",
+    "Text",
+    "text-base-default"
+   ],
+   [
+    "Caption",
+    "Text",
+    "text-base-neutral"
+   ]
+  ],
+  "rules": [
+   [
+    "Ten per row, or five.",
+    "People count by fives and tens."
+   ],
+   [
+    "The caption uses the same numbers as the dots.",
+    "\"8 of 10\" beside eight dots, not \"80%\"."
+   ],
+   [
+    "The same total in every group.",
+    "8 of 10 and 6 of 20 do not compare by eye."
+   ],
+   [
+    "Say what one unit is.",
+    "A person, a day, or a hundred homes."
+   ],
+   [
+    "No halves.",
+    "Round, and give the exact value in the table."
+   ]
+  ],
+  "a11y": [
+   "The dots are hidden with aria-hidden. Nobody wants to hear forty dots.",
+   "The caption says it all: \"8 of 10 walk every day\".",
+   "Filled and empty differ by fill and outline, not only by color.",
+   "Element: a list with one item per group."
+  ],
+  "behavior": [
+   [
+    "Groups",
+    "Side by side, as many as fit.",
+    "One per row, or two if they fit."
+   ],
+   [
+    "Units",
+    "Always ten per row.",
+    "Same."
+   ]
+  ],
+  "js": [
+   [
+    "Start it",
+    "Optional: initCharts() from camel-design-system/charts. Calling it again is safe."
+   ],
+   [
+    "What it does",
+    "Plays the entrance once, when the chart comes into view. It animates only transform and opacity."
+   ],
+   [
+    "Attributes",
+    "data-cm-chart=\"off\" on the chart keeps it still."
+   ],
+   [
+    "Events",
+    "None."
+   ],
+   [
+    "Without JavaScript, with reduced motion, or in print",
+    "The chart shows complete."
+   ]
+  ],
+  "html": "<figure class=\"cm-card cm-chart\">\n  <figcaption class=\"cm-chart-header\">\n    <h3 class=\"cm-chart-header__title\">People who walk every day</h3>\n    <p class=\"cm-chart-header__note\">Out of every 10 people in each place</p>\n  </figcaption>\n  <ul class=\"cm-unitchart\" role=\"list\">\n    <li class=\"cm-unitchart__group\">\n      <span class=\"cm-chart-label\">City</span>\n      <div class=\"cm-units\">\n        <span class=\"cm-units__grid\" aria-hidden=\"true\">\n          <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          <span class=\"cm-unit\"></span>\n          <span class=\"cm-unit\"></span>\n        </span>\n        <p class=\"cm-units__caption\">\n          <span class=\"cm-chart-value\">8 of 10</span>\n          walk every day\n        </p>\n      </div>\n    </li>\n    <li class=\"cm-unitchart__group\">\n      <span class=\"cm-chart-label\">Town</span>\n      <div class=\"cm-units\">\n        <span class=\"cm-units__grid\" aria-hidden=\"true\">\n          <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          <span class=\"cm-unit\"></span>\n          <span class=\"cm-unit\"></span>\n          <span class=\"cm-unit\"></span>\n          <span class=\"cm-unit\"></span>\n        </span>\n        <p class=\"cm-units__caption\">\n          <span class=\"cm-chart-value\">6 of 10</span>\n          walk every day\n        </p>\n      </div>\n    </li>\n    <li class=\"cm-unitchart__group\">\n      <span class=\"cm-chart-label\">Village</span>\n      <div class=\"cm-units\">\n        <span class=\"cm-units__grid\" aria-hidden=\"true\">\n          <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          <span class=\"cm-unit\"></span>\n          <span class=\"cm-unit\"></span>\n          <span class=\"cm-unit\"></span>\n          <span class=\"cm-unit\"></span>\n          <span class=\"cm-unit\"></span>\n          <span class=\"cm-unit\"></span>\n          <span class=\"cm-unit\"></span>\n        </span>\n        <p class=\"cm-units__caption\">\n          <span class=\"cm-chart-value\">3 of 10</span>\n          walk every day\n        </p>\n      </div>\n    </li>\n  </ul>\n  <div class=\"cm-accordion\">\n    <details class=\"cm-accordion__item\">\n      <summary class=\"cm-accordion__summary\">See the data</summary>\n      <div class=\"cm-accordion__panel\">\n        <table class=\"cm-chart__table\">\n          <thead>\n            <tr>\n              <th scope=\"col\">Place</th>\n              <th scope=\"col\">People out of 10</th>\n            </tr>\n          </thead>\n          <tbody>\n            <tr>\n              <th scope=\"row\">City</th>\n              <td>8</td>\n            </tr>\n            <tr>\n              <th scope=\"row\">Town</th>\n              <td>6</td>\n            </tr>\n            <tr>\n              <th scope=\"row\">Village</th>\n              <td>3</td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </details>\n  </div>\n</figure>\n\n<!-- squares, for things -->\n<div class=\"cm-units\">\n  <span class=\"cm-units__grid\" aria-hidden=\"true\">\n    <span class=\"cm-unit cm-unit--square cm-unit--on cm-unit--2\"></span>\n    <span class=\"cm-unit cm-unit--square cm-unit--on cm-unit--2\"></span>\n    <span class=\"cm-unit cm-unit--square cm-unit--on cm-unit--2\"></span>\n    <span class=\"cm-unit cm-unit--square\"></span>\n    <span class=\"cm-unit cm-unit--square\"></span>\n    <span class=\"cm-unit cm-unit--square\"></span>\n    <span class=\"cm-unit cm-unit--square\"></span>\n    <span class=\"cm-unit cm-unit--square\"></span>\n    <span class=\"cm-unit cm-unit--square\"></span>\n    <span class=\"cm-unit cm-unit--square\"></span>\n  </span>\n  <p class=\"cm-units__caption\">\n    <span class=\"cm-chart-value\">3 of 10</span>\n    days with rain\n  </p>\n</div>",
+  "use": [
+   [
+    "Use unit chart to",
+    [
+     "Make a share easy to feel: \"7 of every 10\"",
+     "Show a small count, one mark per case",
+     "Compare two to six groups by eye"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Compare close values, such as 62% and 65%. Use a Bar list.",
+     "Show more than about 100 units. Use a Bar list.",
+     "Split into several parts. Use a Stacked bar."
+    ]
+   ]
+  ],
+  "variants": [
+   [
+    "Dots (default)",
+    "For people."
+   ],
+   [
+    "Squares",
+    "For things: days, homes, trips."
+   ]
+  ],
+  "anatomy": [
+   "Label · The group.",
+   "Units · Filled or empty, ten per row.",
+   "Caption · The share in words."
+  ],
+  "code": "<ul class=\"cm-unitchart\" role=\"list\">\n  <li class=\"cm-unitchart__group\">\n    <span class=\"cm-chart-label\">City</span>\n    <div class=\"cm-units\">\n      <span class=\"cm-units__grid\" aria-hidden=\"true\">\n        <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n        <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n        <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n        <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n        <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n        <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n        <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n        <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n        <span class=\"cm-unit\"></span>\n        <span class=\"cm-unit\"></span>\n      </span>\n      <p class=\"cm-units__caption\">\n        <span class=\"cm-chart-value\">8 of 10</span>\n        walk every day\n      </p>\n    </div>\n  </li>\n  <li class=\"cm-unitchart__group\">\n    <span class=\"cm-chart-label\">Town</span>\n    <div class=\"cm-units\">\n      <span class=\"cm-units__grid\" aria-hidden=\"true\">\n        <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n        <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n        <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n        <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n        <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n        <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n        <span class=\"cm-unit\"></span>\n        <span class=\"cm-unit\"></span>\n        <span class=\"cm-unit\"></span>\n        <span class=\"cm-unit\"></span>\n      </span>\n      <p class=\"cm-units__caption\">\n        <span class=\"cm-chart-value\">6 of 10</span>\n        walk every day\n      </p>\n    </div>\n  </li>\n  <li class=\"cm-unitchart__group\">\n    <span class=\"cm-chart-label\">Village</span>\n    <div class=\"cm-units\">\n      <span class=\"cm-units__grid\" aria-hidden=\"true\">\n        <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n        <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n        <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n        <span class=\"cm-unit\"></span>\n        <span class=\"cm-unit\"></span>\n        <span class=\"cm-unit\"></span>\n        <span class=\"cm-unit\"></span>\n        <span class=\"cm-unit\"></span>\n        <span class=\"cm-unit\"></span>\n        <span class=\"cm-unit\"></span>\n      </span>\n      <p class=\"cm-units__caption\">\n        <span class=\"cm-chart-value\">3 of 10</span>\n        walk every day\n      </p>\n    </div>\n  </li>\n</ul>"
+ },
+ "unit-matrix": {
+  "name": "Unit matrix",
+  "lead": "A table of dots: groups in rows, ranges in columns, one dot per case.",
+  "level": "Organism",
+  "Built from": "A table with units and a count in each cell",
+  "Used in": "Small surveys, teams, any data with few cases",
+  "css": [
+   ".cm-unitmatrix",
+   ".cm-unitmatrix__table",
+   ".cm-unitmatrix__cell",
+   ".cm-unitmatrix__cell--highlight",
+   ".cm-units__grid",
+   ".cm-unit"
+  ],
+  "specs": [
+   [
+    "Cell padding",
+    "12px · 8px",
+    "space-3 · space-2",
+    "Vertical · horizontal."
+   ],
+   [
+    "Unit",
+    "12px",
+    "space-3",
+    "With space-1 between them. They wrap inside the cell."
+   ],
+   [
+    "Outline",
+    "2px",
+    "stroke-2",
+    "border-primary-default, with radius-md."
+   ],
+   [
+    "Lines",
+    "1px",
+    "border-width",
+    "chart-rule, between rows."
+   ],
+   [
+    "Text",
+    "14px, semibold",
+    "type-label",
+    ""
+   ]
+  ],
+  "tokens": [
+   [
+    "Unit",
+    "Filled",
+    "chart-1"
+   ],
+   [
+    "Lines",
+    "Between rows",
+    "chart-rule"
+   ],
+   [
+    "Outlined cell",
+    "Border",
+    "border-primary-default"
+   ],
+   [
+    "Group and count",
+    "Text",
+    "text-base-default"
+   ],
+   [
+    "Range",
+    "Text",
+    "text-base-neutral"
+   ]
+  ],
+  "rules": [
+   [
+    "Say that a dot is one person.",
+    "It is not obvious."
+   ],
+   [
+    "Always write the count, zero too.",
+    "An empty cell could be missing data."
+   ],
+   [
+    "Ranges from low to high.",
+    "The shape reads from left to right."
+   ],
+   [
+    "Outline one cell at most.",
+    "Two of them compete."
+   ],
+   [
+    "Up to six groups and four ranges.",
+    "More cells become a texture."
+   ]
+  ],
+  "a11y": [
+   "It is a real <table> with column and row headers, so it is its own text alternative. It needs no second table.",
+   "Keep the role attributes. On phones the rows become blocks, and without them some browsers stop reading a table.",
+   "data-label repeats the range in each cell; phones show it.",
+   "The dots are hidden with aria-hidden; the count is read, also when it is 0.",
+   "The outlined cell is explained in words in the note."
+  ],
+  "behavior": [
+   [
+    "Layout",
+    "A table, from 480px of chart width.",
+    "One block per group, with a line per range: its name, its dots and its count."
+   ]
+  ],
+  "js": [
+   [
+    "Start it",
+    "Optional: initCharts() from camel-design-system/charts. Calling it again is safe."
+   ],
+   [
+    "What it does",
+    "Plays the entrance once, when the chart comes into view. It animates only transform and opacity."
+   ],
+   [
+    "Attributes",
+    "data-cm-chart=\"off\" on the chart keeps it still."
+   ],
+   [
+    "Events",
+    "None."
+   ],
+   [
+    "Without JavaScript, with reduced motion, or in print",
+    "The chart shows complete."
+   ]
+  ],
+  "html": "<figure class=\"cm-card cm-chart\">\n  <figcaption class=\"cm-chart-header\">\n    <h3 class=\"cm-chart-header__title\">Experience by group</h3>\n    <p class=\"cm-chart-header__note\">47 people. Each dot is one person.</p>\n  </figcaption>\n  <div class=\"cm-unitmatrix\">\n    <table class=\"cm-unitmatrix__table\" role=\"table\">\n      <thead role=\"rowgroup\">\n        <tr role=\"row\">\n          <th scope=\"col\" role=\"columnheader\">Group</th>\n          <th scope=\"col\" role=\"columnheader\">Under 2 years</th>\n          <th scope=\"col\" role=\"columnheader\">2 to 5 years</th>\n          <th scope=\"col\" role=\"columnheader\">Over 5 years</th>\n        </tr>\n      </thead>\n      <tbody role=\"rowgroup\">\n        <tr role=\"row\">\n          <th scope=\"row\" role=\"rowheader\">Beginners</th>\n          <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"Under 2 years\">\n            <span class=\"cm-units__grid\" aria-hidden=\"true\">\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            </span>\n            <span class=\"cm-chart-value\">9</span>\n          </td>\n          <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"2 to 5 years\">\n            <span class=\"cm-units__grid\" aria-hidden=\"true\">\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            </span>\n            <span class=\"cm-chart-value\">3</span>\n          </td>\n          <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"Over 5 years\">\n            <span class=\"cm-units__grid\" aria-hidden=\"true\"></span>\n            <span class=\"cm-chart-value\">0</span>\n          </td>\n        </tr>\n        <tr role=\"row\">\n          <th scope=\"row\" role=\"rowheader\">Regulars</th>\n          <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"Under 2 years\">\n            <span class=\"cm-units__grid\" aria-hidden=\"true\">\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            </span>\n            <span class=\"cm-chart-value\">4</span>\n          </td>\n          <td class=\"cm-unitmatrix__cell cm-unitmatrix__cell--highlight\" role=\"cell\" data-label=\"2 to 5 years\">\n            <span class=\"cm-units__grid\" aria-hidden=\"true\">\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            </span>\n            <span class=\"cm-chart-value\">12</span>\n          </td>\n          <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"Over 5 years\">\n            <span class=\"cm-units__grid\" aria-hidden=\"true\">\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            </span>\n            <span class=\"cm-chart-value\">5</span>\n          </td>\n        </tr>\n        <tr role=\"row\">\n          <th scope=\"row\" role=\"rowheader\">Guides</th>\n          <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"Under 2 years\">\n            <span class=\"cm-units__grid\" aria-hidden=\"true\"></span>\n            <span class=\"cm-chart-value\">0</span>\n          </td>\n          <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"2 to 5 years\">\n            <span class=\"cm-units__grid\" aria-hidden=\"true\">\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            </span>\n            <span class=\"cm-chart-value\">3</span>\n          </td>\n          <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"Over 5 years\">\n            <span class=\"cm-units__grid\" aria-hidden=\"true\">\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n              <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            </span>\n            <span class=\"cm-chart-value\">11</span>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <p class=\"cm-chart__note\">\n    The outlined cell is the largest: 12 regulars with 2 to 5 years.\n  </p>\n</figure>",
+  "use": [
+   [
+    "Use unit matrix to",
+    [
+     "Cross two questions with few cases, up to about 100",
+     "Show where cases gather and where there are none",
+     "Point at one cell"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Show hundreds of cases. Use a Stacked bar per group.",
+     "Cross more than six ranges. Join some.",
+     "Show one question. Use a Column chart."
+    ]
+   ]
+  ],
+  "variants": [],
+  "anatomy": [
+   "Range · A column, in order.",
+   "Group · A row.",
+   "Cell · One dot per case, and the count.",
+   "Outlined cell (optional) · A brand border. The note says why."
+  ],
+  "code": "<div class=\"cm-unitmatrix\">\n  <table class=\"cm-unitmatrix__table\" role=\"table\">\n    <thead role=\"rowgroup\">\n      <tr role=\"row\">\n        <th scope=\"col\" role=\"columnheader\">Group</th>\n        <th scope=\"col\" role=\"columnheader\">Under 2 years</th>\n        <th scope=\"col\" role=\"columnheader\">2 to 5 years</th>\n        <th scope=\"col\" role=\"columnheader\">Over 5 years</th>\n      </tr>\n    </thead>\n    <tbody role=\"rowgroup\">\n      <tr role=\"row\">\n        <th scope=\"row\" role=\"rowheader\">Beginners</th>\n        <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"Under 2 years\">\n          <span class=\"cm-units__grid\" aria-hidden=\"true\">\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          </span>\n          <span class=\"cm-chart-value\">9</span>\n        </td>\n        <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"2 to 5 years\">\n          <span class=\"cm-units__grid\" aria-hidden=\"true\">\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          </span>\n          <span class=\"cm-chart-value\">3</span>\n        </td>\n        <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"Over 5 years\">\n          <span class=\"cm-units__grid\" aria-hidden=\"true\"></span>\n          <span class=\"cm-chart-value\">0</span>\n        </td>\n      </tr>\n      <tr role=\"row\">\n        <th scope=\"row\" role=\"rowheader\">Regulars</th>\n        <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"Under 2 years\">\n          <span class=\"cm-units__grid\" aria-hidden=\"true\">\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          </span>\n          <span class=\"cm-chart-value\">4</span>\n        </td>\n        <td class=\"cm-unitmatrix__cell cm-unitmatrix__cell--highlight\" role=\"cell\" data-label=\"2 to 5 years\">\n          <span class=\"cm-units__grid\" aria-hidden=\"true\">\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          </span>\n          <span class=\"cm-chart-value\">12</span>\n        </td>\n        <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"Over 5 years\">\n          <span class=\"cm-units__grid\" aria-hidden=\"true\">\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          </span>\n          <span class=\"cm-chart-value\">5</span>\n        </td>\n      </tr>\n      <tr role=\"row\">\n        <th scope=\"row\" role=\"rowheader\">Guides</th>\n        <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"Under 2 years\">\n          <span class=\"cm-units__grid\" aria-hidden=\"true\"></span>\n          <span class=\"cm-chart-value\">0</span>\n        </td>\n        <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"2 to 5 years\">\n          <span class=\"cm-units__grid\" aria-hidden=\"true\">\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          </span>\n          <span class=\"cm-chart-value\">3</span>\n        </td>\n        <td class=\"cm-unitmatrix__cell\" role=\"cell\" data-label=\"Over 5 years\">\n          <span class=\"cm-units__grid\" aria-hidden=\"true\">\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n            <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n          </span>\n          <span class=\"cm-chart-value\">11</span>\n        </td>\n      </tr>\n    </tbody>\n  </table>\n</div>"
+ },
+ "chart-atoms": {
+  "name": "Chart atoms",
+  "lead": "The smallest parts of a chart: a swatch, a bar, a segment, a unit, a value and a label.",
+  "level": "Atom",
+  "Built from": "One element each, colored by a modifier",
+  "Used in": "Every chart",
+  "css": [
+   ".cm-swatch",
+   ".cm-swatch--square",
+   ".cm-bar",
+   ".cm-seg",
+   ".cm-seg__value",
+   ".cm-unit",
+   ".cm-unit--on",
+   ".cm-unit--square",
+   ".cm-chart-value",
+   ".cm-chart-label"
+  ],
+  "specs": [
+   [
+    "Swatch",
+    "12px",
+    "space-3",
+    "Circle, or a square with radius-xs."
+   ],
+   [
+    "Bar",
+    "12px",
+    "space-3",
+    "Height, with radius-sm."
+   ],
+   [
+    "Segment",
+    "40px",
+    "space-10",
+    "Height."
+   ],
+   [
+    "Unit",
+    "12px",
+    "space-3",
+    "Width and height."
+   ],
+   [
+    "Value",
+    "14px, semibold",
+    "type-label",
+    "Lining, tabular figures."
+   ],
+   [
+    "Label",
+    "14px",
+    "type-body-small",
+    ""
+   ]
+  ],
+  "tokens": [
+   [
+    "First series",
+    "Fill",
+    "chart-1"
+   ],
+   [
+    "Second series",
+    "Fill",
+    "chart-2"
+   ],
+   [
+    "Rest",
+    "Fill",
+    "chart-rest"
+   ],
+   [
+    "Track",
+    "Fill",
+    "chart-track"
+   ],
+   [
+    "Scale",
+    "From",
+    "chart-seq-1"
+   ],
+   [
+    "Scale",
+    "To",
+    "chart-seq-5"
+   ],
+   [
+    "Light steps and empty units",
+    "Outline",
+    "border-strong"
+   ],
+   [
+    "Value and label",
+    "Text",
+    "text-base-default"
+   ]
+  ],
+  "rules": [
+   [
+    "Set the value with --value, never with a width.",
+    "The animation, the print and the limits depend on it."
+   ],
+   [
+    "Color comes from a modifier.",
+    "It brings the right text color and outline with it."
+   ],
+   [
+    "chart-1 first, then chart-2.",
+    "They were checked as a pair, in that order."
+   ],
+   [
+    "Don't color text like its series.",
+    "Text needs more contrast than a mark."
+   ]
+  ],
+  "a11y": [
+   "Marks are hidden with aria-hidden=\"true\". Their values are written in text beside them.",
+   "Every color was checked for the common types of color blindness, in light and dark.",
+   "High contrast mode keeps the fills, because the fill is the data.",
+   "Print keeps the exact colors."
+  ],
+  "behavior": [
+   [
+    "Size",
+    "Atoms fill the space their parent gives them. Units and swatches keep their size.",
+    "Same."
+   ]
+  ],
+  "js": [
+   [
+    "Start it",
+    "Optional: initCharts() from camel-design-system/charts. Calling it again is safe."
+   ],
+   [
+    "What it does",
+    "Plays the entrance once, when the chart comes into view. It animates only transform and opacity."
+   ],
+   [
+    "Attributes",
+    "data-cm-chart=\"off\" on the chart keeps it still."
+   ],
+   [
+    "Events",
+    "None."
+   ],
+   [
+    "Without JavaScript, with reduced motion, or in print",
+    "The chart shows complete."
+   ]
+  ],
+  "html": "<span class=\"cm-swatch cm-swatch--1\" aria-hidden=\"true\"></span>\n<span class=\"cm-bar cm-bar--1\" style=\"--value:63\" aria-hidden=\"true\"></span>\n<div class=\"cm-stackrow__bar\" aria-hidden=\"true\">\n  <span class=\"cm-seg cm-seg--1\" style=\"--value:62\">\n    <span class=\"cm-seg__value\">62%</span>\n  </span>\n  <span class=\"cm-seg cm-seg--2\" style=\"--value:30\">\n    <span class=\"cm-seg__value\">30%</span>\n  </span>\n  <span class=\"cm-seg cm-seg--rest\" style=\"--value:8\">\n    <span class=\"cm-seg__value\">8%</span>\n  </span>\n</div>\n<span class=\"cm-units__grid\" aria-hidden=\"true\">\n  <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n  <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n  <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n  <span class=\"cm-unit\"></span>\n  <span class=\"cm-unit\"></span>\n</span>",
+  "pieces": [
+   {
+    "name": "Swatch",
+    "what": "The mark that links a color to its name in a legend.",
+    "facts": [
+     [
+      "Use it to",
+      "Name a color beside its text."
+     ],
+     [
+      "Don't use it to",
+      "Stand alone. A color without a name says nothing."
+     ],
+     [
+      "Parts",
+      "One element, 12px."
+     ],
+     [
+      "Variants",
+      "--square for segments, a circle for bars and dots. Colors: --1, --2, --rest, --seq-1 to --seq-5."
+     ],
+     [
+      "On phones",
+      "The same."
+     ],
+     [
+      "Accessibility",
+      "aria-hidden=\"true\": the text beside it has the name."
+     ]
+    ],
+    "html": "<div style=\"display:flex;gap:var(--space-3)\">\n  <span class=\"cm-swatch cm-swatch--1 cm-swatch--square\" aria-hidden=\"true\"></span>\n  <span class=\"cm-swatch cm-swatch--2 cm-swatch--square\" aria-hidden=\"true\"></span>\n  <span class=\"cm-swatch cm-swatch--rest cm-swatch--square\" aria-hidden=\"true\"></span>\n  <span class=\"cm-swatch cm-swatch--seq-1 cm-swatch--square\" aria-hidden=\"true\"></span>\n  <span class=\"cm-swatch cm-swatch--seq-2 cm-swatch--square\" aria-hidden=\"true\"></span>\n  <span class=\"cm-swatch cm-swatch--seq-3 cm-swatch--square\" aria-hidden=\"true\"></span>\n  <span class=\"cm-swatch cm-swatch--seq-4 cm-swatch--square\" aria-hidden=\"true\"></span>\n  <span class=\"cm-swatch cm-swatch--seq-5 cm-swatch--square\" aria-hidden=\"true\"></span>\n</div>"
+   },
+   {
+    "name": "Bar",
+    "what": "A length from 0 to 100 on a track.",
+    "facts": [
+     [
+      "Use it to",
+      "Show one value that can be compared by length."
+     ],
+     [
+      "Don't use it to",
+      "Show a task that is running. Use Progress."
+     ],
+     [
+      "Parts",
+      "The element is the track, and --value draws the fill."
+     ],
+     [
+      "Variants",
+      "--1, --2, --rest."
+     ],
+     [
+      "On phones",
+      "Fills its space."
+     ],
+     [
+      "Accessibility",
+      "aria-hidden=\"true\", with the value written beside it."
+     ]
+    ],
+    "html": "<div style=\"display:grid;gap:var(--space-3)\">\n  <span class=\"cm-bar cm-bar--1\" style=\"--value:63\" aria-hidden=\"true\"></span>\n  <span class=\"cm-bar cm-bar--2\" style=\"--value:38\" aria-hidden=\"true\"></span>\n</div>"
+   },
+   {
+    "name": "Segment",
+    "what": "One part of a stacked bar. Its width is its share.",
+    "facts": [
+     [
+      "Use it to",
+      "Split a whole, inside cm-stackrow__bar."
+     ],
+     [
+      "Don't use it to",
+      "Stand alone. A part needs its whole."
+     ],
+     [
+      "Parts",
+      "The fill and cm-seg__value, which hides when it does not fit."
+     ],
+     [
+      "Variants",
+      "--1, --2, --rest, --seq-1 to --seq-5."
+     ],
+     [
+      "On phones",
+      "Percents hide under about 14%."
+     ],
+     [
+      "Accessibility",
+      "Hidden as a group. The values go in the data table."
+     ]
+    ],
+    "html": "<div class=\"cm-stackrow__bar\">\n  <span class=\"cm-seg cm-seg--1\" style=\"--value:62\">\n    <span class=\"cm-seg__value\">62%</span>\n  </span>\n  <span class=\"cm-seg cm-seg--2\" style=\"--value:30\">\n    <span class=\"cm-seg__value\">30%</span>\n  </span>\n  <span class=\"cm-seg cm-seg--rest\" style=\"--value:8\">\n    <span class=\"cm-seg__value\">8%</span>\n  </span>\n</div>"
+   },
+   {
+    "name": "Unit",
+    "what": "One dot or square that stands for one case.",
+    "facts": [
+     [
+      "Use it to",
+      "Count people or things."
+     ],
+     [
+      "Don't use it to",
+      "Show more than about 100."
+     ],
+     [
+      "Parts",
+      "One element. --on fills it; without it, only the outline shows."
+     ],
+     [
+      "Variants",
+      "--square, and the same colors."
+     ],
+     [
+      "On phones",
+      "The same size."
+     ],
+     [
+      "Accessibility",
+      "Hidden as a group. The caption has the count."
+     ]
+    ],
+    "html": "<span class=\"cm-units__grid\" aria-hidden=\"true\">\n  <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n  <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n  <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n  <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n  <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n  <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n  <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n  <span class=\"cm-unit\"></span>\n  <span class=\"cm-unit\"></span>\n  <span class=\"cm-unit\"></span>\n</span>"
+   },
+   {
+    "name": "Value and label",
+    "what": "The figure and the text of a chart.",
+    "facts": [
+     [
+      "Use it to",
+      "Write a number or a name next to its mark."
+     ],
+     [
+      "Don't use it to",
+      "Write a large figure. Use a Stat."
+     ],
+     [
+      "Parts",
+      "cm-chart-value has lining, tabular figures. cm-chart-label wraps."
+     ],
+     [
+      "On phones",
+      "14px. Column labels go down to 12px."
+     ],
+     [
+      "Accessibility",
+      "Real text, always visible. Never in the color of the series."
+     ]
+    ],
+    "html": "<p style=\"margin:0\">\n  <span class=\"cm-chart-value\">63%</span>\n  <span class=\"cm-chart-label\">Walk</span>\n</p>"
+   }
+  ],
+  "use": [
+   [
+    "Use chart atoms to",
+    [
+     "Compose the molecules and charts",
+     "Build a chart of your own with the same look"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Show the progress of a task. Use Progress.",
+     "Mark a state. Use a Badge.",
+     "Decorate. Every mark is a value."
+    ]
+   ]
+  ],
+  "variants": [],
+  "anatomy": [],
+  "code": "<span class=\"cm-bar cm-bar--1\" style=\"--value:63\" aria-hidden=\"true\"></span>"
+ },
+ "chart-molecules": {
+  "name": "Chart molecules",
+  "lead": "Atoms joined into the rows and groups that charts repeat: a legend, a bar row, a column, a stack row, a group of units and a header.",
+  "level": "Molecule",
+  "Built from": "Chart atoms",
+  "Used in": "Every chart",
+  "css": [
+   ".cm-legend",
+   ".cm-barrow",
+   ".cm-column",
+   ".cm-stackrow",
+   ".cm-units",
+   ".cm-chart-header",
+   ".cm-chart-header__title",
+   ".cm-chart-header__note"
+  ],
+  "specs": [
+   [
+    "Legend gap",
+    "16px · 8px",
+    "space-4 · space-2",
+    "Between names · from swatch to name."
+   ],
+   [
+    "Bar row gap",
+    "16px · 4px",
+    "space-4 · space-1",
+    "Between columns · above the bar when narrow."
+   ],
+   [
+    "Column plot",
+    "14rem",
+    "chart-height",
+    ""
+   ],
+   [
+    "Stack row gap",
+    "8px",
+    "space-2",
+    "From the name to the bar."
+   ],
+   [
+    "Units per row",
+    "10",
+    "--per-row",
+    ""
+   ],
+   [
+    "Layout change",
+    "of chart width",
+    "480px",
+    "A container query, so it works in a narrow column too."
+   ]
+  ],
+  "tokens": [
+   [
+    "Names and values",
+    "Text",
+    "text-base-default"
+   ],
+   [
+    "Counts, totals and captions",
+    "Text",
+    "text-base-neutral"
+   ],
+   [
+    "Baseline",
+    "Line",
+    "chart-rule"
+   ],
+   [
+    "Marks",
+    "First series",
+    "chart-1"
+   ],
+   [
+    "Marks",
+    "Second series",
+    "chart-2"
+   ]
+  ],
+  "rules": [
+   [
+    "Put a row inside its chart.",
+    "The chart gives it the width it answers to."
+   ],
+   [
+    "Always write the label and the value.",
+    "They are the data; the mark only helps."
+   ],
+   [
+    "The legend follows the order of the chart.",
+    "People match them by position."
+   ]
+  ],
+  "a11y": [
+   "Rows are list items, so screen readers say how many there are.",
+   "The text of each row is complete without its mark.",
+   "Order in the HTML is the order on screen, on phones too."
+  ],
+  "behavior": [
+   [
+    "Layout",
+    "Rows in one line.",
+    "Labels above their marks."
+   ]
+  ],
+  "js": [
+   [
+    "Start it",
+    "Optional: initCharts() from camel-design-system/charts. Calling it again is safe."
+   ],
+   [
+    "What it does",
+    "Plays the entrance once, when the chart comes into view. It animates only transform and opacity."
+   ],
+   [
+    "Attributes",
+    "data-cm-chart=\"off\" on the chart keeps it still."
+   ],
+   [
+    "Events",
+    "None."
+   ],
+   [
+    "Without JavaScript, with reduced motion, or in print",
+    "The chart shows complete."
+   ]
+  ],
+  "html": "<ul class=\"cm-legend\" role=\"list\">\n  <li>\n    <span class=\"cm-swatch cm-swatch--1\" aria-hidden=\"true\"></span>\n    Adults\n  </li>\n  <li>\n    <span class=\"cm-swatch cm-swatch--2\" aria-hidden=\"true\"></span>\n    Students\n  </li>\n</ul>\n<ul class=\"cm-barlist\" role=\"list\">\n  <li class=\"cm-barrow\">\n    <span class=\"cm-chart-label\">Walk</span>\n    <span class=\"cm-bar cm-bar--1\" style=\"--value:64\" aria-hidden=\"true\"></span>\n    <span class=\"cm-barrow__figures\">\n      <span class=\"cm-chart-value\">64%</span>\n      <span class=\"cm-barrow__count\">30</span>\n    </span>\n  </li>\n</ul>\n<ul class=\"cm-stacked\" role=\"list\">\n  <li class=\"cm-stackrow\">\n    <div class=\"cm-stackrow__head\">\n      <span class=\"cm-chart-label\">Weekdays</span>\n      <span class=\"cm-stackrow__total\">47 answers</span>\n    </div>\n    <div class=\"cm-stackrow__bar\" aria-hidden=\"true\">\n      <span class=\"cm-seg cm-seg--1\" style=\"--value:62\">\n        <span class=\"cm-seg__value\">62%</span>\n      </span>\n      <span class=\"cm-seg cm-seg--2\" style=\"--value:30\">\n        <span class=\"cm-seg__value\">30%</span>\n      </span>\n      <span class=\"cm-seg cm-seg--rest\" style=\"--value:8\">\n        <span class=\"cm-seg__value\">8%</span>\n      </span>\n    </div>\n  </li>\n</ul>\n<div class=\"cm-units\">\n  <span class=\"cm-units__grid\" aria-hidden=\"true\">\n    <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n    <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n    <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n    <span class=\"cm-unit\"></span>\n    <span class=\"cm-unit\"></span>\n  </span>\n  <p class=\"cm-units__caption\">\n    <span class=\"cm-chart-value\">3 of 5</span>\n    people walk every day\n  </p>\n</div>",
+  "pieces": [
+   {
+    "name": "Legend",
+    "what": "A list of swatches with their names.",
+    "facts": [
+     [
+      "Use it to",
+      "Name the colors when there are two groups or more."
+     ],
+     [
+      "Don't use it to",
+      "Repeat a single group. The title already names it."
+     ],
+     [
+      "Parts",
+      "A list of swatch and text."
+     ],
+     [
+      "Variants",
+      "Circles or squares, like the marks of the chart."
+     ],
+     [
+      "On phones",
+      "Wraps."
+     ],
+     [
+      "Accessibility",
+      "A <ul>, in the order of the chart."
+     ]
+    ],
+    "html": "<ul class=\"cm-legend\" role=\"list\">\n  <li>\n    <span class=\"cm-swatch cm-swatch--seq-1 cm-swatch--square\" aria-hidden=\"true\"></span>\n    Never\n  </li>\n  <li>\n    <span class=\"cm-swatch cm-swatch--seq-2 cm-swatch--square\" aria-hidden=\"true\"></span>\n    Rarely\n  </li>\n  <li>\n    <span class=\"cm-swatch cm-swatch--seq-3 cm-swatch--square\" aria-hidden=\"true\"></span>\n    Sometimes\n  </li>\n  <li>\n    <span class=\"cm-swatch cm-swatch--seq-4 cm-swatch--square\" aria-hidden=\"true\"></span>\n    Often\n  </li>\n  <li>\n    <span class=\"cm-swatch cm-swatch--seq-5 cm-swatch--square\" aria-hidden=\"true\"></span>\n    Always\n  </li>\n</ul>"
+   },
+   {
+    "name": "Bar row",
+    "what": "A label, its bar, its percent and its count.",
+    "facts": [
+     [
+      "Use it to",
+      "Show one category. Inside cm-barlist."
+     ],
+     [
+      "Don't use it to",
+      "Split a whole. Use a stack row."
+     ],
+     [
+      "Parts",
+      "cm-chart-label, cm-bar, cm-barrow__figures."
+     ],
+     [
+      "Variants",
+      "cm-barrow__pair holds two bars, one cm-barrow__line each, and an optional Badge."
+     ],
+     [
+      "On phones",
+      "The label and the figures go above the bar."
+     ],
+     [
+      "Accessibility",
+      "Reads \"Walk, 64%, 30\"."
+     ]
+    ],
+    "html": "<ul class=\"cm-barlist\" role=\"list\">\n  <li class=\"cm-barrow\">\n    <span class=\"cm-chart-label\">Walk</span>\n    <span class=\"cm-bar cm-bar--1\" style=\"--value:64\" aria-hidden=\"true\"></span>\n    <span class=\"cm-barrow__figures\">\n      <span class=\"cm-chart-value\">64%</span>\n      <span class=\"cm-barrow__count\">30</span>\n    </span>\n  </li>\n</ul>"
+   },
+   {
+    "name": "Column",
+    "what": "A value, its column and its label.",
+    "facts": [
+     [
+      "Use it to",
+      "Show one range. Inside cm-columnchart__columns."
+     ],
+     [
+      "Don't use it to",
+      "Show a category without an order. Use a bar row."
+     ],
+     [
+      "Parts",
+      "cm-column__plot with the value and cm-column__fill, then the label."
+     ],
+     [
+      "Variants",
+      "--2 and --rest colors."
+     ],
+     [
+      "On phones",
+      "Thinner, with a 12px label."
+     ],
+     [
+      "Accessibility",
+      "Reads \"13%, 18–24\"."
+     ]
+    ],
+    "html": "<div class=\"cm-columnchart\" style=\"max-width:200px\">\n  <ul class=\"cm-columnchart__columns\" role=\"list\" style=\"--max:40\">\n    <li class=\"cm-column cm-column--1\" style=\"--value:13\">\n      <span class=\"cm-column__plot\">\n        <span class=\"cm-chart-value\">13%</span>\n        <span class=\"cm-column__fill\" aria-hidden=\"true\"></span>\n      </span>\n      <span class=\"cm-chart-label\">18–24</span>\n    </li>\n    <li class=\"cm-column cm-column--1\" style=\"--value:36\">\n      <span class=\"cm-column__plot\">\n        <span class=\"cm-chart-value\">36%</span>\n        <span class=\"cm-column__fill\" aria-hidden=\"true\"></span>\n      </span>\n      <span class=\"cm-chart-label\">25–34</span>\n    </li>\n  </ul>\n</div>"
+   },
+   {
+    "name": "Stack row",
+    "what": "A name, a total and the segments of one whole.",
+    "facts": [
+     [
+      "Use it to",
+      "Show one whole. Inside cm-stacked, with a legend."
+     ],
+     [
+      "Don't use it to",
+      "Show parts that do not add up to a whole."
+     ],
+     [
+      "Parts",
+      "cm-stackrow__head and cm-stackrow__bar."
+     ],
+     [
+      "On phones",
+      "The same, with fewer percents inside."
+     ],
+     [
+      "Accessibility",
+      "The bar is hidden, so the chart needs its data table."
+     ]
+    ],
+    "html": "<ul class=\"cm-stacked\" role=\"list\">\n  <li class=\"cm-stackrow\">\n    <div class=\"cm-stackrow__head\">\n      <span class=\"cm-chart-label\">Weekdays</span>\n      <span class=\"cm-stackrow__total\">47 answers</span>\n    </div>\n    <div class=\"cm-stackrow__bar\" aria-hidden=\"true\">\n      <span class=\"cm-seg cm-seg--seq-1\" style=\"--value:4\">\n        <span class=\"cm-seg__value\">4%</span>\n      </span>\n      <span class=\"cm-seg cm-seg--seq-2\" style=\"--value:11\">\n        <span class=\"cm-seg__value\">11%</span>\n      </span>\n      <span class=\"cm-seg cm-seg--seq-3\" style=\"--value:21\">\n        <span class=\"cm-seg__value\">21%</span>\n      </span>\n      <span class=\"cm-seg cm-seg--seq-4\" style=\"--value:38\">\n        <span class=\"cm-seg__value\">38%</span>\n      </span>\n      <span class=\"cm-seg cm-seg--seq-5\" style=\"--value:26\">\n        <span class=\"cm-seg__value\">26%</span>\n      </span>\n    </div>\n  </li>\n</ul>"
+   },
+   {
+    "name": "Units",
+    "what": "A grid of units with its caption.",
+    "facts": [
+     [
+      "Use it to",
+      "Show one share as people or things."
+     ],
+     [
+      "Don't use it to",
+      "Compare close values."
+     ],
+     [
+      "Parts",
+      "cm-units__grid and cm-units__caption."
+     ],
+     [
+      "Variants",
+      "--per-row changes the units per row."
+     ],
+     [
+      "On phones",
+      "The same."
+     ],
+     [
+      "Accessibility",
+      "The caption says what the dots draw."
+     ]
+    ],
+    "html": "<div class=\"cm-units\">\n  <span class=\"cm-units__grid\" aria-hidden=\"true\">\n    <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n    <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n    <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n    <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n    <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n    <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n    <span class=\"cm-unit cm-unit--on cm-unit--1\"></span>\n    <span class=\"cm-unit\"></span>\n    <span class=\"cm-unit\"></span>\n    <span class=\"cm-unit\"></span>\n  </span>\n  <p class=\"cm-units__caption\">\n    <span class=\"cm-chart-value\">7 of 10</span>\n    people walk every day\n  </p>\n</div>"
+   },
+   {
+    "name": "Chart header",
+    "what": "What the chart shows and the size of its sample.",
+    "facts": [
+     [
+      "Use it to",
+      "Open every chart."
+     ],
+     [
+      "Don't use it to",
+      "State a conclusion."
+     ],
+     [
+      "Parts",
+      "cm-chart-header__title and cm-chart-header__note."
+     ],
+     [
+      "On phones",
+      "The same."
+     ],
+     [
+      "Accessibility",
+      "A <figcaption> with a heading."
+     ]
+    ],
+    "html": "<figure style=\"margin:0\">\n  <figcaption class=\"cm-chart-header\">\n    <h3 class=\"cm-chart-header__title\">How people get to work</h3>\n    <p class=\"cm-chart-header__note\">47 answers</p>\n  </figcaption>\n</figure>"
+   }
+  ],
+  "use": [
+   [
+    "Use chart molecules to",
+    [
+     "Build one of the five charts",
+     "Put one row or one group inside a card"
+    ]
+   ],
+   [
+    "Don't use it to",
+    [
+     "Use a row without its label. The label is part of it.",
+     "Mix rows of different scales in one chart.",
+     "Replace a table. Use a table when people look up exact values."
+    ]
+   ]
+  ],
+  "variants": [],
+  "anatomy": [],
+  "code": "<ul class=\"cm-barlist\" role=\"list\">\n  <li class=\"cm-barrow\">\n    <span class=\"cm-chart-label\">Walk</span>\n    <span class=\"cm-bar cm-bar--1\" style=\"--value:63\" aria-hidden=\"true\"></span>\n    <span class=\"cm-barrow__figures\">\n      <span class=\"cm-chart-value\">63%</span>\n      <span class=\"cm-barrow__count\">30</span>\n    </span>\n  </li>\n</ul>"
  }
 }

@@ -89,6 +89,24 @@
   --surface-secondary-tint: var(--blue-50);
   --surface-header: rgba(255, 255, 255, 0.8);
   --scrim-media: rgba(11, 11, 11, 0.7);
+  --chart-1: var(--brown-500);
+  --chart-2: var(--blue-600);
+  --chart-rest: var(--grey-400);
+  --chart-track: var(--brown-100);
+  --chart-rule: var(--grey-200);
+  --chart-seq-1: var(--brown-150);
+  --chart-seq-2: var(--brown-300);
+  --chart-seq-3: var(--brown-500);
+  --chart-seq-4: var(--brown-700);
+  --chart-seq-5: var(--brown-900);
+  --chart-on-1: var(--white-100);
+  --chart-on-2: var(--white-100);
+  --chart-on-rest: var(--black-900);
+  --chart-on-seq-1: var(--black-900);
+  --chart-on-seq-2: var(--black-900);
+  --chart-on-seq-3: var(--white-100);
+  --chart-on-seq-4: var(--white-100);
+  --chart-on-seq-5: var(--white-100);
   --surface-primary-default: var(--brown-500);
   --surface-primary-hover: var(--brown-600);
   --surface-primary-pressed: var(--brown-700);
@@ -235,6 +253,8 @@
   --measure-text: 65ch;
   --ratio-media: 4 / 3;
   --chip-column-min: 5rem;
+  --chart-height: 14rem;
+  --chart-figures: 5.5rem;
   /* motion */
   --duration-fast: 150ms;
   --duration-base: 300ms;
@@ -282,6 +302,8 @@
   --type-body-small-leading: 1.6;
   --type-label-size: 0.875rem;
   --type-label-leading: 1.4;
+  --type-chart-small-size: 0.75rem;
+  --type-chart-small-leading: 1.35;
 }
 
 [data-theme="dark"] {
@@ -293,6 +315,24 @@
   --surface-secondary-tint: var(--blue-800);
   --surface-header: rgba(11, 11, 11, 0.8);
   --scrim-media: rgba(11, 11, 11, 0.7);
+  --chart-1: var(--brown-500);
+  --chart-2: var(--blue-400);
+  --chart-rest: var(--grey-600);
+  --chart-track: var(--brown-900);
+  --chart-rule: var(--grey-800);
+  --chart-seq-1: var(--brown-700);
+  --chart-seq-2: var(--brown-500);
+  --chart-seq-3: var(--brown-300);
+  --chart-seq-4: var(--brown-150);
+  --chart-seq-5: var(--brown-25);
+  --chart-on-1: var(--white-100);
+  --chart-on-2: var(--black-900);
+  --chart-on-rest: var(--black-900);
+  --chart-on-seq-1: var(--white-100);
+  --chart-on-seq-2: var(--white-100);
+  --chart-on-seq-3: var(--black-900);
+  --chart-on-seq-4: var(--black-900);
+  --chart-on-seq-5: var(--black-900);
   --surface-primary-default: var(--brown-500);
   --surface-primary-hover: var(--brown-600);
   --surface-primary-pressed: var(--brown-700);
@@ -445,6 +485,12 @@
   font-size: 0.875rem;
   line-height: 1.4;
   font-weight: 600;
+}
+.type-chart-small {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  font-weight: 400;
 }
 
 

@@ -11,7 +11,8 @@ const SECTIONS=[
  {id:'components',label:'Components',groups:[
    ['Atoms',[['Button','button.html'],['Icon button','icon-button.html'],['Link','link.html'],['Checkbox','checkbox.html'],['Radio','radio.html'],['Switch','switch.html'],['Chip','chip.html'],['Tag','tag.html'],['Badge','badge.html'],['Progress','progress.html']]],
    ['Molecules',[['Text field','text-field.html'],['Textarea','textarea.html'],['Select','select.html'],['Menu','menu.html'],['Tabs','tabs.html'],['Nav card','nav-card.html'],['Card','card.html'],['Media card','media-card.html'],['Alert','alert.html'],['Banner','banner.html'],['Stat','stat.html'],['Description list','description-list.html'],['Steps','steps.html'],['Stepper','stepper.html'],['Status panel','status-panel.html'],['Promo card','promo-card.html'],['Accordion','accordion.html'],['Breadcrumb','breadcrumb.html']]],
-   ['Organisms',[['Page header','page-header.html'],['Nav bar','nav-bar.html'],['Section nav','section-nav.html'],['Footer','footer.html'],['Feature','feature.html'],['Dialog','dialog.html']]]]},
+   ['Organisms',[['Page header','page-header.html'],['Nav bar','nav-bar.html'],['Section nav','section-nav.html'],['Footer','footer.html'],['Feature','feature.html'],['Dialog','dialog.html']]],
+   ['Charts',[['Chart','chart.html'],['Bar list','bar-list.html'],['Column chart','column-chart.html'],['Stacked bar','stacked-bar.html'],['Unit chart','unit-chart.html'],['Unit matrix','unit-matrix.html'],['Chart atoms','chart-atoms.html'],['Chart molecules','chart-molecules.html']]]]},
  {id:'patterns',label:'Patterns',groups:[
    ['',[['Forms','form-fields.html'],['Navigation','navigation.html']]]]},
 ];
@@ -42,7 +43,7 @@ const SUBS={
  'color.html':[['palette','Palette','Every primitive ramp, and which roles use each step.',['palette']],
    ['states','States and status','Hover, pressed and focus colors, plus success, warning, error and info.',['interactive-states','status']],
    ['a11y','Contrast and accessibility','How we measure contrast, what the tokens guarantee, keyboard focus and a color-blindness check.',['contrast','a11y','focus','cvd','ship']],
-   ['reference','Token reference','All 95 semantic tokens with their light and dark values.',['reference']]],
+   ['reference','Token reference','All 113 semantic tokens with their light and dark values.',['reference']]],
  'iconography.html':[['set','Icon set','The library, its license, and all 5,525 Tabler outline icons, with search, a detail view and copy for the name or the SVG.',['library','gallery']]],
  'spacing.html':[['practice','In practice','Where components use each step, and a padding and gap playground.',['components','try']]],
  'sizing.html':[['layout','Layout and strokes','Page widths, gutters and line thickness.',['layout','stroke']]],
@@ -69,11 +70,11 @@ const SHOW_COUNT=false;
 const ALIAS={'foundations.html':'basics tokens layers primitives semantic base start','typography.html':'font type text heading','color.html':'colour palette theme brand dark light','iconography.html':'icons svg tabler','spacing.html':'gap margin padding space','sizing.html':'size width height touch target','radius.html':'corner rounded border-radius','breakpoints.html':'responsive grid columns mobile tablet desktop','shadow.html':'elevation depth','motion.html':'animation duration easing transition',
  'button.html':'cta action submit','icon-button.html':'icon action','link.html':'anchor href','checkbox.html':'check tick','radio.html':'option choice','switch.html':'toggle on off','chip.html':'filter pill choice option radio date time','tag.html':'label category','badge.html':'status count pill','progress.html':'loading bar meter',
  'text-field.html':'input form field','textarea.html':'multiline input','select.html':'dropdown picker option form','menu.html':'dropdown menu popover more overflow actions list','tabs.html':'tab segmented','nav-card.html':'link card','card.html':'container tile','alert.html':'message notice error warning success status','banner.html':'call to action cta callout promo closing','stat.html':'number metric kpi figure statistic count','description-list.html':'dl definition key value details data facts pairs','accordion.html':'collapse expand disclosure','breadcrumb.html':'path trail',
- 'nav-bar.html':'header navbar menu','page-header.html':'hero h1 title intro','media-card.html':'image photo picture caption figure','section-nav.html':'anchor on this page table of contents toc','steps.html':'process how it works numbered','stepper.html':'wizard progress form steps','feature.html':'project showcase case gallery','status-panel.html':'panel open closed dates places','promo-card.html':'hero card offer promotion','footer.html':'bottom contentinfo copyright links site map','dialog.html':'modal popup overlay','form-fields.html':'forms validation','navigation.html':'nav menu wayfinding','index.html':'overview start home'};
+ 'nav-bar.html':'header navbar menu','chart.html':'graph data visualization dataviz frame','bar-list.html':'graph horizontal bars compare ranking','column-chart.html':'graph histogram vertical bars','stacked-bar.html':'graph parts whole likert percent','unit-chart.html':'graph dots waffle pictogram','unit-matrix.html':'graph dots table heatmap','chart-atoms.html':'swatch bar segment unit','chart-molecules.html':'legend bar row column stack units','page-header.html':'hero h1 title intro','media-card.html':'image photo picture caption figure','section-nav.html':'anchor on this page table of contents toc','steps.html':'process how it works numbered','stepper.html':'wizard progress form steps','feature.html':'project showcase case gallery','status-panel.html':'panel open closed dates places','promo-card.html':'hero card offer promotion','footer.html':'bottom contentinfo copyright links site map','dialog.html':'modal popup overlay','form-fields.html':'forms validation','navigation.html':'nav menu wayfinding','index.html':'overview start home'};
 
 // Sidebar marks: pages added or changed since 2.3.0. Clear old entries when a later version ships.
-const MARKS={'page-header.html':['New','2.6.0'],'media-card.html':['New','2.6.0'],'section-nav.html':['New','2.6.0'],'steps.html':['New','2.6.0'],'stepper.html':['New','2.6.0'],'feature.html':['New','2.6.0'],'status-panel.html':['New','2.6.0'],'promo-card.html':['New','2.6.0'],'chip.html':['Updated','2.6.0'],'progress.html':['Updated','2.6.0'],'menu.html':['New','2.3.0'],'banner.html':['New','2.5.0'],'stat.html':['New','2.5.0'],'description-list.html':['New','2.5.0'],'footer.html':['New','2.5.0'],
- 'select.html':['Updated','2.4.0'],'nav-bar.html':['Updated','2.6.0'],'dialog.html':['Updated','2.4.1'],'typography.html':['Updated','2.5.0'],'sizing.html':['Updated','2.6.0'],'color.html':['Updated','2.6.0']};
+const MARKS={'chart.html':['New','2.7.0'],'bar-list.html':['New','2.7.0'],'column-chart.html':['New','2.7.0'],'stacked-bar.html':['New','2.7.0'],'unit-chart.html':['New','2.7.0'],'unit-matrix.html':['New','2.7.0'],'chart-atoms.html':['New','2.7.0'],'chart-molecules.html':['New','2.7.0'],'page-header.html':['New','2.6.0'],'media-card.html':['New','2.6.0'],'section-nav.html':['New','2.6.0'],'steps.html':['New','2.6.0'],'stepper.html':['New','2.6.0'],'feature.html':['New','2.6.0'],'status-panel.html':['New','2.6.0'],'promo-card.html':['New','2.6.0'],'chip.html':['Updated','2.6.0'],'progress.html':['Updated','2.6.0'],'menu.html':['New','2.3.0'],'banner.html':['New','2.5.0'],'stat.html':['New','2.5.0'],'description-list.html':['New','2.5.0'],'footer.html':['New','2.5.0'],
+ 'select.html':['Updated','2.4.0'],'nav-bar.html':['Updated','2.6.0'],'dialog.html':['Updated','2.4.1'],'typography.html':['Updated','2.5.0'],'sizing.html':['Updated','2.6.0'],'color.html':['Updated','2.7.0']};
 const markOf=h=>{const m=MARKS[h];return m?`<span class="sm-mark${m[0]==='New'?' is-new':''}" title="${m[0]} in ${m[1]}">${m[0]}</span>`:''};
 export function shell(current){
   const root=document.documentElement;
@@ -293,7 +294,7 @@ function search(trigger,current){
   });
 }
 
-export const flat=()=>fetch('../dist/tokens.flat.json?v=myas3da9').then(r=>r.json());
+export const flat=()=>fetch('../dist/tokens.flat.json?v=myasg7yr').then(r=>r.json());
 
 // Reads components.css and returns which spacing / radius tokens each component rule uses.
 export async function componentUse(){

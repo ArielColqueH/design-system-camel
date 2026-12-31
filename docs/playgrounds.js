@@ -1,6 +1,6 @@
 // Playgrounds for every component page. Each one: controls + a render function that returns the component's HTML.
 // The code panel is generated from that same HTML, so the code shown always matches the preview.
-import * as K from './kit.js?v=myas3da9';
+import * as K from './kit.js?v=myasg7yr';
 
 const opt=(id,label,options,value)=>({id,label,type:'select',options,value});
 const chk=(id,label,value=false)=>({id,label,type:'check',value});
@@ -26,6 +26,14 @@ export const PG={
   render:v=>{const base=['Home','Work','Projects'];const items=[...base.slice(0,+v.n-1),v.cur||'Current page'];return K.crumbs({items})}},
  'card.html':{controls:[txt('title','Title','Walking in the park'),txt('text','Text','A short guide to the routes we use and what to bring.'),chk('media','Show media',true),chk('tint','Warm tint'),chk('actions','Show action',true)],
   render:v=>w(340,K.cardBox({title:v.title||'Title',text:v.text||'',media:v.media,tint:v.tint,actions:v.actions}))},
+ 'chart.html':{controls:[txt('title','Title','How people get to work'),txt('n','Note','47 answers'),chk('note','Show a remark'),chk('tab','Show the data table',true)],render:v=>w(520,K.ch.chart({title:v.title||'Title',n:v.n,body:K.ch.barlist(),note:v.note?'People could give one answer.':'',tab:v.tab?K.ch.table(['Way','Percent','Answers'],K.ch.T.map(([a,b,c])=>[a,b+'%',c])):''}))},
+ 'bar-list.html':{controls:[opt('kind','Kind',['One group','Comparison']),opt('n','Rows',['2','3','4'],'3'),txt('label','First label','Walk'),rng('v','First value',64)],render:v=>w(620,v.kind==='Comparison'?K.ch.legend([['Adults','1'],['Students','2']])+K.ch.compare(K.ch.CMP.slice(0,+v.n).map((r,i)=>i?r:[v.label||'Label',+v.v,r[2],r[3]])):K.ch.barlist(K.ch.T.slice(0,+v.n).map((r,i)=>i?r:[v.label||'Label',+v.v,Math.round(v.v*.47)])))},
+ 'column-chart.html':{controls:[opt('n','Columns',['3','4','5'],'5'),rng('v','Second value',36),opt('max','Top of the scale',['40','60','100'],'40')],render:v=>w(560,K.ch.columns(K.ch.AGE.slice(0,+v.n).map((r,i)=>i===1?[r[0],+v.v]:r),+v.max))},
+ 'stacked-bar.html':{controls:[opt('rows','Rows',['1','2'],'2'),opt('kind','Groups',['Ordered scale','Two series and other'])],render:v=>w(620,v.kind==='Ordered scale'?K.ch.legend(K.ch.F.map((t,i)=>[t,K.ch.FC[i]]),true)+K.ch.stacked(K.ch.S.slice(0,+v.rows)):K.ch.legend([['Yes','1'],['No','2'],["Don't know",'rest']],true)+K.ch.stacked([['Weekdays','47 answers',[62,30,8]],['Weekends','47 answers',[41,47,12]]].slice(0,+v.rows),['1','2','rest']))},
+ 'unit-chart.html':{controls:[rng('v','First value',8,0,10),chk('sq','Squares'),opt('n','Groups',['1','2','3'],'3')],render:v=>w(620,K.ch.unitchart([['City',+v.v],['Town',6],['Village',3]].slice(0,+v.n),v.sq))},
+ 'unit-matrix.html':{controls:[opt('hi','Outlined cell',['Regulars, 2 to 5 years','Guides, over 5 years','None'])],render:v=>w(680,K.ch.matrix({None:null,'Regulars, 2 to 5 years':[1,1],'Guides, over 5 years':[2,2]}[v.hi]))},
+ 'chart-atoms.html':{controls:[opt('piece','Piece',['Bar','Swatch','Unit']),rng('v','Value',63),opt('c','Color',['1','2','rest'])],render:v=>w(360,v.piece==='Bar'?K.ch.bar(+v.v,v.c):v.piece==='Swatch'?K.ch.swatch(v.c):K.ch.grid(Math.round(v.v/10),10,v.c))},
+ 'chart-molecules.html':{controls:[opt('piece','Piece',['Bar row','Stack row','Units']),rng('v','Value',63),txt('label','Label','Walk')],render:v=>w(560,v.piece==='Bar row'?K.ch.barlist([[v.label||'Label',+v.v,Math.round(v.v*.47)]]):v.piece==='Stack row'?K.ch.stacked([[v.label||'Label','47 answers',[+v.v,100-v.v]]],['1','2']):K.ch.units(Math.round(v.v/10),10,'people walk'))},
  'checkbox.html':{controls:[opt('state','State',['checked','unchecked','indeterminate']),txt('label','Label','Send me a reminder'),chk('err','Error'),chk('dis','Disabled')],
   render:v=>K.check({checked:v.state==='checked',ind:v.state==='indeterminate',err:v.err,dis:v.dis,label:v.label||'Label'})},
  'chip.html':{controls:[opt('kind','Kind',['Filter','Choose one','Choose several']),chk('two','Two lines (choice)'),chk('grid','Grid (choice)'),txt('label','Label','Branding'),chk('on','Selected',true),opt('icon','Icon',['none','x','check']),chk('dis','Disabled')],

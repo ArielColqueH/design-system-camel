@@ -324,8 +324,8 @@ w('## Components')
 w('')
 w('Atomic levels: **atoms** work alone, **molecules** combine atoms into one unit, **organisms** form a section of a page. Every component reads only semantic tokens, so it works in both themes.')
 w('')
-LV = {'Atom': 'Atoms', 'Molecule': 'Molecules', 'Organism': 'Organisms'}
-order = [('Atom', ['button', 'icon-button', 'link', 'checkbox', 'radio', 'switch', 'chip', 'tag', 'badge', 'progress']), ('Molecule', ['text-field', 'textarea', 'select', 'menu', 'tabs', 'nav-card', 'card', 'media-card', 'alert', 'banner', 'stat', 'description-list', 'steps', 'stepper', 'status-panel', 'promo-card', 'accordion', 'breadcrumb']), ('Organism', ['page-header', 'nav-bar', 'section-nav', 'footer', 'feature', 'dialog'])]
+LV = {'Atom': 'Atoms', 'Molecule': 'Molecules', 'Organism': 'Organisms', 'Chart': 'Charts'}
+order = [('Atom', ['button', 'icon-button', 'link', 'checkbox', 'radio', 'switch', 'chip', 'tag', 'badge', 'progress']), ('Molecule', ['text-field', 'textarea', 'select', 'menu', 'tabs', 'nav-card', 'card', 'media-card', 'alert', 'banner', 'stat', 'description-list', 'steps', 'stepper', 'status-panel', 'promo-card', 'accordion', 'breadcrumb']), ('Organism', ['page-header', 'nav-bar', 'section-nav', 'footer', 'feature', 'dialog']), ('Chart', ['chart', 'bar-list', 'column-chart', 'stacked-bar', 'unit-chart', 'unit-matrix', 'chart-atoms', 'chart-molecules'])]
 table(['Component', 'Level', 'Classes'], [[C[k]['name'], lv, ' '.join(code(x) for x in C[k].get('css', []))] for lv, ks in order for k in ks])
 TF_CODE = '''<div class="cm-field">
   <label class="cm-field__label" for="email">Email address</label>
@@ -348,6 +348,19 @@ EXTRA = {
 }
 for lv, ks in order:
     w(f'### {LV[lv]}')
+    if lv == 'Chart':
+        w('')
+        w('Charts live in their own files, so a page without charts loads nothing. They are HTML and CSS: every value is a custom property, `style="--value:63"`, from 0 to 100. Everything shows without JavaScript; `initCharts()` only adds the entrance animation.')
+        w('')
+        w('```js')
+        w('import "camel-design-system/styles.css";')
+        w('import "camel-design-system/charts.css";')
+        w('import { initCharts } from "camel-design-system/charts"; // optional')
+        w('initCharts();')
+        w('```')
+        w('')
+        table(['The data', 'Use'], [['Categories without an order, from most to least', 'Bar list'], ['The same categories in two groups', 'Bar list, comparison'], ['Ranges in order, such as age', 'Column chart'], ['Parts of a whole in order, such as never to always', 'Stacked bar'], ['A share people should feel, such as 7 of 10', 'Unit chart'], ['Few cases by group and range', 'Unit matrix'], ['One number', 'Stat, not a chart']])
+        for r in ['The title says what the chart shows, not the conclusion. The note always gives the size of the sample.', 'Color never works alone: a legend and visible labels go with it, and every chart has its data in a table.', 'A stacked bar has up to five ordered groups, plus "Other" in `chart-rest`, always last. For more than two groups without an order, use a Bar list.', 'Use `chart-1` and `chart-2` for the same group in every chart of a page. Text uses text tokens, never the color of a series.', 'If rounded percentages do not add up to 100, say so in a note.']: w('- ' + r)
     w('')
     for k in ks:
         c = C[k]
@@ -371,6 +384,11 @@ for lv, ks in order:
             w('**Anatomy**'); w('')
             for i, a in enumerate(c['anatomy'], 1): w(f'{i}. {a}')
             w('')
+        for p in c.get('pieces', []):
+            w(f"**{p['name']}.** {p['what']}"); w('')
+            for f_ in p['facts']: w(f'- {f_[0]}: {f_[1]}')
+            w('')
+            w('```html'); w(p['html']); w('```'); w('')
         if c.get('variants'):
             w('**Variants**'); w('')
             for n, d in c['variants']: w(f'- **{n}:** {d}')
@@ -428,7 +446,7 @@ table(['Do', 'Don\'t'], [
 ])
 w('## Files')
 w('')
-table(['File', 'What it is'], [['`tokens.json`', 'Source of every token. Edit it, then run `npm run build`.'], ['`dist/styles.css`', 'Everything in one file: tokens, text styles, components and fonts.'], ['`dist/behavior.js`', 'The component behavior.'], ['`dist/tokens.css`', 'Every token as a CSS custom property, with a block per theme.'], ['`dist/typography.css`', 'The `.type-*` text styles.'], ['`dist/components.css`', 'The `cm-` components.'], ['`dist/tokens.flat.json`', 'Every token resolved to plain values, for tools that are not CSS.'], ['`dist/tailwind.preset.cjs`', 'A Tailwind preset pointing at the CSS variables.'], ['`icons/`', 'The Tabler icons the system uses (MIT license included). `icons/tabler/` holds the full outline set for the docs.'], ['`DESIGN.md`', 'This file.']])
+table(['File', 'What it is'], [['`tokens.json`', 'Source of every token. Edit it, then run `npm run build`.'], ['`dist/styles.css`', 'Everything in one file: tokens, text styles, components and fonts.'], ['`dist/behavior.js`', 'The component behavior.'], ['`dist/charts.css`', 'The charts. Not part of `styles.css`.'], ['`dist/charts.js`', '`initCharts()`, the entrance of the charts.'], ['`dist/tokens.css`', 'Every token as a CSS custom property, with a block per theme.'], ['`dist/typography.css`', 'The `.type-*` text styles.'], ['`dist/components.css`', 'The `cm-` components.'], ['`dist/tokens.flat.json`', 'Every token resolved to plain values, for tools that are not CSS.'], ['`dist/tailwind.preset.cjs`', 'A Tailwind preset pointing at the CSS variables.'], ['`icons/`', 'The Tabler icons the system uses (MIT license included). `icons/tabler/` holds the full outline set for the docs.'], ['`DESIGN.md`', 'This file.']])
 
 open(os.path.join(ROOT, 'DESIGN.md'), 'w').write('\n'.join(out).rstrip() + '\n')
 print('DESIGN.md:', len(out), 'lines')

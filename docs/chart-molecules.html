@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Chart molecules · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=myasg7yr"><link rel="stylesheet" href="../dist/typography.css?v=myasg7yr"><link rel="stylesheet" href="../dist/components.css?v=myasg7yr"><link rel="stylesheet" href="../dist/charts.css?v=myasg7yr"><link rel="stylesheet" href="docs.css?v=myasg7yr"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js?v=myasg7yr';
+import {codeOf} from './playgrounds.js?v=myasg7yr';
+import {initCharts} from '../dist/charts.js?v=myasg7yr';
+renderComponent((f,K)=>{
+const C=K.ch,W=(h,m)=>`<div style="width:100%${m?';max-width:'+m+'px':''}">${h}</div>`;
+return {
+ current:'chart-molecules.html',name:'Chart molecules',after:r=>initCharts(r),
+ js:[['Start it','Optional: <code>initCharts()</code> from <code>camel-design-system/charts</code>. Calling it again is safe.'],['What it does','Plays the entrance once, when the chart comes into view. It animates only transform and opacity.'],['Attributes','<code>data-cm-chart="off"</code> on the chart keeps it still.'],['Events','None.'],['Without JavaScript, with reduced motion, or in print','The chart shows complete.']],
+level:'Molecule',lead:'Atoms joined into the rows and groups that charts repeat: a legend, a bar row, a column, a stack row, a group of units and a header.',
+ builtFrom:'Chart atoms',usedIn:'Every chart',css:['.cm-legend','.cm-barrow','.cm-column','.cm-stackrow','.cm-units','.cm-chart-header','.cm-chart-header__title','.cm-chart-header__note'],
+ hero:W('<div style="display:grid;gap:var(--space-6)">'+C.legend([['Adults','1'],['Students','2']])+C.barlist(C.T.slice(0,2))+C.units(7,10,'people walk every day')+'</div>',420),
+ when:{use:['Build one of the five charts','Put one row or one group inside a card'],dont:['Use a row without its label. The label is part of it.','Mix rows of different scales in one chart.','Replace a table. Use a table when people look up exact values.']},
+ why:'A chart is the same row repeated. If the row is right, with its label, its mark and its value, the chart is right too.',
+ pieces:[
+ {name:'Legend',what:'A list of swatches with their names.',html:C.legend([['Never','seq-1'],['Rarely','seq-2'],['Sometimes','seq-3'],['Often','seq-4'],['Always','seq-5']],true),use:'Name the colors when there are two groups or more.',dont:'Repeat a single group. The title already names it.',parts:'A list of swatch and text.',variants:'Circles or squares, like the marks of the chart.',phone:'Wraps.',a11y:'A <code>&lt;ul&gt;</code>, in the order of the chart.'},
+ {name:'Bar row',what:'A label, its bar, its percent and its count.',html:C.barlist(C.T.slice(0,1)),use:'Show one category. Inside <code>cm-barlist</code>.',dont:'Split a whole. Use a stack row.',parts:'<code>cm-chart-label</code>, <code>cm-bar</code>, <code>cm-barrow__figures</code>.',variants:'<code>cm-barrow__pair</code> holds two bars, one <code>cm-barrow__line</code> each, and an optional Badge.',phone:'The label and the figures go above the bar.',a11y:'Reads "Walk, 64%, 30".'},
+ {name:'Column',what:'A value, its column and its label.',html:'<div class="cm-columnchart" style="max-width:200px"><ul class="cm-columnchart__columns" role="list" style="--max:40">'+C.column('18–24',13)+C.column('25–34',36)+'</ul></div>',use:'Show one range. Inside <code>cm-columnchart__columns</code>.',dont:'Show a category without an order. Use a bar row.',parts:'<code>cm-column__plot</code> with the value and <code>cm-column__fill</code>, then the label.',variants:'<code>--2</code> and <code>--rest</code> colors.',phone:'Thinner, with a 12px label.',a11y:'Reads "13%, 18–24".'},
+ {name:'Stack row',what:'A name, a total and the segments of one whole.',html:C.stacked(C.S.slice(0,1)),use:'Show one whole. Inside <code>cm-stacked</code>, with a legend.',dont:'Show parts that do not add up to a whole.',parts:'<code>cm-stackrow__head</code> and <code>cm-stackrow__bar</code>.',phone:'The same, with fewer percents inside.',a11y:'The bar is hidden, so the chart needs its data table.'},
+ {name:'Units',what:'A grid of units with its caption.',html:C.units(7,10,'people walk every day'),use:'Show one share as people or things.',dont:'Compare close values.',parts:'<code>cm-units__grid</code> and <code>cm-units__caption</code>.',variants:'<code>--per-row</code> changes the units per row.',phone:'The same.',a11y:'The caption says what the dots draw.'},
+ {name:'Chart header',what:'What the chart shows and the size of its sample.',html:'<figure style="margin:0">'+C.header('How people get to work','47 answers')+'</figure>',use:'Open every chart.',dont:'State a conclusion.',parts:'<code>cm-chart-header__title</code> and <code>cm-chart-header__note</code>.',phone:'The same.',a11y:'A <code>&lt;figcaption&gt;</code> with a heading.'}],
+ statesNote:'Molecules have no states. These are the two layouts of a bar row, by the width of its chart.',
+ states:[{cols:['Bar row'],rows:[['Wide',[W(C.barlist(C.T.slice(0,1)),560)]],['Narrow',[W(C.barlist(C.T.slice(0,1)),260)]]]}],
+ specs:[['Legend gap','space-4 · space-2',f.spacing['space-4']+' · '+f.spacing['space-2'],'Between names · from swatch to name.'],['Bar row gap','space-4 · space-1',f.spacing['space-4']+' · '+f.spacing['space-1'],'Between columns · above the bar when narrow.'],['Column plot','chart-height',f.size['chart-height'],''],['Stack row gap','space-2',f.spacing['space-2'],'From the name to the bar.'],['Units per row','--per-row','10',''],['Layout change','480px','of chart width','A container query, so it works in a narrow column too.']],
+ tokens:[['Names and values','Text','text-base-default'],['Counts, totals and captions','Text','text-base-neutral'],['Baseline','Line','chart-rule'],['Marks','First series','chart-1'],['Marks','Second series','chart-2']],
+ contrast:[['text-base-default','surface-component',0,'Names and values'],['text-base-neutral','surface-component',0,'Counts and captions'],['border-strong','surface-component',1,'Outline of light steps and empty units']],
+ behavior:[['Layout','Rows in one line.','Labels above their marks.']],
+ pane:t=>W('<div style="display:grid;gap:var(--space-5)">'+C.legend([['Adults','1'],['Students','2']])+C.barlist(C.T.slice(0,2))+'</div>'),
+ a11y:['<b>Rows are list items,</b> so screen readers say how many there are.','<b>The text of each row is complete</b> without its mark.','<b>Order in the HTML is the order on screen,</b> on phones too.'],
+ rules:[['Put a row inside its chart.','The chart gives it the width it answers to.'],['Always write the label and the value.','They are the data; the mark only helps.'],['The legend follows the order of the chart.','People match them by position.']],
+ dd:{do:[W(C.barlist(C.T.slice(0,2)),320),'Label, mark and value together.'],dont:[W('<div style="display:grid;gap:var(--space-3)">'+C.bar(64)+C.bar(19)+'</div>',320),'Marks without names or values.']},
+ code:codeOf(C.legend([['Adults','1'],['Students','2']])+C.barlist(C.T.slice(0,1))+C.stacked([['Weekdays','47 answers',[62,30,8]]],['1','2','rest'])+C.units(3,5,'people walk every day')),
+ related:[['Chart atoms','chart-atoms.html','The parts'],['Chart','chart.html','The frame'],['Bar list','bar-list.html','Rows in use']]
+}});
+</script></body></html>

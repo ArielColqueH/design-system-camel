@@ -12,7 +12,8 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const chrome = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const pages = ["button", "icon-button", "link", "checkbox", "radio", "switch", "chip", "tag", "badge", "progress",
   "text-field", "textarea", "select", "menu", "tabs", "nav-card", "card", "alert", "banner", "stat", "description-list", "accordion", "breadcrumb", "nav-bar", "footer", "dialog",
-  "page-header", "media-card", "section-nav", "steps", "stepper", "feature", "status-panel", "promo-card"];
+  "page-header", "media-card", "section-nav", "steps", "stepper", "feature", "status-panel", "promo-card",
+  "chart", "bar-list", "column-chart", "stacked-bar", "unit-chart", "unit-matrix", "chart-atoms", "chart-molecules"];
 
 // The scraper runs inside the docs origin so it can read each page's rendered DOM through an iframe.
 const scraper = `<!doctype html><meta charset="utf-8"><iframe id="f" style="width:1440px;height:900px;border:0"></iframe><pre id="o"></pre>
@@ -33,6 +34,7 @@ for(const p of P){f.src='/docs/'+p+'.html';await new Promise(r=>f.onload=r);let 
  const a=sec(d,['a11y']);r.a11y=a?[...a.querySelectorAll('.checks li,ul li')].map(li=>txt(li)):[];
  r.behavior=rows(sec(d,['behavior','themes'])?.querySelector('table'));
  const js=sec(d,['js']);if(js){const t=js.querySelector('table');r.js=t?rows(t):[['JavaScript','None.']];r.html=d.getElementById('code')?.closest('.pn')?.querySelector('pre')?.textContent||''}
+ r.pieces=[...d.querySelectorAll('.piece')].map(p=>({name:txt(p.querySelector('h3')),what:txt(p.querySelector('p')),facts:[...p.querySelectorAll('.piece-f > div')].map(x=>[txt(x.querySelector('dt')),txt(x.querySelector('dd'))]),html:p.querySelector('pre').textContent}));if(!r.pieces.length)delete r.pieces;
  const wh=sec(d,['when']);r.use=wh?[...wh.querySelectorAll('.card')].map(c=>[txt(c.querySelector('h3')),[...c.querySelectorAll('li')].map(li=>txt(li))]):[];
  const va=sec(d,['variants','variants-h']);r.variants=va?[...va.querySelectorAll('.vgrid .card, .card')].map(c=>[txt(c.querySelector('h3')),txt(c.querySelector('p'))]).filter(x=>x[0]):[];
  const an=d.querySelector('.anat-x');r.anatomy=an?[...an.querySelectorAll('.callouts .co')].map(c=>txt(c).replace(/^\\d+/,'')):[];

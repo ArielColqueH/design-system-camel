@@ -1,6 +1,6 @@
 {
   "name": "camel-design-system",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "Camel Design System: design tokens, CSS components and behavior in light and dark.",
   "license": "MIT",
   "author": "Ariel Colque",
@@ -25,7 +25,12 @@
       "types": "./dist/behavior.d.ts",
       "default": "./dist/behavior.js"
     },
+    "./charts": {
+      "types": "./dist/charts.d.ts",
+      "default": "./dist/charts.js"
+    },
     "./styles.css": "./dist/styles.css",
+    "./charts.css": "./dist/charts.css",
     "./tokens.css": "./dist/tokens.css",
     "./typography.css": "./dist/typography.css",
     "./components.css": "./dist/components.css",

@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Column chart · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=myasg7yr"><link rel="stylesheet" href="../dist/typography.css?v=myasg7yr"><link rel="stylesheet" href="../dist/components.css?v=myasg7yr"><link rel="stylesheet" href="../dist/charts.css?v=myasg7yr"><link rel="stylesheet" href="docs.css?v=myasg7yr"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js?v=myasg7yr';
+import {codeOf} from './playgrounds.js?v=myasg7yr';
+import {initCharts} from '../dist/charts.js?v=myasg7yr';
+renderComponent((f,K)=>{
+const C=K.ch,W=(h,m)=>`<div style="width:100%${m?';max-width:'+m+'px':''}">${h}</div>`;
+return {
+ current:'column-chart.html',name:'Column chart',after:r=>initCharts(r),
+ js:[['Start it','Optional: <code>initCharts()</code> from <code>camel-design-system/charts</code>. Calling it again is safe.'],['What it does','Plays the entrance once, when the chart comes into view. It animates only transform and opacity.'],['Attributes','<code>data-cm-chart="off"</code> on the chart keeps it still.'],['Events','None.'],['Without JavaScript, with reduced motion, or in print','The chart shows complete.']],
+level:'Organism',lead:'Ranges in order, such as ages or prices, as columns side by side.',
+ builtFrom:'Columns: value + column + label',usedIn:'Age groups, price ranges, results by period',css:['.cm-columnchart','.cm-columnchart__columns','.cm-column','.cm-column__plot','.cm-column__fill'],
+ hero:W(C.X.col(),520),
+ when:{use:['Show how something spreads over ranges in order','Show a few periods, such as years','Let people see the shape: where it rises and falls'],dont:['Compare categories without an order. Use a Bar list.','Show more than six columns. Use a Bar list.','Show parts of a whole in one line. Use a Stacked bar.']},
+ why:'With ages or prices the shape matters more than any single value. Columns in their natural order show it at once: where the peak is, and how it falls to each side.',
+ anatomy:{html:W(C.columns(C.AGE.slice(0,4)),440),map:[{"s":".cm-column .cm-chart-value","a":"l","side":"l"},{"s":".cm-column:last-child .cm-column__fill","a":"r","side":"r"},{"s":".cm-column:last-child .cm-chart-label","a":"r","side":"r"}],mx:[],callouts:[['Value','On top of its column.'],['Column','Grows from the baseline.'],['Label','The range, below.']]},
+ statesNote:'The chart is not interactive.',
+ states:[{cols:['Column chart'],rows:[['Five ranges',[W(C.columns(),520)]],['With zero',[W(C.columns([['0 to 10',20],['10 to 20',0],['20 to 30',35]]),360)]]]}],
+ specs:[['Height','chart-height',f.size['chart-height'],'Of the plot, with the value included.'],['Column','space-12',f.spacing['space-12'],'At most. Rounded only at the top.'],['Gap','space-1 · space-3',f.spacing['space-1']+' · '+f.spacing['space-3'],'Under 480px of chart width · above. The baseline does not break.'],['Label','type-body-small · type-chart-small','14px · 12px','12px only under 480px of chart width.'],['Value','--value','0 to 100','On each cm-column.'],['Top of the scale','--max','100','On the list. Use a round number above the highest value.']],
+ tokens:[['Column','Fill','chart-1'],['Baseline','Line','chart-rule'],['Value and label','Text','text-base-default']],
+ contrast:[['chart-1','surface-component',1,'Column on the card'],['text-base-default','surface-component',0,'Value and label']],
+ behavior:[['Columns','Share the width, up to 48px each.','Thinner, with 12px labels. Words are never cut.']],
+ pane:t=>W(C.columns(C.AGE.slice(0,4))),
+ a11y:['<b>Element:</b> a list in the order of the ranges. Each item reads "13%, 18–24".','<b>The column is hidden</b> with <code>aria-hidden</code>.','<b>Values are always visible,</b> so nobody reads them off an axis.','<b>Labels do not turn or shrink below 12px.</b>'],
+ rules:[['Keep the natural order.','Sorting by size destroys the shape.'],['Start at zero, always.','A cut axis makes small differences look large.'],['Three to six columns.','On a phone, more than six do not leave room for the labels.'],['Short labels: "18–24", "55+".','They sit in a narrow column.'],['Ranges of the same width.','If one is wider, say so in a note.']],
+ dd:{do:[W(C.columns(C.AGE.slice(0,4)),380),'Ranges in order, values on top.'],dont:[W(C.columns([['35–44',26],['25–34',36],['55+',9],['18–24',13]]),380),'The same data out of order: the shape is lost.']},
+ code:codeOf(C.X.col()),
+ related:[['Bar list','bar-list.html','Categories without an order'],['Unit matrix','unit-matrix.html','Ranges by group'],['Chart','chart.html','The frame']]
+}});
+</script></body></html>

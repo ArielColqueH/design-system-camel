@@ -1,0 +1,132 @@
+/* Camel charts: HTML and CSS only. Load it after styles.css, and only on pages with charts.
+   Values travel as custom properties: style="--value:63", from 0 to 100. Everything shows without JavaScript.
+   Layout answers to the width of the chart, not of the window, so a chart also fits a narrow column. */
+
+/* ---- Color. One modifier sets the fill, the text on it, and an edge for the steps close to the page color. ---- */
+.cm-swatch, .cm-bar, .cm-seg, .cm-unit, .cm-column { --cm-chart-fill: var(--chart-1); --cm-chart-on: var(--chart-on-1); --cm-chart-edge: transparent; }
+.cm-swatch--2, .cm-bar--2, .cm-seg--2, .cm-unit--2, .cm-column--2 { --cm-chart-fill: var(--chart-2); --cm-chart-on: var(--chart-on-2); }
+.cm-swatch--rest, .cm-bar--rest, .cm-seg--rest, .cm-unit--rest, .cm-column--rest { --cm-chart-fill: var(--chart-rest); --cm-chart-on: var(--chart-on-rest); --cm-chart-edge: var(--border-strong); }
+.cm-swatch--seq-1, .cm-seg--seq-1, .cm-unit--seq-1 { --cm-chart-fill: var(--chart-seq-1); --cm-chart-on: var(--chart-on-seq-1); --cm-chart-edge: var(--border-strong); }
+.cm-swatch--seq-2, .cm-seg--seq-2, .cm-unit--seq-2 { --cm-chart-fill: var(--chart-seq-2); --cm-chart-on: var(--chart-on-seq-2); --cm-chart-edge: var(--border-strong); }
+.cm-swatch--seq-3, .cm-seg--seq-3, .cm-unit--seq-3 { --cm-chart-fill: var(--chart-seq-3); --cm-chart-on: var(--chart-on-seq-3); }
+.cm-swatch--seq-4, .cm-seg--seq-4, .cm-unit--seq-4 { --cm-chart-fill: var(--chart-seq-4); --cm-chart-on: var(--chart-on-seq-4); }
+.cm-swatch--seq-5, .cm-seg--seq-5, .cm-unit--seq-5 { --cm-chart-fill: var(--chart-seq-5); --cm-chart-on: var(--chart-on-seq-5); }
+
+/* ---- Atoms ---- */
+.cm-swatch { flex: none; display: inline-block; width: var(--space-3); height: var(--space-3); box-sizing: border-box; border: var(--border-width) solid var(--cm-chart-edge); border-radius: var(--radius-pill); background: var(--cm-chart-fill); background-clip: border-box; }
+.cm-swatch--square { border-radius: var(--radius-xs); }
+.cm-bar { display: block; min-width: 0; height: var(--space-3); box-sizing: border-box; overflow: hidden; border-radius: var(--radius-sm); background: var(--chart-track); }
+.cm-bar::before { content: ""; display: block; width: calc(clamp(0, var(--value, 0), 100) * 1%); height: 100%; border-radius: var(--radius-sm); background: var(--cm-chart-fill); transform-origin: left; }
+.cm-seg { flex: var(--value, 0) 1 0; min-width: 0; height: var(--space-10); box-sizing: border-box; container-type: inline-size; display: grid; place-items: center; overflow: hidden; border: var(--border-width) solid var(--cm-chart-edge); background: var(--cm-chart-fill); color: var(--cm-chart-on);
+  font-size: var(--type-label-size); line-height: var(--type-label-leading); font-weight: 600; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.cm-seg:first-child { border-start-start-radius: var(--radius-sm); border-end-start-radius: var(--radius-sm); }
+.cm-seg:last-child { border-start-end-radius: var(--radius-sm); border-end-end-radius: var(--radius-sm); }
+/* The percent shows only where it fits: about 14% of a phone */
+@container (max-width: 2.1rem) { .cm-seg__value { display: none; } }
+.cm-unit { flex: none; display: inline-block; width: var(--space-3); height: var(--space-3); box-sizing: border-box; border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-pill); }
+.cm-unit--square { border-radius: var(--radius-xs); }
+.cm-unit--on { border-color: var(--cm-chart-fill); background: var(--cm-chart-fill); }
+.cm-unit--on:is(.cm-unit--rest, .cm-unit--seq-1, .cm-unit--seq-2) { border-color: var(--cm-chart-edge); }
+.cm-chart-value { font-size: var(--type-label-size); line-height: var(--type-label-leading); font-weight: 600; font-variant-numeric: lining-nums tabular-nums; color: var(--text-base-default); }
+.cm-chart-label { min-width: 0; font-size: var(--type-body-small-size); line-height: var(--type-label-leading); color: var(--text-base-default); overflow-wrap: anywhere; }
+
+/* ---- Molecules ---- */
+.cm-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); box-sizing: border-box; margin: 0; padding: 0; list-style: none; }
+.cm-legend > li { display: inline-flex; align-items: center; gap: var(--space-2); min-width: 0; font-size: var(--type-body-small-size); line-height: var(--type-label-leading); color: var(--text-base-default); }
+
+.cm-barrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-1) var(--space-4); box-sizing: border-box; min-width: 0; }
+.cm-barrow > .cm-bar { grid-column: 1 / -1; grid-row: 2; }
+.cm-barrow__figures { display: inline-grid; grid-template-columns: auto minmax(var(--space-6), auto); justify-content: end; align-items: baseline; gap: var(--space-2); text-align: end; }
+.cm-barrow__figures > .cm-chart-value:only-child { grid-column: 1 / -1; }
+.cm-barrow__count { font-size: var(--type-body-small-size); line-height: var(--type-label-leading); font-variant-numeric: lining-nums tabular-nums; color: var(--text-base-neutral); }
+.cm-barrow__pair { grid-column: 1 / -1; display: grid; gap: var(--space-1); min-width: 0; }
+.cm-barrow__line { display: grid; grid-template-columns: minmax(0, var(--chart-figures)) minmax(0, 1fr) var(--space-10); align-items: center; gap: var(--space-3); min-width: 0; }
+.cm-barrow__group { font-size: var(--type-body-small-size); line-height: var(--type-label-leading); color: var(--text-base-neutral); overflow-wrap: anywhere; }
+.cm-barrow__line .cm-chart-value { text-align: end; }
+.cm-barrow > .cm-badge { grid-column: 2; grid-row: 1; justify-self: end; }
+
+.cm-column { flex: 1 1 0; display: grid; align-content: start; gap: var(--space-2); min-width: 0; box-sizing: border-box; text-align: center; }
+.cm-column__plot { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: var(--space-1); height: var(--chart-height); box-sizing: border-box; padding-inline: var(--space-0-5); border-bottom: var(--border-width) solid var(--chart-rule); }
+.cm-column__fill { flex: none; width: min(100%, var(--space-12)); height: calc(clamp(0, var(--value, 0) / var(--max, 100), 1) * (var(--chart-height) - var(--space-7))); border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: var(--cm-chart-fill); transform-origin: bottom; }
+.cm-column .cm-chart-label { padding-inline: var(--space-0-5); overflow-wrap: normal; }
+
+.cm-stackrow { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); min-width: 0; box-sizing: border-box; }
+.cm-stackrow__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--space-4); }
+.cm-stackrow__head .cm-chart-label { font-weight: 600; }
+.cm-stackrow__total { font-size: var(--type-body-small-size); line-height: var(--type-label-leading); color: var(--text-base-neutral); }
+.cm-stackrow__bar { display: flex; gap: var(--space-0-5); min-width: 0; transform-origin: left; }
+
+.cm-units { display: grid; gap: var(--space-2); justify-items: start; min-width: 0; box-sizing: border-box; }
+/* Ten per row, so people can count by tens. Change it with --per-row. */
+.cm-units__grid { display: grid; grid-template-columns: repeat(var(--per-row, 10), var(--space-3)); gap: var(--space-1); }
+.cm-units__caption { margin: 0; font-size: var(--type-body-small-size); line-height: var(--type-body-small-leading); color: var(--text-base-neutral); overflow-wrap: anywhere; }
+
+.cm-chart-header { display: grid; gap: var(--space-1); min-width: 0; }
+.cm-chart-header__title { margin: 0; font-family: var(--font-sans); font-weight: 600; font-size: var(--type-body-size); line-height: var(--type-label-leading); color: var(--text-base-default); overflow-wrap: anywhere; }
+.cm-chart-header__note, .cm-chart__note { margin: 0; font-size: var(--type-body-small-size); line-height: var(--type-body-small-leading); color: var(--text-base-neutral); overflow-wrap: anywhere; }
+
+/* ---- Organisms ---- */
+.cm-chart { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); min-width: 0; margin: 0; box-sizing: border-box; }
+.cm-chart__table { width: 100%; border-collapse: collapse; font-size: var(--type-body-small-size); line-height: var(--type-label-leading); font-variant-numeric: lining-nums tabular-nums; color: var(--text-base-default); }
+.cm-chart__table :is(th, td) { padding: var(--space-2) var(--space-2) var(--space-2) 0; border-bottom: var(--border-width) solid var(--chart-rule); text-align: start; vertical-align: top; font-weight: 400; overflow-wrap: anywhere; }
+.cm-chart__table thead th { font-weight: 600; }
+
+.cm-barlist, .cm-stacked { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin: 0; padding: 0; list-style: none; box-sizing: border-box; min-width: 0; container-type: inline-size; }
+.cm-barlist--compare { gap: var(--space-5); }
+@container (min-width: 30rem) {
+  .cm-barrow { grid-template-columns: clamp(var(--label-column-min), 30%, var(--label-column-max)) minmax(0, 1fr) minmax(var(--chart-figures), max-content); }
+  .cm-barrow > .cm-bar { grid-column: 2; grid-row: 1; }
+  .cm-barrow > .cm-barrow__figures { grid-column: 3; grid-row: 1; }
+  .cm-barrow > .cm-barrow__pair { grid-column: 2 / -1; grid-row: 1; }
+  /* When one row has a badge, every row keeps room for it: all bars must share the same scale */
+  .cm-barlist--compare:has(.cm-badge) .cm-barrow { grid-template-columns: clamp(var(--label-column-min), 30%, var(--label-column-max)) minmax(0, 1fr) var(--label-column-min); }
+  .cm-barlist--compare:has(.cm-badge) .cm-barrow__pair { grid-column: 2; }
+  .cm-barrow > .cm-badge { grid-column: 3; }
+}
+
+.cm-columnchart { container-type: inline-size; min-width: 0; box-sizing: border-box; }
+/* No gap, so the baseline is one line; the space between columns is padding */
+.cm-columnchart__columns { display: flex; align-items: flex-start; gap: 0; margin: 0; padding: 0; list-style: none; }
+@container (max-width: 29.99rem) { .cm-column .cm-chart-label { font-size: var(--type-chart-small-size); line-height: var(--type-chart-small-leading); } }
+@container (min-width: 30rem) { .cm-column__plot, .cm-column .cm-chart-label { padding-inline: var(--space-1-5); } }
+
+.cm-unitchart { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--item-column-min)), 1fr)); gap: var(--space-6); margin: 0; padding: 0; list-style: none; box-sizing: border-box; min-width: 0; }
+.cm-unitchart__group { display: grid; align-content: start; gap: var(--space-2); min-width: 0; }
+.cm-unitchart__group > .cm-chart-label { font-weight: 600; }
+
+/* A real table, so it is its own text alternative. The roles in the HTML keep it a table when phones turn it into blocks. */
+.cm-unitmatrix { container-type: inline-size; min-width: 0; box-sizing: border-box; }
+.cm-unitmatrix__table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.cm-unitmatrix__table :is(th, td) { box-sizing: border-box; padding: var(--space-3) var(--space-2); border-bottom: var(--border-width) solid var(--chart-rule); text-align: start; vertical-align: top; }
+.cm-unitmatrix__table th { font-size: var(--type-label-size); line-height: var(--type-label-leading); font-weight: 600; color: var(--text-base-default); overflow-wrap: anywhere; }
+.cm-unitmatrix__table thead th { color: var(--text-base-neutral); }
+.cm-unitmatrix__cell .cm-units__grid { grid-template-columns: repeat(auto-fill, var(--space-3)); margin-bottom: var(--space-2); }
+.cm-unitmatrix__cell .cm-units__grid:empty { display: none; }
+.cm-unitmatrix__table .cm-unitmatrix__cell--highlight { border: var(--stroke-2) solid var(--border-primary-default); border-radius: var(--radius-md); }
+@container (max-width: 29.99rem) {
+  .cm-unitmatrix__table, .cm-unitmatrix__table tbody, .cm-unitmatrix__table tr, .cm-unitmatrix__table :is(th, td) { display: block; width: 100%; }
+  .cm-unitmatrix__table thead { position: absolute; width: var(--border-width); height: var(--border-width); overflow: hidden; clip-path: inset(50%); }
+  .cm-unitmatrix__table tbody tr + tr { margin-top: var(--space-6); }
+  .cm-unitmatrix__table tbody th { padding-inline: 0; }
+  .cm-unitmatrix__table .cm-unitmatrix__cell { display: grid; grid-template-columns: minmax(0, var(--chart-figures)) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); }
+  .cm-unitmatrix__cell::before { content: attr(data-label); font-size: var(--type-body-small-size); line-height: var(--type-label-leading); color: var(--text-base-neutral); }
+  .cm-unitmatrix__cell .cm-units__grid { margin: 0; }
+  .cm-unitmatrix__cell .cm-units__grid:empty { display: block; }
+}
+
+/* ---- Entrance. initCharts() sets data-cm-chart; without it nothing is ever hidden. ---- */
+[data-cm-chart="wait"] .cm-bar::before, [data-cm-chart="wait"] .cm-stackrow__bar { transform: scaleX(0); }
+[data-cm-chart="wait"] .cm-column__fill { transform: scaleY(0); }
+[data-cm-chart="wait"] .cm-unit { opacity: 0; transform: scale(0.5); }
+[data-cm-chart="in"] .cm-bar::before, [data-cm-chart="in"] .cm-stackrow__bar, [data-cm-chart="in"] .cm-column__fill { transition: transform var(--duration-slow) var(--easing-standard); }
+[data-cm-chart="in"] .cm-unit { transition: opacity var(--duration-base) var(--easing-standard), transform var(--duration-base) var(--easing-standard); transition-delay: calc(var(--cm-i, 0) * var(--duration-fast) / 10); }
+@media (prefers-reduced-motion: reduce) {
+  [data-cm-chart] .cm-bar::before, [data-cm-chart] .cm-stackrow__bar, [data-cm-chart] .cm-column__fill, [data-cm-chart] .cm-unit { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---- Print and high contrast: the fill is the data, so it always shows ---- */
+.cm-swatch, .cm-bar, .cm-bar::before, .cm-seg, .cm-unit, .cm-column__fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; forced-color-adjust: none; }
+@media print {
+  .cm-chart, .cm-barrow, .cm-columnchart, .cm-stackrow, .cm-unitchart__group, .cm-unitmatrix tr { break-inside: avoid; }
+  [data-cm-chart] .cm-bar::before, [data-cm-chart] .cm-stackrow__bar, [data-cm-chart] .cm-column__fill, [data-cm-chart] .cm-unit { opacity: 1; transform: none; transition: none; }
+}

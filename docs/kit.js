@@ -1,5 +1,5 @@
 // Builders for live component examples, shared by every component page.
-import * as B from "../dist/behavior.js?v=myas3da9";
+import * as B from "../dist/behavior.js?v=myasg7yr";
 export const sv=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 export const I={
   x:'<path d="M18 6L6 18M6 6l12 12"/>',search:'<circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/>',
@@ -74,3 +74,44 @@ export const wireAll=root=>{B.initAll(root);setInd(root)};
 export const lum=h=>{const m=/^#([0-9a-f]{6})/i.exec(h);if(!m)return null;const n=parseInt(m[1],16);return[n>>16,(n>>8)&255,n&255].map(c=>{c/=255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4}).reduce((a,c,i)=>a+c*[.2126,.7152,.0722][i],0)};
 export const cr=(a,b)=>{const x=lum(a),y=lum(b);if(x==null||y==null)return null;return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 export const rate=(v,ui)=>{if(v==null)return'—';const c=v>=7&&!ui?['aaa','AAA']:v>=4.5?['aa','AA']:v>=3&&ui?['lg','UI 3:1']:['no','Fails'];return`${v.toFixed(2)}:1 <span class="atag ${c[0]}">${c[1]}</span>`};
+
+// charts (2.7.0)
+export const ch=(()=>{
+  const val=(t)=>`<span class="cm-chart-value">${t}</span>`,lab=t=>`<span class="cm-chart-label">${t}</span>`;
+  const bar=(v,c='1')=>`<span class="cm-bar cm-bar--${c}" style="--value:${v}" aria-hidden="true"></span>`;
+  const swatch=(c,sq=false)=>`<span class="cm-swatch cm-swatch--${c}${sq?' cm-swatch--square':''}" aria-hidden="true"></span>`;
+  const seg=(v,c)=>`<span class="cm-seg cm-seg--${c}" style="--value:${v}"><span class="cm-seg__value">${v}%</span></span>`;
+  const unit=(on,c='1',sq=false)=>`<span class="cm-unit${sq?' cm-unit--square':''}${on?` cm-unit--on cm-unit--${c}`:''}"></span>`;
+  const grid=(on,of=on,c='1',sq=false)=>`<span class="cm-units__grid" aria-hidden="true">${Array.from({length:of},(_,i)=>unit(i<on,c,sq)).join('')}</span>`;
+  const units=(on,of,text,c='1',sq=false)=>`<div class="cm-units">${grid(on,of,c,sq)}<p class="cm-units__caption">${val(`${on} of ${of}`)} ${text}</p></div>`;
+  const legend=(items,sq=false)=>`<ul class="cm-legend" role="list">${items.map(([t,c])=>`<li>${swatch(c,sq)}${t}</li>`).join('')}</ul>`;
+  const header=(t,n)=>`<figcaption class="cm-chart-header"><h3 class="cm-chart-header__title">${t}</h3><p class="cm-chart-header__note">${n}</p></figcaption>`;
+  const barrow=(t,p,n,c='1',tag='li')=>`<${tag} class="cm-barrow">${lab(t)}${bar(p,c)}<span class="cm-barrow__figures">${val(p+'%')}<span class="cm-barrow__count">${n}</span></span></${tag}>`;
+  const line=(g,p,c)=>`<div class="cm-barrow__line"><span class="cm-barrow__group">${g}</span>${bar(p,c)}${val(p+'%')}</div>`;
+  const pair=(t,a,b,badge='',g=['Adults','Students'],tag='li')=>`<${tag} class="cm-barrow">${lab(t)}<div class="cm-barrow__pair">${line(g[0],a,'1')}${line(g[1],b,'2')}</div>${badge?`<span class="cm-badge">${badge}</span>`:''}</${tag}>`;
+  const column=(t,p,c='1',tag='li')=>`<${tag} class="cm-column cm-column--${c}" style="--value:${p}"><span class="cm-column__plot">${val(p+'%')}<span class="cm-column__fill" aria-hidden="true"></span></span>${lab(t)}</${tag}>`;
+  const stackrow=(t,n,parts,tag='li')=>`<${tag} class="cm-stackrow"><div class="cm-stackrow__head">${lab(t)}<span class="cm-stackrow__total">${n}</span></div><div class="cm-stackrow__bar" aria-hidden="true">${parts.map(([v,c])=>seg(v,c)).join('')}</div></${tag}>`;
+  const table=(head,rows)=>`<div class="cm-accordion"><details class="cm-accordion__item"><summary class="cm-accordion__summary">See the data</summary><div class="cm-accordion__panel"><table class="cm-chart__table"><thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>i?`<td>${x}</td>`:`<th scope="row">${x}</th>`).join('')}</tr>`).join('')}</tbody></table></div></details></div>`;
+  const chart=({title,n,body,leg='',note='',tab=''})=>`<figure class="cm-card cm-chart">${header(title,n)}${leg}${body}${note?`<p class="cm-chart__note">${note}</p>`:''}${tab}</figure>`;
+  const T=[['Walk',64,30],['Bus',19,9],['Bicycle',11,5],['Car',6,3]];
+  const barlist=(rows=T)=>`<ul class="cm-barlist" role="list">${rows.map(r=>barrow(...r)).join('')}</ul>`;
+  const CMP=[['Walk',58,70,'+12 points'],['Bus',25,13],['Bicycle',8,13],['Car',8,4]];
+  const compare=(rows=CMP)=>`<ul class="cm-barlist cm-barlist--compare" role="list">${rows.map(r=>pair(...r)).join('')}</ul>`;
+  const AGE=[['18–24',13,6],['25–34',36,17],['35–44',26,12],['45–54',17,8],['55+',9,4]];
+  const columns=(rows=AGE,max=40)=>`<div class="cm-columnchart"><ul class="cm-columnchart__columns" role="list" style="--max:${max}">${rows.map(([t,p])=>column(t,p)).join('')}</ul></div>`;
+  const F=['Never','Rarely','Sometimes','Often','Always'],FC=['seq-1','seq-2','seq-3','seq-4','seq-5'];
+  const S=[['Weekdays','47 answers',[4,11,21,38,26]],['Weekends','47 answers',[17,28,30,17,8]]];
+  const stacked=(rows=S,cols=FC)=>`<ul class="cm-stacked" role="list">${rows.map(([t,n,v])=>stackrow(t,n,v.map((x,i)=>[x,cols[i]]))).join('')}</ul>`;
+  const U=[['City',8],['Town',6],['Village',3]];
+  const unitchart=(rows=U,sq=false)=>`<ul class="cm-unitchart" role="list">${rows.map(([t,v])=>`<li class="cm-unitchart__group">${lab(t)}${units(v,10,'walk every day','1',sq)}</li>`).join('')}</ul>`;
+  const R=['Under 2 years','2 to 5 years','Over 5 years'],G=[['Beginners',[9,3,0]],['Regulars',[4,12,5]],['Guides',[0,3,11]]];
+  const matrix=(hi=[1,1])=>`<div class="cm-unitmatrix"><table class="cm-unitmatrix__table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Group</th>${R.map(x=>`<th scope="col" role="columnheader">${x}</th>`).join('')}</tr></thead><tbody role="rowgroup">${G.map(([g,v],i)=>`<tr role="row"><th scope="row" role="rowheader">${g}</th>${v.map((x,j)=>`<td class="cm-unitmatrix__cell${hi&&hi[0]===i&&hi[1]===j?' cm-unitmatrix__cell--highlight':''}" role="cell" data-label="${R[j]}">${grid(x)}${val(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const X={
+    bar:()=>chart({title:'How people get to work',n:'47 answers',body:barlist(),tab:table(['Way','Percent','Answers'],T.map(([a,b,c])=>[a,b+'%',c]))}),
+    cmp:()=>chart({title:'How people get to work, by group',n:'24 adults and 23 students',leg:legend([['Adults','1'],['Students','2']]),body:compare(),note:'Percentages are rounded, so the adults add up to 99.',tab:table(['Way','Adults','Students'],CMP.map(([a,b,c])=>[a,b+'%',c+'%']))}),
+    col:()=>chart({title:'Age of the people who answered',n:'47 answers',body:columns(),note:'Percentages are rounded and add up to 101.',tab:table(['Age','Percent','Answers'],AGE.map(([a,b,c])=>[a,b+'%',c]))}),
+    stk:()=>chart({title:'How often people walk',n:'47 answers',leg:legend(F.map((t,i)=>[t,FC[i]]),true),body:stacked(),tab:table(['Days',...F],S.map(([t,,v])=>[t,...v.map(x=>x+'%')]))}),
+    uni:()=>chart({title:'People who walk every day',n:'Out of every 10 people in each place',body:unitchart(),tab:table(['Place','People out of 10'],U)}),
+    mat:()=>chart({title:'Experience by group',n:'47 people. Each dot is one person.',body:matrix(),note:'The outlined cell is the largest: 12 regulars with 2 to 5 years.'})};
+  return {val,lab,bar,swatch,seg,unit,grid,units,legend,header,barrow,pair,line,column,stackrow,table,chart,barlist,compare,columns,stacked,unitchart,matrix,X,T,CMP,AGE,S,F,FC};
+})();

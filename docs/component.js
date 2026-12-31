@@ -1,8 +1,8 @@
 // One template for every component page: same sections, same order, so the docs teach a pattern.
-import {shell,flat} from './docs.js?v=myas3da9';
-import * as K from './kit.js?v=myas3da9';
-import {anatomyMarkup,wireAnatomy} from './anatomy.js?v=myas3da9';
-import {PG,codeOf,playgroundMarkup,wirePlayground} from './playgrounds.js?v=myas3da9';
+import {shell,flat} from './docs.js?v=myasg7yr';
+import * as K from './kit.js?v=myasg7yr';
+import {anatomyMarkup,wireAnatomy} from './anatomy.js?v=myasg7yr';
+import {PG,codeOf,playgroundMarkup,wirePlayground} from './playgrounds.js?v=myasg7yr';
 export {K};
 
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -28,6 +28,7 @@ export async function renderComponent(build){
   ${summaryMarkup(c,c.hero)}`;
   h+=`<h2 id="when">When to use it</h2><div class="cards"><div class="card"><h3 class="mt0">Use ${c.name.toLowerCase()} to</h3>${list(c.when.use)}</div><div class="card"><h3 class="mt0">Don't use it to</h3>${list(c.when.dont)}</div></div><div class="why"><b>Why</b><p>${c.why}</p></div>`;
   if(c.anatomy)h+=`<h2 id="anatomy">Anatomy</h2>${anatomyMarkup(c.anatomy)}`;
+  if(c.pieces)h+=`<h2 id="pieces">Pieces</h2>${c.pieces.map(p=>`<section class="piece"><h3>${p.name}</h3><p>${p.what}</p><div class="piece-d">${p.html}</div><dl class="piece-f">${[['Use it to',p.use],['Don\'t use it to',p.dont],['Parts',p.parts],['Variants',p.variants],['On phones',p.phone],['Accessibility',p.a11y]].filter(x=>x[1]).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><pre class="card mono">${esc(codeOf(p.html))}</pre></section>`).join('')}`;
   if(c.variants)h+=`<h2 id="variants">Variants</h2><div class="vgrid">${c.variants.map(v=>`<div class="card"><h3>${v.name}</h3><p class="sm mb0">${v.desc}</p><div>${v.html}</div><code>${v.code}</code></div>`).join('')}</div>${c.variantsNote?`<div class="why"><b>Rule</b><p>${c.variantsNote}</p></div>`:''}`;
   h+=`<h2 id="states">States</h2><p>${c.statesNote||'Hover and focus are forced here so you can see them. Try the real control above to feel the transitions.'}</p>`;
   for(const m of c.states)h+=`${m.title?`<h3>${m.title}</h3>`:''}<table class="smat"><tr><th></th>${m.cols.map(x=>`<th>${x}</th>`).join('')}</tr>${m.rows.map(([s,cells])=>`<tr><td>${s}</td>${cells.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;

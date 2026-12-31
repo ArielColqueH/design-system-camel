@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Stacked bar · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="../dist/tokens.css?v=myasg7yr"><link rel="stylesheet" href="../dist/typography.css?v=myasg7yr"><link rel="stylesheet" href="../dist/components.css?v=myasg7yr"><link rel="stylesheet" href="../dist/charts.css?v=myasg7yr"><link rel="stylesheet" href="docs.css?v=myasg7yr"></head>
+<body><main></main>
+<script type="module">
+import {renderComponent} from './component.js?v=myasg7yr';
+import {codeOf} from './playgrounds.js?v=myasg7yr';
+import {initCharts} from '../dist/charts.js?v=myasg7yr';
+renderComponent((f,K)=>{
+const C=K.ch,W=(h,m)=>`<div style="width:100%${m?';max-width:'+m+'px':''}">${h}</div>`;
+return {
+ current:'stacked-bar.html',name:'Stacked bar',after:r=>initCharts(r),
+ js:[['Start it','Optional: <code>initCharts()</code> from <code>camel-design-system/charts</code>. Calling it again is safe.'],['What it does','Plays the entrance once, when the chart comes into view. It animates only transform and opacity.'],['Attributes','<code>data-cm-chart="off"</code> on the chart keeps it still.'],['Events','None.'],['Without JavaScript, with reduced motion, or in print','The chart shows complete.']],
+level:'Organism',lead:'The parts of a whole in one bar, or in several bars that share a legend.',
+ builtFrom:'Stack rows: name + total + segments',usedIn:'Agreement scales, frequency, yes or no answers',css:['.cm-stacked','.cm-stackrow','.cm-stackrow__head','.cm-stackrow__total','.cm-stackrow__bar','.cm-seg','.cm-seg__value'],
+ hero:W(C.X.stk(),560),
+ when:{use:['Show ordered answers, from never to always','Split a whole in two, plus "Don\'t know"','Compare the same split in several rows'],dont:['Show three groups or more without an order. Use a Bar list.','Compare the middle parts exactly. Use a Bar list.','Show parts that do not make a whole. Use a Bar list.']},
+ why:'When answers go from never to always, their order is the message. One bar keeps it, and the scale gets darker as the answer gets stronger, so the balance shows before any number is read.',
+ anatomy:{html:W(C.legend(C.F.map((t,i)=>[t,C.FC[i]]),true)+'<div style="height:var(--space-5)"></div>'+C.stacked(C.S.slice(0,1)),560),w:'wide',map:[{"s":".cm-legend","a":"t","side":"t"},{"s":".cm-stackrow .cm-chart-label","a":"l","side":"l"},{"s":".cm-stackrow__total","a":"r","side":"r"},{"s":".cm-seg:nth-child(4)","a":"b","side":"b"}],mx:[],callouts:[['Legend','In the order of the bar.'],['Name','What the row is.'],['Total','The size of its sample.'],['Segment','One part, with its percent where it fits.']]},
+ variants:[{name:'Ordered scale',desc:'Up to five steps, light to dark. In dark mode, dark to light.',html:C.stacked(C.S),code:'cm-seg--seq-1 to 5'},{name:'Two groups and the rest',desc:'chart-1, chart-2 and chart-rest.',html:C.stacked([['Weekdays','47 answers',[62,30,8]]],['1','2','rest']),code:'cm-seg--1, --2, --rest'}],
+ variantsNote:'The ordered scale means more and less. Never use it for groups without an order.',
+ statesNote:'The chart is not interactive.',
+ states:[{cols:['Stacked bar'],rows:[['One row',[W(C.stacked(C.S.slice(0,1)),560)]],['Small parts',[W(C.stacked([['Weekdays','47 answers',[2,4,9,30,55]]]),560)]],['With "Don\'t know"',[W(C.stacked([['Weekdays','47 answers',[62,30,8]]],['1','2','rest']),560)]]]}],
+ specs:[['Height','space-10',f.spacing['space-10'],'Room for the percent.'],['Gap','space-0.5',f.spacing['space-0.5'],'Between segments, so two steps never touch.'],['Radius','radius-sm',f.radius['radius-sm'],'Only at both ends of the bar.'],['Between rows','space-4',f.spacing['space-4'],''],['Percent','type-label','14px, semibold','Hidden when it does not fit, at about 14% on a phone.'],['Value','--value','0 to 100','On each cm-seg. Leave out the parts with zero.']],
+ tokens:[['Scale','Step 1, the lowest','chart-seq-1'],['Scale','Step 2','chart-seq-2'],['Scale','Step 3','chart-seq-3'],['Scale','Step 4','chart-seq-4'],['Scale','Step 5, the highest','chart-seq-5'],['First group','Fill','chart-1'],['Second group','Fill','chart-2'],['Rest','Fill','chart-rest'],['Light steps','Outline','border-strong']],
+ contrast:[['chart-on-seq-1','chart-seq-1',0,'Percent on step 1'],['chart-on-seq-2','chart-seq-2',0,'Percent on step 2'],['chart-on-seq-3','chart-seq-3',0,'Percent on step 3'],['chart-on-seq-4','chart-seq-4',0,'Percent on step 4'],['chart-on-seq-5','chart-seq-5',0,'Percent on step 5'],['chart-on-1','chart-1',0,'Percent on chart-1'],['chart-on-2','chart-2',0,'Percent on chart-2'],['chart-on-rest','chart-rest',0,'Percent on chart-rest'],['border-strong','surface-component',1,'Outline of the light steps']],
+ behavior:[['Row','Name and total above the bar.','Same. Fewer percents fit inside.'],['Legend','In one line.','Wraps.']],
+ pane:t=>W(C.legend(C.F.map((t,i)=>[t,C.FC[i]]),true)+'<br>'+C.stacked(C.S.slice(0,1))),
+ a11y:['<b>Always with the data table:</b> small segments do not show their percent, so the table is the only place with every value.','<b>The bar is hidden</b> with <code>aria-hidden</code>. The name and the total are read.','<b>Not color alone:</b> the legend follows the order of the bar, segments are separated, and light steps have an outline.','<b>Color blindness:</b> neighboring steps stay apart in every common type, in both themes.','<b>Contrast:</b> every percent is at least 4.5:1 on its segment.'],
+ rules:[['Up to five ordered groups, plus the rest.','Six segments are the most a phone can hold.'],['The rest goes last.','In light mode its gray is close to step 2, so they must not touch.'],['The same order in every row, and in the legend.','People compare by position.'],['Percentages of the same total.','A bar is always one whole.'],['Write the size of each row.','Two bars look equal even when one has 5 answers.']],
+ dd:{do:[W(C.legend(C.F.map((t,i)=>[t,C.FC[i]]),true)+'<br>'+C.stacked(C.S.slice(0,1)),440),'An ordered scale with its legend.'],dont:[W(C.stacked([['Favorite fruit','47 answers',[30,25,20,15,10]]]),440),'Groups without an order in an ordered scale, and no legend.']},
+ code:codeOf(C.X.stk())+'\n\n<!-- two groups and the rest -->\n'+codeOf(C.legend([['Yes','1'],['No','2'],["Don't know",'rest']],true)+C.stacked([['Weekdays','47 answers',[62,30,8]]],['1','2','rest'])),
+ related:[['Bar list','bar-list.html','Groups without an order'],['Unit chart','unit-chart.html','One share in people'],['Chart','chart.html','The frame']]
+}});
+</script></body></html>

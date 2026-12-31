@@ -667,3 +667,10 @@ main input[type=range]{accent-color:var(--surface-secondary-default);min-height:
 .sm-mark{flex:none;margin-left:auto;padding:0 var(--space-2);border:var(--border-width) solid var(--border-light);border-radius:var(--radius-pill);background:var(--surface-component);color:var(--text-base-neutral);font-size:.75rem;font-weight:600;line-height:1.6}
 .sm-mark.is-new{border-color:var(--border-secondary);background:var(--surface-secondary-tint);color:var(--text-secondary-default)}
 .sim-hover.cm-chip--choice{border-color:var(--border-primary-hover)}
+/* Chart pieces */
+.piece+.piece{margin-top:var(--space-10);padding-top:var(--space-6);border-top:var(--border-width) solid var(--border-light)}
+.piece h3{margin-top:0}
+.piece-d{margin:var(--space-4) 0;padding:var(--space-6);border:var(--border-width) solid var(--border-light);border-radius:var(--radius-lg);background:var(--surface-page)}
+.piece-f{display:grid;gap:var(--space-2);margin:0 0 var(--space-4)}
+.piece-f>div{display:grid;gap:0 var(--space-4)}.piece-f dt{font-weight:600;font-size:.9375rem}.piece-f dd{margin:0;font-size:.9375rem}
+@media(min-width:768px){.piece-f>div{grid-template-columns:9rem 1fr}}

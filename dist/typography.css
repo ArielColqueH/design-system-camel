@@ -62,3 +62,9 @@
   line-height: 1.4;
   font-weight: 600;
 }
+.type-chart-small {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  font-weight: 400;
+}
