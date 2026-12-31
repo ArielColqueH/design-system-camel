@@ -74,7 +74,7 @@ const ALIAS={'foundations.html':'basics tokens layers primitives semantic base s
 
 // Sidebar marks: pages added or changed since 2.3.0. Clear old entries when a later version ships.
 const MARKS={'chart.html':['New','2.7.0'],'bar-list.html':['New','2.7.0'],'column-chart.html':['New','2.7.0'],'stacked-bar.html':['New','2.7.0'],'unit-chart.html':['New','2.7.0'],'unit-matrix.html':['New','2.7.0'],'chart-atoms.html':['New','2.7.0'],'chart-molecules.html':['New','2.7.0'],'page-header.html':['New','2.6.0'],'media-card.html':['New','2.6.0'],'section-nav.html':['New','2.6.0'],'steps.html':['New','2.6.0'],'stepper.html':['New','2.6.0'],'feature.html':['New','2.6.0'],'status-panel.html':['New','2.6.0'],'promo-card.html':['New','2.6.0'],'chip.html':['Updated','2.6.0'],'progress.html':['Updated','2.6.0'],'menu.html':['New','2.3.0'],'banner.html':['New','2.5.0'],'stat.html':['New','2.5.0'],'description-list.html':['New','2.5.0'],'footer.html':['New','2.5.0'],
- 'select.html':['Updated','2.4.0'],'nav-bar.html':['Updated','2.6.0'],'dialog.html':['Updated','2.4.1'],'typography.html':['Updated','2.5.0'],'sizing.html':['Updated','2.6.0'],'color.html':['Updated','2.7.0']};
+ 'select.html':['Updated','2.4.0'],'nav-bar.html':['Updated','2.6.0'],'dialog.html':['Updated','2.4.1'],'typography.html':['Updated','2.5.0'],'sizing.html':['Updated','2.6.0'],'color.html':['Updated','2.8.0']};
 const markOf=h=>{const m=MARKS[h];return m?`<span class="sm-mark${m[0]==='New'?' is-new':''}" title="${m[0]} in ${m[1]}">${m[0]}</span>`:''};
 export function shell(current){
   const root=document.documentElement;
@@ -294,7 +294,7 @@ function search(trigger,current){
   });
 }
 
-export const flat=()=>fetch('../dist/tokens.flat.json?v=myasg7yr').then(r=>r.json());
+export const flat=()=>fetch('../dist/tokens.flat.json?v=myc7dkqg').then(r=>r.json());
 
 // Reads components.css and returns which spacing / radius tokens each component rule uses.
 export async function componentUse(){

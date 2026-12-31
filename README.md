@@ -1,6 +1,6 @@
 # Camel Design System
 
-Design tokens, CSS components and small behavior scripts, in light and dark. The palette is coffee brown, with a blue secondary (olive before 2.2.0).
+Design tokens, CSS components and small behavior scripts, in light and dark. The palette is coffee brown and olive green.
 
 Docs: https://workbench-ds.web.app/docs/
 

@@ -6,7 +6,7 @@
       "surface-disabled": "#d8d8d8",
       "surface-tint": "#fbf7f5",
       "surface-wash": "#eddfd4",
-      "surface-secondary-tint": "#e3f2fa",
+      "surface-secondary-tint": "#f0f4ec",
       "surface-header": "rgba(255, 255, 255, 0.8)",
       "scrim-media": "rgba(11, 11, 11, 0.7)",
       "chart-1": "#a75e2a",
@@ -31,10 +31,10 @@
       "surface-primary-hover": "#864b22",
       "surface-primary-pressed": "#643819",
       "surface-primary-focused": "#b97e55",
-      "surface-secondary-default": "#026da7",
-      "surface-secondary-hover": "#01527d",
-      "surface-secondary-pressed": "#01527d",
-      "surface-secondary-focused": "#0288d1",
+      "surface-secondary-default": "#4d6534",
+      "surface-secondary-hover": "#364724",
+      "surface-secondary-pressed": "#364724",
+      "surface-secondary-focused": "#5c793e",
       "surface-error-default": "#d32d3d",
       "surface-error-hover": "#a92530",
       "surface-error-pressed": "#7f1b23",
@@ -43,7 +43,7 @@
       "text-base-neutral": "#636363",
       "text-base-on-disabled": "#454545",
       "text-primary-default": "#a75e2a",
-      "text-secondary-default": "#026da7",
+      "text-secondary-default": "#4d6534",
       "text-state-error": "#d32d3d",
       "text-state-success": "#007e55",
       "static-white": "#ffffff",
@@ -53,9 +53,9 @@
       "border-primary-pressed": "#643819",
       "border-light": "#d8d8d8",
       "border-strong": "#808080",
-      "border-secondary": "#98cfed",
+      "border-secondary": "#bdd9a1",
       "focus-primary": "#0288d1",
-      "status-live": "#026da7",
+      "status-live": "#4d6534",
       "surface-error-invert": "#fbeae9",
       "surface-success-default": "#007e55",
       "surface-success-hover": "#006543",
@@ -77,9 +77,9 @@
       "text-primary-pressed": "#643819",
       "text-primary-focused": "#a75e2a",
       "text-primary-disabled": "#ca9e7f",
-      "text-secondary-hover": "#01527d",
-      "text-secondary-pressed": "#01527d",
-      "text-secondary-focused": "#026da7",
+      "text-secondary-hover": "#364724",
+      "text-secondary-pressed": "#364724",
+      "text-secondary-focused": "#4d6534",
       "text-components-placeholder": "#636363",
       "text-components-hint": "#636363",
       "static-black": "#0b0b0b",
@@ -88,11 +88,11 @@
       "icon-primary-pressed": "#643819",
       "icon-primary-focused": "#b97e55",
       "icon-primary-disabled": "#ca9e7f",
-      "icon-secondary-default": "#026da7",
-      "icon-secondary-hover": "#01527d",
-      "icon-secondary-pressed": "#01527d",
-      "icon-secondary-focused": "#0288d1",
-      "icon-secondary-disabled": "#98cfed",
+      "icon-secondary-default": "#4d6534",
+      "icon-secondary-hover": "#364724",
+      "icon-secondary-pressed": "#364724",
+      "icon-secondary-focused": "#5c793e",
+      "icon-secondary-disabled": "#bdd9a1",
       "icon-neutral": "#808080",
       "icon-disabled": "#9e9e9e",
       "icon-error": "#d32d3d",
@@ -101,11 +101,11 @@
       "icon-information": "#0288d1",
       "border-primary-focused": "#b97e55",
       "border-primary-disabled": "#eddfd4",
-      "border-secondary-default": "#026da7",
-      "border-secondary-hover": "#01527d",
-      "border-secondary-pressed": "#01527d",
-      "border-secondary-focused": "#0288d1",
-      "border-secondary-disabled": "#e3f2fa",
+      "border-secondary-default": "#4d6534",
+      "border-secondary-hover": "#364724",
+      "border-secondary-pressed": "#364724",
+      "border-secondary-focused": "#5c793e",
+      "border-secondary-disabled": "#f0f4ec",
       "border-error-default": "#d32d3d",
       "border-error-hover": "#a92530",
       "border-error-pressed": "#7f1b23",
@@ -121,7 +121,7 @@
       "surface-disabled": "#454545",
       "surface-tint": "#1e1610",
       "surface-wash": "#2a1e15",
-      "surface-secondary-tint": "#013654",
+      "surface-secondary-tint": "#1a2213",
       "surface-header": "rgba(11, 11, 11, 0.8)",
       "scrim-media": "rgba(11, 11, 11, 0.7)",
       "chart-1": "#a75e2a",
@@ -146,10 +146,10 @@
       "surface-primary-hover": "#864b22",
       "surface-primary-pressed": "#643819",
       "surface-primary-focused": "#b97e55",
-      "surface-secondary-default": "#026da7",
-      "surface-secondary-hover": "#01527d",
-      "surface-secondary-pressed": "#01527d",
-      "surface-secondary-focused": "#0288d1",
+      "surface-secondary-default": "#5c793e",
+      "surface-secondary-hover": "#4d6534",
+      "surface-secondary-pressed": "#4d6534",
+      "surface-secondary-focused": "#5c793e",
       "surface-error-default": "#d32d3d",
       "surface-error-hover": "#a92530",
       "surface-error-pressed": "#7f1b23",
@@ -158,7 +158,7 @@
       "text-base-neutral": "#9e9e9e",
       "text-base-on-disabled": "#c5c5c5",
       "text-primary-default": "#b97e55",
-      "text-secondary-default": "#66b7e3",
+      "text-secondary-default": "#bdd9a1",
       "text-state-error": "#e58280",
       "text-state-success": "#61ae89",
       "static-white": "#ffffff",
@@ -168,9 +168,9 @@
       "border-primary-pressed": "#643819",
       "border-light": "#454545",
       "border-strong": "#808080",
-      "border-secondary": "#01527d",
+      "border-secondary": "#364724",
       "focus-primary": "#0288d1",
-      "status-live": "#66b7e3",
+      "status-live": "#bdd9a1",
       "surface-error-invert": "#562323",
       "surface-success-default": "#007e55",
       "surface-success-hover": "#006543",
@@ -192,9 +192,9 @@
       "text-primary-pressed": "#e5cfbf",
       "text-primary-focused": "#b97e55",
       "text-primary-disabled": "#643819",
-      "text-secondary-hover": "#98cfed",
-      "text-secondary-pressed": "#98cfed",
-      "text-secondary-focused": "#66b7e3",
+      "text-secondary-hover": "#bdd9a1",
+      "text-secondary-pressed": "#bdd9a1",
+      "text-secondary-focused": "#bdd9a1",
       "text-components-placeholder": "#9e9e9e",
       "text-components-hint": "#b1b1b1",
       "static-black": "#0b0b0b",
@@ -203,11 +203,11 @@
       "icon-primary-pressed": "#e5cfbf",
       "icon-primary-focused": "#b97e55",
       "icon-primary-disabled": "#643819",
-      "icon-secondary-default": "#66b7e3",
-      "icon-secondary-hover": "#98cfed",
-      "icon-secondary-pressed": "#98cfed",
-      "icon-secondary-focused": "#66b7e3",
-      "icon-secondary-disabled": "#01527d",
+      "icon-secondary-default": "#bdd9a1",
+      "icon-secondary-hover": "#bdd9a1",
+      "icon-secondary-pressed": "#bdd9a1",
+      "icon-secondary-focused": "#bdd9a1",
+      "icon-secondary-disabled": "#364724",
       "icon-neutral": "#b1b1b1",
       "icon-disabled": "#636363",
       "icon-error": "#e58280",
@@ -216,11 +216,11 @@
       "icon-information": "#66b7e3",
       "border-primary-focused": "#b97e55",
       "border-primary-disabled": "#432611",
-      "border-secondary-default": "#66b7e3",
-      "border-secondary-hover": "#98cfed",
-      "border-secondary-pressed": "#98cfed",
-      "border-secondary-focused": "#66b7e3",
-      "border-secondary-disabled": "#013654",
+      "border-secondary-default": "#bdd9a1",
+      "border-secondary-hover": "#bdd9a1",
+      "border-secondary-pressed": "#bdd9a1",
+      "border-secondary-focused": "#bdd9a1",
+      "border-secondary-disabled": "#1a2213",
       "border-error-default": "#e58280",
       "border-error-hover": "#dc595b",
       "border-error-pressed": "#d32d3d",
@@ -424,8 +424,8 @@
       "dark": "brown-900"
     },
     "surface-secondary-tint": {
-      "light": "blue-50",
-      "dark": "blue-800"
+      "light": "moss-50",
+      "dark": "moss-950"
     },
     "surface-header": {
       "light": "rgba(255, 255, 255, 0.8)",
@@ -524,20 +524,20 @@
       "dark": "brown-400"
     },
     "surface-secondary-default": {
-      "light": "blue-600",
-      "dark": "blue-600"
+      "light": "moss-500",
+      "dark": "moss-400"
     },
     "surface-secondary-hover": {
-      "light": "blue-700",
-      "dark": "blue-700"
+      "light": "moss-600",
+      "dark": "moss-500"
     },
     "surface-secondary-pressed": {
-      "light": "blue-700",
-      "dark": "blue-700"
+      "light": "moss-600",
+      "dark": "moss-500"
     },
     "surface-secondary-focused": {
-      "light": "blue-500",
-      "dark": "blue-500"
+      "light": "moss-400",
+      "dark": "moss-400"
     },
     "surface-error-default": {
       "light": "red-500",
@@ -572,8 +572,8 @@
       "dark": "brown-400"
     },
     "text-secondary-default": {
-      "light": "blue-600",
-      "dark": "blue-300"
+      "light": "moss-500",
+      "dark": "moss-200"
     },
     "text-state-error": {
       "light": "red-500",
@@ -612,16 +612,16 @@
       "dark": "grey-600"
     },
     "border-secondary": {
-      "light": "blue-200",
-      "dark": "blue-700"
+      "light": "moss-200",
+      "dark": "moss-600"
     },
     "focus-primary": {
       "light": "blue-500",
       "dark": "blue-500"
     },
     "status-live": {
-      "light": "blue-600",
-      "dark": "blue-300"
+      "light": "moss-500",
+      "dark": "moss-200"
     },
     "surface-error-invert": {
       "light": "red-50",
@@ -708,16 +708,16 @@
       "dark": "brown-700"
     },
     "text-secondary-hover": {
-      "light": "blue-700",
-      "dark": "blue-200"
+      "light": "moss-600",
+      "dark": "moss-200"
     },
     "text-secondary-pressed": {
-      "light": "blue-700",
-      "dark": "blue-200"
+      "light": "moss-600",
+      "dark": "moss-200"
     },
     "text-secondary-focused": {
-      "light": "blue-600",
-      "dark": "blue-300"
+      "light": "moss-500",
+      "dark": "moss-200"
     },
     "text-components-placeholder": {
       "light": "grey-700",
@@ -752,24 +752,24 @@
       "dark": "brown-700"
     },
     "icon-secondary-default": {
-      "light": "blue-600",
-      "dark": "blue-300"
+      "light": "moss-500",
+      "dark": "moss-200"
     },
     "icon-secondary-hover": {
-      "light": "blue-700",
-      "dark": "blue-200"
+      "light": "moss-600",
+      "dark": "moss-200"
     },
     "icon-secondary-pressed": {
-      "light": "blue-700",
-      "dark": "blue-200"
+      "light": "moss-600",
+      "dark": "moss-200"
     },
     "icon-secondary-focused": {
-      "light": "blue-500",
-      "dark": "blue-300"
+      "light": "moss-400",
+      "dark": "moss-200"
     },
     "icon-secondary-disabled": {
-      "light": "blue-200",
-      "dark": "blue-700"
+      "light": "moss-200",
+      "dark": "moss-600"
     },
     "icon-neutral": {
       "light": "grey-600",
@@ -804,24 +804,24 @@
       "dark": "brown-800"
     },
     "border-secondary-default": {
-      "light": "blue-600",
-      "dark": "blue-300"
+      "light": "moss-500",
+      "dark": "moss-200"
     },
     "border-secondary-hover": {
-      "light": "blue-700",
-      "dark": "blue-200"
+      "light": "moss-600",
+      "dark": "moss-200"
     },
     "border-secondary-pressed": {
-      "light": "blue-700",
-      "dark": "blue-200"
+      "light": "moss-600",
+      "dark": "moss-200"
     },
     "border-secondary-focused": {
-      "light": "blue-500",
-      "dark": "blue-300"
+      "light": "moss-400",
+      "dark": "moss-200"
     },
     "border-secondary-disabled": {
-      "light": "blue-50",
-      "dark": "blue-800"
+      "light": "moss-50",
+      "dark": "moss-950"
     },
     "border-error-default": {
       "light": "red-500",

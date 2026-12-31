@@ -86,7 +86,7 @@ document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark
 
 - **Tokens only.** Every color, space, size, radius, shadow and timing comes from a token. Never type a hex, a px gap, a radius or a duration in a component.
 - **Roles, not values.** Components use semantic tokens (`surface-primary-default`), never primitives (`brown-500`) and never hex. That is what makes dark mode and rebrands free.
-- **One primary action per view.** One brown primary button. Supporting actions use the secondary (blue), quiet or ghost style.
+- **One primary action per view.** One brown primary button. Supporting actions use the secondary (olive), quiet or ghost style.
 - **Flat at rest, tonal depth.** Separate areas with warm tints (`surface-tint`, `surface-wash`) and hairline borders. Shadows only appear on hover, press and overlays.
 - **Sentence case everywhere.** A capital on the first letter only. Never all capitals (no `text-transform: uppercase`), never a capital on every word. Acronyms such as CSS keep their capitals.
 - **Accessible by default.** Controls are at least 44px tall, focus is always visible (2px ring, 2px offset), text meets 4.5:1, status never relies on color alone (icon + word + color).
@@ -96,7 +96,7 @@ document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark
 
 ## Colors
 
-Coffee brown is the brand and the one main action. Blue supports it (secondary actions, calm links). Warm neutrals carry the page. Red, yellow, green and blue exist only to report status.
+Coffee brown is the brand and the one main action. Olive green supports it (secondary actions, calm links). Warm neutrals carry the page. Red, yellow, green and blue exist only to report status.
 
 ### How color is structured: three layers
 
@@ -129,11 +129,11 @@ To fix a color in dark mode, re-alias the role in the Dark mode. To rebrand, cha
 | `surface-tint` | #fbf7f5 | #1e1610 | A warm layer to group a section or panel without a shadow. |
 | `surface-wash` | #eddfd4 | #2a1e15 | A stronger warm tint: selected items, the current nav link, image frames. |
 | `surface-primary-default` | #a75e2a | #a75e2a | The one main action. Its label is `static-white`. |
-| `surface-secondary-default` | #026da7 | #026da7 | Supporting actions next to a primary one. |
+| `surface-secondary-default` | #4d6534 | #5c793e | Supporting actions next to a primary one. |
 | `text-base-default` | #0b0b0b | #ffffff | Body text and headings. |
 | `text-base-neutral` | #636363 | #9e9e9e | Secondary text: hints, captions, quiet nav links. |
 | `text-primary-default` | #a75e2a | #b97e55 | Brand accents and brand-colored text (the logo). |
-| `text-secondary-default` | #026da7 | #66b7e3 | Calm text links inside paragraphs. |
+| `text-secondary-default` | #4d6534 | #bdd9a1 | Calm text links inside paragraphs. |
 | `border-light` | #d8d8d8 | #454545 | Dividers and the border of cards. |
 | `border-strong` | #808080 | #808080 | Borders that must be seen: inputs, outlined controls (3:1). |
 | `focus-primary` | #0288d1 | #0288d1 | The keyboard focus ring. Never removed. |
@@ -153,16 +153,16 @@ Every role with its light and dark value. Use `var(--name)` in CSS.
 | `surface-disabled` | #d8d8d8 | #454545 | Fill of a disabled control. Its label is text-base-on-disabled. |
 | `surface-tint` | #fbf7f5 | #1e1610 | Warm tonal layer for sections and panels. Tonal depth, not shadows. |
 | `surface-wash` | #eddfd4 | #2a1e15 | Stronger warm wash: image frames, progress track. In light, text-primary-default on it is 3.77:1, so only at 24px+; focus-primary is 2.96:1, so keep a page-ground gap around focusable items. |
-| `surface-secondary-tint` | #e3f2fa | #013654 | Banner ground, in the theme's secondary hue. |
+| `surface-secondary-tint` | #f0f4ec | #1a2213 | Banner ground, in the theme's secondary hue. |
 | `surface-header` | rgba(255, 255, 255, 0.8) | rgba(11, 11, 11, 0.8) | Translucent sticky-header ground over the page. |
 | `surface-primary-default` | #a75e2a | #a75e2a | Primary button fill: the one call to action. Label is static-white. |
 | `surface-primary-hover` | #864b22 | #864b22 | Primary hover. |
 | `surface-primary-pressed` | #643819 | #643819 | Primary pressed. |
 | `surface-primary-focused` | #b97e55 | #b97e55 | Primary fill while keyboard-focused. static-white on it is only 3.4:1, below 4.5:1 for labels: prefer keeping surface-primary-default on focus and letting focus-primary mark it. |
-| `surface-secondary-default` | #026da7 | #026da7 | Secondary button fill: supporting actions, banner buttons. Label is static-white. |
-| `surface-secondary-hover` | #01527d | #01527d | Secondary hover. |
-| `surface-secondary-pressed` | #01527d | #01527d | Secondary pressed. |
-| `surface-secondary-focused` | #0288d1 | #0288d1 | Secondary fill while keyboard-focused. |
+| `surface-secondary-default` | #4d6534 | #5c793e | Secondary button fill: supporting actions, banner buttons. Label is static-white. |
+| `surface-secondary-hover` | #364724 | #4d6534 | Secondary hover. |
+| `surface-secondary-pressed` | #364724 | #4d6534 | Secondary pressed. |
+| `surface-secondary-focused` | #5c793e | #5c793e | Secondary fill while keyboard-focused. |
 | `surface-error-default` | #d32d3d | #d32d3d | Danger button fill. Label is static-white. |
 | `surface-error-hover` | #a92530 | #a92530 | Danger hover. |
 | `surface-error-pressed` | #7f1b23 | #7f1b23 | Danger pressed. |
@@ -188,7 +188,7 @@ Every role with its light and dark value. Use `var(--name)` in CSS.
 | `text-base-neutral` | #636363 | #9e9e9e | Hints, captions, meta and tag text on surface-page, surface-component, surface-tint, surface-wash and surface-secondary-tint. |
 | `text-base-on-disabled` | #454545 | #c5c5c5 | Text on surface-disabled. WCAG exempts disabled text, but people still need to read what a disabled field or button holds, so it is 6.7:1 in light and 5.6:1 in dark. |
 | `text-primary-default` | #a75e2a | #b97e55 | Brand accents and brand text on surface-page, surface-component and surface-tint. Never body copy. |
-| `text-secondary-default` | #026da7 | #66b7e3 | Links, quiet buttons, meta lines and counts on surface-page, surface-component, surface-tint and surface-secondary-tint. |
+| `text-secondary-default` | #4d6534 | #bdd9a1 | Links, quiet buttons, meta lines and counts on surface-page, surface-component, surface-tint and surface-secondary-tint. |
 | `text-state-error` | #d32d3d | #e58280 | Errors on surface-page and surface-component. Always paired with a word or icon. |
 | `text-state-success` | #007e55 | #61ae89 | Success text on surface-page and surface-component. Always paired with a word or icon; never told from error by hue alone. |
 | `text-state-warning` | #976d04 | #c89e00 | Warning text on surface-page and surface-component. Always paired with a word or icon. |
@@ -200,9 +200,9 @@ Every role with its light and dark value. Use `var(--name)` in CSS.
 | `text-primary-pressed` | #643819 | #e5cfbf | Brand text link, pressed. |
 | `text-primary-focused` | #a75e2a | #b97e55 | Brand text link, focused. |
 | `text-primary-disabled` | #ca9e7f | #643819 | Brand text link, disabled. Exempt from WCAG contrast. |
-| `text-secondary-hover` | #01527d | #98cfed | Secondary text link, hover. |
-| `text-secondary-pressed` | #01527d | #98cfed | Secondary text link, pressed. |
-| `text-secondary-focused` | #026da7 | #66b7e3 | Secondary text link, focused. |
+| `text-secondary-hover` | #364724 | #bdd9a1 | Secondary text link, hover. |
+| `text-secondary-pressed` | #364724 | #bdd9a1 | Secondary text link, pressed. |
+| `text-secondary-focused` | #4d6534 | #bdd9a1 | Secondary text link, focused. |
 | `text-components-placeholder` | #636363 | #9e9e9e | Placeholder text in fields. |
 | `text-components-hint` | #636363 | #b1b1b1 | Hint and limit text under fields. |
 
@@ -216,11 +216,11 @@ Every role with its light and dark value. Use `var(--name)` in CSS.
 | `icon-primary-pressed` | #643819 | #e5cfbf | Brand icon, pressed. |
 | `icon-primary-focused` | #b97e55 | #b97e55 | Brand icon, focused. |
 | `icon-primary-disabled` | #ca9e7f | #643819 | Brand icon, disabled. |
-| `icon-secondary-default` | #026da7 | #66b7e3 | Secondary icon. |
-| `icon-secondary-hover` | #01527d | #98cfed | Secondary icon, hover. |
-| `icon-secondary-pressed` | #01527d | #98cfed | Secondary icon, pressed. |
-| `icon-secondary-focused` | #0288d1 | #66b7e3 | Secondary icon, focused. |
-| `icon-secondary-disabled` | #98cfed | #01527d | Secondary icon, disabled. |
+| `icon-secondary-default` | #4d6534 | #bdd9a1 | Secondary icon. |
+| `icon-secondary-hover` | #364724 | #bdd9a1 | Secondary icon, hover. |
+| `icon-secondary-pressed` | #364724 | #bdd9a1 | Secondary icon, pressed. |
+| `icon-secondary-focused` | #5c793e | #bdd9a1 | Secondary icon, focused. |
+| `icon-secondary-disabled` | #bdd9a1 | #364724 | Secondary icon, disabled. |
 | `icon-neutral` | #808080 | #b1b1b1 | Neutral icon. |
 | `icon-disabled` | #9e9e9e | #636363 | Disabled icon. |
 | `icon-error` | #d32d3d | #e58280 | Error icon. |
@@ -237,14 +237,14 @@ Every role with its light and dark value. Use `var(--name)` in CSS.
 | `border-primary-pressed` | #643819 | #643819 | Outlined primary, pressed. |
 | `border-light` | #d8d8d8 | #454545 | Hairline separators and card edges. Decorative only, never the sole edge of a control. |
 | `border-strong` | #808080 | #808080 | Control borders (text fields) and strong separators; 3.95:1 or more on surface-page and surface-component in every theme. |
-| `border-secondary` | #98cfed | #01527d | Hairline border of the banner, in the theme's secondary hue. |
+| `border-secondary` | #bdd9a1 | #364724 | Hairline border of the banner, in the theme's secondary hue. |
 | `border-primary-focused` | #b97e55 | #b97e55 | Outlined primary control, focused. |
 | `border-primary-disabled` | #eddfd4 | #432611 | Outlined primary control, disabled. |
-| `border-secondary-default` | #026da7 | #66b7e3 | Outlined secondary control. |
-| `border-secondary-hover` | #01527d | #98cfed | Outlined secondary, hover. |
-| `border-secondary-pressed` | #01527d | #98cfed | Outlined secondary, pressed. |
-| `border-secondary-focused` | #0288d1 | #66b7e3 | Outlined secondary, focused. |
-| `border-secondary-disabled` | #e3f2fa | #013654 | Outlined secondary, disabled. |
+| `border-secondary-default` | #4d6534 | #bdd9a1 | Outlined secondary control. |
+| `border-secondary-hover` | #364724 | #bdd9a1 | Outlined secondary, hover. |
+| `border-secondary-pressed` | #364724 | #bdd9a1 | Outlined secondary, pressed. |
+| `border-secondary-focused` | #5c793e | #bdd9a1 | Outlined secondary, focused. |
+| `border-secondary-disabled` | #f0f4ec | #1a2213 | Outlined secondary, disabled. |
 | `border-error-default` | #d32d3d | #e58280 | Field and control border in error. |
 | `border-error-hover` | #a92530 | #dc595b | Error border, hover. |
 | `border-error-pressed` | #7f1b23 | #d32d3d | Error border, pressed. |
@@ -279,7 +279,7 @@ Every role with its light and dark value. Use `var(--name)` in CSS.
 | `chart-on-seq-5` | #ffffff | #0b0b0b | Text on chart-seq-5. |
 | `static-white` | #ffffff | #ffffff | Text and icons on every filled surface-primary, -secondary and -error fill, in every theme. |
 | `focus-primary` | #0288d1 | #0288d1 | 2px keyboard focus outline, offset 2px, in every theme. |
-| `status-live` | #026da7 | #66b7e3 | Live-state dot and the dot inside tags, in the theme's secondary hue. |
+| `status-live` | #4d6534 | #bdd9a1 | Live-state dot and the dot inside tags, in the theme's secondary hue. |
 | `static-black` | #0b0b0b | #0b0b0b | Text and icons that stay dark in every theme. |
 
 ### Primitive palette
@@ -296,7 +296,7 @@ Every role with its light and dark value. Use `var(--name)` in CSS.
 | **black** | 800 `#161616`, 900 `#0b0b0b` |
 | **white** | 100 `#ffffff` |
 
-Brown is the primary hue, blue the secondary (moss, the olive ramp, is kept in the palette but no role uses it). Grey, red, yellow, green and blue serve text, borders and status. Pick colors by role, never by matching step numbers across ramps (`moss-500` is about as dark as `brown-600`).
+Brown is the primary hue, moss (olive green) the secondary. Grey, red, yellow, green and blue serve text, borders and status. Pick colors by role, never by matching step numbers across ramps (`moss-500` is about as dark as `brown-600`).
 
 ### Contrast
 
@@ -305,9 +305,9 @@ Brown is the primary hue, blue the secondary (moss, the olive ramp, is kept in t
 | `text-base-default` | `surface-page` | 19.68:1 AAA | 19.68:1 AAA |
 | `text-base-neutral` | `surface-page` | 6.01:1 AA | 7.35:1 AAA |
 | `text-primary-default` | `surface-page` | 4.91:1 AA | 5.79:1 AA |
-| `text-secondary-default` | `surface-page` | 5.60:1 AA | 8.85:1 AAA |
+| `text-secondary-default` | `surface-page` | 6.51:1 AA | 12.75:1 AAA |
 | `static-white` | `surface-primary-default` | 4.91:1 AA | 4.91:1 AA |
-| `static-white` | `surface-secondary-default` | 5.60:1 AA | 5.60:1 AA |
+| `static-white` | `surface-secondary-default` | 6.51:1 AA | 4.93:1 AA |
 | `text-on-warning` | `surface-warning-default` | 7.82:1 AAA | 7.82:1 AAA |
 | `text-on-information` | `surface-information-default` | 6.74:1 AA | 6.74:1 AA |
 | `text-state-error` | `surface-page` | 4.99:1 AA | 7.34:1 AAA |
@@ -570,7 +570,7 @@ Write the phone layout first, then add rules with `min-width`:
 | Switch between views of the same content | Tabs |
 | Open a larger destination with a title and a description | Nav card |
 | Do a small action or open a tool (close, search, theme) | Icon button |
-| Go somewhere from inside a sentence | Text link (secondary blue, underlined) |
+| Go somewhere from inside a sentence | Text link (olive, underlined) |
 | Show where a page sits in a hierarchy | Breadcrumb |
 | Reach more links or actions than fit in view | Menu (dropdown) |
 

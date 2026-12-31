@@ -127,7 +127,7 @@ w('')
 for p in [
  '**Tokens only.** Every color, space, size, radius, shadow and timing comes from a token. Never type a hex, a px gap, a radius or a duration in a component.',
  '**Roles, not values.** Components use semantic tokens (`surface-primary-default`), never primitives (`brown-500`) and never hex. That is what makes dark mode and rebrands free.',
- '**One primary action per view.** One brown primary button. Supporting actions use the secondary (blue), quiet or ghost style.',
+ '**One primary action per view.** One brown primary button. Supporting actions use the secondary (olive), quiet or ghost style.',
  '**Flat at rest, tonal depth.** Separate areas with warm tints (`surface-tint`, `surface-wash`) and hairline borders. Shadows only appear on hover, press and overlays.',
  '**Sentence case everywhere.** A capital on the first letter only. Never all capitals (no `text-transform: uppercase`), never a capital on every word. Acronyms such as CSS keep their capitals.',
  '**Accessible by default.** Controls are at least 44px tall, focus is always visible (2px ring, 2px offset), text meets 4.5:1, status never relies on color alone (icon + word + color).',
@@ -140,7 +140,7 @@ w('')
 # ---------------------------------------------------------------- color
 w('## Colors')
 w('')
-w('Coffee brown is the brand and the one main action. Blue supports it (secondary actions, calm links). Warm neutrals carry the page. Red, yellow, green and blue exist only to report status.')
+w('Coffee brown is the brand and the one main action. Olive green supports it (secondary actions, calm links). Warm neutrals carry the page. Red, yellow, green and blue exist only to report status.')
 w('')
 w('### How color is structured: three layers')
 w('')
@@ -185,7 +185,7 @@ for k, v in F['primitives'].items():
     h, s = k.rsplit('-', 1); ramps.setdefault(h, []).append((int(s), v))
 order = ['brown', 'moss', 'grey', 'red', 'yellow', 'green', 'blue', 'black', 'white']
 table(['Ramp', 'Steps (light to dark)'], [[f'**{r}**', ', '.join(f'{s} `{v}`' for s, v in sorted(ramps[r]))] for r in order if r in ramps])
-w('Brown is the primary hue, blue the secondary (moss, the olive ramp, is kept in the palette but no role uses it). Grey, red, yellow, green and blue serve text, borders and status. Pick colors by role, never by matching step numbers across ramps (`moss-500` is about as dark as `brown-600`).')
+w('Brown is the primary hue, moss (olive green) the secondary. Grey, red, yellow, green and blue serve text, borders and status. Pick colors by role, never by matching step numbers across ramps (`moss-500` is about as dark as `brown-600`).')
 w('')
 w('### Contrast')
 w('')
@@ -315,7 +315,7 @@ for r in ['Fields stacked with `space-6` between them; `space-2` between label, 
 w('')
 w('### Navigation')
 w('')
-table(['The user needs to…', 'Use'], [['Move between the main sections of the site', 'Nav bar'], ['Switch between views of the same content', 'Tabs'], ['Open a larger destination with a title and a description', 'Nav card'], ['Do a small action or open a tool (close, search, theme)', 'Icon button'], ['Go somewhere from inside a sentence', 'Text link (secondary blue, underlined)'], ['Show where a page sits in a hierarchy', 'Breadcrumb'], ['Reach more links or actions than fit in view', 'Menu (dropdown)']])
+table(['The user needs to…', 'Use'], [['Move between the main sections of the site', 'Nav bar'], ['Switch between views of the same content', 'Tabs'], ['Open a larger destination with a title and a description', 'Nav card'], ['Do a small action or open a tool (close, search, theme)', 'Icon button'], ['Go somewhere from inside a sentence', 'Text link (olive, underlined)'], ['Show where a page sits in a hierarchy', 'Breadcrumb'], ['Reach more links or actions than fit in view', 'Menu (dropdown)']])
 for r in ['Always show where the person is: the current nav link sits on a tinted pill and has `aria-current="page"`; tabs show the selected tab.', 'Five or fewer links in the main bar, short noun labels, sentence case.', 'Links go somewhere, buttons do something, tabs change the view. Never swap them.', 'Each `<nav>` has its own `aria-label`. Every link, tab and button is reachable by keyboard and 44px tall.']: w('- ' + r)
 w('')
 

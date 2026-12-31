@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.0
+
+- The secondary color is olive green again (`moss-500` in light, `moss-400` fills and `moss-200` text in dark), with the same values as before 2.2.0. It was blue from 2.2.0 to 2.7.0, as a test. Buttons, links, icons, borders, banners and the live dot change; no class or token was renamed.
+- `chart-2` stays blue: beside brown, olive is too close for people with color blindness.
+
 ## 2.7.0
 
 - Charts, in their own entry points: `camel-design-system/charts.css` and `camel-design-system/charts`. `styles.css` and `initAll()` do not include them.
