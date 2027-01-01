@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Progress · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myc98hf0"><link rel="stylesheet" href="../dist/typography.css?v=myc98hf0"><link rel="stylesheet" href="../dist/components.css?v=myc98hf0"><link rel="stylesheet" href="docs.css?v=myc98hf0"><!--preload--><link rel="modulepreload" href="./component.js?v=myc98hf0"><link rel="modulepreload" href="./docs.js?v=myc98hf0"><link rel="modulepreload" href="./analytics.js?v=myc98hf0"><link rel="modulepreload" href="./kit.js?v=myc98hf0"><link rel="modulepreload" href="../dist/behavior.js?v=myc98hf0"><link rel="modulepreload" href="./anatomy.js?v=myc98hf0"><link rel="modulepreload" href="./playgrounds.js?v=myc98hf0"><link rel="preload" as="fetch" crossorigin href="../dist/tokens.flat.json?v=myc98hf0"><!--/preload-->
+<link rel="stylesheet" href="../dist/tokens.css?v=myc9rul8"><link rel="stylesheet" href="../dist/typography.css?v=myc9rul8"><link rel="stylesheet" href="../dist/components.css?v=myc9rul8"><link rel="stylesheet" href="docs.css?v=myc9rul8"><!--preload--><link rel="modulepreload" href="./component.js?v=myc9rul8"><link rel="modulepreload" href="./docs.js?v=myc9rul8"><link rel="modulepreload" href="./analytics.js?v=myc9rul8"><link rel="modulepreload" href="./kit.js?v=myc9rul8"><link rel="modulepreload" href="../dist/behavior.js?v=myc9rul8"><link rel="modulepreload" href="./anatomy.js?v=myc9rul8"><link rel="modulepreload" href="./playgrounds.js?v=myc9rul8"><link rel="preload" as="fetch" crossorigin href="../dist/tokens.flat.json?v=myc9rul8"><!--/preload-->
 </head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js?v=myc98hf0';
+import {renderComponent} from './component.js?v=myc9rul8';
 renderComponent((f,K)=>({
  current:'progress.html',level:'Atom',name:'Progress',
  lead:'A bar that shows how far along something is: a goal, a quota, an upload.',
@@ -19,7 +19,7 @@ renderComponent((f,K)=>({
  tokens:[['Track','Fill','surface-wash'],['Bar','Fill','icon-secondary-default'],['Value text','Text','text-base-default']],
  contrast:[['icon-secondary-default','surface-wash',1,'Bar against the track'],['text-base-default','surface-page',0,'Value text']],
  contrastNote:'The bar must reach 3:1 against its track, and the exact value is always given in text as well.',
- behavior:[['Width','Fills the width of its container.','Full width.'],['Value text','Above or beside the bar.','Above the bar.'],['Updates','Animate smoothly in about 150ms. No animation with reduced motion.','Same.']],
+ behavior:[['Width','Fills the width of its container.','Full width.'],['Value text','Above or beside the bar.','Above the bar.'],['Updates','Change the width and the bar moves to it, over duration-slow. No movement with reduced motion.','Same.']],
  pane:t=>'<div style="display:grid;gap:var(--space-2)"><p class="mb0 sm"><b>12 of 20 spots filled</b></p>'+K.progress({value:60})+'</div>',
  a11y:['<b>Use <code>role="progressbar"</code></b> with <code>aria-valuenow</code>, <code>aria-valuemin</code>, <code>aria-valuemax</code> and an <code>aria-label</code> naming what is measured.','<b>Always state the value in text</b> ("12 of 20"). The bar alone is not enough for low vision users.','<b>Not color alone:</b> the bar length carries the information.','<b>Announce meaningful changes</b> politely, not every percent.','<b>Contrast:</b> the bar is 3:1 or more against its track in both themes.'],
  rules:[['Always show the value as text.','Exact, and works without sight of the bar.'],['Only for a known total.','A bar that does not reflect real progress misleads.'],['Don\'t use color changes to mean "good" or "bad".','Status has its own component.'],['Don\'t shrink it below 8px.','Too thin to see.'],['Keep the label and value close to the bar.','They belong together.']],

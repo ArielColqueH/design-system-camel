@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Motion · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myc98hf0"><link rel="stylesheet" href="../dist/typography.css?v=myc98hf0"><link rel="stylesheet" href="../dist/components.css?v=myc98hf0"><link rel="stylesheet" href="docs.css?v=myc98hf0">
+<link rel="stylesheet" href="../dist/tokens.css?v=myc9rul8"><link rel="stylesheet" href="../dist/typography.css?v=myc9rul8"><link rel="stylesheet" href="../dist/components.css?v=myc9rul8"><link rel="stylesheet" href="docs.css?v=myc9rul8">
 <style>
 .tags{display:flex;flex-wrap:wrap;gap:4px}.tags span{font-size:.75rem;padding:1px 6px;border-radius:99px;background:var(--surface-wash)}
 .track{position:relative;height:28px;width:100%;max-width:220px;border-radius:14px;background:var(--surface-wash)}
@@ -9,16 +9,18 @@
 .lab{display:grid;grid-template-columns:140px 1fr;gap:var(--space-4);align-items:center;margin:var(--space-2) 0;font-size:.85rem}
 .curve{background:var(--surface-component);border:1px solid var(--border-light);border-radius:var(--radius-md)}
 .pulse{display:inline-block}
-</style><!--preload--><link rel="modulepreload" href="./docs.js?v=myc98hf0"><link rel="modulepreload" href="./analytics.js?v=myc98hf0"><link rel="preload" as="fetch" crossorigin href="../dist/tokens.flat.json?v=myc98hf0"><!--/preload-->
+.mv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:var(--space-4);margin:var(--space-4) 0}
+.mv-d{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);align-items:center;align-content:center;min-height:120px}.mv-d>.cm-navcard,.mv-d>.cm-media,.mv-d>.cm-accordion{flex:1 1 100%;min-width:0}.mv .cm-card{grid-template-rows:auto auto 1fr auto}
+</style><!--preload--><link rel="modulepreload" href="./docs.js?v=myc9rul8"><link rel="modulepreload" href="./analytics.js?v=myc9rul8"><link rel="modulepreload" href="./kit.js?v=myc9rul8"><link rel="modulepreload" href="../dist/behavior.js?v=myc9rul8"><link rel="preload" as="fetch" crossorigin href="../dist/tokens.flat.json?v=myc9rul8"><!--/preload-->
 </head>
 <body><main>
 <p class="crumb">Foundations</p>
 <h1>Motion</h1>
-<p class="lead">Short, quiet movement that confirms what the user just did. Motion never decorates a page at rest.</p>
+<p class="lead">Short, quiet movement that answers the user or shows where something came from. Each kind of change always moves the same way.</p>
 <section class="decide" aria-label="At a glance">
-<div class="dy"><h2>Why we chose this</h2><p>Motion is feedback, not decoration. It is <b>fast</b> (most things take 150ms), <b>purposeful</b> (it explains a change) and <b>optional</b> (everything has a reduced-motion version), because for some people movement causes dizziness.</p></div>
-<div class="use"><h2>Use it for</h2><ul><li>Hover, press and focus feedback: <code>duration-fast</code></li><li>Menus, dialogs and panels entering or leaving: <code>duration-base</code> (300ms)</li><li>Only <code>transform</code>, <code>opacity</code>, color and shadow</li></ul></div>
-<div class="no"><h2>Don't</h2><ul><li>Invent a timing that isn't a token, or make it bouncy.</li><li>Animate <code>width</code>, <code>height</code> or <code>top</code>.</li><li>Ship an animation without a reduced-motion version.</li></ul></div>
+<div class="dy"><h2>Why we chose this</h2><p>Motion is feedback, not decoration. It is <b>fast</b> (150 to 300ms for almost everything), <b>purposeful</b> (it explains a change) and <b>optional</b> (everything has a reduced-motion version), because for some people movement causes dizziness.</p></div>
+<div class="use"><h2>Use it for</h2><ul><li>Hover, press and focus feedback: <code>duration-fast</code></li><li>Menus, dialogs and panels opening, and cards that rise: <code>duration-base</code></li><li>Images growing and blocks entering on scroll: <code>duration-slow</code></li></ul></div>
+<div class="no"><h2>Don't</h2><ul><li>Invent a timing that isn't a token, or make it bouncy.</li><li>Move something that is not a link or a control on hover.</li><li>Ship an animation without a reduced-motion version.</li></ul></div>
 </section>
 
 <h2 id="the-scale">Durations</h2>
@@ -26,8 +28,35 @@
 <p><button class="cm-btn cm-btn--primary" id="play"><span class="cm-btn__label">Play all</span></button></p>
 
 <h2 id="easing">Easing</h2>
-<p>Easing is the speed curve of a movement. Our default is gentle: quick start, soft landing.</p>
+<p>Easing is the speed curve of a movement. Color fades use <code>easing-standard</code>. What moves uses <code>easing-out</code>: it starts at once and lands softly.</p>
 <div class="sl" id="eas"></div>
+
+<h2 id="movements">The movements</h2>
+<p>Six movements cover every component. You get them with the classes; only the last one is yours to add.</p>
+<div class="mv">
+<div class="cm-card"><h3 class="cm-card__title">Press</h3><p class="cm-card__text">A control shrinks a little while it is held down.</p><div class="mv-d"><button class="cm-chip" type="button" data-cm-toggle aria-pressed="true">Forest</button><button class="cm-chip" type="button" data-cm-toggle aria-pressed="false">Lake</button></div><p class="cm-card__text sm">Button, Icon button, Chip</p></div>
+<div class="cm-card"><h3 class="cm-card__title">Rise</h3><p class="cm-card__text">A card that is a link lifts on hover.</p><div class="mv-d"><a class="cm-navcard" href="#movements"><span class="cm-navcard__body"><span class="cm-navcard__title">The north trail</span><span class="cm-navcard__meta">6 km</span></span><svg class="cm-navcard__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div><p class="cm-card__text sm">Nav card, Card with cm-card--link</p></div>
+<div class="cm-card"><h3 class="cm-card__title">Grow</h3><p class="cm-card__text">The image of a link grows inside its frame. The frame and the title stay still.</p><div class="mv-d" id="mv-grow"></div><p class="cm-card__text sm">Media card, Feature</p></div>
+<div class="cm-card"><h3 class="cm-card__title">Mark</h3><p class="cm-card__text">What you select grows into place.</p><div class="mv-d" id="mv-mark"></div><p class="cm-card__text sm">Checkbox, Radio, Switch, Tabs, Stepper, Progress</p></div>
+<div class="cm-card"><h3 class="cm-card__title">Open</h3><p class="cm-card__text">What opens fades in from where it belongs, and leaves faster than it came.</p><div class="mv-d" id="mv-open"></div><p class="cm-card__text sm">Menu, Select, Dialog, Accordion, Tab panel, phone menu</p></div>
+<div class="cm-card"><h3 class="cm-card__title">Enter</h3><p class="cm-card__text">A block comes in the first time it is seen. You choose which ones.</p><div class="mv-d" id="mv-enter"></div><p class="cm-card__text sm">Any element with data-cm-reveal or data-cm-enter</p></div>
+</div>
+
+<h2 id="enter">Bring blocks in on scroll</h2>
+<p>Containers such as Stat, Steps, Feature or Card do not move by themselves. Add <code>data-cm-reveal</code> to the ones you want to come in, and call <code>initAll()</code>.</p>
+<pre class="card mono">&lt;!-- one block --&gt;
+&lt;article class="cm-feature" data-cm-reveal&gt;…&lt;/article&gt;
+
+&lt;!-- its children, one after another --&gt;
+&lt;div class="cm-stats" data-cm-reveal="group"&gt;…&lt;/div&gt;
+
+&lt;!-- something you insert after an action --&gt;
+&lt;div class="cm-alert cm-alert--success" role="status" data-cm-enter&gt;…&lt;/div&gt;</pre>
+<table><tr><th>Rule</th><th>Reason</th></tr>
+<tr><td>It plays once.</td><td>Seeing it again on every scroll is tiring.</td></tr>
+<tr><td>What is on screen when the page loads stays still.</td><td>Nothing flashes, and the first thing people read is there at once.</td></tr>
+<tr><td>Without JavaScript, with reduced motion and in print, everything shows.</td><td>Content never depends on an animation.</td></tr>
+<tr><td>Use it on whole blocks, not on every paragraph.</td><td>If everything moves, nothing stands out.</td></tr></table>
 
 <h2 id="components">Where components use it</h2>
 <div class="scroll"><table id="comp"></table></div>
@@ -37,8 +66,10 @@
 <table>
 <tr><th>What happens</th><th>Duration</th><th>Easing</th></tr>
 <tr><td>Hover, press, focus: color, shadow, small lift</td><td><code>duration-fast</code> 150ms</td><td><code>easing-standard</code></td></tr>
-<tr><td>Menu, dialog or panel enters or leaves</td><td><code>duration-base</code> 300ms <em>(proposed)</em></td><td><code>easing-standard</code></td></tr>
-<tr><td>One-off decorative sweep or shine</td><td><code>duration-slow</code> 600ms</td><td><code>easing-standard</code></td></tr>
+<tr><td>Menu, dialog, accordion or panel opens; a card rises</td><td><code>duration-base</code> 300ms</td><td><code>easing-out</code></td></tr>
+<tr><td>Menu or dialog closes</td><td><code>duration-fast</code> 150ms</td><td><code>easing-standard</code></td></tr>
+<tr><td>An image grows, or a block enters on scroll</td><td><code>duration-slow</code> 600ms</td><td><code>easing-out</code></td></tr>
+<tr><td>Shine across a button</td><td><code>duration-slow</code> 600ms</td><td><code>easing-standard</code></td></tr>
 <tr><td>Ambient loop, like the live dot</td><td><code>duration-loop</code> 1600ms</td><td><code>easing-loop</code></td></tr>
 </table>
 <div class="row mt3"><span class="cm-badge cm-badge--live"><span class="cm-dot cm-dot--live"></span>Live dot · duration-loop</span></div>
@@ -48,7 +79,9 @@
 <p>Your system setting right now: <b id="rm"></b></p>
 <table><tr><th>Normal</th><th>With reduced motion</th></tr>
 <tr><td>Buttons lift, scale and shine</td><td>Only the color changes, with a <code>linear</code> 150ms fade</td></tr>
-<tr><td>Checkbox, radio, chip and nav card animate</td><td>No transition</td></tr>
+<tr><td>Cards rise, images grow, marks grow into place</td><td>They change at once, with no movement</td></tr>
+<tr><td>Menus, dialogs, accordions and panels open with movement</td><td>They appear at once</td></tr>
+<tr><td>Blocks come in on scroll</td><td>They are always visible</td></tr>
 <tr><td>Live dot pulses</td><td>Static dot</td></tr></table>
 <pre class="card mono">@media (prefers-reduced-motion: reduce) {
   .cm-btn { transition: background-color var(--duration-fast) var(--easing-linear); }
@@ -65,7 +98,7 @@
 <h2 id="rules">Rules</h2>
 <table><tr><th>Rule</th><th>Reason</th></tr>
 <tr><td>Use tokens: <code>transition: background-color var(--duration-fast) var(--easing-standard)</code>.</td><td>Speed stays consistent and can change in one place.</td></tr>
-<tr><td>Animate <code>transform</code>, <code>opacity</code>, color and shadow. Avoid animating width, height or top.</td><td>Smoother and cheaper for the browser.</td></tr>
+<tr><td>Animate <code>translate</code>, <code>scale</code>, <code>opacity</code>, color and shadow. Avoid animating width, height or top.</td><td>Smoother and cheaper for the browser. Two exceptions, where the size is the message: the height of an Accordion and the width of a Progress bar.</td></tr>
 <tr><td>Nothing flashes more than 3 times a second.</td><td>Avoids seizure risk (WCAG).</td></tr>
 <tr><td>Anything that loops can be stopped, or is tiny and decorative.</td><td>Constant movement is distracting.</td></tr>
 <tr><td>Every new animation ships with a reduced-motion version.</td><td>No exceptions.</td></tr></table>
@@ -88,18 +121,23 @@
 }</pre></div></div>
 </main>
 <script type="module">
-import {shell,flat,componentUse} from './docs.js?v=myc98hf0';shell('motion.html');
+import {shell,flat,componentUse} from './docs.js?v=myc9rul8';import * as K from './kit.js?v=myc9rul8';shell('motion.html');
 const f=await flat();const use=await componentUse();
 const $=id=>document.getElementById(id);
 const m=Object.entries(f.motion);const durs=m.filter(([n])=>n.startsWith('duration-'));const eas=m.filter(([n])=>n.startsWith('easing-'));
 const clean=u=>(u||'').trim();
 $('dur').innerHTML=`<div class="sl-cols"><span>Token</span><span>Value</span><span>Preview</span><span>Used for</span></div>`+durs.map(([n,v])=>`<div class="sl-r"><div class="sl-n"><b>${n}</b><code>--${n}</code></div><div class="sl-v">${v}<small>${parseFloat(v)/1000}s</small></div><div class="sl-p"><div class="track" data-d="${n}"><i style="transition-duration:var(--${n})"></i></div></div><div class="sl-u">${clean(f.usage[n])}</div></div>`).join('');
 const pts={'ease':[.25,.1,.25,1],'ease-in-out':[.42,0,.58,1],'linear':[0,0,1,1]};
-const curve=k=>{const [a,b,c,d]=pts[k];return`<svg class="curve" width="96" height="72" viewBox="0 0 96 72"><path d="M12 60 C ${12+a*72} ${60-b*48}, ${12+c*72} ${60-d*48}, 84 12" fill="none" stroke="var(--surface-primary-default)" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="60" r="3" fill="var(--text-base-neutral)"/><circle cx="84" cy="12" r="3" fill="var(--text-base-neutral)"/></svg>`};
+const curve=k=>{const [a,b,c,d]=pts[k]||k.match(/-?[\d.]+/g).map(Number);return`<svg class="curve" width="96" height="72" viewBox="0 0 96 72"><path d="M12 60 C ${12+a*72} ${60-b*48}, ${12+c*72} ${60-d*48}, 84 12" fill="none" stroke="var(--surface-primary-default)" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="60" r="3" fill="var(--text-base-neutral)"/><circle cx="84" cy="12" r="3" fill="var(--text-base-neutral)"/></svg>`};
 $('eas').innerHTML=`<div class="sl-cols"><span>Token</span><span>Value</span><span>Curve</span><span>Used for</span></div>`+eas.map(([n,v])=>`<div class="sl-r"><div class="sl-n"><b>${n}</b><code>--${n}</code></div><div class="sl-v">${v}</div><div class="sl-p">${curve(v)}</div><div class="sl-u">${clean(f.usage[n])}</div></div>`).join('');
 let on=false;const play=()=>{on=!on;document.querySelectorAll('.track').forEach(t=>t.classList.toggle('go',on))};
 $('play').onclick=play;
 const c=n=>[...(use.any[n]||[])].sort();
 $('comp').innerHTML=`<tr><th>Token</th><th>Value</th><th>Used by</th></tr>`+m.map(([n,v])=>`<tr><td><code>${n}</code></td><td>${v}</td><td>${c(n).length?`<div class="tags">${c(n).map(x=>`<span>${x.replace('cm-','')}</span>`).join('')}</div>`:'<span class="muted">not used by a component yet</span>'}</td></tr>`).join('');
+$('mv-grow').innerHTML=K.media({href:true,n:3,meta:''}).replace('<figure ','<figure style="--cm-media-ratio:5/2" ');
+$('mv-mark').innerHTML=K.check({label:'Forest'})+K.radio({label:'Lake'})+K.sw({label:'Alerts'});
+$('mv-open').innerHTML=`<div class="cm-accordion"><details class="cm-accordion__item"><summary class="cm-accordion__summary">What to bring</summary><div class="cm-accordion__panel"><p>Water, a hat and good shoes. The last part of the trail has no shade.</p></div></details></div>`;
+const enter=()=>{$('mv-enter').innerHTML='<button class="cm-btn cm-btn--quiet" type="button"><span class="cm-btn__label">Play again</span></button><div class="cm-badge cm-badge--closed" data-cm-enter>The north trail</div>';$('mv-enter').querySelector('button').onclick=()=>{enter();$('mv-enter').querySelector('button').focus()}};enter();
+K.wireAll(document.querySelector('main'));
 const mq=matchMedia('(prefers-reduced-motion: reduce)');const show=()=>$('rm').textContent=mq.matches?'Reduce motion is ON':'Reduce motion is off';show();mq.onchange=show;
 </script></body></html>

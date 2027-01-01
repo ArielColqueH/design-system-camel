@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Iconography · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myc98hf0"><link rel="stylesheet" href="../dist/typography.css?v=myc98hf0"><link rel="stylesheet" href="../dist/components.css?v=myc98hf0"><link rel="stylesheet" href="docs.css?v=myc98hf0">
+<link rel="stylesheet" href="../dist/tokens.css?v=myc9rul8"><link rel="stylesheet" href="../dist/typography.css?v=myc9rul8"><link rel="stylesheet" href="../dist/components.css?v=myc9rul8"><link rel="stylesheet" href="docs.css?v=myc9rul8">
 <style>
 .exg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--space-4);margin:var(--space-4) 0}
 .ex{display:grid;grid-template-rows:auto 1fr auto;gap:var(--space-4);padding:var(--space-5);border:1px solid var(--border-light);border-radius:var(--radius-lg);background:var(--surface-tint)}
@@ -35,7 +35,7 @@
 .tags{display:flex;flex-wrap:wrap;gap:4px}.tags span{font-size:.75rem;padding:1px 6px;border-radius:99px;background:var(--surface-wash)}
 .toast{position:fixed;bottom:24px;right:24px;background:var(--surface-component);border:1px solid var(--border-strong);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);box-shadow:var(--shadow-large);font-size:.9rem;opacity:0;transition:opacity var(--duration-fast) var(--easing-standard);pointer-events:none}
 .toast.on{opacity:1}
-</style><!--preload--><link rel="modulepreload" href="./docs.js?v=myc98hf0"><link rel="modulepreload" href="./analytics.js?v=myc98hf0"><link rel="preload" as="fetch" crossorigin href="../dist/tokens.flat.json?v=myc98hf0"><!--/preload-->
+</style><!--preload--><link rel="modulepreload" href="./docs.js?v=myc9rul8"><link rel="modulepreload" href="./analytics.js?v=myc9rul8"><link rel="preload" as="fetch" crossorigin href="../dist/tokens.flat.json?v=myc9rul8"><!--/preload-->
 </head>
 <body><main>
 <p class="crumb">Foundations</p>
@@ -128,12 +128,12 @@
 </main>
 <div class="toast" id="toast"></div>
 <script type="module">
-import {shell,flat,componentUse} from './docs.js?v=myc98hf0';shell('iconography.html');
+import {shell,flat,componentUse} from './docs.js?v=myc9rul8';shell('iconography.html');
 const f=await flat();const use=await componentUse();
 const $=id=>document.getElementById(id);
 const NAMES="arrow-right arrow-left arrow-up-right chevron-down chevron-right x menu-2 check plus minus search mail phone brand-github brand-linkedin external-link download copy calendar clock map-pin user home settings info-circle alert-triangle circle-check circle-x alert-circle eye eye-off sun moon star heart link photo file-text code send bell trash pencil filter dots refresh".split(' ');
 const cache={};
-let curated;const get=async n=>{curated??=fetch('../icons/sprite.svg?v=myc98hf0').then(r=>r.ok?r.text():'').catch(()=>'');const m=(await curated).match(new RegExp('<symbol id="'+n+'"[^>]*>([\\s\\S]*?)</symbol>'));if(m)return '<svg viewBox="0 0 24 24">'+m[1]+'</svg>';for(let i=0;i<3;i++){try{const r=await fetch(`../icons/${n}.svg`);if(r.ok)return await r.text()}catch{}await new Promise(r=>setTimeout(r,150))}return '<svg viewBox="0 0 24 24"></svg>'};
+let curated;const get=async n=>{curated??=fetch('../icons/sprite.svg?v=myc9rul8').then(r=>r.ok?r.text():'').catch(()=>'');const m=(await curated).match(new RegExp('<symbol id="'+n+'"[^>]*>([\\s\\S]*?)</symbol>'));if(m)return '<svg viewBox="0 0 24 24">'+m[1]+'</svg>';for(let i=0;i<3;i++){try{const r=await fetch(`../icons/${n}.svg`);if(r.ok)return await r.text()}catch{}await new Promise(r=>setTimeout(r,150))}return '<svg viewBox="0 0 24 24"></svg>'};
 const load=async n=>cache[n]??=(await get(n)).replace(/<svg[^>]*>/,'<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">').replace(/<path stroke="none"[^>]*\/>/,'');
 const icon=async(n,size,sw,color)=>`<span class="ic" style="width:${size}px;height:${size}px;--sw:${sw};${color?`color:var(--${color})`:''}">${await load(n)}</span>`;
 for(let i=0;i<NAMES.length;i+=8)await Promise.all(NAMES.slice(i,i+8).map(load));

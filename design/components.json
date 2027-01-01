@@ -268,7 +268,7 @@
     "Motion",
     "150ms",
     "duration-fast",
-    "Fill and border change."
+    "Fill and border. It shrinks a little while pressed."
    ]
   ],
   "tokens": [
@@ -598,9 +598,9 @@
    ],
    [
     "Motion",
-    "150ms",
-    "duration-fast",
-    "Fill and border."
+    "300ms",
+    "duration-base",
+    "The check grows into place. Fill and border change in duration-fast."
    ]
   ],
   "tokens": [
@@ -781,9 +781,9 @@
    ],
    [
     "Motion",
-    "150ms",
-    "duration-fast",
-    "Fill and border."
+    "300ms",
+    "duration-base",
+    "The dot grows into place. Fill and border change in duration-fast."
    ]
   ],
   "tokens": [
@@ -1140,7 +1140,7 @@
     "Motion",
     "150ms",
     "duration-fast",
-    "Fill and border."
+    "Fill and border. It shrinks a little while pressed."
    ]
   ],
   "tokens": [
@@ -1745,7 +1745,7 @@
    ],
    [
     "Updates",
-    "Animate smoothly in about 150ms. No animation with reduced motion.",
+    "Change the width and the bar moves to it, over duration-slow. No movement with reduced motion.",
     "Same."
    ]
   ],
@@ -2477,9 +2477,9 @@
    ],
    [
     "Motion",
-    "150ms",
-    "duration-fast",
-    "The list fades in and drops 4px. Removed with reduced motion."
+    "300ms",
+    "duration-base",
+    "The list fades in and drops 8px; it leaves in duration-fast. Removed with reduced motion."
    ]
   ],
   "tokens": [
@@ -2587,7 +2587,7 @@
    "Mark the current item with aria-current=\"page\" for pages or aria-current=\"true\" for sections. It is shown by a fill and a heavier weight, not by color alone.",
    "Keyboard: Enter, Space and the arrows open it; arrows, Home and End move; Escape closes it and focus goes back to the trigger. Focus is always visible.",
    "Target size: the trigger and every item are at least 44px tall.",
-   "Motion: the list fades in over 150ms; with reduced motion it appears at once."
+   "Motion: the list fades in over 300ms; with reduced motion it appears at once."
   ],
   "behavior": [
    [
@@ -2712,6 +2712,12 @@
     "auto",
     "overflow-x",
     "The list scrolls sideways when tabs do not fit."
+   ],
+   [
+    "Motion",
+    "300ms",
+    "duration-base",
+    "The underline grows from the center and the new panel fades in."
    ]
   ],
   "tokens": [
@@ -2880,6 +2886,12 @@
     "2px + 2px offset",
     "focus-ring-width",
     "Color focus-primary."
+   ],
+   [
+    "Motion",
+    "300ms",
+    "duration-base",
+    "On hover it rises 2px and the chevron moves 4px."
    ]
   ],
   "tokens": [
@@ -3012,6 +3024,7 @@
   "css": [
    ".cm-card",
    ".cm-card--tint",
+   ".cm-card--link",
    ".cm-card__media"
   ],
   "specs": [
@@ -3050,6 +3063,12 @@
     "16px",
     "1rem",
     "Neutral color, line height 1.6."
+   ],
+   [
+    "Motion",
+    "300ms",
+    "duration-base",
+    "Link variant only: the card rises 4px and gains shadow-interaction."
    ]
   ],
   "tokens": [
@@ -3102,6 +3121,10 @@
     "Flat at rest, shadow only on interaction."
    ],
    [
+    "Only a card that is a link moves.",
+    "Movement on hover promises a click."
+   ],
+   [
     "Keep to two or three across on web.",
     "Wider and each card loses its weight."
    ]
@@ -3109,7 +3132,7 @@
   "a11y": [
    "A card is a group, not a control: it has no role and no focus stop. The controls inside it do.",
    "Use a real heading for the title (h2 or h3 to fit the page outline), not just styled text.",
-   "If the whole card must be clickable, use the Nav card, which is one link, instead of nesting links and buttons.",
+   "If the whole card must be clickable, use cm-card--link: there is one real link, in the title, and its area covers the card. Never wrap a card in a link.",
    "Contrast: the text passes AA on white and on the tint, in both themes.",
    "Lists of cards should be a <ul> so the count is announced."
   ],
@@ -3142,7 +3165,7 @@
    [
     "Don't use it to",
     [
-     "Link the whole block to a page. Use a Nav card.",
+     "Show a plain list of destinations. Use a Nav card.",
      "Wrap everything on the page. Too many cards flatten the hierarchy.",
      "Nest a card inside a card."
     ]
@@ -3160,6 +3183,10 @@
    [
     "With media",
     "A 16:9 image area at the top."
+   ],
+   [
+    "Link",
+    "The link in the title covers the whole card. On hover the card lifts."
    ]
   ],
   "anatomy": [
@@ -4013,9 +4040,9 @@
    ],
    [
     "Motion",
-    "150ms",
-    "duration-fast",
-    "Chevron rotation."
+    "300ms",
+    "duration-base",
+    "The panel opens by its height and fades in; the chevron turns. Where the browser cannot animate the closing, it closes at once."
    ]
   ],
   "tokens": [
@@ -4073,7 +4100,7 @@
    "Do not put buttons or links in the summary: the whole row already toggles.",
    "Use clear questions or headings in summaries, so the list can be scanned.",
    "Target size: the summary is at least 44px tall.",
-   "Motion: the chevron turn is removed with reduced motion."
+   "Motion: the opening and the chevron turn are removed with reduced motion."
   ],
   "behavior": [
    [
@@ -4721,6 +4748,12 @@
     "44px",
     "control-min-height",
     "Icon button, space-3 from the corner."
+   ],
+   [
+    "Motion",
+    "300ms",
+    "duration-base",
+    "The panel fades in and rises 16px while the backdrop darkens. It leaves in duration-fast."
    ]
   ],
   "tokens": [
@@ -5223,7 +5256,7 @@
    ],
    [
     "Zoom",
-    "The image grows a little on hover. Only when the card is a link."
+    "The image grows a little on hover. A card with a link in its title does it by itself."
    ]
   ],
   "anatomy": [
@@ -5279,10 +5312,10 @@
     "The same weight in every state, so links do not move."
    ],
    [
-    "Current line",
-    "2px",
-    "stroke-2",
-    "surface-primary-default."
+    "Motion",
+    "150ms",
+    "duration-fast",
+    "The pill and the text color fade as the section changes."
    ],
    [
     "Room above sections",
@@ -5328,11 +5361,6 @@
     "surface-wash"
    ],
    [
-    "Link",
-    "Current line",
-    "surface-primary-default"
-   ],
-   [
     "Focus ring",
     "Focus",
     "focus-primary"
@@ -5363,7 +5391,7 @@
   "a11y": [
    "Landmark: a <nav> with its own aria-label, different from the one in the nav bar.",
    "Links to real anchors: each href is the id of a section, and each section has a heading with the same words.",
-   "Current section: aria-current=\"true\". It shows as a pill and a line, not by color alone.",
+   "Current section: aria-current=\"true\". It shows as a filled pill with darker text, like the nav bar. In high contrast mode the pill gets a border.",
    "Keyboard: Tab goes through the links, Enter jumps. A link that takes focus scrolls into view.",
    "Not announced while scrolling: the mark changes in silence, so it does not interrupt reading.",
    "Reduced motion: the bar moves without animation."
@@ -5440,7 +5468,7 @@
    "Bar · Full width, translucent, with a hairline below. Its content lines up with the page.",
    "Label · \"On this page\". Hidden on phones.",
    "Link · An anchor to a section, 44px tall.",
-   "Current link · A tinted pill with a brand line below the text."
+   "Current link · A tinted pill with darker text."
   ],
   "code": "<nav class=\"cm-sectionnav\" aria-label=\"On this page\" style=\"position:static\">\n  <div class=\"cm-page cm-sectionnav__inner\">\n    <p class=\"cm-sectionnav__label\">On this page</p>\n    <ul class=\"cm-sectionnav__links\" role=\"list\">\n      <li>\n        <a href=\"#demo-overview\" aria-current=\"true\">Overview</a>\n      </li>\n      <li>\n        <a href=\"#demo-routes\">Routes</a>\n      </li>\n      <li>\n        <a href=\"#demo-what-to-bring\">What to bring</a>\n      </li>\n      <li>\n        <a href=\"#demo-prices\">Prices</a>\n      </li>\n      <li>\n        <a href=\"#demo-questions\">Questions</a>\n      </li>\n    </ul>\n  </div>\n</nav>"
  },
@@ -5660,6 +5688,12 @@
     "8px",
     "space-2",
     "Between steps."
+   ],
+   [
+    "Motion",
+    "300ms",
+    "duration-base",
+    "Fill, border and text change smoothly when you move the state to another step."
    ]
   ],
   "tokens": [
@@ -5870,11 +5904,6 @@
     "text-base-default"
    ],
    [
-    "Title",
-    "Hover",
-    "text-primary-default"
-   ],
-   [
     "Text",
     "Text",
     "text-base-neutral"
@@ -5933,8 +5962,13 @@
    ],
    [
     "Images",
-    "Cropped to fill their frame.",
-    "Same."
+    "Cropped to fill their frame. They grow 4% on hover, over duration-slow.",
+    "Cropped to fill their frame. No hover."
+   ],
+   [
+    "The whole item as a link",
+    "Put it in a card: cm-card cm-card--link cm-feature. The title link covers the card, and the card lifts on hover.",
+    "Same, without the hover."
    ]
   ],
   "js": [

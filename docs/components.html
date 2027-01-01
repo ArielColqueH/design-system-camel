@@ -2,7 +2,7 @@
 <meta name="description" content="Every component of the Camel Design System with a live preview, grouped by what it is for.">
 <meta property="og:type" content="website"><meta property="og:title" content="All components · Camel Design System"><meta property="og:description" content="Every component of the Camel Design System with a live preview, grouped by what it is for."><meta property="og:url" content="https://ds.arielcolqueh.com/docs/components"><meta property="og:image" content="https://ds.arielcolqueh.com/docs/img/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myc98hf0"><link rel="stylesheet" href="../dist/typography.css?v=myc98hf0"><link rel="stylesheet" href="../dist/components.css?v=myc98hf0"><link rel="stylesheet" href="docs.css?v=myc98hf0"><!--preload--><link rel="modulepreload" href="./docs.js?v=myc98hf0"><link rel="modulepreload" href="./analytics.js?v=myc98hf0"><link rel="modulepreload" href="./previews.js?v=myc98hf0"><link rel="modulepreload" href="./kit.js?v=myc98hf0"><link rel="modulepreload" href="../dist/behavior.js?v=myc98hf0"><!--/preload-->
+<link rel="stylesheet" href="../dist/tokens.css?v=myc9rul8"><link rel="stylesheet" href="../dist/typography.css?v=myc9rul8"><link rel="stylesheet" href="../dist/components.css?v=myc9rul8"><link rel="stylesheet" href="docs.css?v=myc9rul8"><!--preload--><link rel="modulepreload" href="./docs.js?v=myc9rul8"><link rel="modulepreload" href="./analytics.js?v=myc9rul8"><link rel="modulepreload" href="./previews.js?v=myc9rul8"><link rel="modulepreload" href="./kit.js?v=myc9rul8"><link rel="modulepreload" href="../dist/behavior.js?v=myc9rul8"><!--/preload-->
 </head>
 <body><main>
 <p class="crumb">Components</p><h1>All components</h1>
@@ -14,9 +14,9 @@
 <div role="tabpanel" id="p-level" aria-labelledby="by-level" hidden></div>
 </main>
 <script type="module">
-import {shell,SECTIONS,LEVEL} from './docs.js?v=myc98hf0';
-import {gallery} from './previews.js?v=myc98hf0';
-import * as K from './kit.js?v=myc98hf0';
+import {shell,SECTIONS,LEVEL} from './docs.js?v=myc9rul8';
+import {gallery} from './previews.js?v=myc9rul8';
+import * as K from './kit.js?v=myc9rul8';
 const USE={Actions:'Do something, or go somewhere.','Form controls':'Ask for information.',Navigation:'Say where people are and where they can go.',Content:'Present information.',Feedback:'Report a state, or ask for a decision.','Page sections':'The large blocks a page is made of.'};
 const LV={Atoms:'The smallest parts. Each works on its own.',Molecules:'Atoms combined into one unit.',Organisms:'Molecules and atoms that form a section of a page.'};
 const groups=SECTIONS.find(s=>s.id==='components').groups.filter(([g])=>g),all=groups.flatMap(([,l])=>l);

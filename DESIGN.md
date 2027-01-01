@@ -2,7 +2,7 @@
 
 Everything needed to design and build an interface with the Camel Design System: the rules, every token with its real value, the layout and responsive behavior, and every component with its anatomy, specs, states and HTML. It is written so that a person or an AI can follow it without seeing the documentation site.
 
-- **Version:** 2.9.0. If the installed package has another version, read the DESIGN.md inside it.
+- **Version:** 2.10.0. If the installed package has another version, read the DESIGN.md inside it.
 - **Source of truth:** `tokens.json`. `npm run build` turns it into the files in `dist/`.
 - **Docs:** https://ds.arielcolqueh.com/docs/ (every value here is shown live there, with a playground for each component).
 - **How to read this file:** rules written as "Always" or "Never" are hard constraints. When a value is needed, use the token named here, never the raw value.
@@ -19,7 +19,7 @@ With a bundler (Astro, Vite, Next.js):
 
 ```js
 import "camel-design-system/styles.css";               // tokens, text styles, components and fonts
-import { initAll } from "camel-design-system/behavior"; // nav bar, tabs, dialog, chips, menus, section nav
+import { initAll } from "camel-design-system/behavior"; // nav bar, tabs, dialog, chips, menus, section nav, entrances on scroll
 initAll();
 ```
 
@@ -69,6 +69,7 @@ Combine them: `<section class="cm-surface cm-surface--tint">`. Put `data-theme="
 | Dialog | Opens as a modal and closes | `data-cm-open="dialog-id"` on the opener, `data-cm-close` on buttons inside |
 | Chip | Toggles `aria-pressed` | `data-cm-toggle` on the chip |
 | Section nav | Marks the section in view with `aria-current="true"` and keeps its link visible | `.cm-sectionnav` with links to `#ids` of the page |
+| Any block | Brings it in the first time it is seen on scroll | `data-cm-reveal`, or `data-cm-reveal="group"` on the parent |
 | Menu | Opens and closes the list; arrows, Home, End and Escape; closes on a click outside | `.cm-menu` with a `.cm-menu__trigger` button and a `.cm-menu__list`. `data-cm-static` draws one open and unwired (for documentation) |
 
 Calling `initAll(root)` again is safe, so call it after adding markup (in Astro with view transitions, on `astro:page-load`). In React, manage open and selected state yourself instead of calling it on React-rendered markup.
@@ -468,16 +469,20 @@ One scale on a 4px base, with a few half steps for tight details. CSS variables 
 | Token | Value | Use |
 |---|---|---|
 | `duration-fast` | 150ms | Hover, press and focus feedback on controls: color, shadow and small movements. |
-| `duration-base` | 300ms | Elements entering or leaving: menus, dialogs, panels. Proposed; no component uses it yet. |
-| `duration-slow` | 600ms | Decorative one-off sweeps, such as the shine across a button on hover. |
+| `duration-base` | 300ms | Things that open, enter or rise: menus, dialogs, accordions, tab panels, and cards on hover. |
+| `duration-slow` | 600ms | Slow, one-time movements: an image growing inside its frame, a block entering on scroll, the shine across a button. |
 | `duration-loop` | 1600ms | One cycle of an ambient loop, such as the live status dot pulse. |
-| `easing-standard` | ease | Default curve for transitions. |
+| `easing-standard` | ease | Default curve for feedback: color, border and shadow. |
+| `easing-out` | cubic-bezier(0.22, 1, 0.36, 1) | Things that open, enter or rise: they start at once and land softly, without a bounce. |
 | `easing-loop` | ease-in-out | Looping animations, so they start and end smoothly. |
 | `easing-linear` | linear | Reduced-motion fallback: color changes with no movement. |
 
 - Hover, press, focus: `duration-fast` + `easing-standard`, animating color, background, shadow or a small transform.
-- Menus, dialogs and panels entering or leaving: `duration-base`.
-- Animate `transform`, `opacity`, color and shadow; never `width`, `height` or `top`.
+- The components already move, with six movements: **press** (buttons, icon buttons and chips shrink a little), **rise** (Nav card and `cm-card--link` lift on hover), **grow** (the image of a linked Media card or Feature grows inside its frame; its title does not change), **mark** (checks, dots, tab underline and progress grow into place), **open** (menu, dialog, accordion, tab panel and phone menu fade in) and **enter** (optional). Do not add other hover effects to them.
+- Things that open, enter or rise: `duration-base` + `easing-out`. They leave in `duration-fast`. An image that grows or a block that enters on scroll: `duration-slow` + `easing-out`.
+- To bring a block in on scroll add `data-cm-reveal`; `data-cm-reveal="group"` brings in its children one after another. `initAll()` runs it, once per block, and everything shows without it. Add `data-cm-enter` to something you insert after an action, such as an alert. Use them on whole blocks, not on every paragraph.
+- On hover only links and controls move. A container that is not a link stays still.
+- Animate `translate`, `scale`, `opacity`, color and shadow; never `width`, `height` or `top` (the Accordion and the Progress bar are the only exceptions, and they are built in).
 - Every animation has a `prefers-reduced-motion: reduce` version that removes movement but keeps feedback (for example a linear color fade).
 - Nothing flashes more than three times a second. Loops can be stopped or are tiny and decorative.
 
@@ -614,7 +619,7 @@ Below they are ordered by atomic level: **atoms** work alone, **molecules** comb
 | Menu | Molecule | `.cm-menu` `.cm-menu__trigger` `.cm-menu__chevron` `.cm-menu__list` `.cm-menu__item` `.cm-menu__icon` `.cm-menu__sep` `.cm-menu--end` `.cm-menu--block` `.cm-menu__item--danger` |
 | Tabs | Molecule | `.cm-tabs` `.cm-tab` |
 | Nav card | Molecule | `.cm-navcard` |
-| Card | Molecule | `.cm-card` `.cm-card--tint` `.cm-card__media` |
+| Card | Molecule | `.cm-card` `.cm-card--tint` `.cm-card--link` `.cm-card__media` |
 | Media card | Molecule | `.cm-media` `.cm-media--below` `.cm-media--zoom` `.cm-media__img` `.cm-media__caption` `.cm-media__meta` `.cm-media__title` `.cm-media__tag` |
 | Alert | Molecule | `.cm-alert` `.cm-alert--error` `.cm-alert--success` `.cm-alert--warning` `.cm-alert--info` |
 | Banner | Molecule | `.cm-banner` `.cm-banner--primary` `.cm-banner__copy` `.cm-banner__title` `.cm-banner__text` `.cm-banner__actions` |
@@ -775,7 +780,7 @@ Variant `cm-iconbtn--bare` for colored surfaces: transparent, takes the text col
 | Border | 1px | `border-width` | border-light at rest, border-strong on hover. |
 | Gap between buttons | 8px | `space-2` | Minimum space between two icon buttons. |
 | Focus ring | 2px + 2px offset | `focus-ring-width` | Color focus-primary. |
-| Motion | 150ms | `duration-fast` | Fill and border change. |
+| Motion | 150ms | `duration-fast` | Fill and border. It shrinks a little while pressed. |
 
 **Tokens**
 
@@ -952,7 +957,7 @@ Turns one choice on or off, or lets people pick any number from a list.
 | Mark | 16px | `icon-size-sm` | The check, 3px stroke. Indeterminate shows a dash. |
 | Label | 16px | `1rem` | Regular weight, sentence case. |
 | Focus ring | 2px + 2px offset | `focus-ring-width` | Drawn around the box. |
-| Motion | 150ms | `duration-fast` | Fill and border. |
+| Motion | 300ms | `duration-base` | The check grows into place. Fill and border change in duration-fast. |
 
 **Tokens**
 
@@ -1045,7 +1050,7 @@ Picks exactly one option from a short list. Every option stays visible.
 | Gap | 12px | `space-3` | Between circle and label. |
 | Label | 16px | `1rem` | Regular weight, sentence case. |
 | Focus ring | 2px + 2px offset | `focus-ring-width` | Around the circle. |
-| Motion | 150ms | `duration-fast` | Fill and border. |
+| Motion | 300ms | `duration-base` | The dot grows into place. Fill and border change in duration-fast. |
 
 **Tokens**
 
@@ -1254,7 +1259,7 @@ A pill to filter a list, or to choose from a short set of options such as a date
 | Gap | 8px | `space-2` | Between label and icon. Between chips: space-2. |
 | Text | 14px semibold | `0.875rem · 600` | Same as Button labels. |
 | Focus ring | 2px + 2px offset | `focus-ring-width` | Color focus-primary. |
-| Motion | 150ms | `duration-fast` | Fill and border. |
+| Motion | 150ms | `duration-fast` | Fill and border. It shrinks a little while pressed. |
 
 **Tokens**
 
@@ -1558,7 +1563,7 @@ A bar that shows how far along something is: a goal, a quota, an upload.
 |---|---|---|
 | Width | Fills the width of its container. | Full width. |
 | Value text | Above or beside the bar. | Above the bar. |
-| Updates | Animate smoothly in about 150ms. No animation with reduced motion. | Same. |
+| Updates | Change the width and the bar moves to it, over duration-slow. No movement with reduced motion. | Same. |
 
 **Accessibility**
 
@@ -1944,7 +1949,7 @@ A button that opens a short list of links or actions over the page. Also called 
 | Item padding | 12px | `space-3` | Left and right. Gap to the icon: space-3. |
 | Icon | 20px, stroke 1.5 | `icon-size-md` | Optional. |
 | Focus ring | 2px | `focus-ring-width` | Inset on items, so it stays inside the list. |
-| Motion | 150ms | `duration-fast` | The list fades in and drops 4px. Removed with reduced motion. |
+| Motion | 300ms | `duration-base` | The list fades in and drops 8px; it leaves in duration-fast. Removed with reduced motion. |
 
 **Tokens**
 
@@ -1984,7 +1989,7 @@ A button that opens a short list of links or actions over the page. Also called 
 - Mark the current item with aria-current="page" for pages or aria-current="true" for sections. It is shown by a fill and a heavier weight, not by color alone.
 - Keyboard: Enter, Space and the arrows open it; arrows, Home and End move; Escape closes it and focus goes back to the trigger. Focus is always visible.
 - Target size: the trigger and every item are at least 44px tall.
-- Motion: the list fades in over 150ms; with reduced motion it appears at once.
+- Motion: the list fades in over 300ms; with reduced motion it appears at once.
 
 **Rules**
 
@@ -2056,6 +2061,7 @@ Switches between related views of the same content on one page, without leaving 
 | Text | 14px semibold | `0.875rem · 600` | Label type, sentence case. |
 | Focus ring | 2px + 2px offset | `focus-ring-width` | Drawn inside the tab so it is not clipped. |
 | Overflow | auto | `overflow-x` | The list scrolls sideways when tabs do not fit. |
+| Motion | 300ms | `duration-base` | The underline grows from the center and the new panel fades in. |
 
 **Tokens**
 
@@ -2162,6 +2168,7 @@ A whole card that is one link: an icon, a title, a short description and a chevr
 | Chevron | 16px | `icon-size-sm` | Right edge. |
 | Hover shadow | — | `shadow-interaction` | Pressed uses shadow-pressed. |
 | Focus ring | 2px + 2px offset | `focus-ring-width` | Color focus-primary. |
+| Motion | 300ms | `duration-base` | On hover it rises 2px and the chevron moves 4px. |
 
 **Tokens**
 
@@ -2226,7 +2233,7 @@ A plain container that groups related content: a title, some text and an action.
 - **Level:** Molecule
 - **Built from:** Optional media + Title + Text + Actions (Buttons or Links)
 - **Used in:** Feature lists, case studies, pricing, summaries
-- **CSS:** `.cm-card` `.cm-card--tint` `.cm-card__media`
+- **CSS:** `.cm-card` `.cm-card--tint` `.cm-card--link` `.cm-card__media`
 
 **Use card to:**
 
@@ -2236,9 +2243,11 @@ A plain container that groups related content: a title, some text and an action.
 
 **Don't use it to:**
 
-- Link the whole block to a page. Use a Nav card.
+- Show a plain list of destinations. Use a Nav card.
 - Wrap everything on the page. Too many cards flatten the hierarchy.
 - Nest a card inside a card.
+
+**Link card**, `cm-card cm-card--link`: put one real link in `.cm-card__title` and its area covers the whole card, which lifts on hover. It also works with a Feature: `cm-card cm-card--link cm-feature`, with the link in `.cm-feature__title`. Buttons and links in the actions stay on top. Never wrap a card in an `<a>`.
 
 **Anatomy**
 
@@ -2252,6 +2261,7 @@ A plain container that groups related content: a title, some text and an action.
 - **Default:** White fill with a hairline border.
 - **Tint:** The warm tint fill, to set a card apart on a white page.
 - **With media:** A 16:9 image area at the top.
+- **Link:** The link in the title covers the whole card. On hover the card lifts.
 
 **Specs**
 
@@ -2263,6 +2273,7 @@ A plain container that groups related content: a title, some text and an action.
 | Media | aspect ratio | `16 / 9` | radius-md inside the card. |
 | Title | 20px | `1.25rem · 600` | Display font. |
 | Text | 16px | `1rem` | Neutral color, line height 1.6. |
+| Motion | 300ms | `duration-base` | Link variant only: the card rises 4px and gains shadow-interaction. |
 
 **Tokens**
 
@@ -2287,7 +2298,7 @@ A plain container that groups related content: a title, some text and an action.
 
 - A card is a group, not a control: it has no role and no focus stop. The controls inside it do.
 - Use a real heading for the title (h2 or h3 to fit the page outline), not just styled text.
-- If the whole card must be clickable, use the Nav card, which is one link, instead of nesting links and buttons.
+- If the whole card must be clickable, use cm-card--link: there is one real link, in the title, and its area covers the card. Never wrap a card in a link.
 - Contrast: the text passes AA on white and on the tint, in both themes.
 - Lists of cards should be a <ul> so the count is announced.
 
@@ -2297,6 +2308,7 @@ A plain container that groups related content: a title, some text and an action.
 - Never nest cards. *(The hierarchy becomes muddy.)*
 - One action at the end, or none. *(Several actions compete.)*
 - Don't add shadow. *(Flat at rest, shadow only on interaction.)*
+- Only a card that is a link moves. *(Movement on hover promises a click.)*
 - Keep to two or three across on web. *(Wider and each card loses its weight.)*
 
 **HTML**
@@ -2346,7 +2358,7 @@ An image with its caption, on its own or as the media of a Page header.
 
 - **Caption on the image (default):** White text on a dark veil.
 - **Caption below:** For long captions, or images that must be seen whole.
-- **Zoom:** The image grows a little on hover. Only when the card is a link.
+- **Zoom:** The image grows a little on hover. A card with a link in its title does it by itself.
 
 **Specs**
 
@@ -2990,6 +3002,7 @@ Shows which step of a form you are on, what is done and what is left.
 | Check icon | 16px | `icon-size-sm` | Stroke 2. |
 | Text | 14px, semibold | `type-label` |  |
 | Gap | 8px | `space-2` | Between steps. |
+| Motion | 300ms | `duration-base` | Fill, border and text change smoothly when you move the state to another step. |
 
 **Tokens**
 
@@ -3300,7 +3313,7 @@ A list of headings that each open to reveal more. Good for FAQs and long, option
 | Chevron | 8px square, 2px stroke | `space-2` | Rotates 180 degrees on open. |
 | Text | 16px | `1rem` | Summary semibold, panel regular. |
 | Focus ring | 2px + 2px offset | `focus-ring-width` | Color focus-primary. |
-| Motion | 150ms | `duration-fast` | Chevron rotation. |
+| Motion | 300ms | `duration-base` | The panel opens by its height and fades in; the chevron turns. Where the browser cannot animate the closing, it closes at once. |
 
 **Tokens**
 
@@ -3328,7 +3341,7 @@ A list of headings that each open to reveal more. Good for FAQs and long, option
 - Do not put buttons or links in the summary: the whole row already toggles.
 - Use clear questions or headings in summaries, so the list can be scanned.
 - Target size: the summary is at least 44px tall.
-- Motion: the chevron turn is removed with reduced motion.
+- Motion: the opening and the chevron turn are removed with reduced motion.
 
 **Rules**
 
@@ -3733,7 +3746,7 @@ Links to the sections of one long page. It sticks under the nav bar and marks wh
 1. Bar · Full width, translucent, with a hairline below. Its content lines up with the page.
 2. Label · "On this page". Hidden on phones.
 3. Link · An anchor to a section, 44px tall.
-4. Current link · A tinted pill with a brand line below the text.
+4. Current link · A tinted pill with darker text.
 
 **Specs**
 
@@ -3744,7 +3757,7 @@ Links to the sections of one long page. It sticks under the nav bar and marks wh
 | Link height | 44px | `control-min-height` | min-height. |
 | Link padding | 12px | `space-3` | Left and right. |
 | Text | 14px, semibold | `type-label` | The same weight in every state, so links do not move. |
-| Current line | 2px | `stroke-2` | surface-primary-default. |
+| Motion | 150ms | `duration-fast` | The pill and the text color fade as the section changes. |
 | Room above sections | 32px | `space-8` | Added to both bars when a link jumps. |
 
 **Tokens**
@@ -3758,7 +3771,6 @@ Links to the sections of one long page. It sticks under the nav bar and marks wh
 | Link | Hover fill | `surface-tint` |
 | Link | Current text | `text-base-default` |
 | Link | Current fill | `surface-wash` |
-| Link | Current line | `surface-primary-default` |
 | Focus ring | Focus | `focus-primary` |
 
 **Behavior**
@@ -3785,7 +3797,7 @@ Links to the sections of one long page. It sticks under the nav bar and marks wh
 
 - Landmark: a <nav> with its own aria-label, different from the one in the nav bar.
 - Links to real anchors: each href is the id of a section, and each section has a heading with the same words.
-- Current section: aria-current="true". It shows as a pill and a line, not by color alone.
+- Current section: aria-current="true". It shows as a filled pill with darker text, like the nav bar. In high contrast mode the pill gets a border.
 - Keyboard: Tab goes through the links, Enter jumps. A link that takes focus scrolls into view.
 - Not announced while scrolling: the mark changes in silence, so it does not interrupt reading.
 - Reduced motion: the bar moves without animation.
@@ -4009,7 +4021,6 @@ One item told with images and words: a project, a product or a place.
 |---|---|---|
 | Short fact | Text | `text-base-neutral` |
 | Title | Text | `text-base-default` |
-| Title | Hover | `text-primary-default` |
 | Text | Text | `text-base-neutral` |
 | Image | Border | `border-light` |
 | Image | Fill while it loads | `surface-wash` |
@@ -4026,7 +4037,8 @@ One item told with images and words: a project, a product or a place.
 | Topic | Web | Mobile |
 |---|---|---|
 | Layout | Two columns from 1024px. | One column, images first. |
-| Images | Cropped to fill their frame. | Same. |
+| Images | Cropped to fill their frame. They grow 4% on hover, over duration-slow. | Cropped to fill their frame. No hover. |
+| The whole item as a link | Put it in a card: cm-card cm-card--link cm-feature. The title link covers the card, and the card lifts on hover. | Same, without the hover. |
 
 **Accessibility**
 
@@ -4121,6 +4133,7 @@ Use a native `<dialog class="cm-dialog cm-dialog--modal">` opened with `showModa
 | Border | 1px | `border-width` | border-light. |
 | Backdrop | 60% black | `black-900 · 60%` | Darkens the page behind. |
 | Close button | 44px | `control-min-height` | Icon button, space-3 from the corner. |
+| Motion | 300ms | `duration-base` | The panel fades in and rises 16px while the backdrop darkens. It leaves in duration-fast. |
 
 **Tokens**
 

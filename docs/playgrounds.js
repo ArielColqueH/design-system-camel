@@ -1,6 +1,6 @@
 // Playgrounds for every component page. Each one: controls + a render function that returns the component's HTML.
 // The code panel is generated from that same HTML, so the code shown always matches the preview.
-import * as K from './kit.js?v=myc98hf0';
+import * as K from './kit.js?v=myc9rul8';
 
 const opt=(id,label,options,value)=>({id,label,type:'select',options,value});
 const chk=(id,label,value=false)=>({id,label,type:'check',value});
@@ -24,7 +24,7 @@ export const PG={
   render:v=>K.badge({label:v.label||'Label',v:v.v,dot:v.dot})},
  'breadcrumb.html':{controls:[opt('n','Levels',['2','3','4'],'3'),txt('cur','Current page','Case study')],
   render:v=>{const base=['Home','Work','Projects'];const items=[...base.slice(0,+v.n-1),v.cur||'Current page'];return K.crumbs({items})}},
- 'card.html':{controls:[txt('title','Title','Walking in the park'),txt('text','Text','A short guide to the routes we use and what to bring.'),chk('media','Show media',true),chk('tint','Warm tint'),chk('actions','Show action',true)],
+ 'card.html':{controls:[txt('title','Title','Walking in the park'),txt('text','Text','A short guide to the routes we use and what to bring.'),chk('media','Show media',true),chk('tint','Warm tint'),chk('actions','Show action',true),chk('link','The whole card is a link')],
   render:v=>w(340,K.cardBox({title:v.title||'Title',text:v.text||'',media:v.media,tint:v.tint,actions:v.actions}))},
  'chart.html':{controls:[txt('title','Title','How people get to work'),txt('n','Note','47 answers'),chk('note','Show a remark'),chk('tab','Show the data table',true)],render:v=>w(520,K.ch.chart({title:v.title||'Title',n:v.n,body:K.ch.barlist(),note:v.note?'People could give one answer.':'',tab:v.tab?K.ch.table(['Way','Percent','Answers'],K.ch.T.map(([a,b,c])=>[a,b+'%',c])):''}))},
  'bar-list.html':{controls:[opt('kind','Kind',['One group','Comparison']),opt('n','Rows',['2','3','4'],'3'),txt('label','First label','Walk'),rng('v','First value',64)],render:v=>w(620,v.kind==='Comparison'?K.ch.legend([['Adults','1'],['Students','2']])+K.ch.compare(K.ch.CMP.slice(0,+v.n).map((r,i)=>i?r:[v.label||'Label',+v.v,r[2],r[3]])):K.ch.barlist(K.ch.T.slice(0,+v.n).map((r,i)=>i?r:[v.label||'Label',+v.v,Math.round(v.v*.47)])))},

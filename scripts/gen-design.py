@@ -59,7 +59,7 @@ w('With a bundler (Astro, Vite, Next.js):')
 w('')
 w('```js')
 w('import "camel-design-system/styles.css";               // tokens, text styles, components and fonts')
-w('import { initAll } from "camel-design-system/behavior"; // nav bar, tabs, dialog, chips, menus, section nav')
+w('import { initAll } from "camel-design-system/behavior"; // nav bar, tabs, dialog, chips, menus, section nav, entrances on scroll')
 w('initAll();')
 w('```')
 w('')
@@ -107,6 +107,7 @@ table(['Component', 'What `initAll()` does', 'Markup it needs'], [
  ['Dialog', 'Opens as a modal and closes', '`data-cm-open="dialog-id"` on the opener, `data-cm-close` on buttons inside'],
  ['Chip', 'Toggles `aria-pressed`', '`data-cm-toggle` on the chip'],
  ['Section nav', 'Marks the section in view with `aria-current="true"` and keeps its link visible', '`.cm-sectionnav` with links to `#ids` of the page'],
+ ['Any block', 'Brings it in the first time it is seen on scroll', '`data-cm-reveal`, or `data-cm-reveal="group"` on the parent'],
  ['Menu', 'Opens and closes the list; arrows, Home, End and Escape; closes on a click outside', '`.cm-menu` with a `.cm-menu__trigger` button and a `.cm-menu__list`. `data-cm-static` draws one open and unwired (for documentation)'],
 ])
 w('Calling `initAll(root)` again is safe, so call it after adding markup (in Astro with view transitions, on `astro:page-load`). In React, manage open and selected state yourself instead of calling it on React-rendered markup.')
@@ -253,7 +254,7 @@ table(['Token', 'Value', 'Use'], [[code(k), v, clean(U.get(k, ''))] for k, v in 
 w('## Motion')
 w('')
 table(['Token', 'Value', 'Use'], [[code(k), v, clean(U.get(k, ''))] for k, v in F['motion'].items()])
-for r in ['Hover, press, focus: `duration-fast` + `easing-standard`, animating color, background, shadow or a small transform.', 'Menus, dialogs and panels entering or leaving: `duration-base`.', 'Animate `transform`, `opacity`, color and shadow; never `width`, `height` or `top`.', 'Every animation has a `prefers-reduced-motion: reduce` version that removes movement but keeps feedback (for example a linear color fade).', 'Nothing flashes more than three times a second. Loops can be stopped or are tiny and decorative.']: w('- ' + r)
+for r in ['Hover, press, focus: `duration-fast` + `easing-standard`, animating color, background, shadow or a small transform.', 'The components already move, with six movements: **press** (buttons, icon buttons and chips shrink a little), **rise** (Nav card and `cm-card--link` lift on hover), **grow** (the image of a linked Media card or Feature grows inside its frame; its title does not change), **mark** (checks, dots, tab underline and progress grow into place), **open** (menu, dialog, accordion, tab panel and phone menu fade in) and **enter** (optional). Do not add other hover effects to them.', 'Things that open, enter or rise: `duration-base` + `easing-out`. They leave in `duration-fast`. An image that grows or a block that enters on scroll: `duration-slow` + `easing-out`.', 'To bring a block in on scroll add `data-cm-reveal`; `data-cm-reveal="group"` brings in its children one after another. `initAll()` runs it, once per block, and everything shows without it. Add `data-cm-enter` to something you insert after an action, such as an alert. Use them on whole blocks, not on every paragraph.', 'On hover only links and controls move. A container that is not a link stays still.', 'Animate `translate`, `scale`, `opacity`, color and shadow; never `width`, `height` or `top` (the Accordion and the Progress bar are the only exceptions, and they are built in).', 'Every animation has a `prefers-reduced-motion: reduce` version that removes movement but keeps feedback (for example a linear color fade).', 'Nothing flashes more than three times a second. Loops can be stopped or are tiny and decorative.']: w('- ' + r)
 w('')
 
 # ---------------------------------------------------------------- responsive
@@ -355,6 +356,7 @@ EXTRA = {
  'dialog': ['Use a native `<dialog class="cm-dialog cm-dialog--modal">` opened with `showModal()`, so focus is trapped and Escape closes it. Width: 400px on tablet and desktop; on phones the screen width minus 16px each side, with the action buttons stacked full width (primary on top). Padding `space-6`, title 24px, `radius-xl`, `shadow-large`, a 60% black backdrop.'],
  'alert': ['The dismiss control is the bare icon button (`cm-iconbtn cm-iconbtn--bare`): no fill or border, the text color, a tint of that color on hover; 32px inside the alert with a 44px hit area.'],
  'icon-button': ['Variant `cm-iconbtn--bare` for colored surfaces: transparent, takes the text color, tints itself with that color on hover and press.'],
+ 'card': ['**Link card**, `cm-card cm-card--link`: put one real link in `.cm-card__title` and its area covers the whole card, which lifts on hover. It also works with a Feature: `cm-card cm-card--link cm-feature`, with the link in `.cm-feature__title`. Buttons and links in the actions stay on top. Never wrap a card in an `<a>`.'],
  'text-field': ['Disabled fields keep their value readable: `surface-disabled` fill with `text-base-on-disabled` text.'],
 }
 for lv, ks in order:

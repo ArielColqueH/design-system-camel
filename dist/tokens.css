@@ -260,6 +260,7 @@
   --duration-slow: 600ms;
   --duration-loop: 1600ms;
   --easing-standard: ease;
+  --easing-out: cubic-bezier(0.22, 1, 0.36, 1);
   --easing-loop: ease-in-out;
   --easing-linear: linear;
   /* breakpoint */

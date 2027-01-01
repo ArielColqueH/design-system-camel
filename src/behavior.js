@@ -52,7 +52,9 @@ export function initTabs(root = document) {
         tab.setAttribute("aria-selected", String(on));
         tab.tabIndex = on ? 0 : -1;
         const panel = document.getElementById(tab.getAttribute("aria-controls"));
-        if (panel) panel.hidden = !on;
+        if (!panel) continue;
+        if (on && panel.hidden) panel.setAttribute("data-cm-enter", ""); // a panel that was hidden fades in; the first one, on load, does not
+        panel.hidden = !on;
       }
     };
     for (const tab of tabs) {
@@ -197,6 +199,41 @@ export function initSectionNav(root = document) {
   }
 }
 
+/** Entrance on scroll, for the blocks you choose. data-cm-reveal on an element brings it in once, the first time it is
+    seen; data-cm-reveal="group" brings in its children one after another. What is on screen when the page loads stays
+    still, and with reduced motion or without this script everything simply shows. */
+export function initReveal(root = document) {
+  if (typeof IntersectionObserver === "undefined" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const waiting = [];
+  // Only what is below the screen, and no taller than it, so every block that waits is sure to be seen
+  const canWait = (target) => {
+    const { top, height } = target.getBoundingClientRect();
+    return top >= innerHeight && height <= innerHeight;
+  };
+  for (const el of all(root, "[data-cm-reveal]")) {
+    if (!once(el, "Reveal")) continue;
+    for (const target of el.dataset.cmReveal === "group" ? el.children : [el])
+      if (canWait(target)) waiting.push(target);
+  }
+  if (!waiting.length) return;
+  const seen = new IntersectionObserver((entries) => {
+    entries.filter((e) => e.isIntersecting).forEach(({ target }, i) => {
+      seen.unobserve(target);
+      target.style.setProperty("--cm-i", String(Math.min(i, 6)));
+      target.setAttribute("data-cm-seen", "in");
+      target.addEventListener("animationend", (e) => {
+        if (e.target !== target) return;
+        target.removeAttribute("data-cm-seen");
+        target.style.removeProperty("--cm-i");
+      });
+    });
+  }, { threshold: 0.15 });
+  for (const target of waiting) {
+    target.setAttribute("data-cm-seen", "wait");
+    seen.observe(target);
+  }
+}
+
 export function initAll(root = document) {
   initNav(root);
   initTabs(root);
@@ -204,4 +241,5 @@ export function initAll(root = document) {
   initChips(root);
   initMenus(root);
   initSectionNav(root);
+  initReveal(root);
 }

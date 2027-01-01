@@ -39,7 +39,7 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; line-heig
   border: 0; border-radius: var(--radius-md); cursor: pointer; text-decoration: none;
   font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.4; font-weight: 600;
   white-space: nowrap; text-overflow: ellipsis;
-  transition: transform var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard), background-color var(--duration-fast) var(--easing-standard);
+  transition: transform var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard), background-color var(--duration-fast) var(--easing-standard), color var(--duration-fast) var(--easing-standard);
 }
 .cm-btn__label { overflow: hidden; text-overflow: ellipsis; }
 .cm-btn__arrow { width: var(--icon-size-sm); height: var(--icon-size-sm); flex: none; transition: transform var(--duration-fast) var(--easing-standard); }
@@ -82,7 +82,7 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; line-heig
 .cm-field__label { font-size: 0.875rem; line-height: 1.4; font-weight: 600; color: var(--text-base-default); }
 .cm-field__input { min-height: var(--control-min-height); box-sizing: border-box; padding: 0 var(--space-4);
   border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface-component);
-  color: var(--text-base-default); font: inherit; font-size: 1rem; }
+  color: var(--text-base-default); font: inherit; font-size: 1rem; transition: border-color var(--duration-fast) var(--easing-standard), background-color var(--duration-fast) var(--easing-standard); }
 .cm-field__hint { font-size: 0.875rem; line-height: 1.6; color: var(--text-base-neutral); margin: 0; }
 .cm-field__input::placeholder { color: var(--text-components-placeholder); opacity: 1; }
 .cm-field__input:hover { border-color: var(--border-primary-hover); }
@@ -200,7 +200,7 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; line-heig
 }
 .cm-iconbtn { width: var(--control-min-height); height: var(--control-min-height); display: inline-grid; place-items: center; border: var(--border-width) solid var(--border-light);
   border-radius: var(--radius-md); background: var(--surface-page); color: var(--text-base-default); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
-  transition: background-color var(--duration-fast) var(--easing-standard), border-color var(--duration-fast) var(--easing-standard); }
+  transition: background-color var(--duration-fast) var(--easing-standard), border-color var(--duration-fast) var(--easing-standard), color var(--duration-fast) var(--easing-standard), scale var(--duration-fast) var(--easing-standard); }
 .cm-iconbtn:hover { background: var(--surface-tint); border-color: var(--border-strong); }
 .cm-iconbtn:active { background: var(--surface-wash); }
 .cm-iconbtn:focus-visible { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: var(--focus-ring-offset); }
@@ -286,7 +286,7 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; line-heig
 /* Select: native control, custom chevron */
 .cm-select { position: relative; }
 .cm-select__control { width: 100%; min-height: var(--control-min-height); box-sizing: border-box; appearance: none; padding: 0 var(--space-11) 0 var(--space-4);
-  border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface-component); color: var(--text-base-default); font: inherit; font-size: 1rem; cursor: pointer; }
+  border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface-component); color: var(--text-base-default); font: inherit; font-size: 1rem; cursor: pointer; transition: border-color var(--duration-fast) var(--easing-standard), background-color var(--duration-fast) var(--easing-standard); }
 .cm-select__control:hover { border-color: var(--border-primary-hover); }
 .cm-select__control:focus-visible { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: var(--focus-ring-offset); }
 .cm-select__control:disabled { background: var(--surface-disabled); border-color: var(--surface-disabled); color: var(--text-base-on-disabled); -webkit-text-fill-color: var(--text-base-on-disabled); opacity: 1; cursor: not-allowed; }
@@ -323,7 +323,7 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; line-heig
 /* Chip: a filter you can switch on, optionally removable */
 .cm-chip { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-min-height); box-sizing: border-box; padding: 0 var(--space-4);
   border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-pill); background: var(--surface-component); color: var(--text-base-default);
-  font: inherit; font-size: 0.875rem; font-weight: 600; line-height: 1.4; cursor: pointer; transition: background-color var(--duration-fast) var(--easing-standard), border-color var(--duration-fast) var(--easing-standard); }
+  font: inherit; font-size: 0.875rem; font-weight: 600; line-height: 1.4; cursor: pointer; transition: background-color var(--duration-fast) var(--easing-standard), border-color var(--duration-fast) var(--easing-standard), color var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard), scale var(--duration-fast) var(--easing-standard); }
 .cm-chip:hover { border-color: var(--border-primary-hover); }
 .cm-chip:focus-visible { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: var(--focus-ring-offset); }
 .cm-chip[aria-pressed="true"] { background: var(--surface-tint); border-color: var(--border-primary-default); color: var(--text-primary-default); }
@@ -332,11 +332,13 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; line-heig
 
 /* Tabs */
 .cm-tabs { display: flex; gap: var(--space-2); border-bottom: var(--border-width) solid var(--border-light); overflow-x: auto; scrollbar-width: thin; }
-.cm-tab { min-height: var(--control-min-height); padding: 0 var(--space-4); border: 0; background: none; color: var(--text-base-neutral);
-  font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.cm-tab { position: relative; min-height: var(--control-min-height); padding: 0 var(--space-4); border: 0; background: none; color: var(--text-base-neutral);
+  font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: color var(--duration-fast) var(--easing-standard); }
+.cm-tab::after { content: ""; position: absolute; inset: auto 0 0; height: var(--stroke-2); background: var(--surface-primary-default); scale: 0 1; }
 .cm-tab:hover { color: var(--text-primary-hover); }
 .cm-tab:focus-visible { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: calc(var(--focus-ring-offset) * -1); }
-.cm-tab[aria-selected="true"] { color: var(--text-primary-default); box-shadow: inset 0 calc(var(--stroke-2) * -1) 0 var(--surface-primary-default); }
+.cm-tab[aria-selected="true"] { color: var(--text-primary-default); }
+.cm-tab[aria-selected="true"]::after { scale: 1; }
 .cm-tab:disabled { color: var(--text-base-on-disabled); opacity: 0.6; cursor: not-allowed; }
 
 /* Navigable card: a whole-card link with icon, title, meta and chevron */
@@ -411,6 +413,15 @@ textarea.cm-field__input { min-height: calc(var(--control-min-height) * 2.5); pa
 .cm-card__title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; line-height: 1.3; }
 .cm-card__text { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--text-base-neutral); }
 .cm-card__actions { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+/* Link card: the link in the title covers the whole card, which answers as one piece. Works on a Feature inside a Card too. Buttons and links in the actions stay on top. */
+.cm-card--link { position: relative; transition: box-shadow var(--duration-fast) var(--easing-standard); }
+.cm-card--link :is(.cm-card__title, .cm-feature__title) a { color: inherit; text-decoration: none; }
+.cm-card--link :is(.cm-card__title, .cm-feature__title) a::after { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: var(--radius-lg); }
+.cm-card--link :is(.cm-card__title, .cm-feature__title) a:focus-visible { outline: none; }
+.cm-card--link:has(:is(.cm-card__title, .cm-feature__title) a:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: var(--focus-ring-offset); }
+.cm-card--link :is(.cm-card__actions, .cm-feature__actions) { position: relative; z-index: 2; }
+@media (hover: hover) { .cm-card--link:hover { box-shadow: var(--shadow-interaction); } }
+.cm-card--link:active { box-shadow: var(--shadow-pressed); }
 
 /* Accordion: native details/summary, one item each */
 .cm-accordion { border-top: var(--border-width) solid var(--border-light); }
@@ -431,7 +442,7 @@ textarea.cm-field__input { min-height: calc(var(--control-min-height) * 2.5); pa
 .cm-breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); list-style: none; margin: 0; padding: 0; }
 .cm-breadcrumb li { display: inline-flex; align-items: center; min-height: var(--control-min-height); font-size: 0.875rem; line-height: 1.4; }
 .cm-breadcrumb li + li::before { content: "/"; margin-right: var(--space-2); color: var(--text-base-neutral); }
-.cm-breadcrumb a { color: var(--text-secondary-default); text-decoration: underline; text-decoration-thickness: var(--border-width); text-underline-offset: 3px; }
+.cm-breadcrumb a { color: var(--text-secondary-default); text-decoration: underline; text-decoration-thickness: var(--border-width); text-underline-offset: 3px; transition: color var(--duration-fast) var(--easing-standard); }
 .cm-breadcrumb a:hover { color: var(--text-secondary-hover); }
 .cm-breadcrumb a:focus-visible { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-xs); }
 .cm-breadcrumb [aria-current="page"] { font-weight: 600; color: var(--text-base-default); }
@@ -458,7 +469,7 @@ dialog.cm-dialog:not([open]) { display: none; }
 .cm-dialog--modal::backdrop { background: color-mix(in srgb, var(--black-900) 60%, transparent); }
 
 @media (prefers-reduced-motion: reduce) {
-  .cm-check__box, .cm-radio__box, .cm-chip, .cm-navcard, .cm-iconbtn, .cm-switch__track, .cm-switch__thumb, .cm-link, .cm-accordion__summary::after { transition: none; }
+  .cm-check__box, .cm-radio__box, .cm-chip, .cm-navcard, .cm-card--link, .cm-iconbtn, .cm-field__input, .cm-select__control, .cm-tab, .cm-switch__track, .cm-switch__thumb, .cm-link, .cm-breadcrumb a, .cm-accordion__summary::after { transition: none; }
   .cm-btn, .cm-btn__arrow { transition: background-color var(--duration-fast) var(--easing-linear), color var(--duration-fast) var(--easing-linear); }
   .cm-btn:hover, .cm-btn:active { transform: none; }
   .cm-btn::after { display: none; }
@@ -487,7 +498,6 @@ dialog.cm-dialog:not([open]) { display: none; }
 .cm-menu__list { position: absolute; z-index: var(--z-dropdown); top: calc(100% + var(--space-1)); left: 0; box-sizing: border-box; min-width: max(100%, 200px); max-width: min(320px, calc(100vw - 2 * var(--gutter-mobile)));
   margin: 0; padding: var(--space-2); list-style: none; display: grid; gap: var(--space-0-5);
   background: var(--surface-component); border: var(--border-width) solid var(--border-light); border-radius: var(--radius-lg); box-shadow: var(--shadow-large); }
-.cm-menu__list:not([hidden]) { animation: cm-menu-in var(--duration-fast) var(--easing-standard); }
 @keyframes cm-menu-in { from { opacity: 0; transform: translateY(calc(var(--space-1) * -1)); } }
 .cm-menu--end .cm-menu__list { left: auto; right: 0; }
 .cm-menu--block { display: block; }
@@ -506,7 +516,6 @@ dialog.cm-dialog:not([open]) { display: none; }
 .cm-menu__item--danger .cm-menu__icon { color: var(--icon-error); }
 .cm-menu__sep { height: var(--border-width); margin: var(--space-1) calc(var(--space-2) * -1); background: var(--border-light); }
 @media (prefers-reduced-motion: reduce) {
-  .cm-menu__list:not([hidden]) { animation: none; }
   .cm-menu__trigger, .cm-menu__chevron, .cm-menu__item { transition: none; }
 }
 /* In a nav bar on a phone the list opens in place and pushes what is below, instead of covering it */
@@ -550,7 +559,6 @@ dialog.cm-dialog:not([open]) { display: none; }
 .cm-media__title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--type-brand-size); line-height: var(--type-brand-leading); overflow-wrap: anywhere; }
 /* A link in the title covers the whole card: its hit area spills over the figure, which clips it */
 .cm-media__title a { color: inherit; text-decoration: none; }
-.cm-media__title a:hover { text-decoration: underline; text-underline-offset: var(--space-1); }
 .cm-media__title a:focus-visible { outline: none; }
 .cm-media__title a::after { content: ""; position: absolute; inset: -100vmax; }
 .cm-media:has(a:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: var(--focus-ring-offset); }
@@ -558,9 +566,6 @@ dialog.cm-dialog:not([open]) { display: none; }
 .cm-media--below { border: var(--border-width) solid var(--border-light); background: var(--surface-component); }
 .cm-media--below .cm-media__caption { grid-area: 2 / 1; padding: var(--space-4) var(--space-5) var(--space-5); background: none; color: inherit; }
 .cm-media--below .cm-media__meta { color: var(--text-base-neutral); }
-.cm-media--zoom .cm-media__img { transition: transform var(--duration-slow) var(--easing-standard); }
-@media (hover: hover) { .cm-media--zoom:hover .cm-media__img { transform: scale(1.04); } }
-@media (prefers-reduced-motion: reduce) { .cm-media--zoom .cm-media__img { transition: none; } .cm-media--zoom:hover .cm-media__img { transform: none; } }
 
 /* Section nav: jumps between the sections of one long page. Sticks under the nav bar, or to the top of a page without one.
    Set --cm-sectionnav-top on :root for another offset. */
@@ -571,12 +576,12 @@ html:has(.cm-nav) { --cm-nav-offset: var(--nav-height-mobile); }
 .cm-sectionnav__label { display: none; flex: none; margin: 0; font-size: var(--type-body-small-size); line-height: var(--type-body-small-leading); color: var(--text-base-neutral); }
 .cm-sectionnav__links { flex: 1; display: flex; gap: var(--space-1); min-width: 0; margin: 0; padding: var(--space-1); list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
 .cm-sectionnav__links::-webkit-scrollbar { display: none; }
-.cm-sectionnav__links a { position: relative; display: inline-flex; align-items: center; min-height: var(--control-min-height); box-sizing: border-box; padding: 0 var(--space-3); border-radius: var(--radius-md); white-space: nowrap; text-decoration: none;
+.cm-sectionnav__links a { display: inline-flex; align-items: center; min-height: var(--control-min-height); box-sizing: border-box; padding: 0 var(--space-3); border-radius: var(--radius-md); white-space: nowrap; text-decoration: none;
   font-size: var(--type-label-size); line-height: var(--type-label-leading); font-weight: 600; color: var(--text-base-neutral); transition: background-color var(--duration-fast) var(--easing-standard), color var(--duration-fast) var(--easing-standard); }
 .cm-sectionnav__links a:hover { background: var(--surface-tint); color: var(--text-base-default); }
 .cm-sectionnav__links a:focus-visible { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: calc(-1 * var(--focus-ring-width)); }
 .cm-sectionnav__links a[aria-current="true"] { background: var(--surface-wash); color: var(--text-base-default); }
-.cm-sectionnav__links a[aria-current="true"]::after { content: ""; position: absolute; inset: auto var(--space-3) var(--space-1); height: var(--stroke-2); border-radius: var(--radius-pill); background: var(--surface-primary-default); }
+@media (forced-colors: active) { .cm-sectionnav__links a[aria-current="true"] { border: var(--border-width) solid; } }
 .cm-sectionnav__menu { flex: 1; min-width: 0; padding-block: var(--space-1); }
 /* Leaves room for the bars above a section when a link jumps to it, with no class on the sections */
 html:has(.cm-sectionnav) { scroll-padding-top: calc(var(--cm-sectionnav-top, var(--cm-nav-offset, 0px)) + var(--control-min-height) + var(--space-8)); }
@@ -647,7 +652,6 @@ html:has(.cm-sectionnav) { scroll-padding-top: calc(var(--cm-sectionnav-top, var
 .cm-feature__meta { margin: 0 0 var(--space-2); font-size: var(--type-label-size); line-height: var(--type-label-leading); font-weight: 600; color: var(--text-base-neutral); }
 .cm-feature__title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--type-title-size); line-height: var(--type-title-leading); overflow-wrap: anywhere; }
 .cm-feature__title a { color: inherit; text-decoration: none; }
-.cm-feature__title a:hover { color: var(--text-primary-default); text-decoration: underline; text-underline-offset: var(--space-1); }
 .cm-feature__title a:focus-visible { outline: var(--focus-ring-width) solid var(--focus-primary); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-xs); }
 .cm-feature__text { margin: var(--space-3) 0 0; max-width: var(--measure-text); font-size: var(--type-body-compact-size); line-height: var(--type-body-compact-leading); color: var(--text-base-neutral); overflow-wrap: anywhere; }
 .cm-feature__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
@@ -679,3 +683,82 @@ html:has(.cm-sectionnav) { scroll-padding-top: calc(var(--cm-sectionnav-top, var
 .cm-promo .cm-link, .cm-promo .cm-link:hover, .cm-promo .cm-link:active { color: var(--static-white); }
 .cm-promo .cm-link { justify-self: start; }
 .cm-promo .cm-link:focus-visible, .cm-promo .cm-btn:focus-visible { outline-color: var(--static-white); }
+
+/* ---- Motion ----
+   One movement for each kind of change, so every component behaves the same way:
+   press (controls shrink a little), rise (cards that are links lift), grow (their image, inside its frame),
+   mark (what was selected grows into place), open (menus, dialogs, panels) and enter (optional, on scroll).
+   All of it is inside no-preference, so reduced motion gets none of it. It uses translate and scale, not transform,
+   so it adds to a transform the page already has. Where a browser lacks a feature, the change is instant. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Press */
+  .cm-iconbtn:active:not(:disabled) { scale: 0.94; }
+  .cm-chip:active:not(:disabled, :has(:disabled)) { scale: 0.97; }
+
+  /* Rise */
+  .cm-navcard, .cm-card--link { transition: translate var(--duration-base) var(--easing-out), border-color var(--duration-fast) var(--easing-standard), box-shadow var(--duration-base) var(--easing-out); }
+  .cm-navcard__chevron { transition: translate var(--duration-base) var(--easing-out); }
+  .cm-navcard__icon { transition: background-color var(--duration-fast) var(--easing-standard); }
+  @media (hover: hover) {
+    .cm-navcard:hover { translate: 0 calc(-1 * var(--space-0-5)); }
+    .cm-navcard:hover .cm-navcard__chevron { translate: var(--space-1); }
+    .cm-navcard:hover .cm-navcard__icon { background: var(--surface-wash); }
+    .cm-card--link:hover { translate: 0 calc(-1 * var(--space-1)); }
+    .cm-card--link:hover .cm-btn__arrow { transform: translateX(3px); }
+  }
+  .cm-navcard:active, .cm-card--link:active { translate: none; }
+  /* Keeps the pointer on the card when the card rises away from it */
+  .cm-navcard { position: relative; }
+  .cm-navcard:hover::after, .cm-card--link:hover::after { content: ""; position: absolute; inset: 100% 0 auto; height: var(--space-1); }
+
+  /* Grow: the frame does not move, only the picture inside it */
+  .cm-media__img { transition: scale var(--duration-slow) var(--easing-out); }
+  .cm-feature__img { object-view-box: inset(0%); transition: object-view-box var(--duration-slow) var(--easing-out); }
+  @media (hover: hover) {
+    .cm-media:is(.cm-media--zoom, :has(.cm-media__title a)):hover .cm-media__img { scale: 1.04; }
+    :is(.cm-card--link, .cm-feature:has(.cm-feature__title a)):hover .cm-feature__img { object-view-box: inset(2%); }
+  }
+
+  /* Mark */
+  .cm-check__mark, .cm-radio__dot { scale: 0.4; transition: opacity var(--duration-fast) var(--easing-standard), scale var(--duration-base) var(--easing-out); }
+  .cm-check__input:checked + .cm-check__box .cm-check__mark, .cm-radio__input:checked + .cm-radio__box .cm-radio__dot { scale: 1; }
+  .cm-tab::after { transition: scale var(--duration-base) var(--easing-out); }
+  .cm-stepper__step, .cm-stepper__num { transition: background-color var(--duration-base) var(--easing-standard), border-color var(--duration-base) var(--easing-standard), color var(--duration-base) var(--easing-standard); }
+  .cm-progress__bar { transition: width var(--duration-slow) var(--easing-out); }
+
+  /* Open: menu */
+  .cm-menu__list { transition: opacity var(--duration-base) var(--easing-out), translate var(--duration-base) var(--easing-out); }
+  .cm-menu__list[hidden] { opacity: 0; translate: 0 calc(-1 * var(--space-1)); pointer-events: none;
+    transition: opacity var(--duration-fast) var(--easing-standard), translate var(--duration-fast) var(--easing-standard), display var(--duration-fast) allow-discrete; }
+  @starting-style { .cm-menu__list:not([hidden]) { opacity: 0; translate: 0 calc(-1 * var(--space-2)); } }
+
+  /* Open: dialog and its backdrop */
+  dialog.cm-dialog--modal { opacity: 0; translate: 0 var(--space-2);
+    transition: opacity var(--duration-fast) var(--easing-standard), translate var(--duration-fast) var(--easing-standard), overlay var(--duration-fast) allow-discrete, display var(--duration-fast) allow-discrete; }
+  dialog.cm-dialog--modal[open] { opacity: 1; translate: none; transition-duration: var(--duration-base); transition-timing-function: var(--easing-out); }
+  dialog.cm-dialog--modal::backdrop { opacity: 0; transition: opacity var(--duration-fast) var(--easing-standard), overlay var(--duration-fast) allow-discrete, display var(--duration-fast) allow-discrete; }
+  dialog.cm-dialog--modal[open]::backdrop { opacity: 1; transition-duration: var(--duration-base); }
+  @starting-style {
+    dialog.cm-dialog--modal[open] { opacity: 0; translate: 0 var(--space-4); }
+    dialog.cm-dialog--modal[open]::backdrop { opacity: 0; }
+  }
+
+  /* Open: accordion. The height is the message here, so it is the one that moves; the page below slides with it. */
+  @supports selector(::details-content) {
+    .cm-accordion__item::details-content { display: grid; grid-template-rows: minmax(0, 0fr); overflow-y: clip; opacity: 0;
+      transition: grid-template-rows var(--duration-base) var(--easing-out), opacity var(--duration-base) var(--easing-out), content-visibility var(--duration-base) allow-discrete; }
+    .cm-accordion__item[open]::details-content { grid-template-rows: minmax(0, 1fr); opacity: 1; }
+  }
+
+  /* Open: the phone menu of the nav bar */
+  @media (max-width: 767px) { .cm-nav[data-open] :is(.cm-nav__links, .cm-nav__tools) { animation: cm-enter var(--duration-base) var(--easing-out); } }
+
+  /* Enter. data-cm-enter: plays when the element appears (tab panels get it from initTabs; add it to an alert you insert).
+     data-cm-reveal: plays once on scroll. initReveal() sets data-cm-seen; without the script nothing is ever hidden. */
+  [data-cm-enter] { animation: cm-enter var(--duration-base) var(--easing-out); }
+  @media screen {
+    [data-cm-seen="wait"] { opacity: 0; }
+    [data-cm-seen="in"] { --cm-enter-from: var(--space-5); animation: cm-enter var(--duration-slow) var(--easing-out) calc(var(--cm-i, 0) * var(--duration-fast) / 2) backwards; }
+  }
+}
+@keyframes cm-enter { from { opacity: 0; translate: 0 var(--cm-enter-from, var(--space-2)); } }

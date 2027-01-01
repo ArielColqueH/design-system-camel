@@ -71,10 +71,10 @@ pre.card{border:var(--border-width) solid var(--border-light);border-radius:var(
 @media(max-width:800px){.pair{grid-template-columns:1fr}}
 
 /* ---- Prose links, from tokens (calm olive; underline keeps links findable without color alone) ---- */
-main :is(p,li,td,th,.lead,.crumb) a:not([class],:is(.cm-sectionnav,.cm-nav,.cm-footer,.cm-feature,.cm-breadcrumb,.gal) *){color:var(--text-secondary-default);text-decoration:underline;text-decoration-thickness:var(--border-width);text-underline-offset:3px}
-main :is(p,li,td,th,.lead) a:not([class],:is(.cm-sectionnav,.cm-nav,.cm-footer,.cm-feature,.cm-breadcrumb,.gal) *):hover{color:var(--text-secondary-hover)}
-main :is(p,li,td,th,.lead) a:not([class],:is(.cm-sectionnav,.cm-nav,.cm-footer,.cm-feature,.cm-breadcrumb,.gal) *):active{color:var(--text-secondary-pressed)}
-main :is(p,li,td,th,.lead) a:not([class],:is(.cm-sectionnav,.cm-nav,.cm-footer,.cm-feature,.cm-breadcrumb,.gal) *):focus-visible{outline:var(--focus-ring-width) solid var(--focus-primary);outline-offset:var(--focus-ring-offset);border-radius:var(--radius-xs)}
+main :is(p,li,td,th,.lead,.crumb) a:not([class],:is(.cm-sectionnav,.cm-nav,.cm-footer,.cm-feature,.cm-media,.cm-card__title,.cm-breadcrumb,.gal) *){color:var(--text-secondary-default);text-decoration:underline;text-decoration-thickness:var(--border-width);text-underline-offset:3px}
+main :is(p,li,td,th,.lead) a:not([class],:is(.cm-sectionnav,.cm-nav,.cm-footer,.cm-feature,.cm-media,.cm-card__title,.cm-breadcrumb,.gal) *):hover{color:var(--text-secondary-hover)}
+main :is(p,li,td,th,.lead) a:not([class],:is(.cm-sectionnav,.cm-nav,.cm-footer,.cm-feature,.cm-media,.cm-card__title,.cm-breadcrumb,.gal) *):active{color:var(--text-secondary-pressed)}
+main :is(p,li,td,th,.lead) a:not([class],:is(.cm-sectionnav,.cm-nav,.cm-footer,.cm-feature,.cm-media,.cm-card__title,.cm-breadcrumb,.gal) *):focus-visible{outline:var(--focus-ring-width) solid var(--focus-primary);outline-offset:var(--focus-ring-offset);border-radius:var(--radius-xs)}
 /* ---- Small helpers (replace repeated inline styles). Sizes follow the type scale: sm = body-small (14px) ---- */
 .mt0{margin-top:0}.mt3{margin-top:var(--space-3)}.mb0{margin-bottom:0}
 .muted{color:var(--text-base-neutral)}

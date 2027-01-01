@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.10.0
+
+- Components move. Six shared movements, documented in Motion: press, rise, grow, mark, open and enter.
+  - Nav card rises on hover. Icon buttons and chips shrink a little while pressed.
+  - Checkbox, Radio, Tabs, Stepper and Progress bar move to their new state.
+  - Menu and Dialog fade in and out; Accordion opens by its height; the tab panel and the phone menu fade in.
+- New: `cm-card--link`. The link in the title covers the whole card, which lifts on hover. Works with a Feature too.
+- New: `data-cm-reveal` brings a block in the first time it is seen on scroll (`initReveal()`, included in `initAll()`), and `data-cm-enter` does it for something you insert.
+- New token `easing-out`.
+- Feature and Media card: the title no longer changes color or gets underlined on hover. The image grows inside its frame.
+- Section nav: the current link has no line under it, only the pill.
+- All of it is off with reduced motion, and nothing is hidden without JavaScript.
+
 ## 2.9.0
 
 - Charts use only brown. The second group (`chart-2`) was blue and is now `brown-900` in light and `brown-150` in dark. It differs from `chart-1` by lightness, over 3:1, so the two stay apart with every type of color blindness and in black and white. No class or token was renamed.

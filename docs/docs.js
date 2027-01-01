@@ -1,4 +1,4 @@
-import {track,startAnalytics} from './analytics.js?v=myc98hf0';
+import {track,startAnalytics} from './analytics.js?v=myc9rul8';
 // Shared docs shell: skip link, top bar (sections, theme, DESIGN.md), section sidebar, prev/next, copy buttons.
 // Add a page = add a line to its section here.
 // Components are grouped by what people want to do, not by atomic level: a visitor knows they need a form
@@ -313,11 +313,11 @@ function search(trigger,current){
   });
 }
 
-export const flat=()=>fetch('../dist/tokens.flat.json?v=myc98hf0').then(r=>r.json());
+export const flat=()=>fetch('../dist/tokens.flat.json?v=myc9rul8').then(r=>r.json());
 
 // Reads components.css and returns which spacing / radius tokens each component rule uses.
 export async function componentUse(){
-  const css=(await fetch('../dist/components.css?v=myc98hf0').then(r=>r.text())).replace(/\/\*[\s\S]*?\*\//g,'').replace(/@import[^;]*;/g,'');
+  const css=(await fetch('../dist/components.css?v=myc9rul8').then(r=>r.text())).replace(/\/\*[\s\S]*?\*\//g,'').replace(/@import[^;]*;/g,'');
   const rules=[...css.matchAll(/([^{}@]+)\{([^{}]*)\}/g)].map(m=>({sel:m[1].trim().replace(/\s+/g,' '),body:m[2]}));
   const out={space:{},radius:{},any:{}};
   for(const r of rules){

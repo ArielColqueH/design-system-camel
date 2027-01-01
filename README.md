@@ -10,12 +10,12 @@ Docs: https://ds.arielcolqueh.com
 npm install camel-design-system
 ```
 
-To install a version from GitHub instead: `npm install github:ArielColqueH/design-system-camel#v2.9.0 --allow-git=root` (npm 12 and later needs the flag).
+To install a version from GitHub instead: `npm install github:ArielColqueH/design-system-camel#v2.10.0 --allow-git=root` (npm 12 and later needs the flag).
 
 ```js
 import "camel-design-system/styles.css";
 import { initAll } from "camel-design-system/behavior";
-initAll(); // nav bar, tabs, dialog, chips, menus, section nav
+initAll(); // nav bar, tabs, dialog, chips, menus, section nav, entrances on scroll
 ```
 
 ```html
@@ -28,7 +28,7 @@ initAll(); // nav bar, tabs, dialog, chips, menus, section nav
 |---|---|
 | `camel-design-system/styles.css` | Everything in one file |
 | `camel-design-system/tokens.css` | Only the CSS custom properties |
-| `camel-design-system/behavior` | `initAll`, `initNav`, `initTabs`, `initDialogs`, `initChips`, `initMenus`, `initSectionNav` |
+| `camel-design-system/behavior` | `initAll`, `initNav`, `initTabs`, `initDialogs`, `initChips`, `initMenus`, `initSectionNav`, `initReveal` |
 | `camel-design-system/charts.css` | The charts. Load it after `styles.css`, only where there are charts |
 | `camel-design-system/charts` | `initCharts()`, their entrance animation. Optional |
 | `camel-design-system/tokens.json` | Resolved values, for anything that is not CSS |
