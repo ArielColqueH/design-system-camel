@@ -90,7 +90,7 @@
   --surface-header: rgba(255, 255, 255, 0.8);
   --scrim-media: rgba(11, 11, 11, 0.7);
   --chart-1: var(--brown-500);
-  --chart-2: var(--blue-600);
+  --chart-2: var(--brown-900);
   --chart-rest: var(--grey-400);
   --chart-track: var(--brown-100);
   --chart-rule: var(--grey-200);
@@ -316,7 +316,7 @@
   --surface-header: rgba(11, 11, 11, 0.8);
   --scrim-media: rgba(11, 11, 11, 0.7);
   --chart-1: var(--brown-500);
-  --chart-2: var(--blue-400);
+  --chart-2: var(--brown-150);
   --chart-rest: var(--grey-600);
   --chart-track: var(--brown-900);
   --chart-rule: var(--grey-800);

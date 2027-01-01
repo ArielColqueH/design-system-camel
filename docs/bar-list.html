@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Bar list · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myc8numm"><link rel="stylesheet" href="../dist/typography.css?v=myc8numm"><link rel="stylesheet" href="../dist/components.css?v=myc8numm"><link rel="stylesheet" href="../dist/charts.css?v=myc8numm"><link rel="stylesheet" href="docs.css?v=myc8numm"><!--preload--><link rel="modulepreload" href="./component.js?v=myc8numm"><link rel="modulepreload" href="./docs.js?v=myc8numm"><link rel="modulepreload" href="./analytics.js?v=myc8numm"><link rel="modulepreload" href="./kit.js?v=myc8numm"><link rel="modulepreload" href="../dist/behavior.js?v=myc8numm"><link rel="modulepreload" href="./anatomy.js?v=myc8numm"><link rel="modulepreload" href="./playgrounds.js?v=myc8numm"><link rel="modulepreload" href="../dist/charts.js?v=myc8numm"><link rel="preload" as="fetch" crossorigin href="../dist/tokens.flat.json?v=myc8numm"><!--/preload-->
+<link rel="stylesheet" href="../dist/tokens.css?v=myc98hf0"><link rel="stylesheet" href="../dist/typography.css?v=myc98hf0"><link rel="stylesheet" href="../dist/components.css?v=myc98hf0"><link rel="stylesheet" href="../dist/charts.css?v=myc98hf0"><link rel="stylesheet" href="docs.css?v=myc98hf0"><!--preload--><link rel="modulepreload" href="./component.js?v=myc98hf0"><link rel="modulepreload" href="./docs.js?v=myc98hf0"><link rel="modulepreload" href="./analytics.js?v=myc98hf0"><link rel="modulepreload" href="./kit.js?v=myc98hf0"><link rel="modulepreload" href="../dist/behavior.js?v=myc98hf0"><link rel="modulepreload" href="./anatomy.js?v=myc98hf0"><link rel="modulepreload" href="./playgrounds.js?v=myc98hf0"><link rel="modulepreload" href="../dist/charts.js?v=myc98hf0"><link rel="preload" as="fetch" crossorigin href="../dist/tokens.flat.json?v=myc98hf0"><!--/preload-->
 </head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js?v=myc8numm';
-import {codeOf} from './playgrounds.js?v=myc8numm';
-import {initCharts} from '../dist/charts.js?v=myc8numm';
+import {renderComponent} from './component.js?v=myc98hf0';
+import {codeOf} from './playgrounds.js?v=myc98hf0';
+import {initCharts} from '../dist/charts.js?v=myc98hf0';
 renderComponent((f,K)=>{
 const C=K.ch,W=(h,m)=>`<div style="width:100%${m?';max-width:'+m+'px':''}">${h}</div>`;
 return {
@@ -26,7 +26,7 @@ level:'Organism',lead:'Categories compared by length, one bar per row, with an o
  contrast:[['chart-1','chart-track',1,'Bar on its track'],['chart-2','chart-track',1,'Second bar on its track'],['chart-1','surface-component',1,'Bar on the card'],['chart-2','surface-component',1,'Second bar on the card'],['text-base-neutral','surface-component',0,'Count']],
  behavior:[['Row','Label, bar and figures in one line, from 480px of chart width.','The label and the figures go above the bar.'],['Comparison','The badge sits on the right. If one row has it, every row keeps the room, so all the bars share one scale.','The badge sits beside the label.']],
  pane:t=>W(C.barlist(C.T.slice(0,3))+'<br>'+C.compare(C.CMP.slice(0,1))),
- a11y:['<b>Element:</b> a list, one item per category. Each one reads "Walk, 64%, 30".','<b>Bars are hidden</b> with <code>aria-hidden</code>; the text has everything.','<b>Comparison:</b> each bar has the name of its group in words, not only its color.','<b>Color blindness:</b> the two colors stay apart in every common type.','<b>Keep <code>role="list"</code>,</b> because Safari drops the list when bullets are hidden.'],
+ a11y:['<b>Element:</b> a list, one item per category. Each one reads "Walk, 64%, 30".','<b>Bars are hidden</b> with <code>aria-hidden</code>; the text has everything.','<b>Comparison:</b> each bar has the name of its group in words, not only its color.','<b>Color blindness:</b> the two browns differ by lightness, over 3:1, so they stay apart in every type and in black and white.','<b>Keep <code>role="list"</code>,</b> because Safari drops the list when bullets are hidden.'],
  rules:[['Sort from most to least, unless the categories have an order.','The ranking is what people look for.'],['"Other" goes last, in chart-rest.','It is not a category.'],['Always from zero.','A cut bar exaggerates the difference.'],['One color for one group.','Color without meaning makes people look for one.'],['Up to about ten rows.','Join the rest in "Other".']],
  dd:{do:[W(C.barlist(C.T.slice(0,3)),420),'Sorted, one color, values in sight.'],dont:[W('<ul class="cm-barlist" role="list">'+C.barrow('Car',6,3,'2')+C.barrow('Walk',64,30,'1')+C.barrow('Bicycle',11,5,'rest')+'</ul>',420),'Without an order, and with colors that mean nothing.']},
  code:codeOf(C.X.bar())+'\n\n<!-- comparison -->\n'+codeOf(C.legend([['Adults','1'],['Students','2']])+C.compare(C.CMP.slice(0,2))),

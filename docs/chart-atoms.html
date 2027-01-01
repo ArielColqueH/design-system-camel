@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Chart marks · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myc8numm"><link rel="stylesheet" href="../dist/typography.css?v=myc8numm"><link rel="stylesheet" href="../dist/components.css?v=myc8numm"><link rel="stylesheet" href="../dist/charts.css?v=myc8numm"><link rel="stylesheet" href="docs.css?v=myc8numm"><!--preload--><link rel="modulepreload" href="./component.js?v=myc8numm"><link rel="modulepreload" href="./docs.js?v=myc8numm"><link rel="modulepreload" href="./analytics.js?v=myc8numm"><link rel="modulepreload" href="./kit.js?v=myc8numm"><link rel="modulepreload" href="../dist/behavior.js?v=myc8numm"><link rel="modulepreload" href="./anatomy.js?v=myc8numm"><link rel="modulepreload" href="./playgrounds.js?v=myc8numm"><link rel="modulepreload" href="../dist/charts.js?v=myc8numm"><link rel="preload" as="fetch" crossorigin href="../dist/tokens.flat.json?v=myc8numm"><!--/preload-->
+<link rel="stylesheet" href="../dist/tokens.css?v=myc98hf0"><link rel="stylesheet" href="../dist/typography.css?v=myc98hf0"><link rel="stylesheet" href="../dist/components.css?v=myc98hf0"><link rel="stylesheet" href="../dist/charts.css?v=myc98hf0"><link rel="stylesheet" href="docs.css?v=myc98hf0"><!--preload--><link rel="modulepreload" href="./component.js?v=myc98hf0"><link rel="modulepreload" href="./docs.js?v=myc98hf0"><link rel="modulepreload" href="./analytics.js?v=myc98hf0"><link rel="modulepreload" href="./kit.js?v=myc98hf0"><link rel="modulepreload" href="../dist/behavior.js?v=myc98hf0"><link rel="modulepreload" href="./anatomy.js?v=myc98hf0"><link rel="modulepreload" href="./playgrounds.js?v=myc98hf0"><link rel="modulepreload" href="../dist/charts.js?v=myc98hf0"><link rel="preload" as="fetch" crossorigin href="../dist/tokens.flat.json?v=myc98hf0"><!--/preload-->
 </head>
 <body><main></main>
 <script type="module">
-import {renderComponent} from './component.js?v=myc8numm';
-import {codeOf} from './playgrounds.js?v=myc8numm';
-import {initCharts} from '../dist/charts.js?v=myc8numm';
+import {renderComponent} from './component.js?v=myc98hf0';
+import {codeOf} from './playgrounds.js?v=myc98hf0';
+import {initCharts} from '../dist/charts.js?v=myc98hf0';
 renderComponent((f,K)=>{
 const C=K.ch,W=(h,m)=>`<div style="width:100%${m?';max-width:'+m+'px':''}">${h}</div>`;
 return {
@@ -31,7 +31,7 @@ level:'Atom',lead:'The smallest parts of a chart: a swatch, a bar, a segment, a 
  behavior:[['Size','Atoms fill the space their parent gives them. Units and swatches keep their size.','Same.']],
  pane:t=>W('<div style="display:grid;gap:var(--space-4)">'+C.bar(63)+C.bar(38,'2')+C.grid(7,10)+'</div>'),
  a11y:['<b>Marks are hidden</b> with <code>aria-hidden="true"</code>. Their values are written in text beside them.','<b>Every color was checked</b> for the common types of color blindness, in light and dark.','<b>High contrast mode</b> keeps the fills, because the fill is the data.','<b>Print</b> keeps the exact colors.'],
- rules:[['Set the value with <code>--value</code>, never with a width.','The animation, the print and the limits depend on it.'],['Color comes from a modifier.','It brings the right text color and outline with it.'],['chart-1 first, then chart-2.','They were checked as a pair, in that order.'],['Don\'t color text like its series.','Text needs more contrast than a mark.']],
+ rules:[['Set the value with <code>--value</code>, never with a width.','The animation, the print and the limits depend on it.'],['Color comes from a modifier.','It brings the right text color and outline with it.'],['Brown first, then the second brown.','One group needs only <code>chart-1</code>. <code>chart-2</code> differs by lightness, so the two stay apart for everyone.'],['No green or blue in a chart.','Olive is for supporting actions. Green and blue report a status.'],['Don\'t color text like its series.','Text needs more contrast than a mark.']],
  dd:{do:[W('<p style="margin:0 0 var(--space-2)">'+C.val('63%')+' '+C.lab('Walk')+'</p>'+C.bar(63),280),'The mark and its value in text.'],dont:[W(C.bar(63),280),'A bar alone: 60, 63 or 66?']},
  code:codeOf(C.swatch('1')+C.bar(63)+'<div class="cm-stackrow__bar" aria-hidden="true">'+C.seg(62,'1')+C.seg(30,'2')+C.seg(8,'rest')+'</div>'+C.grid(3,5)),
  related:[['Chart rows','chart-molecules.html','Atoms combined'],['Color','color.html','The tokens'],['Progress','progress.html','A task that is running']]

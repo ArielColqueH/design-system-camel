@@ -2,7 +2,7 @@
 
 Everything needed to design and build an interface with the Camel Design System: the rules, every token with its real value, the layout and responsive behavior, and every component with its anatomy, specs, states and HTML. It is written so that a person or an AI can follow it without seeing the documentation site.
 
-- **Version:** 2.8.1. If the installed package has another version, read the DESIGN.md inside it.
+- **Version:** 2.9.0. If the installed package has another version, read the DESIGN.md inside it.
 - **Source of truth:** `tokens.json`. `npm run build` turns it into the files in `dist/`.
 - **Docs:** https://ds.arielcolqueh.com/docs/ (every value here is shown live there, with a playground for each component).
 - **How to read this file:** rules written as "Always" or "Never" are hard constraints. When a value is needed, use the token named here, never the raw value.
@@ -258,8 +258,8 @@ Every role with its light and dark value. Use `var(--name)` in CSS.
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | `scrim-media` | rgba(11, 11, 11, 0.7) | rgba(11, 11, 11, 0.7) | Dark veil between a photo and the text on it, the same in both themes. static-white on it is at least 7.5:1, also over a white photo. |
-| `chart-1` | #a75e2a | #a75e2a | First series of a chart. |
-| `chart-2` | #026da7 | #34a0da | Second series of a chart. It stays apart from chart-1 with every common type of color blindness. |
+| `chart-1` | #a75e2a | #a75e2a | First series of a chart: the primary brown. Most charts need no other color. |
+| `chart-2` | #2a1e15 | #e5cfbf | Second series of a chart: a very dark brown in light, a very light one in dark. It differs from chart-1 by lightness (over 3:1), so it works with color blindness and in black and white. |
 | `chart-rest` | #b1b1b1 | #808080 | "Other", "Don't know" and anything left over. Always the last part. |
 | `chart-track` | #eddfd4 | #2a1e15 | The unfilled part of a bar. |
 | `chart-rule` | #d8d8d8 | #454545 | Baselines and lines between the rows of a chart. |
@@ -4209,6 +4209,7 @@ initCharts();
 - The title says what the chart shows, not the conclusion. The note always gives the size of the sample.
 - Color never works alone: a legend and visible labels go with it, and every chart has its data in a table.
 - A stacked bar has up to five ordered groups, plus "Other" in `chart-rest`, always last. For more than two groups without an order, use a Bar list.
+- Charts are brown. One group uses `chart-1`, the primary brown; a second group uses `chart-2`, a very dark brown in light and a very light one in dark; ordered answers use `chart-seq-1` to `chart-seq-5`. Never green or blue in a chart: olive is for supporting actions, and green and blue report a status.
 - Use `chart-1` and `chart-2` for the same group in every chart of a page. Text uses text tokens, never the color of a series.
 - If rounded percentages do not add up to 100, say so in a note.
 
@@ -4453,7 +4454,7 @@ Categories compared by length, one bar per row, with an optional second group.
 - Element: a list, one item per category. Each one reads "Walk, 64%, 30".
 - Bars are hidden with aria-hidden; the text has everything.
 - Comparison: each bar has the name of its group in words, not only its color.
-- Color blindness: the two colors stay apart in every common type.
+- Color blindness: the two browns differ by lightness, over 3:1, so they stay apart in every type and in black and white.
 - Keep role="list", because Safari drops the list when bullets are hidden.
 
 **Rules**
@@ -5593,7 +5594,8 @@ The smallest parts of a chart: a swatch, a bar, a segment, a unit, a value and a
 
 - Set the value with --value, never with a width. *(The animation, the print and the limits depend on it.)*
 - Color comes from a modifier. *(It brings the right text color and outline with it.)*
-- chart-1 first, then chart-2. *(They were checked as a pair, in that order.)*
+- Brown first, then the second brown. *(One group needs only chart-1. chart-2 differs by lightness, so the two stay apart for everyone.)*
+- No green or blue in a chart. *(Olive is for supporting actions. Green and blue report a status.)*
 - Don't color text like its series. *(Text needs more contrast than a mark.)*
 
 **HTML**

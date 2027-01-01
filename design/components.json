@@ -6555,7 +6555,7 @@
    "Element: a list, one item per category. Each one reads \"Walk, 64%, 30\".",
    "Bars are hidden with aria-hidden; the text has everything.",
    "Comparison: each bar has the name of its group in words, not only its color.",
-   "Color blindness: the two colors stay apart in every common type.",
+   "Color blindness: the two browns differ by lightness, over 3:1, so they stay apart in every type and in black and white.",
    "Keep role=\"list\", because Safari drops the list when bullets are hidden."
   ],
   "behavior": [
@@ -7416,8 +7416,12 @@
     "It brings the right text color and outline with it."
    ],
    [
-    "chart-1 first, then chart-2.",
-    "They were checked as a pair, in that order."
+    "Brown first, then the second brown.",
+    "One group needs only chart-1. chart-2 differs by lightness, so the two stay apart for everyone."
+   ],
+   [
+    "No green or blue in a chart.",
+    "Olive is for supporting actions. Green and blue report a status."
    ],
    [
     "Don't color text like its series.",

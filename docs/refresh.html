@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Updating · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<link rel="stylesheet" href="../dist/tokens.css?v=myc8numm"><link rel="stylesheet" href="../dist/components.css?v=myc8numm"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=myc98hf0"><link rel="stylesheet" href="../dist/components.css?v=myc98hf0"></head>
 <body><main class="cm-page" style="padding-block:var(--space-12)"><p role="status">Getting the latest version…</p><p><a class="cm-link" href="./">Open the docs</a></p></main>
 <script type="module">
 // Removes copies of the docs saved by the browser before 2.8.1, when pages were kept for an hour.
 // The server sends Clear-Site-Data for this page; the reloads below cover browsers that ignore it.
-import {SECTIONS} from './docs.js?v=myc8numm';
+import {SECTIONS} from './docs.js?v=myc98hf0';
 const pages=SECTIONS.flatMap(s=>s.groups.flatMap(([,l])=>l.map(([,h])=>h)));
 const wait=new Promise(r=>setTimeout(r,8000));
 await Promise.race([wait,Promise.allSettled(['./','../',...pages].map(h=>fetch(h,{cache:'reload'})))]);

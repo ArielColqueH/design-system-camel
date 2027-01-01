@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.9.0
+
+- Charts use only brown. The second group (`chart-2`) was blue and is now `brown-900` in light and `brown-150` in dark. It differs from `chart-1` by lightness, over 3:1, so the two stay apart with every type of color blindness and in black and white. No class or token was renamed.
+- New rule in the docs and in `DESIGN.md`: no green or blue in a chart.
+
 ## 2.8.1
 
 - Documentation: components are grouped by purpose, charts have their own section, and there are new pages: Install, What's new, All components and Choose a chart. The CSS and scripts do not change.

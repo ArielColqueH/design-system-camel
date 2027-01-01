@@ -10,7 +10,7 @@ Docs: https://ds.arielcolqueh.com
 npm install camel-design-system
 ```
 
-To install a version from GitHub instead: `npm install github:ArielColqueH/design-system-camel#v2.8.1 --allow-git=root` (npm 12 and later needs the flag).
+To install a version from GitHub instead: `npm install github:ArielColqueH/design-system-camel#v2.9.0 --allow-git=root` (npm 12 and later needs the flag).
 
 ```js
 import "camel-design-system/styles.css";

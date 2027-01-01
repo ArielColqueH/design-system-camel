@@ -2,7 +2,7 @@
 <meta name="description" content="Five charts in HTML and CSS for reports and survey results, and how to choose between them.">
 <meta property="og:type" content="website"><meta property="og:title" content="Choose a chart · Camel Design System"><meta property="og:description" content="Five charts in HTML and CSS for reports and survey results, and how to choose between them."><meta property="og:url" content="https://ds.arielcolqueh.com/docs/charts"><meta property="og:image" content="https://ds.arielcolqueh.com/docs/img/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myc8numm"><link rel="stylesheet" href="../dist/typography.css?v=myc8numm"><link rel="stylesheet" href="../dist/components.css?v=myc8numm"><link rel="stylesheet" href="../dist/charts.css?v=myc8numm"><link rel="stylesheet" href="docs.css?v=myc8numm"><!--preload--><link rel="modulepreload" href="./docs.js?v=myc8numm"><link rel="modulepreload" href="./analytics.js?v=myc8numm"><link rel="modulepreload" href="./previews.js?v=myc8numm"><link rel="modulepreload" href="./kit.js?v=myc8numm"><link rel="modulepreload" href="../dist/behavior.js?v=myc8numm"><!--/preload-->
+<link rel="stylesheet" href="../dist/tokens.css?v=myc98hf0"><link rel="stylesheet" href="../dist/typography.css?v=myc98hf0"><link rel="stylesheet" href="../dist/components.css?v=myc98hf0"><link rel="stylesheet" href="../dist/charts.css?v=myc98hf0"><link rel="stylesheet" href="docs.css?v=myc98hf0"><!--preload--><link rel="modulepreload" href="./docs.js?v=myc98hf0"><link rel="modulepreload" href="./analytics.js?v=myc98hf0"><link rel="modulepreload" href="./previews.js?v=myc98hf0"><link rel="modulepreload" href="./kit.js?v=myc98hf0"><link rel="modulepreload" href="../dist/behavior.js?v=myc98hf0"><!--/preload-->
 </head>
 <body><main>
 <p class="crumb">Charts</p><h1>Choose a chart</h1>
@@ -37,11 +37,12 @@ initCharts();</pre>
 <tr><td>The title says what is shown, not the conclusion.</td><td>Readers can check a fact. A conclusion belongs in the text.</td></tr>
 <tr><td>Always give the size of the sample.</td><td>60% of 5 people is 3 people.</td></tr>
 <tr><td>Color never works alone.</td><td>A legend and visible values go with it, and the data is in a table.</td></tr>
-<tr><td>Brown first, blue second.</td><td>They were checked as a pair for color blindness. Olive is too close to brown.</td></tr></table>
+<tr><td>Brown carries the chart.</td><td>One group uses the primary brown. A second group uses a very dark brown (a very light one in the dark theme), and ordered answers use shades of brown.</td></tr>
+<tr><td>No green, no blue.</td><td>Olive is for supporting actions, and green and blue report a status. In a chart they would say something the data does not.</td></tr></table>
 </main>
 <script type="module">
-import {shell,SECTIONS} from './docs.js?v=myc8numm';
-import {gallery} from './previews.js?v=myc8numm';
+import {shell,SECTIONS} from './docs.js?v=myc98hf0';
+import {gallery} from './previews.js?v=myc98hf0';
 const g=n=>SECTIONS.find(s=>s.id==='charts').groups.find(([x])=>x===n)[1];
 document.getElementById('g-types').innerHTML=gallery(g('Chart types'));
 document.getElementById('g-blocks').innerHTML=gallery(g('Building blocks'));
