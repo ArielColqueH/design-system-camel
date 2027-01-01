@@ -1,4 +1,4 @@
-import {track,startAnalytics} from './analytics.js?v=myc8db5i';
+import {track,startAnalytics} from './analytics.js?v=myc8numm';
 // Shared docs shell: skip link, top bar (sections, theme, DESIGN.md), section sidebar, prev/next, copy buttons.
 // Add a page = add a line to its section here.
 // Components are grouped by what people want to do, not by atomic level: a visitor knows they need a form
@@ -132,6 +132,7 @@ export function shell(current){
   tb.onclick=()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;localStorage.setItem('wb-theme',t);tb.setAttribute('aria-pressed',t==='dark');track('theme_changed',{location:'header'})};
 
   search(top.querySelector('.sbtn'),current);
+  fastLinks();
 
   // menu open/close (mobile)
   const btn=top.querySelector('.menu-btn');
@@ -227,6 +228,19 @@ export function shell(current){
       (pv?`<a class="cm-navcard" rel="prev" href="${pv[1]}"><span class="cm-navcard__icon">${I.prev}</span><span class="cm-navcard__body"><span class="cm-navcard__meta">Previous</span><span class="cm-navcard__title">${pv[0]}</span></span></a>`:'<span></span>')+
       (nx?`<a class="cm-navcard" rel="next" href="${nx[1]}"><span class="cm-navcard__body"><span class="cm-navcard__meta">Next</span><span class="cm-navcard__title">${nx[0]}</span></span><span class="cm-navcard__icon">${I.next}</span></a>`:'<span></span>')))}
 }
+// ---- Fast navigation: point links at the clean address (the .html one costs a redirect) and start loading a page on hover or touch. ----
+function fastLinks(){
+  if(location.protocol!=='https:')return; // local servers need the .html
+  const done=new Map();let timer;
+  const clean=a=>{if(!a||a.origin!==location.origin||!/\.html$/.test(a.pathname))return;a.pathname=a.pathname.replace(/(index)?\.html$/,'')};
+  const ahead=a=>{if(a.origin!==location.origin||!a.pathname.startsWith('/docs/')||a.hasAttribute('download')||navigator.connection?.saveData)return;
+    const u=a.origin+a.pathname+a.search;if(u===location.origin+location.pathname+location.search||Date.now()-(done.get(u)||0)<50000)return;
+    done.set(u,Date.now());fetch(u,{priority:'high'}).catch(()=>done.delete(u))};
+  const at=e=>e.target instanceof Element?e.target.closest('a[href]'):null;
+  document.addEventListener('pointerover',e=>{const a=at(e);if(!a)return;clean(a);clearTimeout(timer);timer=setTimeout(()=>ahead(a),40)});
+  for(const t of ['pointerdown','focusin'])document.addEventListener(t,e=>{const a=at(e);if(a){clean(a);if(t==='pointerdown')ahead(a)}},{capture:true,passive:true});
+  document.addEventListener('click',e=>clean(at(e)),true);
+}
 // ---- Search: Cmd/Ctrl+K or "/" opens it. Pages are listed at once; descriptions and section headings load on first open. ----
 const COMP_H=[['when','When to use it'],['anatomy','Anatomy'],['variants','Variants'],['states','States'],['specs','Specs'],['tokens','Tokens'],['contrast','Contrast'],['a11y','Accessibility'],['code','Code']];
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -241,7 +255,7 @@ function search(trigger,current){
   SECTIONS.forEach(sc=>sc.groups.forEach(([g,l])=>l.forEach(([name,href])=>subsFor(href,sc.id).forEach(([id,sn,desc])=>
     entries.push({name:name+' › '+sn,href:href+'?view='+id,sec:sc.label,grp:g,alias:'',lead:desc,heads:[],sub:true})))));
   let loaded=null;
-  const load=()=>loaded||(loaded=Promise.all(entries.filter(e=>!e.sub).map(e=>fetch(e.href).then(r=>r.text()).then(html=>{
+  const load=()=>loaded||(loaded=Promise.all(entries.filter(e=>!e.sub).map(e=>fetch(location.protocol==='https:'?e.href.replace(/(index)?\.html$/,'')||'./':e.href).then(r=>r.text()).then(html=>{
     e.lead=(html.match(/<p class="lead">([\s\S]*?)<\/p>/)||html.match(/\blead:\s*'((?:[^'\\]|\\.)*)'/)||[,''])[1].replace(/<[^>]+>/g,'').replace(/\\'/g,"'");
     e.heads=/renderComponent/.test(html)?COMP_H:[...html.matchAll(/<h2 id="([^"]+)"[^>]*>([^<]+)/g)].map(m=>[m[1],m[2].trim()]);
   }).catch(()=>{}))).then(()=>render()));
@@ -299,11 +313,11 @@ function search(trigger,current){
   });
 }
 
-export const flat=()=>fetch('../dist/tokens.flat.json?v=myc8db5i').then(r=>r.json());
+export const flat=()=>fetch('../dist/tokens.flat.json?v=myc8numm').then(r=>r.json());
 
 // Reads components.css and returns which spacing / radius tokens each component rule uses.
 export async function componentUse(){
-  const css=(await fetch('../dist/components.css').then(r=>r.text())).replace(/\/\*[\s\S]*?\*\//g,'').replace(/@import[^;]*;/g,'');
+  const css=(await fetch('../dist/components.css?v=myc8numm').then(r=>r.text())).replace(/\/\*[\s\S]*?\*\//g,'').replace(/@import[^;]*;/g,'');
   const rules=[...css.matchAll(/([^{}@]+)\{([^{}]*)\}/g)].map(m=>({sel:m[1].trim().replace(/\s+/g,' '),body:m[2]}));
   const out={space:{},radius:{},any:{}};
   for(const r of rules){

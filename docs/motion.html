@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Motion · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myc8db5i"><link rel="stylesheet" href="../dist/typography.css?v=myc8db5i"><link rel="stylesheet" href="../dist/components.css?v=myc8db5i"><link rel="stylesheet" href="docs.css?v=myc8db5i">
+<link rel="stylesheet" href="../dist/tokens.css?v=myc8numm"><link rel="stylesheet" href="../dist/typography.css?v=myc8numm"><link rel="stylesheet" href="../dist/components.css?v=myc8numm"><link rel="stylesheet" href="docs.css?v=myc8numm">
 <style>
 .tags{display:flex;flex-wrap:wrap;gap:4px}.tags span{font-size:.75rem;padding:1px 6px;border-radius:99px;background:var(--surface-wash)}
 .track{position:relative;height:28px;width:100%;max-width:220px;border-radius:14px;background:var(--surface-wash)}
@@ -9,7 +9,8 @@
 .lab{display:grid;grid-template-columns:140px 1fr;gap:var(--space-4);align-items:center;margin:var(--space-2) 0;font-size:.85rem}
 .curve{background:var(--surface-component);border:1px solid var(--border-light);border-radius:var(--radius-md)}
 .pulse{display:inline-block}
-</style></head>
+</style><!--preload--><link rel="modulepreload" href="./docs.js?v=myc8numm"><link rel="modulepreload" href="./analytics.js?v=myc8numm"><link rel="preload" as="fetch" crossorigin href="../dist/tokens.flat.json?v=myc8numm"><!--/preload-->
+</head>
 <body><main>
 <p class="crumb">Foundations</p>
 <h1>Motion</h1>
@@ -87,7 +88,7 @@
 }</pre></div></div>
 </main>
 <script type="module">
-import {shell,flat,componentUse} from './docs.js?v=myc8db5i';shell('motion.html');
+import {shell,flat,componentUse} from './docs.js?v=myc8numm';shell('motion.html');
 const f=await flat();const use=await componentUse();
 const $=id=>document.getElementById(id);
 const m=Object.entries(f.motion);const durs=m.filter(([n])=>n.startsWith('duration-'));const eas=m.filter(([n])=>n.startsWith('easing-'));

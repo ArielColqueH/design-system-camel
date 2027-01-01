@@ -2,7 +2,8 @@
 <meta name="description" content="Five charts in HTML and CSS for reports and survey results, and how to choose between them.">
 <meta property="og:type" content="website"><meta property="og:title" content="Choose a chart · Camel Design System"><meta property="og:description" content="Five charts in HTML and CSS for reports and survey results, and how to choose between them."><meta property="og:url" content="https://ds.arielcolqueh.com/docs/charts"><meta property="og:image" content="https://ds.arielcolqueh.com/docs/img/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myc8db5i"><link rel="stylesheet" href="../dist/typography.css?v=myc8db5i"><link rel="stylesheet" href="../dist/components.css?v=myc8db5i"><link rel="stylesheet" href="../dist/charts.css?v=myc8db5i"><link rel="stylesheet" href="docs.css?v=myc8db5i"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=myc8numm"><link rel="stylesheet" href="../dist/typography.css?v=myc8numm"><link rel="stylesheet" href="../dist/components.css?v=myc8numm"><link rel="stylesheet" href="../dist/charts.css?v=myc8numm"><link rel="stylesheet" href="docs.css?v=myc8numm"><!--preload--><link rel="modulepreload" href="./docs.js?v=myc8numm"><link rel="modulepreload" href="./analytics.js?v=myc8numm"><link rel="modulepreload" href="./previews.js?v=myc8numm"><link rel="modulepreload" href="./kit.js?v=myc8numm"><link rel="modulepreload" href="../dist/behavior.js?v=myc8numm"><!--/preload-->
+</head>
 <body><main>
 <p class="crumb">Charts</p><h1>Choose a chart</h1>
 <p class="lead">Five charts for reports, survey results and dashboards. Start from the data you have, not from the shape you like.</p>
@@ -39,8 +40,8 @@ initCharts();</pre>
 <tr><td>Brown first, blue second.</td><td>They were checked as a pair for color blindness. Olive is too close to brown.</td></tr></table>
 </main>
 <script type="module">
-import {shell,SECTIONS} from './docs.js?v=myc8db5i';
-import {gallery} from './previews.js?v=myc8db5i';
+import {shell,SECTIONS} from './docs.js?v=myc8numm';
+import {gallery} from './previews.js?v=myc8numm';
 const g=n=>SECTIONS.find(s=>s.id==='charts').groups.find(([x])=>x===n)[1];
 document.getElementById('g-types').innerHTML=gallery(g('Chart types'));
 document.getElementById('g-blocks').innerHTML=gallery(g('Building blocks'));

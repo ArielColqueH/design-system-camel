@@ -2,14 +2,15 @@
 <meta name="description" content="Changes in each version of the Camel Design System.">
 <meta property="og:type" content="website"><meta property="og:title" content="What's new · Camel Design System"><meta property="og:description" content="Changes in each version of the Camel Design System."><meta property="og:url" content="https://ds.arielcolqueh.com/docs/whats-new"><meta property="og:image" content="https://ds.arielcolqueh.com/docs/img/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myc8db5i"><link rel="stylesheet" href="../dist/typography.css?v=myc8db5i"><link rel="stylesheet" href="../dist/components.css?v=myc8db5i"><link rel="stylesheet" href="docs.css?v=myc8db5i"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=myc8numm"><link rel="stylesheet" href="../dist/typography.css?v=myc8numm"><link rel="stylesheet" href="../dist/components.css?v=myc8numm"><link rel="stylesheet" href="docs.css?v=myc8numm"><!--preload--><link rel="modulepreload" href="./docs.js?v=myc8numm"><link rel="modulepreload" href="./analytics.js?v=myc8numm"><!--/preload-->
+</head>
 <body><main>
 <p class="crumb">Get started</p><h1>What's new</h1>
 <p class="lead">What changed in each version, newest first.</p>
 <div id="log"></div>
 </main>
 <script type="module">
-import {shell} from './docs.js?v=myc8db5i';
+import {shell} from './docs.js?v=myc8numm';
 // The list is the package's own CHANGELOG.md, so the two never disagree.
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,'$1');
 const box=document.getElementById('log');

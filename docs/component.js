@@ -1,8 +1,8 @@
 // One template for every component page: same sections, same order, so the docs teach a pattern.
-import {shell,flat} from './docs.js?v=myc8db5i';
-import * as K from './kit.js?v=myc8db5i';
-import {anatomyMarkup,wireAnatomy} from './anatomy.js?v=myc8db5i';
-import {PG,codeOf,playgroundMarkup,wirePlayground} from './playgrounds.js?v=myc8db5i';
+import {shell,flat} from './docs.js?v=myc8numm';
+import * as K from './kit.js?v=myc8numm';
+import {anatomyMarkup,wireAnatomy} from './anatomy.js?v=myc8numm';
+import {PG,codeOf,playgroundMarkup,wirePlayground} from './playgrounds.js?v=myc8numm';
 export {K};
 
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');

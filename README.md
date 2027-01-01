@@ -50,7 +50,7 @@ After changing a component page in `docs/`, run `npm run extract` (needs Google 
 
 ## Documentation site
 
-`docs/docs.js` holds the sidebar. Components are grouped by purpose, charts have their own section, and the atomic level is a second view on "All components". A new component needs a line in `SECTIONS` and `LEVEL` there, a preview in `docs/previews.js`, and an entry in `PURPOSE` in `scripts/gen-design.py`. Analytics for the site are described in `design/analytics.md`; the package has none.
+`docs/docs.js` holds the sidebar. Components are grouped by purpose, charts have their own section, and the atomic level is a second view on "All components". A new component needs a line in `SECTIONS` and `LEVEL` there, a preview in `docs/previews.js`, and an entry in `PURPOSE` in `scripts/gen-design.py`. `npm run build` gives local files a version (`?v=`), and `firebase.json` lets browsers keep them for a year, so always run it before a deploy. Analytics for the site are described in `design/analytics.md`; the package has none.
 
 ## Files
 

@@ -16,16 +16,112 @@
     ],
     "cleanUrls": true,
     "redirects": [
-      { "source": "/", "destination": "/docs/", "type": 302 },
-      { "regex": "^/docs$", "destination": "/docs/", "type": 301 }
+      {
+        "source": "/",
+        "destination": "/docs/",
+        "type": 302
+      },
+      {
+        "regex": "^/docs$",
+        "destination": "/docs/",
+        "type": 301
+      }
     ],
     "headers": [
-      { "source": "**", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
-      { "source": "/docs/refresh", "headers": [{ "key": "Clear-Site-Data", "value": "\"cache\"" }] },
-      { "source": "/DESIGN.md", "headers": [
-        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
-        { "key": "Content-Disposition", "value": "attachment; filename=\"DESIGN.md\"" }
-      ] }
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/docs/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "max-age=60"
+          }
+        ]
+      },
+      {
+        "source": "/docs/refresh",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/docs/**/*.@(js|css)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000"
+          }
+        ]
+      },
+      {
+        "source": "/dist/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000"
+          }
+        ]
+      },
+      {
+        "source": "/icons/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400"
+          }
+        ]
+      },
+      {
+        "source": "/icons/sprite.svg",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000"
+          }
+        ]
+      },
+      {
+        "source": "/docs/img/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400"
+          }
+        ]
+      },
+      {
+        "source": "/docs/refresh",
+        "headers": [
+          {
+            "key": "Clear-Site-Data",
+            "value": "\"cache\""
+          }
+        ]
+      },
+      {
+        "source": "/DESIGN.md",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/markdown; charset=utf-8"
+          },
+          {
+            "key": "Content-Disposition",
+            "value": "attachment; filename=\"DESIGN.md\""
+          }
+        ]
+      }
     ]
   }
 }

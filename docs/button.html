@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Button · Camel Design System</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myc8db5i"><link rel="stylesheet" href="../dist/typography.css?v=myc8db5i"><link rel="stylesheet" href="../dist/components.css?v=myc8db5i"><link rel="stylesheet" href="docs.css?v=myc8db5i">
+<link rel="stylesheet" href="../dist/tokens.css?v=myc8numm"><link rel="stylesheet" href="../dist/typography.css?v=myc8numm"><link rel="stylesheet" href="../dist/components.css?v=myc8numm"><link rel="stylesheet" href="docs.css?v=myc8numm">
 <style>
 /* Display-only: force a state so it can be shown without hovering */
 .sim-hover.cm-btn--primary{background:var(--surface-primary-hover)}.sim-hover.cm-btn--secondary{background:var(--surface-secondary-hover)}
@@ -34,7 +34,8 @@
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
 .pane{padding:var(--space-6);border-radius:var(--radius-lg);border:1px solid var(--border-light);background:var(--surface-page);display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:center}
 @media(max-width:800px){.pair{grid-template-columns:1fr}}
-</style></head>
+</style><!--preload--><link rel="modulepreload" href="./docs.js?v=myc8numm"><link rel="modulepreload" href="./analytics.js?v=myc8numm"><link rel="modulepreload" href="./anatomy.js?v=myc8numm"><link rel="modulepreload" href="./playgrounds.js?v=myc8numm"><link rel="modulepreload" href="./kit.js?v=myc8numm"><link rel="modulepreload" href="../dist/behavior.js?v=myc8numm"><link rel="modulepreload" href="./component.js?v=myc8numm"><link rel="preload" as="fetch" crossorigin href="../dist/tokens.flat.json?v=myc8numm"><!--/preload-->
+</head>
 <body><main>
 <p class="crumb">Components · Atoms</p>
 <h1>Button</h1>
@@ -138,7 +139,7 @@
 &lt;button class="cm-btn cm-btn--primary" disabled&gt;...&lt;/button&gt;</pre>
 </main>
 <script type="module">
-import {shell,flat} from './docs.js?v=myc8db5i';import {anatomyMarkup,wireAnatomy} from './anatomy.js?v=myc8db5i';import {PG,playgroundMarkup,wirePlayground} from './playgrounds.js?v=myc8db5i';import {summaryMarkup,wireSummary} from './component.js?v=myc8db5i';
+import {shell,flat} from './docs.js?v=myc8numm';import {anatomyMarkup,wireAnatomy} from './anatomy.js?v=myc8numm';import {PG,playgroundMarkup,wirePlayground} from './playgrounds.js?v=myc8numm';import {summaryMarkup,wireSummary} from './component.js?v=myc8numm';
 document.getElementById('csum').outerHTML=summaryMarkup({name:'Button',level:'Atom',builtFrom:'A label, an optional icon',usedIn:'Forms, dialogs, banners, nav bar',css:['.cm-btn','.cm-btn--primary','.cm-btn--secondary','.cm-btn--quiet','.cm-btn--ghost'],current:'button.html'},'<div id="hero" style="display:contents"></div>');
 document.getElementById('pgx').outerHTML=playgroundMarkup(PG['button.html']);
 shell('button.html');wireSummary(document);wirePlayground(document.querySelector('main'),PG['button.html']);
