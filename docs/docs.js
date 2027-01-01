@@ -1,4 +1,4 @@
-import {track,startAnalytics} from './analytics.js?v=myc87l7i';
+import {track,startAnalytics} from './analytics.js?v=myc8db5i';
 // Shared docs shell: skip link, top bar (sections, theme, DESIGN.md), section sidebar, prev/next, copy buttons.
 // Add a page = add a line to its section here.
 // Components are grouped by what people want to do, not by atomic level: a visitor knows they need a form
@@ -299,7 +299,7 @@ function search(trigger,current){
   });
 }
 
-export const flat=()=>fetch('../dist/tokens.flat.json?v=myc87l7i').then(r=>r.json());
+export const flat=()=>fetch('../dist/tokens.flat.json?v=myc8db5i').then(r=>r.json());
 
 // Reads components.css and returns which spacing / radius tokens each component rule uses.
 export async function componentUse(){

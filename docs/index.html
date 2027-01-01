@@ -2,7 +2,7 @@
 <meta name="description" content="Design tokens, components and charts for the web, in light and dark. Plain HTML and CSS, for any framework.">
 <meta property="og:type" content="website"><meta property="og:title" content="Camel Design System"><meta property="og:description" content="Design tokens, components and charts for the web, in light and dark. Plain HTML and CSS, for any framework."><meta property="og:url" content="https://ds.arielcolqueh.com/docs/"><meta property="og:image" content="https://ds.arielcolqueh.com/docs/img/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myc87l7i"><link rel="stylesheet" href="../dist/typography.css?v=myc87l7i"><link rel="stylesheet" href="../dist/components.css?v=myc87l7i"><link rel="stylesheet" href="docs.css?v=myc87l7i"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=myc8db5i"><link rel="stylesheet" href="../dist/typography.css?v=myc8db5i"><link rel="stylesheet" href="../dist/components.css?v=myc8db5i"><link rel="stylesheet" href="docs.css?v=myc8db5i"></head>
 <body><main>
 <p class="crumb">Get started</p><h1>Camel Design System</h1>
 <p class="lead">Design tokens, components and charts for websites and web apps, in light and dark. Plain HTML and CSS, so it works with any framework or with none.</p>
@@ -34,8 +34,8 @@
 <p><a href="../DESIGN.md" download="DESIGN.md">DESIGN.md</a> has the whole system in one file: the rules, every token with its value, and every component with its HTML. Give it to the tool before it writes any interface. <a href="install.html#ai">See how to set it up</a>.</p>
 </main>
 <script type="module">
-import {shell,flat,SECTIONS} from './docs.js?v=myc87l7i';
-import * as K from './kit.js?v=myc87l7i';
+import {shell,flat,SECTIONS} from './docs.js?v=myc8db5i';
+import * as K from './kit.js?v=myc8db5i';
 const count=id=>SECTIONS.find(s=>s.id===id).groups.filter(([g])=>g&&g!=='Building blocks').flatMap(([,l])=>l).length;
 const f=await flat();
 document.getElementById('stats').innerHTML=K.stats([{value:count('components'),label:'Components'},{value:count('charts'),label:'Charts'},{value:Object.keys(f.themes.light).length,label:'Color roles, in two themes'},{value:'0',label:'Dependencies'}],{sm:true});

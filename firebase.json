@@ -21,6 +21,7 @@
     ],
     "headers": [
       { "source": "**", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/docs/refresh", "headers": [{ "key": "Clear-Site-Data", "value": "\"cache\"" }] },
       { "source": "/DESIGN.md", "headers": [
         { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
         { "key": "Content-Disposition", "value": "attachment; filename=\"DESIGN.md\"" }

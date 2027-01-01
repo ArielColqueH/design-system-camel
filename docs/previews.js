@@ -1,6 +1,6 @@
 // Small live previews for the galleries, built with the same builders as every component page.
 // [what it is for, the preview, zoom]. "mid" centers things that should keep their own width.
-import * as K from './kit.js?v=myc87l7i';
+import * as K from './kit.js?v=myc8db5i';
 const C=K.ch,mid=h=>`<div class="mid">${h}</div>`;
 const btn=(v,l)=>`<button class="cm-btn cm-btn--${v}" type="button"><span class="cm-btn__label">${l}</span></button>`;
 // A function, so each gallery gets its own ids and radio names.
