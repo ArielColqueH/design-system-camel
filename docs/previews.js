@@ -1,6 +1,6 @@
 // Small live previews for the galleries, built with the same builders as every component page.
 // [what it is for, the preview, zoom]. "mid" centers things that should keep their own width.
-import * as K from './kit.js?v=myc81nbf';
+import * as K from './kit.js?v=myc87l7i';
 const C=K.ch,mid=h=>`<div class="mid">${h}</div>`;
 const btn=(v,l)=>`<button class="cm-btn cm-btn--${v}" type="button"><span class="cm-btn__label">${l}</span></button>`;
 // A function, so each gallery gets its own ids and radio names.
@@ -49,6 +49,6 @@ const previews=()=>({
  'chart-atoms':['Swatch, bar, segment, unit, value and label.',`<div style="display:grid;gap:var(--space-4)">${C.bar(63)}${C.grid(7,10)}</div>`],
 });
 const slug=h=>h.replace('.html','');
-// items: [[name, file]]; extra(file) adds a mark after the name
-export const gallery=(items,extra=()=>'')=>{const P=previews();return `<ul class="gal" role="list" data-gallery>${items.map(([n,h])=>{const [d,p,z]=P[slug(h)];
-  return `<li><article class="cm-card"><div class="gal-p" inert aria-hidden="true"${z?` style="--z:${z}"`:''}>${p.startsWith('<div class="mid"')?p:`<div>${p}</div>`}</div><div class="gal-t"><h4><a href="${h}">${n}</a>${extra(h)}</h4><p>${d}</p></div></article></li>`}).join('')}</ul>`};
+// items: [[name, file]]
+export const gallery=items=>{const P=previews();return `<ul class="gal" role="list" data-gallery>${items.map(([n,h])=>{const [d,p,z]=P[slug(h)];
+  return `<li><article class="cm-card"><div class="gal-p" inert aria-hidden="true"${z?` style="--z:${z}"`:''}>${p.startsWith('<div class="mid"')?p:`<div>${p}</div>`}</div><div class="gal-t"><h4><a href="${h}">${n}</a></h4><p>${d}</p></div></article></li>`}).join('')}</ul>`};

@@ -1,4 +1,4 @@
-import {track,startAnalytics} from './analytics.js?v=myc81nbf';
+import {track,startAnalytics} from './analytics.js?v=myc87l7i';
 // Shared docs shell: skip link, top bar (sections, theme, DESIGN.md), section sidebar, prev/next, copy buttons.
 // Add a page = add a line to its section here.
 // Components are grouped by what people want to do, not by atomic level: a visitor knows they need a form
@@ -80,10 +80,7 @@ const ALIAS={'foundations.html':'basics tokens layers primitives semantic base s
  'text-field.html':'input form field','textarea.html':'multiline input','select.html':'dropdown picker option form','menu.html':'dropdown menu popover more overflow actions list','tabs.html':'tab segmented','nav-card.html':'link card','card.html':'container tile','alert.html':'message notice error warning success status','banner.html':'call to action cta callout promo closing','stat.html':'number metric kpi figure statistic count','description-list.html':'dl definition key value details data facts pairs','accordion.html':'collapse expand disclosure','breadcrumb.html':'path trail',
  'nav-bar.html':'header navbar menu','chart.html':'graph data visualization dataviz frame','bar-list.html':'graph horizontal bars compare ranking','column-chart.html':'graph histogram vertical bars','stacked-bar.html':'graph parts whole likert percent','unit-chart.html':'graph dots waffle pictogram','unit-matrix.html':'graph dots table heatmap','chart-atoms.html':'swatch bar segment unit','chart-molecules.html':'legend bar row column stack units','page-header.html':'hero h1 title intro','media-card.html':'image photo picture caption figure','section-nav.html':'anchor on this page table of contents toc','steps.html':'process how it works numbered','stepper.html':'wizard progress form steps','feature.html':'project showcase case gallery','status-panel.html':'panel open closed dates places','promo-card.html':'hero card offer promotion','footer.html':'bottom contentinfo copyright links site map','dialog.html':'modal popup overlay','form-fields.html':'forms validation','navigation.html':'nav menu wayfinding','index.html':'overview start home about','install.html':'setup npm package import get started cdn html react astro next vite tailwind ai claude','whats-new.html':'changelog releases versions updates','components.html':'gallery catalog list atoms molecules organisms atomic','charts.html':'graph data visualization dataviz which'};
 
-// "New" marks in the sidebar: only pages added in the last two minor versions, so the mark keeps its meaning.
-// Changes to existing pages are listed in What's new. Clear old entries when a version ships.
-const MARKS={'page-header.html':['New','2.6.0'],'media-card.html':['New','2.6.0'],'section-nav.html':['New','2.6.0'],'steps.html':['New','2.6.0'],'stepper.html':['New','2.6.0'],'feature.html':['New','2.6.0'],'status-panel.html':['New','2.6.0'],'promo-card.html':['New','2.6.0'],charts:['New','2.7.0']};
-export const markOf=h=>{const m=MARKS[h];return m?`<span class="sm-mark${m[0]==='New'?' is-new':''}" title="${m[0]} in ${m[1]}">${m[0]}</span>`:''};
+// The sidebar has no badges (New, Updated): it looks the same on every page and in every version. Changes go in What's new.
 export function shell(current){
   const root=document.documentElement;
   const saved=localStorage.getItem('wb-theme');if(saved)root.dataset.theme=saved;
@@ -115,11 +112,11 @@ export function shell(current){
   // sidebar: the whole tree. Sections and groups fold in place; the one holding this page is open.
   const side=el('nav',{class:'side',id:'side','aria-label':'Documentation'});
   const navState=(()=>{try{return JSON.parse(localStorage.getItem('wb-nav4')||'{}')}catch{return{}}})();
-  const link=([n,h])=>`<li><a class="l" href="${h}"${h===current?' aria-current="page"':''}>${n}${markOf(h)}</a></li>`;
+  const link=([n,h])=>`<li><a class="l" href="${h}"${h===current?' aria-current="page"':''}>${n}</a></li>`;
   const list=items=>`<ul>${items.map(link).join('')}</ul>`;
   // A fold opens when it holds this page, when the person left it open, or (Components only) by default, so the groups are seen.
   const fold=(cls,key,label,has,body,def=false)=>{const open=has||(navState[key]??def);
-    return `<details class="${cls}" data-k="${key}"${open?' open':''}><summary class="${cls==='sec'?'sh':'gl'}"><span>${label}</span>${markOf(key)}${I.chev}</summary>${body}</details>`};
+    return `<details class="${cls}" data-k="${key}"${open?' open':''}><summary class="${cls==='sec'?'sh':'gl'}"><span>${label}</span>${I.chev}</summary>${body}</details>`};
   const holds=l=>l.some(([,h])=>h===current);
   side.innerHTML=SECTIONS.map(s=>{
     if(s.id==='start')return `<div class="top-l">${list(s.groups[0][1])}</div>`;
@@ -302,7 +299,7 @@ function search(trigger,current){
   });
 }
 
-export const flat=()=>fetch('../dist/tokens.flat.json?v=myc81nbf').then(r=>r.json());
+export const flat=()=>fetch('../dist/tokens.flat.json?v=myc87l7i').then(r=>r.json());
 
 // Reads components.css and returns which spacing / radius tokens each component rule uses.
 export async function componentUse(){

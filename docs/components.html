@@ -2,7 +2,7 @@
 <meta name="description" content="Every component of the Camel Design System with a live preview, grouped by what it is for.">
 <meta property="og:type" content="website"><meta property="og:title" content="All components · Camel Design System"><meta property="og:description" content="Every component of the Camel Design System with a live preview, grouped by what it is for."><meta property="og:url" content="https://ds.arielcolqueh.com/docs/components"><meta property="og:image" content="https://ds.arielcolqueh.com/docs/img/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Zilla+Slab:wght@600&display=swap">
-<link rel="stylesheet" href="../dist/tokens.css?v=myc81nbf"><link rel="stylesheet" href="../dist/typography.css?v=myc81nbf"><link rel="stylesheet" href="../dist/components.css?v=myc81nbf"><link rel="stylesheet" href="docs.css?v=myc81nbf"></head>
+<link rel="stylesheet" href="../dist/tokens.css?v=myc87l7i"><link rel="stylesheet" href="../dist/typography.css?v=myc87l7i"><link rel="stylesheet" href="../dist/components.css?v=myc87l7i"><link rel="stylesheet" href="docs.css?v=myc87l7i"></head>
 <body><main>
 <p class="crumb">Components</p><h1>All components</h1>
 <p class="lead">Find a component by what you need it for, or by its atomic level. The previews are the real components.</p>
@@ -13,13 +13,13 @@
 <div role="tabpanel" id="p-level" aria-labelledby="by-level" hidden></div>
 </main>
 <script type="module">
-import {shell,SECTIONS,LEVEL,markOf} from './docs.js?v=myc81nbf';
-import {gallery} from './previews.js?v=myc81nbf';
-import * as K from './kit.js?v=myc81nbf';
+import {shell,SECTIONS,LEVEL} from './docs.js?v=myc87l7i';
+import {gallery} from './previews.js?v=myc87l7i';
+import * as K from './kit.js?v=myc87l7i';
 const USE={Actions:'Do something, or go somewhere.','Form controls':'Ask for information.',Navigation:'Say where people are and where they can go.',Content:'Present information.',Feedback:'Report a state, or ask for a decision.','Page sections':'The large blocks a page is made of.'};
 const LV={Atoms:'The smallest parts. Each works on its own.',Molecules:'Atoms combined into one unit.',Organisms:'Molecules and atoms that form a section of a page.'};
 const groups=SECTIONS.find(s=>s.id==='components').groups.filter(([g])=>g),all=groups.flatMap(([,l])=>l);
-const block=(t,d,l)=>`<h2 class="gal-h">${t}</h2><p class="gal-d">${d}</p>${gallery(l,markOf)}`;
+const block=(t,d,l)=>`<h2 class="gal-h">${t}</h2><p class="gal-d">${d}</p>${gallery(l)}`;
 document.getElementById('p-use').innerHTML=groups.map(([g,l])=>block(g,USE[g],l)).join('');
 document.getElementById('p-level').innerHTML=Object.entries(LEVEL).map(([g,ids])=>block(g,LV[g],ids.map(i=>all.find(([,h])=>h===i+'.html')))).join('');
 const level=new URLSearchParams(location.search).get('by')==='level';
